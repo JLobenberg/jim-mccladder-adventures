@@ -1,0 +1,24 @@
+# Future story foundations
+
+Design notes from Jeremy's December 24, 2026 Test 6 playthrough. These are future narrative directions, not new campaign requirements or a fixed explanation of every mystery. Keep Jim McCladder as the protagonist; do not import Charlie's separate Jack McDurgan canon.
+
+## The known world
+
+- Most inhabitants of Schnitzelfritz believe, with reasonable certitude, that the Valley encompasses the entire world. They are not gullible idiots: their history, maps, education and lived experience reinforce the prevailing cosmology. Ireland is considered a mythical place, not a known destination.
+- Jim comes from real Ireland. His memory of home and the gate he emerged through contradict the inhabitants' worldview. The gate seals behind him. Let ordinary residents respond from within their own reasonable understanding rather than having everybody immediately accept his account.
+- The irony is reciprocal: Ireland is a land of folklore to the Valley, while the Valley and its inhabitants are folklore to Ireland. The phrase 'Gone to Ireland' therefore carries a folkloric explanation for disappearance, but the freight evidence and the hidden truth should gradually complicate that explanation.
+- Do not yet settle what Ireland's special significance is, how the metaphysical routes work, why the conspirators use them, or the full history of the imprisonment system. These must eventually knit together coherently, with discoveries advancing the mystery instead of redundant exposition.
+
+## Leprechauns
+
+Jeremy wants leprechauns in the game and liked the reciprocal irony between Ireland treating leprechauns as mythical and the Valley treating Ireland as mythical. Candidate direction: leprechauns preserve memories or knowledge of the larger world, including Ireland, while mainstream Valley society dismisses them as unreliable. Their encounters with Jim can be funny, but their testimony and history may have genuine importance. Do not establish them as an omniscient exposition device or foreclose alternative explanations yet.
+
+## Melvin's Lost Unmentionables
+
+Jeremy wants the missing-underwear side quest to become a substantial recurring plotline rather than a disposable gag. Candidate direction: it begins absurdly, but pursuing it across regions reveals pieces of Melvin's forgotten life and why his identity and past matter. Keep humor up front; any heartfelt or tragic discoveries should be earned. Preserve the existing small side-quest beat as a seed. Its eventual relationship to the main conspiracy is not fixed.
+
+## Narrative approach
+
+The Temporary House opening labyrinth is currently Jeremy's strongest section. The Valley is improved but needs further work. Use the same deliberate sense of discovery and progression in the overworld, with clues, meaningful NPC relationships and investigation rather than treating every lead as an errand. Do not overload the opening or rush revelations. Aim for roughly 80% comedy and 20% heartfelt depth, with amusing surface details and a credible, sometimes tragic history beneath. Continue playtesting before committing to a broad rewrite.
+
+See also [A question of etiquette](guild-return-proposal.md) for the separate future Guild of the Flatus arc.
