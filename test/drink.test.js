@@ -93,7 +93,7 @@ test("the pelvis carries both fixed-length legs and each planted sole stays put"
 import { originalPose,originalScene } from "../src/render/originalMotion.js";
 
 test("original motion uses only C01 artwork and alternates planted steps",()=>{
-  for(const path of Object.values(originalScene.sources))assert.match(path,/test5-opening\/c01\/c01-/);
+  for(const path of Object.values(originalScene.sources))assert.match(path,/test5-opening\/c01\/(banishment\/)?c01-/);
   let last=originalPose(0);
   for(let i=1;i<264;i++){
     const p=originalPose(i/100);
@@ -102,10 +102,10 @@ test("original motion uses only C01 artwork and alternates planted steps",()=>{
       assert.equal(p.feet[support].x,last.feet[support].x);
       assert.equal(p.feet[support].y,last.feet[support].y);
     }
-    for(const f of p.feet)assert.ok(Math.abs(p.x-f.x)<26);
+    for(const f of p.feet)assert.ok(Math.abs(p.x-f.x)<30);
     last=p;
   }
-  assert.deepEqual(originalPose(0).feet.map(f=>f.x),[365,348]);
+  assert.deepEqual(originalPose(0).feet.map(f=>f.x),[319,299]);
 });
 
 test("C01 sample lands, travels along the counter and lifts with Jim's grip",()=>{

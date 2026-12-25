@@ -1,6 +1,6 @@
 // Development only. Keep the original C01 registration points in fractional
 // native pixels until the final draw to the high-resolution canvas.
-import {artRoot,sheets,cells,marks} from "./c01Art.js";
+import {artRoot,sheets,cells,marks,counter,setDown} from "./c01Art.js";
 import {ease,arc} from "./drink.js";
 
 function pivot(ctx,x,y,a){
@@ -17,26 +17,26 @@ function turn(x,y,a){
   return [x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
 }
 
-// Four steps from the back doorway. Interpolate the floor plane in depth
-// as well as across the bar. Each boot holds its mark through the other step.
-const stops=[[365,113],[348,122],[331,134],[313,146],[292,155],[269,160]];
+// C01's counter exchange, after the ordinary tankard has been stowed.
+// Two steps to the offer mark, then lean over the planted feet and withdraw.
+const stops=[[319,159],[299,159],[284,159],[261,159]];
 export function originalPose(t){
-  const step=4*ease(t,.14,2.64);
+  const step=2*ease(t,.14,2.35);
   const feet=[0,1].map(side=>{
-    const n=Math.min(2+side,side+2*Math.floor((step-side)/2));
+    const n=Math.min(side,side+2*Math.floor((step-side)/2));
     const phase=n<0?1:Math.min(1,step-n);
     const a=stops[Math.max(0,n)],b=stops[n+2];
     const u=ease(phase,.03,.97),lift=Math.sin(Math.PI*phase)**2;
     return {x:a[0]+(b[0]-a[0])*u,y:a[1]+(b[1]-a[1])*u-5*lift,
       roll:-.24*arc(phase,0,.27,.33,.64)+.13*arc(phase,.62,.79,.83,1),lift};
   });
-  const scale=.75+.25*step/4;
-  const lean=arc(t,2.54,3.42,3.65,4.5);
-  const x=355-18.5*step-3*lean;
-  const y=118+10.25*step-1.7*Math.sin(Math.PI*step)**2+.6*ease(t,4.3,5)*Math.sin(2*t);
+  const scale=1;
+  const lean=arc(t,2.35,3.37,3.65,4.5);
+  const x=309-17*step+(setDown[0]-marks.offer[0])*lean;
+  const y=marks.offer[1]+lean-1.7*Math.sin(Math.PI*step)**2+.6*ease(t,4.3,5)*Math.sin(2*t);
   const lower=ease(t,2.57,3.37);
   const release=ease(t,3.55,4.36);
-  const arm=.26*(1-lower)-Math.asin(1/43)*lower-1.08*release;
+  const arm=.12*(1-lower)-1.08*release;
   const [sx,sy]=turn(-43,5,arm);
   const offer=[x+(sx-10)*scale,y+(sy-81)*scale];
   const reach=ease(t,3.77,4.74);
@@ -48,7 +48,7 @@ export function originalPose(t){
   const jimY=marks.jack[1]-150-.7*lift;
   const grip=[jimX+58+jx,jimY+78+jy+14];
   const slide=ease(t,3.53,4.71);
-  const glass=t<3.38?offer:t<4.74?[225.13-29.13*slide,84]:grip;
+  const glass=t<3.38?offer:t<4.74?[counter[0]-12*slide,counter[1]]:grip;
   return {x,y,scale,feet,step,lean,arm,release,glass,grip,jimArm,jimX,jimY,nod,lift};
 }
 
@@ -93,16 +93,6 @@ function jim(ctx,images,p,t){
   cut(ctx,images,idle,[[49,54],[75,43],[92,53],[93,81],[85,86],[62,86],[46,74]]);
   ctx.save();pivot(ctx,71,49,.13*p.nod-.07*p.lift+.025*Math.sin(3*t));
   cut(ctx,images,grasp,[[0,0],[125,0],[96,48],[87,57],[60,53],[0,54]]);
-  if(arc(t%6.7,1.07,1.14,1.2,1.29)+arc(t,3.64,3.73,3.81,3.91)>.45){
-    ctx.fillStyle="#db884d";ctx.fillRect(69,32,6,4);ctx.fillRect(78,31,3,3);
-    ctx.fillStyle="#53200e";ctx.fillRect(69,34,6,1);ctx.fillRect(78,33,3,1);
-  }
-  // A quick intake of breath as the sample lights up his face.
-  const jaw=arc(t,2.75,3.14,3.62,4.2);
-  if(jaw){
-    ctx.fillStyle="#521f11";ctx.fillRect(77,43,6,2*jaw);
-    ctx.fillStyle="#bc5b33";ctx.fillRect(79,43+1.6*jaw,3,jaw);
-  }
   ctx.restore();ctx.restore();
   ctx.save();pivot(ctx,58,78,p.jimArm);
   cut(ctx,images,grasp,[[53,72],[90,64],[98,52],[109,52],[109,72],[94,72],[63,88],[51,85]]);
@@ -113,19 +103,24 @@ function jim(ctx,images,p,t){
 
 function render(ctx,images,t){
   const {width:w,height:h}=ctx.canvas,p=originalPose(t);
-  const push=ease(t,1.55,4.25);
+
   const scale=Math.min(w/384,h/216);
   ctx.fillStyle="#160d08";ctx.fillRect(0,0,w,h);
   ctx.save();ctx.imageSmoothingEnabled=false;
   ctx.translate(w/2,h/2);ctx.scale(scale,scale);
   ctx.beginPath();ctx.rect(-192,-108,384,216);ctx.clip();
-  ctx.scale(1+.53*push,1+.53*push);ctx.translate(-192-34*push,-108+34*push);
+  ctx.translate(-192,-108);
   ctx.drawImage(images.background,0,0);
   const fire=t%.49<.22?cells.props.hearth_a:cells.props.hearth_b;
   ctx.drawImage(images.props,...fire.rect,marks.hearth[0]-32,marks.hearth[1]-61,64,64);
   ctx.drawImage(images.hearth_front,...marks.grate);
+  for(const [cell,at] of [[cells.props.barrel_released,marks.barrel],[cells.publican.folded_arms,marks.stand]]){
+    ctx.drawImage(images[cell.sheet],...cell.rect,at[0]-cell.anchor[0],at[1]-cell.anchor[1],...cell.rect.slice(2));
+  }
   guest(ctx,images,p,t);
   jim(ctx,images,p,t);
+  // Grasp waist and strap anchor from C01 supplement.json.
+  ctx.drawImage(images.belt,p.jimX+58-16,p.jimY+86-3);
   ctx.save();ctx.translate(...p.glass);
   const size=t<3.38?p.scale:1;
   ctx.scale(size,size);
@@ -141,4 +136,4 @@ function render(ctx,images,t){
   ctx.restore();
 }
 export const originalScene={label:"Original Art · High-Res Motion",render,
-  sources:Object.fromEntries(["background","hearth_front","stranger","jack","props","grips"].map(k=>[k,artRoot+sheets[k][0]]))};
+  sources:{belt:artRoot+"banishment/c01-personal-belt-tankard.png",...Object.fromEntries(["background","hearth_front","publican","stranger","jack","props","grips"].map(k=>[k,artRoot+sheets[k][0]]))}};
