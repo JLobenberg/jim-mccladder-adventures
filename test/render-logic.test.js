@@ -148,20 +148,20 @@ test("1080p and 4K keep the exact 384 x 216 picture; 1440p and 720p are filled w
   v = computeView(1280, 720); assert.deepEqual([v.scale, v.internalW, v.internalH], [3, 428, 240]);
 });
 
-test("the picture is always whole pixels, even-sized, within the limit, and never smaller than the design view", () => {
+test("the picture is crisp where possible, even-sized, within the limit, and never smaller than the design view", () => {
   for (const [w, h, d] of [[1920, 1080, 1], [2560, 1440, 1], [3840, 2160, 1], [1366, 768, 1], [1920, 1000, 1], [1440, 900, 1], [3440, 1440, 1], [1280, 800, 2], [2560, 1440, 1.5], [800, 1000, 1]]) {
     const v = computeView(w, h, d);
     assert.equal(v.internalW % 2, 0, `${w}x${h}`); assert.equal(v.internalH % 2, 0);
     assert.ok(v.internalW >= 384 && v.internalH >= 216);
     assert.ok(v.internalW <= 384 * MAX_EXTRA && v.internalH <= 216 * MAX_EXTRA, `${w}x${h}: ${v.internalW}x${v.internalH}`);
-    assert.equal(Number.isInteger(v.deviceScale), true, "whole-number pixels");
+    if (!v.integer) assert.ok(v.internalW === 384 || v.internalH === 216);
     assert.ok(v.width / d <= w + 2 * v.scale && v.height / d <= h + 2 * v.scale, "never much bigger than the window");
   }
 });
 
-test("a window below 1x still uses the old fractional fit", () => {
+test("a window below 1x still uses a uniform fractional fit", () => {
   const v = computeView(300, 150);
-  assert.equal(v.integer, false); assert.deepEqual([v.internalW, v.internalH], [384, 216]);
+  assert.equal(v.integer, false); assert.deepEqual([v.internalW, v.internalH], [432, 216]);
 });
 
 test("the camera clamp accepts a wider view, and still centres a room smaller than it", () => {
@@ -492,5 +492,13 @@ test("shared rooms use the same gate skins in campaign and practice copies", () 
   ]) {
     assert.ok(skins(source).length, source.id);
     assert.deepEqual(skins(source), skins(copy), source.id);
+  }
+});
+
+test("auto covers laptop, tablet and landscape phones at one scale", () => {
+  for (const d of [1, 1.5, 2, 3]) for (const [w,h] of [[1440,900],[1512,982],[844,390],[1024,768],[3440,1440],[1280,800]]) {
+    const v = computeView(w,h,d);
+    assert.ok(v.width >= w && v.height >= h);
+    assert.ok(Math.abs(v.width - v.scale*v.internalW) <= .5 && Math.abs(v.height - v.scale*v.internalH) <= .5);
   }
 });

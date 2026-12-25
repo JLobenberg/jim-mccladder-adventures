@@ -33,29 +33,31 @@ export function computeScale(windowW, windowH, dpr = 1) {
   };
 }
 
-// How far past the design view (384 x 216) the picture may grow to fill a window that is not a clean multiple of it.
-// 1.12 covers 1440p (2560 / 6 = 426.7 px) and 720p (1280 / 3 = 426.7 px); odd window shapes keep a thin border.
-export const MAX_EXTRA = 1.12;
-const evenDown = (n) => n - (n % 2);
-const evenUp = (n) => n + (n % 2);
-
-// The picture for a window: the whole-number scale from computeScale, but the picture itself (internalW x internalH
-// picture pixels) is made big enough to FILL the window, up to MAX_EXTRA beyond the design view, so 1440p and 720p
-// have no border and just show a little more world at the edges. Pixels stay whole-number sized, so art stays crisp.
-// Both sizes are even so the camera's centre sits on a pixel edge (no half-pixel blur). 1080p and 4K stay exactly 384 x 216.
-// Below 1x the old fractional fit is used. `width` / `height` are CSS pixels of the stage (they may exceed the window by
-// under two picture pixels; the page clips that).
+// Bound the visible world, even on a panoramic display or a portrait phone.
+// Use a uniform fractional fit when an integer would waste available space.
+// Even dimensions keep the camera centre on an internal pixel boundary.
+export const MAX_EXTRA = 1.5;
 export function computeView(windowW, windowH, dpr = 1, mode = "auto") {
-  if (mode === "stretch") { // Display option: scale 384 x 216 by whatever fraction fills the window (pixels slightly uneven, nothing extra shown)
-    const k = dpr > 0 ? dpr : 1, fit = Math.max(Math.min(windowW / INTERNAL_W, windowH / INTERNAL_H), 0.01);
-    return { scale: fit, integer: false, deviceScale: fit * k, internalW: INTERNAL_W, internalH: INTERNAL_H, width: Math.round(INTERNAL_W * fit), height: Math.round(INTERNAL_H * fit) };
-  }
   const base = computeScale(windowW, windowH, dpr);
-  if (!base.integer) return { ...base, internalW: INTERNAL_W, internalH: INTERNAL_H };
-  const d = base.deviceScale, k = dpr > 0 ? dpr : 1;
-  const internalW = Math.max(INTERNAL_W, Math.min(evenUp(Math.ceil((windowW * k) / d)), evenDown(Math.floor(INTERNAL_W * MAX_EXTRA))));
-  const internalH = Math.max(INTERNAL_H, Math.min(evenUp(Math.ceil((windowH * k) / d)), evenDown(Math.floor(INTERNAL_H * MAX_EXTRA))));
-  return { ...base, internalW, internalH, width: Math.round(internalW * base.scale), height: Math.round(internalH * base.scale) };
+  if (mode === "stretch") return computeScaleToFit(windowW, windowH, dpr);
+  const maxW = INTERNAL_W * MAX_EXTRA, maxH = INTERNAL_H * MAX_EXTRA;
+  const fit = Math.max(0.01, Math.min(windowW / INTERNAL_W, windowH / INTERNAL_H));
+  const fractional = windowW > maxW * base.scale || windowH > maxH * base.scale;
+  const scale = fractional ? fit : base.scale;
+  const even = n => 2 * Math.ceil(n / 2);
+  const internalW = Math.max(INTERNAL_W, Math.min(even(windowW / scale), maxW));
+  const internalH = Math.max(INTERNAL_H, Math.min(even(windowH / scale), maxH));
+  const deviceScale = scale * (dpr > 0 ? dpr : 1);
+  return { scale, integer: Number.isInteger(deviceScale), deviceScale, internalW, internalH,
+    width: Math.round(internalW * scale), height: Math.round(internalH * scale) };
+}
+
+// Keep the explicitly selected fixed-frame display option.
+function computeScaleToFit(windowW, windowH, dpr) {
+  const scale = Math.max(0.01, Math.min(windowW / INTERNAL_W, windowH / INTERNAL_H));
+  return { scale, integer: false, deviceScale: scale * (dpr > 0 ? dpr : 1),
+    internalW: INTERNAL_W, internalH: INTERNAL_H,
+    width: Math.round(INTERNAL_W * scale), height: Math.round(INTERNAL_H * scale) };
 }
 
 function clampRange(v, lo, hi) {
