@@ -67,6 +67,7 @@ import { createHud, createPartyHud } from "./ui/hud.js";
 import { createBossBar } from "./ui/bossBar.js";
 import { loadDialoguePortraits } from "./ui/portraits.js";
 import { createDialogueView } from "./ui/dialogueView.js";
+import { createSpeech } from "./audio/speech.js";
 import { openBetrayal } from "./render/betrayal.js";
 import { openDrink } from "./render/drink.js";
 import { strangerScene } from "./render/stranger.js";
@@ -279,6 +280,8 @@ const dungeonAudio = shell?.(musicTracks.length ? mixKey ?? room.dungeon?.id : n
   musicTracks, started && params.has("playing"), regionalMix);
 const music = dungeonAudio?.music ?? createMusic({ tracks: musicTracks });
 music.setHidden(document.hidden);
+const speech=createSpeech(music);
+window.addEventListener("pagehide",speech.stop);
 const zones = createZoneTracker({ defaultTrack: room.music || null, zones: room.musicZones || [] });
 // Dialogue open / close chimes: preloaded now, muted together with the music, one voice at a time.
 const sfx = createSfx({ volume: 0.4, isMuted: () => music.muted, isHidden: () => document.hidden });
@@ -686,7 +689,7 @@ const company = fifth ? rivals.createPerformance({
   openingLessons:true, pubPrelude:trial, notes,
   deferOpening:c01Pending && !started,
   openingThud:()=>machinerySfx?.play("clunk"),
-  openingView,
+  openingView, speech:campaign.id==="test6" ? speech : null,
   state,story,conversations,dialogue,stage,music,
   commit: saveProgress,
   notify:(text,ms)=>hud.say(text,ms),
@@ -1172,7 +1175,7 @@ let preview = null;
 function titleAction(action) {
   if (leaving) return;
   if(action==="betrayal"){
-    preview=openBetrayal(()=>{preview=null;},music);
+    preview=openBetrayal(()=>{preview=null;},music,speech);
     return;
   }
   if(action==="drink"||action==="stranger"||action==="originalMotion"){
@@ -1709,6 +1712,7 @@ const musicDoc = dungeonAudio?.music ? fsDoc : document;
 const onVisibility = () => {
   if (musicDoc.hidden) wardenSfx?.stop();
   music.setHidden(musicDoc.hidden);
+  if(musicDoc.hidden)speech.stop();
 };
 musicDoc.addEventListener("visibilitychange", onVisibility);
 window.addEventListener("pagehide", () => musicDoc.removeEventListener("visibilitychange", onVisibility));
@@ -2074,7 +2078,7 @@ function frame(now) {
   dialogueInput.rendered(page.choices);
   if (writingCue(page, now) && !pauseOpen) sfx.play("write");
   { const s = dialogueSound(dialogueWasOpen, dialogue.isOpen); dialogueWasOpen = dialogue.isOpen; if (s) sfx.play(s); }
-  if (music.muted) wardenSfx?.stop();
+  if (music.muted) { speech.stop(); wardenSfx?.stop(); }
   music.update(frameSeconds, preview?.mix ?? (pauseOpen ? 0.5 : 1));
   // The pub owns the full frame. Keep input, dialogue and music above
   // running, but don't render a hidden dungeon or repaint its HUD.

@@ -44,7 +44,7 @@ function pose(key,i,row,gateStory){
 
 // One node at a time through the normal page layout and choice UI. Story
 // mutations and the next unfinished node share one serialized snapshot.
-export function createPerformance({state,story,conversations,dialogue,stage,music,commit,notify,draw=()=>{},openingView,pubPrelude=false,openingThud,notes,openingLessons=false,deferOpening=false,edition}){
+export function createPerformance({state,story,conversations,dialogue,stage,music,commit,notify,draw=()=>{},openingView,speech,pubPrelude=false,openingThud,notes,openingLessons=false,deferOpening=false,edition}){
   const g=story.get, room=state.room;
   const c01=openingView && createC01({
     view:openingView, sound:id=>id==="thud" ? openingThud() : stage.sound(id),
@@ -148,6 +148,7 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
       dialogue.open("t5_performance");
     }
     if(draft(key)){
+      speech?.say("c01",name,text);
       c01.start(pubPrelude ? pubCue(index) : index,resuming,row[2]);
       return;
     }
@@ -208,6 +209,7 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
     return key?"next":"closed";
   }
   function finishBeat(choice){
+    if(draft(key))speech?.stop();
     if(index+1<scene.rows.length)return move(key,index+1);
     notes?.finish(key);
     const option=scene.choices?.[choice];
