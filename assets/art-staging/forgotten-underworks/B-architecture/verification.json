@@ -1,0 +1,529 @@
+{
+  "assetCount": 46,
+  "checks": {
+    "pngModeDimensionsHashesAlphaNonempty": "pass",
+    "uniqueIDsCompleteManifest": "pass",
+    "sameCanvasAndAnchorAcrossStates": "pass",
+    "384x216ViewportCrops": "pass",
+    "tileMaskSet": "pass",
+    "openDoorApertureAndSplitReassembly": "not applicable",
+    "effectStripFramesAndAnchor": "not applicable",
+    "gameIntegration": "not performed; review mockups only"
+  },
+  "nativePngs": [
+    {
+      "id": "under-thick-wall-block",
+      "size": [
+        32,
+        48
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "476147063e10a9989627cc3775772eee518021ec38b526f0702ee335ee63b4e7"
+    },
+    {
+      "id": "under-square-column",
+      "size": [
+        24,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "a452f35f7faa47b30973bdd966c907076f0bda3e8618b4754dd1e42a19fdb7dc"
+    },
+    {
+      "id": "under-load-bearing-pillar",
+      "size": [
+        32,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "73328eee7559252de142c0d0b6ed2b482d91a1754b717e4512a8947e104d03ad"
+    },
+    {
+      "id": "under-recessed-alcove",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "ba4d389f2f5d7f1c4ec831bca5149e24ee3e15decf561ecc20854e5baea1de8b"
+    },
+    {
+      "id": "under-broken-wall-end",
+      "size": [
+        32,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "1e863c4697ac6efdee4b1526b944dad736aba342714d83a415c6acd3577d322b"
+    },
+    {
+      "id": "under-stone-stair-up",
+      "size": [
+        32,
+        48
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "c3b008f4f5d868a9b2ed32e362b520ac2d3c9c5a457ee23905aea0ae5ec24b81"
+    },
+    {
+      "id": "under-stone-stair-down",
+      "size": [
+        32,
+        48
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "4df214c0f81db35469f2fa312199a1475bc89040e5678ca7f69ca5daedd44287"
+    },
+    {
+      "id": "under-stone-parapet",
+      "size": [
+        32,
+        24
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "9cb3da141b5626cf873f2b6518d839b8eba17275c0a1a2ebd156b3de9aa14955"
+    },
+    {
+      "id": "under-raised-platform-edge",
+      "size": [
+        32,
+        32
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "f3869d78d3c03df6643860381d451ae8a56c9d339452d2c188d997ff740d12b0"
+    },
+    {
+      "id": "under-stone-bridge-ns",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "b4680b7166f1cd47ff76f7dad285fc19b55beb9cceec44ce5d6ce7d078d57dc7"
+    },
+    {
+      "id": "under-maintenance-walkway-ns",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "bd119a17eb77a3ae8a1b2b8aefa2cdbe931a012a5d2519413ba4b2d84a9b328b"
+    },
+    {
+      "id": "under-stone-bridge-ew",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "9b0cdd7d95d6f840f374a1536d0eabbb20049521cb7cfd88b0643643ccea9924"
+    },
+    {
+      "id": "under-maintenance-walkway-ew",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "b75382c160b0564074f733b6ed1eb612164a9281124fdcb3072eac910a93830a"
+    },
+    {
+      "id": "under-pit-center",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "09ca45617892d2c370f11e4ba5767b20034c3822975a9a3602b8c9c23a916ec6"
+    },
+    {
+      "id": "under-pit-n",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "189ffaa1e814e99b25e999355540aa90642648bcf8be6db03786d5a249d4e7dd"
+    },
+    {
+      "id": "under-pit-e",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "aa3334873b4cc33085d8795f58d84978623b852d523c923f031bbf8112fa1ab4"
+    },
+    {
+      "id": "under-pit-s",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "15a5ce6a3818e92b8858e8d1a074caa0bafec25d33f49f7105eb692717baac9d"
+    },
+    {
+      "id": "under-pit-w",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "8d1b8cc5f725cdf467f7490fd0fe29025e4441e1da35b92206a4d53db8ef6c2d"
+    },
+    {
+      "id": "under-collapsed-passage",
+      "size": [
+        48,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "bee963950a5d8b58db6bd12d3ffd9fecd0b0abe0b90b1429b2e5f3f99cfa4ff5"
+    },
+    {
+      "id": "under-wall-cap-00",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "2f2e1e7c2a09ab248587bd9affabc8896a86989305ab002bfeea6c21672efb86"
+    },
+    {
+      "id": "under-wall-cap-01",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "5cc854ec6395f9bcb104bc7e243664cf94f79eb8f409318f730ce8ad9ee162c2"
+    },
+    {
+      "id": "under-wall-cap-02",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "ba221e744b1fcf590da5bc9c974b4e850ef45e70a965008c75555d32648dc0fd"
+    },
+    {
+      "id": "under-wall-cap-03",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "7cd87b2c7fcfd0df459de175bb1b69e93ed480bf3dbdbe5c5e4b6b534aafd6f7"
+    },
+    {
+      "id": "under-wall-cap-04",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "235e1d9046343fc92285e4f31fe549d953c03b7465569851ae23a0cb3fb437a6"
+    },
+    {
+      "id": "under-wall-cap-05",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "e6d1e23504639303133ada172611fe19f64f83e87463ee07ff9a317343cdb2b1"
+    },
+    {
+      "id": "under-wall-cap-06",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "d769fe8d14a0f541d3fab001d10627f1d2658814254c300613d6680b2e6c0593"
+    },
+    {
+      "id": "under-wall-cap-07",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "2e9d51dc82f1473ab9d40276a25a9aa9a6976fd0cf28722daba1ed8d139350e9"
+    },
+    {
+      "id": "under-wall-cap-08",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "626d54a9530df91d94c05af1a2525dfbe4b2ab030ba21226c7ce27868267903f"
+    },
+    {
+      "id": "under-wall-cap-09",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "5a2d4a3d05be7a6d6b22c149bd20299fa0788314e4de332c5224d9957cae6fcf"
+    },
+    {
+      "id": "under-wall-cap-10",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "4b4a77547f63cc05e30e6a09c3b4d6ee51eb786edaf007e87a485fb3a97295e5"
+    },
+    {
+      "id": "under-wall-cap-11",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "5b5eb70ae99c9252f081fc4f5da187e1a7317e7b4356a8072b6c893dbe9a607d"
+    },
+    {
+      "id": "under-wall-cap-12",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "f21175ff4da59acd4d0b3e832ffd65fb37d238cc014b5421f11fcf198d45856e"
+    },
+    {
+      "id": "under-wall-cap-13",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "58328eb807f5554ebe054ae04e1162a66915e83100d12ab2a8a2566755b7836a"
+    },
+    {
+      "id": "under-wall-cap-14",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "f99e64dcf843f27de80706fb1f74d33d5d3a73c6185c66011aaf286f943540cb"
+    },
+    {
+      "id": "under-wall-cap-15",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "b47b19ff2c70da95abc9de58e0c193f630c2f6a93c9d9f5e6058f70be793c43f"
+    },
+    {
+      "id": "under-wall-face-east",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "559b87b39ade0f48e14a9aac766a32a134af75e2d87d71b8dd8172f936e16f08"
+    },
+    {
+      "id": "under-wall-face-seam",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "f892f1147911257dd879060082907f2928e81a45f976dad640183f3a6d8e691f"
+    },
+    {
+      "id": "under-wall-face-west",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "3254818b5550d2b5d9bc5454b4fce9dc3159a3af3d3e52bdd465727c3656e7f7"
+    },
+    {
+      "id": "under-wall-inner-ne",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "dd7b4a0c2b14a1e0e4d79f04a5709cb500169f6de1a803206eabda02593e901e"
+    },
+    {
+      "id": "under-wall-inner-nw",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "c58389579b71c52143bc1b3587fc5b6d3c837571039cf92159acb99d3bd78e5b"
+    },
+    {
+      "id": "under-wall-inner-se",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "e78a1e30d07b4055834b4a823832bac5ffb2bef14c0f26ac5bc3dce20725c88a"
+    },
+    {
+      "id": "under-wall-inner-sw",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "b9de40e76f09f487246337707ef1fc9f20c93f42d30d0098ee860d84e0e0f2a6"
+    },
+    {
+      "id": "under-pit-corner-nw",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "8596ff49ae85564b1148d1e4f6cc2964d827ea9e486bbf59f2d4e364488c2798"
+    },
+    {
+      "id": "under-pit-corner-sw",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "57473761892e103c8573f42c29a412caf877f72f5a6fd8ef5a638e075eeaf6d2"
+    },
+    {
+      "id": "under-pit-corner-se",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "3691d18a43e0bea81a9fede5b502837db0a94b2a6239e212b612b7ef1b5af3f5"
+    },
+    {
+      "id": "under-pit-corner-ne",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "52c9e76911cdf9ed8485b97cade69bd3fd621fe43a20a523badf779c71c2d47d"
+    }
+  ]
+}

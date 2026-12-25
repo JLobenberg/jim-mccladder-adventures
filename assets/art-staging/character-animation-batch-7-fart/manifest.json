@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "batch": "7-fart-supplement",
+  "status": "integrated",
+  "auditCommit": "bf33a8185763b366c09959a43f6b46aa840b6bd9",
+  "source": {
+    "file": "assets/sprites/mr-farty-pants.png",
+    "blob": "2e32a08e13c879361c9eac9f7453d2bb30ef4a70"
+  },
+  "sheets": [
+    {
+      "id": "mr-farty-pants-fart",
+      "character": "mr-farty-pants",
+      "file": "sprites/mr-farty-pants-fart.png",
+      "frameSize": [
+        24,
+        32
+      ],
+      "sheetSize": [
+        144,
+        128
+      ],
+      "anchor": [
+        12,
+        32
+      ],
+      "baselineOpaqueRow": 30,
+      "rows": [
+        "south",
+        "north",
+        "west",
+        "east"
+      ],
+      "frameCount": 6,
+      "loop": false,
+      "durationsMs": [
+        110,
+        130,
+        210,
+        160,
+        160,
+        220
+      ],
+      "frameNames": [
+        "idle",
+        "brace",
+        "strain",
+        "release",
+        "recoil",
+        "satisfied"
+      ],
+      "releaseFrame": 3,
+      "releaseAtMs": 450,
+      "returnTo": "existing-idle",
+      "effects": {
+        "file": "assets/art-staging/valley-batches-1-2/effects/fart-cloud.png",
+        "sourceBlob": "23df8125d06b1aa2ce0075ef3d6196a773870cb9",
+        "frameSize": [
+          32,
+          32
+        ],
+        "sheetSize": [
+          128,
+          32
+        ],
+        "frameCount": 4,
+        "durationsMs": [
+          80,
+          120,
+          130,
+          120
+        ],
+        "loop": false,
+        "startFrame": 3,
+        "emitterFramePx": {
+          "south": [
+            12,
+            22
+          ],
+          "north": [
+            12,
+            23
+          ],
+          "west": [
+            18,
+            23
+          ],
+          "east": [
+            5,
+            23
+          ]
+        },
+        "rearDirection": {
+          "south": [
+            0,
+            -1
+          ],
+          "north": [
+            0,
+            1
+          ],
+          "west": [
+            1,
+            0
+          ],
+          "east": [
+            -1,
+            0
+          ]
+        },
+        "note": "Existing four-frame yellow-green cloud is a separate effect. Preserve source texture and animate one-shot. Emit to rear, behind actor when facing south and foreground when facing north; layer appropriately for side views. Emitter coordinates are measured from the character frame top-left; offsets/scale may be tuned in integration. Do not draw gas into the character sheet."
+      },
+      "audio": {
+        "releaseFrame": 3,
+        "existingDiscreet": "assets/audio/sfx/farty-pants/fart-discreet.wav",
+        "existingHeavy": "assets/audio/sfx/farty-pants/fart-heavy.wav",
+        "note": "Play one sound once at the release, not every frame. Reserve heavy cue for a designated attack or large gag."
+      },
+      "sceneCues": {
+        "pies": [
+          17
+        ],
+        "note": "Current companyStage cue plays placeholder toot on pies line 17 and dips actor through scaling. Replace only that visual/sound gag with one dedicated sequence; if dialogue advances early, restore idle. Do not apply existing height squash on top of these posed frames."
+      },
+      "combatNote": "Current party combat is melee-only and immediately deals damage at swing start; do not silently replace it with a new fart attack. This art can be used for an independently authorized fart mechanic; synchronize an existing attack event if one is later implemented."
+    }
+  ]
+}

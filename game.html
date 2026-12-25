@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Adventures of Jim McCladder</title>
+  <link rel="preload" href="./assets/fonts/nunito.ttf" as="font" type="font/ttf" crossorigin>
+  <style>
+    @font-face { font-family: Nunito; src: url("./assets/fonts/nunito.ttf") format("truetype"); font-weight: 200 1000; font-display: swap; }
+    :root { --game-font: Nunito, "Trebuchet MS", sans-serif; --reading-weight: 650; }
+    body, button, input, select, textarea { font-family: var(--game-font); font-weight: var(--reading-weight); }
+    html, body { margin: 0; height: 100%; background: #101810; overflow: hidden; }
+    /* Letterbox: the 16:9 stage is centred; the rest of the window stays dark. */
+    body { display: flex; align-items: center; justify-content: center; }
+    #stage { user-select: none; -webkit-user-select: none; caret-color: transparent; }
+    #stage .player-name { user-select: text; -webkit-user-select: text; caret-color: transparent; }
+    #stage .player-name:focus { outline: calc(var(--s) * 1px) solid #fff2cb; }
+    #stage { position: relative; --s: 1; width: 384px; height: 216px; flex: none; }
+    .opening { position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; pointer-events:none; z-index:4; }
+    #stage.c01-active > :is(#game, #upper-hud, #abilities, #mug, #hearts, #say, #chapter, #hint, #ledger-compass, #shortcuts) { visibility: hidden; }
+    #stage.c01-fall > #dialogue { visibility: hidden; }
+    #stage.t5-cut > :is(#upper-hud, #abilities, #mug, #hearts, #chapter, #hint, #ledger-compass) { visibility: hidden; }
+    #stage.remembering > :is(#upper-hud, #abilities, #mug, #hearts, #say, #chapter, #hint) { visibility: hidden; }
+    .skip-reveal { position:absolute; bottom:4%; right:4%; z-index:6; color:#ffe4a0;
+      background:#112822; border:1px solid #ce9e55; font:700 calc(7px * var(--s)) var(--game-font);
+      padding:.45em .9em; pointer-events:auto; cursor:pointer; }
+    .valley-reveal { position:absolute; inset:0; z-index:4; pointer-events:none; display:grid;
+      align-content:center; justify-items:center; color:#ffe4a0; text-shadow:0 .08em .14em #071913;
+      font:bold calc(23px * var(--s)) Georgia,serif; }
+    .valley-reveal small, .valley-reveal span { font:800 .46em var(--game-font); letter-spacing:.16em; }
+    .valley-reveal span { margin-top:1.4em; color:#fffce0; }
+    #dialogue { z-index:6; }
+    /* Trim the corner readouts on larger screens. Keep the portraits at native HUD size. */
+    @media (min-width: 1152px) and (min-height: 648px) {
+      #mug, #hearts, #shortcuts, #abilities, .wallet { scale: .85; }
+      #mug, #hearts { transform-origin: left top; }
+      #shortcuts { transform-origin: left bottom; }
+      #abilities { transform-origin: right bottom; }
+      .wallet { transform-origin: right top; }
+    }
+    #game { position: absolute; inset: 0; width: 100%; height: 100%;
+            image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+    #fs { position: fixed; top: 8px; right: 8px; z-index: 10; width: 36px; height: 36px; padding: 0; cursor: pointer;
+          display: flex; align-items: center; justify-content: center; color: #e8f3e8; background: rgba(16, 24, 16, .55); border: 1px solid rgba(207, 227, 207, .5);
+          border-radius: 6px; opacity: .55; transition: opacity .15s; }
+    #fs:hover, #fs:focus-visible { opacity: 1; }
+    /* UI lives inside the stage so it follows the picture, not the window. */
+    .quest-marker { position:absolute; transform:translate(-50%,-100%); pointer-events:none;
+      width:calc(var(--s) * 9px); height:calc(var(--s) * 10px);
+      border:solid #201815; border-width:calc(var(--s) * 1px);
+      box-shadow:0 calc(var(--s) * 1px) #201815;
+      font:900 calc(var(--s) * 8px)/1.2 monospace; text-align:center;
+      color:#251a11; background:#ffcf58; }
+    .quest-marker[data-kind="side"] { background:#d6e1eb; }
+    #guide-label { position: absolute; transform: translate(-50%, -100%); pointer-events: none;
+      font: bold calc(var(--s) * 6px) var(--game-font); color: #ffe290; background: #20170ce6;
+      padding: calc(var(--s) * 1px) calc(var(--s) * 3px); }
+    #chapter { position: absolute; bottom: calc(var(--s) * 11px); left: 50%; transform: translateX(-50%);
+      font: 700 calc(var(--s) * 6.5px)/1.3 var(--game-font); color: #fff1c7; white-space: pre; text-align: center;
+      background: #1a120fd9; padding: calc(var(--s) * 2px) calc(var(--s) * 5px); pointer-events: none; }
+    #stage:has(#prompt.show) #chapter { bottom: calc(var(--s) * 32px); }
+    #stage #chapter.above { top: calc(var(--s) * 6px); bottom: auto; left: auto; right: calc(var(--s) * 24px); transform: none; }
+    #shoot-aim-marker { position:absolute; transform:translate(-50%,-50%); z-index:3;
+      width:calc(8px * var(--s)); height:calc(8px * var(--s)); border:2px dashed #fff;
+      border-radius:50%; box-shadow:0 0 2px 1px #121819; pointer-events:none; }
+    #shoot-aim-marker.locked { border-style:solid; border-color:#ffe39e; }
+    #shoot-aim-marker::after { content:""; position:absolute; inset:42%; background:#fff; }
+    #shoot-controls:not([hidden]) { position:absolute; bottom:13%; right:3%; z-index:3; gap:.35em; display:flex; }
+    #shoot-move:not([hidden]) { position:absolute; bottom:13%; left:3%; z-index:3; width:76px; height:76px;
+      touch-action:none; border:1px solid #e4c276; border-radius:50%; background:#112822db; color:#ffe4a0;
+      font-size:22px; display:grid; place-items:center; }
+    @media (pointer:fine) { #shoot-controls:not([hidden]), #shoot-move:not([hidden]) { display:none; } }
+    /* Leave the newly revealed move list and shortcut rows clear on touch screens. */
+    #stage.first-lessons #shoot-controls:not([hidden]) { bottom: 28%; }
+    #stage.first-lessons #shoot-move:not([hidden]) { bottom: 22%; }
+    @media (pointer:coarse) {
+      #stage.first-lessons:has(#lesson.brief:not([hidden])) #say { top: 27%; padding: 0 26%; }
+    }
+    #shoot-controls button { touch-action:none; min-width:38px; min-height:40px; border-radius:6px;
+      border:1px solid #e4c276; color:#ffe4a0; background:#112822; cursor:pointer; }
+    #combat-collision-legend { position:absolute; top:max(44px,7%); right:2%; z-index:3; pointer-events:none;
+      color:#fff4d9; background:#181713e6; padding:.4em .65em; font-size:clamp(10px,2vw,14px); }
+    #combat-collision-legend span { display:block; }
+    #combat-collision-legend .receiver { color:#78e8ff; }
+    #combat-collision-legend .flank { color:#ff8cdb; }
+    #combat-collision-legend .swing { color:#ffdb74; }
+    #combat-collision-legend .projectile { color:#8aff9f; }
+    #combat-collision-legend[data-mode="shoot"] .flank,
+    #combat-collision-legend[data-mode="hit"] .projectile { display:none; }
+    #chapter::first-line { color: #f1c76d; }
+    #stage:has(#inventory.show) #hint { visibility: hidden; }
+    #roam-caption:not([hidden]) {
+      position: absolute; left: 50%; bottom: calc(9 * var(--unit)); transform: translateX(-50%);
+      width: calc(268.75 * var(--unit)); display: flex; gap: calc(5 * var(--unit)); align-items: center;
+      background: #702529; color: #fff8df; border: var(--unit) solid #dfa956;
+      box-shadow: 0 0 0 var(--unit) #20170e; padding: calc(3.75 * var(--unit));
+      font: var(--reading-weight) calc(8.75 * var(--unit))/1.3 var(--game-font);
+      pointer-events: none;
+    }
+    #roam-caption[data-voice="jack"] { background: #134b35; }
+    #roam-caption strong { display: block; color: #ffdf90; }
+    #roam-caption img { width: calc(28.75 * var(--unit)); height: calc(28.75 * var(--unit)); object-fit: cover; }
+    #stage:has(#roam-caption:not([hidden])) #chapter { visibility: hidden; }
+    #hint:not(:empty) { position: absolute; top: 24%; left: 50%; transform: translateX(-50%); z-index: 3;
+      color: #fff1c7; background: #1a120fe6; padding: calc(var(--s) * 3px); text-align: center;
+      font: var(--reading-weight) calc(var(--s) * 6px) var(--game-font); pointer-events: none; }
+    /* Dialogue box and "E: talk" prompt: bottom of the picture, sized in picture pixels. */
+    #dialogue { display: none; position: absolute; left: calc(var(--s) * 8px); right: calc(var(--s) * 8px);
+                bottom: calc(var(--s) * 8px); min-height: calc(var(--s) * 42.5px); box-sizing: border-box;
+                padding: calc(var(--s) * 5px) calc(var(--s) * 6px); background: var(--voice); color: #f2f7f2;
+                border: calc(var(--s) * 1px) solid #cfe3cf; box-shadow: 0 0 0 calc(var(--s) * 1px) #162216;
+                font: var(--reading-weight) calc(var(--s) * 7.5px) / 1.35 var(--game-font); cursor: pointer; }
+    #dialogue[data-voice="jack"] { --voice: #145336; }
+    #dialogue[data-voice="other"] { --voice: #79252b; }
+    #dialogue .name { position: absolute; left: calc(var(--s) * 6px); top: calc(var(--s) * -15px); font-size: calc(var(--s) * 11.25px);
+                      padding: calc(var(--s) * 1px) calc(var(--s) * 4px); background: var(--voice); color: #fff1c7;
+                      font-weight: bold; }
+    /* Keep the dialogue advance marker steady; a blinking marker was distracting. */
+    #dialogue .more { position: absolute; right: calc(var(--s) * 5px); bottom: calc(var(--s) * 2px); font-size: calc(var(--s) * 5px); }
+    /* Choice menu: hangs above the right end of the text box. */
+    #dialogue .choices { display: none; position: absolute; right: 0; bottom: calc(100% + var(--s) * 2px); box-sizing: border-box;
+      padding: calc(var(--s) * 3px) calc(var(--s) * 4px); background: #162216; border: calc(var(--s) * 1px) solid #cfe3cf; white-space: nowrap; }
+    #dialogue .choices.show { display: block; }
+    #dialogue .choices .opt { display: flex; align-items: center; height: calc(var(--s) * 10px); }
+    #dialogue .choices .opt i { flex: none; width: calc(var(--s) * 8px); height: calc(var(--s) * 8px); margin-right: calc(var(--s) * 2px); }
+    #dialogue .choices .opt.sel { color: #f1d38a; }
+    #dialogue .choices .opt.read span { color: #bdbdc0; }
+    #dialogue .choices .opt.read.sel span { color: #dadadd; text-decoration: underline; }
+    #dialogue .choices .opt.sel i::before { content: "\25b6"; font: normal calc(var(--s) * 5px) / calc(var(--s) * 8px) monospace; }
+    #prompt { display: none; position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--s) * 10px);
+              padding: calc(var(--s) * 2px) calc(var(--s) * 5px); background: #162216; color: #f2f7f2;
+              border: calc(var(--s) * 1px) solid #cfe3cf; font: var(--reading-weight) calc(var(--s) * 5px) var(--game-font); white-space: nowrap;
+              pointer-events: none; }
+    #prompt.show { display: block; }
+    #stage:has(#prompt.show) #malt-rank { top: 2%; bottom: auto; }
+    #malt-rank { position: absolute; bottom: 2%; left: 50%; transform: translateX(-50%); background: #170e19e8; color: #ffe09a;
+      text-align: center; font-size: calc(var(--s) * 5px); font-weight: 900; border: calc(var(--s) * .5px) solid #b68146;
+      line-height: 1.25; pointer-events: none; padding: .4% 1.2%; white-space: nowrap; }
+    #prompt.trade { pointer-events: auto; cursor: pointer; }
+    #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .3s linear; z-index: 40; }
+    #fade, #landing { color: #ffe4a0; font: 800 calc(8 * var(--unit)) var(--game-font); }
+    #fade { display: grid; place-items: center; }
+    #landing {
+      position: absolute; left: 50%; transform: translateX(-50%); bottom: 26%;
+      pointer-events: none; white-space: nowrap; background: #122921ed;
+      border: var(--unit) solid #b0864e; padding: .25em .65em;
+    }
+    #fade.on { opacity: 1; pointer-events: auto; }
+    #fade.instant { transition: none; }
+    /* Title screen: covers the picture, world paused behind it. */
+    .menu-overlay { display: none; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center;
+      background: rgba(10, 18, 14, 0.78); color: #f2f7f2; font: var(--reading-weight) calc(var(--s) * 6px) var(--game-font); z-index: 20; pointer-events: auto; }
+    .player-name { width: calc(var(--s) * 120px); padding: calc(var(--s) * 4px); margin-bottom: calc(var(--s) * 6px);
+      font: inherit; text-align: center; color: #fff2cb; background: #142b22; border: calc(var(--s) * 1px) solid #d5a756; }
+    .menu-overlay.show { display: flex; }
+    .menu-overlay .logo { text-align: center; margin-bottom: calc(var(--s) * 8px); text-shadow: calc(var(--s) * 1px) calc(var(--s) * 1px) 0 #101810; }
+    .menu-overlay .small { font-size: calc(var(--s) * 8px); color: #cfe3cf; }
+    .menu-overlay .big { font-size: calc(var(--s) * 20px); color: #f1d38a; line-height: 1.15; }
+    .menu-overlay .note { min-height: calc(var(--s) * 8px); margin-bottom: calc(var(--s) * 4px); color: #f1d38a; white-space: pre-line; text-align: center; line-height: 1.3; }
+    .menu-overlay .note:empty, #pause .menu:empty { display: none; }
+    .menu-overlay .note.scroll { max-height: calc(var(--s) * 118px); overflow-y: auto; padding: 0 calc(var(--s) * 8px); box-sizing: border-box;
+      width: min(92%, calc(var(--s) * 304px)); background: #142820f5;
+      border: 1px solid #819678; scrollbar-width: thin; scrollbar-color: #d7ae63 #16221d; }
+    .note .scroll-help { position: sticky; top: 0; background: #142820; color: #c4d7ba; padding: .35em 0; z-index: 1; }
+    .note h3 { text-align: left; font: inherit; color: #ffcf79; margin: .45em 0 .15em; border-bottom: 1px solid #546c50; }
+    .note .binding { display: grid; grid-template-columns: 47% 1fr; text-align: left; padding: .1em 0; }
+    .note .binding span { text-align: right; color: #bce5cb; }
+    .menu-overlay .menu { box-sizing: border-box; min-width: calc(var(--s) * 96px); padding: calc(var(--s) * 4px) calc(var(--s) * 6px);
+      background: #162216; border: calc(var(--s) * 1px) solid #cfe3cf; }
+    .menu-overlay .opt { display: flex; align-items: center; height: calc(var(--s) * 11px); cursor: pointer; white-space: nowrap; }
+    .menu-overlay .opt i { flex: none; width: calc(var(--s) * 8px); height: calc(var(--s) * 8px); margin-right: calc(var(--s) * 3px); }
+    .menu-overlay .opt.sel { color: #f1d38a; }
+    #dialogue .choices .opt.read span { color: #bdbdc0; }
+    #dialogue .choices .opt.read.sel span { color: #dadadd; text-decoration: underline; }
+    .menu-overlay .opt.sel i::before { content: "\25b6"; font: normal calc(var(--s) * 5px) / calc(var(--s) * 8px) monospace; }
+    /* Quest journal (Q). Plain placeholder panel, sized in picture px. */
+    #journal { display: none; position: absolute; right: calc(var(--s) * 6px); top: calc(var(--s) * 6px); width: calc(var(--s) * 150px);
+               box-sizing: border-box; padding: calc(var(--s) * 4px); background: rgba(16, 24, 16, .88); color: #f2f7f2;
+               border: calc(var(--s) * 1px) solid #cfe3cf; font: var(--reading-weight) calc(var(--s) * 6.75px) / 1.25 var(--game-font); pointer-events: none; }
+    #journal.show { display: block; }
+    #journal h3 { margin: 0 0 calc(var(--s) * 3px); font-size: calc(var(--s) * 7px); color: #f1d38a; font-weight: 800; }
+    #journal .q { margin-bottom: calc(var(--s) * 3px); }
+    #journal .q b { display: block; font-weight: 800; color: #fff1c7; }
+    #journal .q span { display: block; color: #cfe3cf; }
+    #journal .q.done b, #journal .q.done span { color: #8fb08f; }
+    #journal .meta { margin-top: calc(var(--s) * 3px); color: #f1d38a; }
+    /* Backpack (I): a centred panel with five columns. Sized in picture px like the rest of the UI. */
+    #inventory { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; background: rgba(8, 14, 8, .55);
+                 font: var(--reading-weight) calc(var(--s) * 6.75px) / 1.25 var(--game-font); color: #f2f7f2; }
+    #inventory.show { display: flex; }
+    .coin::before {
+      content: ""; display: inline-block; width: calc(12 * var(--unit)); height: calc(12 * var(--unit));
+      background: url("./assets/ui/schnitzel-coin.png") center / contain no-repeat;
+      image-rendering: pixelated; vertical-align: middle; margin-right: .35em;
+    }
+    .wallet:not([hidden]) {
+      background: #122921; color: #ffdf8e; border: var(--unit) solid #b0864e;
+      padding: var(--unit) calc(3 * var(--unit)); white-space: nowrap;
+      font: 700 calc(8 * var(--unit))/1.2 var(--game-font);
+    }
+    #inventory .panel.bag, #inventory .panel.market { width: calc(230 * var(--unit)); }
+    #stage:has(#lesson.beside:not([hidden])) #inventory .bag { margin-right: calc(48 * var(--unit)); }
+    #inventory .purse { color: #ffdf8e; float: right; }
+    #inventory .bag .keys { gap: var(--unit) calc(3 * var(--unit)); }
+    #inventory .bag .slot { height: calc(21 * var(--unit)); }
+    #inventory .bag .slot .ic { --cs: calc(19 * var(--unit)); }
+    #inventory .market { text-align: center; font-size: calc(7.5 * var(--unit)); }
+    #inventory .market .choice { justify-content: center; }
+    #inventory .market .choice button { padding: .45em .9em; }
+    #inventory .market .goods { display: grid; gap: calc(2 * var(--unit)); margin: .6em 0; }
+    #inventory .market .goods.sales { max-height: calc(91 * var(--unit)); overflow-y: auto; overscroll-behavior: contain; }
+    #inventory .market .goods button {
+      display: flex; align-items: center; gap: .6em; justify-content: center;
+      background: #102219; color: #fff1c7; border: var(--unit) solid #4c694f;
+      padding: .25em .65em; font: inherit; cursor: pointer;
+    }
+    #inventory .market .goods .cur { background: #294535; border-color: #f4c36d; }
+    #inventory .market .goods button:hover { border-color: #fff1c7; }
+    #inventory .market .goods small { margin-left: auto; color: #cfe3cf; }
+    #inventory .market .goods b { color: #ffdf8e; width: 2em; text-align: right; }
+    #inventory .market .goods .ic { --cs: calc(14 * var(--unit)); }
+    #inventory .market .hint { font-size: .9em; }
+    #inventory .market strong { display: block; margin-top: 1em; color: #ffdf8e; }
+    #inventory .panel { box-sizing: border-box; width: calc(var(--s) * 176px); padding: calc(var(--s) * 5px); background: #162216; border: calc(var(--s) * 1px) solid #cfe3cf; }
+    #inventory h3 { display: flex; justify-content: space-between; margin: 0 0 calc(var(--s) * 2px); font-size: calc(var(--s) * 8px); color: #f1d38a; font-weight: 800; }
+    #inventory .x { all: unset; cursor: pointer; color: #cfe3cf; padding: 0 calc(var(--s) * 2px); }
+    #inventory .vessel {
+      all: unset; display: flex; box-sizing: border-box; align-items: center; width: 100%; cursor: pointer;
+      padding: var(--unit) calc(3 * var(--unit)); margin: calc(2 * var(--unit)) 0; gap: calc(3 * var(--unit));
+      background: #201a12; border: var(--unit) solid #775335;
+    }
+    #inventory .vessel .ic { --cs: calc(16 * var(--unit)); }
+    #inventory .vessel small { display: block; font-size: calc(6 * var(--unit)); color: #e4cfac; }
+    #inventory .vessel b { margin-left: auto; font-size: calc(6 * var(--unit)); color: #f1d38a; }
+    #inventory .vessel[aria-pressed=true] { background: #183d30; }
+    #inventory .vessel.cur, #inventory .link.cur { outline: var(--unit) solid #ffdb83; }
+    #inventory .vessel:hover { border-color: #ffdb83; }
+    #inventory .eq { color: #cfe3cf; margin-bottom: calc(var(--s) * 3px); }
+    #inventory .grid { display: grid; gap: calc(var(--s) * 2px); }
+    #inventory .slot { all: unset; box-sizing: border-box; position: relative; height: calc(var(--s) * 26px); cursor: pointer; background: #0e1a0e;
+                       border: calc(var(--s) * 1px) solid #3a5a3a; display: flex; align-items: center; justify-content: center; }
+    #inventory .slot.cur { border-color: #f1d38a; box-shadow: 0 0 0 calc(var(--s) * 1px) #f1d38a; }
+    #inventory .slot.picked { background: #2a3a1a; border-color: #fff1c7; }
+    #inventory .slot.partner { border-color: #6ab4ff; background: #12242e; }
+    #inventory .slot i { font-style: normal; display: flex; align-items: center; justify-content: center; width: calc(var(--s) * 16px); height: calc(var(--s) * 16px);
+                         color: #101810; font-size: calc(var(--s) * 9px); border: calc(var(--s) * 1px) solid #101810; box-sizing: border-box; }
+    #inventory .slot b { position: absolute; right: calc(var(--s) * 2px); bottom: calc(var(--s) * 1px); font-weight: 800; color: #fff1c7; text-shadow: 0 calc(var(--s) * 1px) #000; }
+    #inventory .keys { margin-top: calc(var(--s) * 3px); color: #cfe3cf; display: flex; flex-wrap: wrap; gap: calc(var(--s) * 3px); align-items: center; }
+    #inventory .keys em { color: #f1d38a; font-style: normal; }
+    #inventory .ic, #lesson .ic, #journal .ic, #smash-intro .ic { --cs: calc(var(--s) * 24px); display: inline-block; flex: none; width: var(--cs); height: var(--cs); vertical-align: middle; image-rendering: pixelated;
+                     background: url("./assets/art-staging/inventory-batch-1-5/inventory-icons-24.png") no-repeat; background-size: calc(var(--cs) * 8) calc(var(--cs) * 4); background-position: calc(var(--cs) * var(--c) * -1) calc(var(--cs) * var(--r) * -1); }
+    #inventory .eq .ic { --cs: calc(var(--s) * 12px); margin-right: calc(var(--s) * 2px); }
+    #inventory .pocket .tip { font-size: calc(8 * var(--unit)); min-height: 3.75em; }
+    #inventory .choice { margin-top: calc(var(--s) * 3px); display: flex; gap: calc(var(--s) * 3px); align-items: center; color: #f1d38a; }
+    #inventory .choice em { font-style: normal; }
+    #inventory .choice button { all: unset; cursor: pointer; padding: calc(var(--s) * 2px) calc(var(--s) * 5px); background: #0e1a0e; color: #cfe3cf; border: calc(var(--s) * 1px) solid #3a5a3a; }
+    #inventory .choice button.cur { border-color: #f1d38a; color: #fff1c7; box-shadow: 0 0 0 calc(var(--s) * 1px) #f1d38a; }
+    #inventory .panel { max-height: 98%; overflow-y: auto; }
+    #inventory .stack { text-align: center; font-size: calc(var(--s) * 8px); }
+    #inventory .stack h3, #inventory .stack .choice { justify-content: center; }
+    #inventory .stack .choice button { min-width: 1.5em; padding: .5em; }
+    #inventory .stack-actions { flex-direction: column; }
+    #inventory .stack-actions button { width: 80%; }
+    #inventory [data-stack="destroy"], #inventory [data-stack="discard"] { color: #ffbca5; }
+    #inventory .stack .hint { font-size: .8em; color: #cfe3cf; }
+    #inventory .none { color: #7f957f; }
+    #inventory .tip { margin-top: calc(var(--s) * 3px); min-height: calc(var(--s) * 15px); color: #f2f7f2; }
+    #inventory .msg { min-height: calc(var(--s) * 8px); color: #f1d38a; }
+    #inventory .hint { margin-top: calc(var(--s) * 2px); color: #7f957f; }
+    /* Health hearts (top-left) and the defeat message, sized in picture px like everything else. */
+    /* The lesson stays beside the party as its width changes. */
+    #upper-hud {
+      position: absolute; top: calc(4 * var(--unit)); right: max(48px, calc(4 * var(--unit)));
+      display: flex; align-items: flex-start; gap: calc(4 * var(--unit)); pointer-events: none;
+    }
+    #party:not([hidden]) {
+      display: flex; flex-flow: row nowrap; margin: 0; padding: 0; list-style: none;
+      font: 800 clamp(16px, calc(8 * var(--unit)), 36px)/1.2 var(--game-font);
+    }
+    #party button {
+      position: relative; display: block; padding: 0; border: 0; background: #142d27;
+      font: inherit; color: #fff1c7; cursor: pointer; pointer-events: auto;
+    }
+    #party button:is(:hover,:focus-visible) { outline: var(--unit) solid #ffe5a4; }
+    #party img, #dialogue .portrait img { object-fit: cover; }
+    #party img {
+      display: block; width: max(20px, calc(13 * var(--unit))); aspect-ratio: 1;
+      padding: calc(2 * var(--unit)); background: var(--portrait-img) center / contain no-repeat;
+    }
+    /* A framed name tab hangs from the tile without changing the row or catching the mouse. */
+    #party span {
+      display: none; position: absolute; z-index: 5; top: 100%; right: 0;
+      min-width: 100%; box-sizing: border-box; text-align: center;
+      white-space: nowrap; pointer-events: none; color: #ffe6a6;
+      padding: .06em .38em; background: #142d27; text-shadow: 0 .09em #190f08;
+      border: .45em solid #b0864e; border-image: var(--cf-img) 7 fill / 1 stretch;
+      image-rendering: pixelated;
+    }
+    #party button:is(:hover,:focus-visible) span { display: block; }
+    #party:has(button:focus-visible) button:not(:focus-visible) span { display: none; }
+    #hearts { position: absolute; left: calc(var(--s) * 4px); top: calc(var(--s) * 4px); display: flex; gap: calc(var(--s) * 1px); pointer-events: none; }
+    #hearts .heart { display: block; width: calc(var(--s) * 7px); height: calc(var(--s) * 6px); }
+    #hearts .heart svg { width: 100%; height: 100%; display: block; }
+    /* Mug status under the hearts: fill pips, mug name, drinks (number keys), resources. */
+    #mug { position: absolute; left: calc(var(--s) * 4px); top: calc(var(--s) * 13px); pointer-events: none; color: #f2f7f2;
+      font: var(--reading-weight) calc(var(--s) * 4.5px) / 1.35 var(--game-font); text-shadow: 0 1px 1px #101810; }
+    #mug .pips { display: flex; gap: calc(var(--s) * 1px); margin-bottom: calc(var(--s) * 1px); }
+    #mug .pips i { display: block; width: calc(var(--s) * 4px); height: calc(var(--s) * 5px); background: #2a2a1e; border: calc(var(--s) * 1px) solid #101810; box-sizing: border-box; }
+    #mug .pips i.on { background: #e8b630; }
+    #mug .sel { color: #f1d38a; text-decoration: underline; }
+    #stage.skinned #mug { font-family: var(--game-font); font-size: calc(var(--u) * 5.5); background: #101810c9; padding: calc(2 * var(--u)); border-radius: var(--u); }
+    #mug .blast { display: block; width: calc(39 * var(--unit)); text-align: center; margin-bottom: var(--unit); --fill: #7ed06a; }
+    #mug .blast.cooling { --fill: #e8b630; }
+    #mug progress { display: block; appearance: none; width: 100%; height: calc(4 * var(--unit)); font: inherit;
+      background: #33392d; border: 1px solid #a99c71; box-sizing: border-box; }
+    #mug progress::-webkit-progress-bar { background: #33392d; }
+    #mug progress::-webkit-progress-value { background: var(--fill); }
+    #mug progress::-moz-progress-bar { background: var(--fill); }
+    /* Ability readout (dodge / foam splash) and the centred message used for waves, cues and "Dungeon Cleared". */
+    #shortcuts { left: calc(var(--s) * 4px); align-items: flex-start; }
+    #abilities { right: calc(var(--s) * 4px); align-items: flex-end; }
+    #shortcuts:not([hidden]), #abilities { position: absolute; bottom: calc(var(--s) * 5px); display: flex; flex-direction: column; gap: calc(var(--s) * 1px);
+      pointer-events: none; color: #f2f7f2; font: 700 calc(var(--s) * 6.75px) / 1.4 var(--game-font); text-shadow: 0 1px 1px #101810; }
+    #shortcuts button, #abilities span { position: relative; display: inline-block; padding: 0 calc(var(--s) * 2px); background: #101810cf; overflow: hidden; }
+    #shortcuts button { pointer-events: auto; cursor: pointer; border: 0; font: inherit; color: inherit; }
+    #shortcuts button:hover { background: #473217; }
+    #shortcuts b, #abilities span b { color: #f1d38a; margin-right: calc(var(--s) * 1px); }
+    #abilities span i { position: absolute; left: 0; bottom: 0; height: calc(var(--s) * 1px); background: #e8b630; }
+    #abilities span.ready i { background: #7ed06a; }
+    #abilities span.cool { opacity: .6; }
+    #abilities em { color: #ffb0a0; font-style: normal; }
+    #boss-bar { position: absolute; left: 50%; top: calc(var(--s) * 5px); width: calc(var(--s) * 150px); transform: translateX(-50%); text-align: center; pointer-events: none; font-size: calc(var(--s) * 7px); color: #ffe7b0; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+    #boss-bar[hidden] { display: none; }
+    #boss-bar span { display: block; line-height: 1.25; }
+    #boss-bar i { position: relative; display: block; height: calc(var(--s) * 5px); background: #2a1512; border: calc(var(--s) * 1px) solid #d78a38; }
+    #boss-bar b { display: block; height: 100%; background: #c8382c; transition: width .12s; }
+    #boss-bar.open b { background: #4fd9bd; } #boss-bar.open span { color: #a5fff0; }
+    #boss-bar u { position: absolute; top: 0; bottom: 0; width: calc(var(--s) * 1px); background: #ffe7b0; }
+    #say { position: absolute; left: 0; right: 0; top: calc(var(--s) * 38px); text-align: center; pointer-events: none; opacity: 0; transition: opacity .25s;
+      white-space: pre-line; color: #fff3c8; font: var(--reading-weight) calc(var(--s) * 9px) / 1.15 var(--game-font); text-shadow: 0 calc(var(--s) * 1px) 0 #101810, 0 0 calc(var(--s) * 4px) #000; padding: 0 calc(var(--s) * 48px); }
+    #say.show { opacity: 1; }
+    #journal-notice { position:absolute; left:50%; bottom:calc(var(--s) * 27px); transform:translateX(-50%);
+      max-width:75%; width:max-content; box-sizing:border-box; text-align:center; pointer-events:none;
+      padding:.25em .65em; background:#14271fee; border:var(--unit) solid #ae8146; border-radius:.4em;
+      color:#ffe6ad; font:700 max(11px, calc(5.5 * var(--unit)))/1.25 var(--game-font);
+      opacity:0; transition:opacity .25s; }
+    #journal-notice.show:not([hidden]) { opacity:1; }
+    #stage:has(#prompt.show) #journal-notice { bottom:calc(var(--s) * 43px); }
+    #stage.remembering #journal-notice { visibility:hidden; }
+    #defeat { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; background: rgba(10, 0, 0, .45);
+              color: #f2dada; font: var(--reading-weight) calc(var(--s) * 12px) / 1 var(--game-font); pointer-events: none; }
+    #defeat.show { display: flex; }
+    /* Dialogue art (assets/ui/dialogue-ui.json via ui/skin.js). Every length is picture px * --s. */
+    #stage.skinned { --u: calc(var(--s) * 1px); }
+    /* Scale the entire conversation by 25% on larger displays. Keep the
+       existing phone limit and reserve space above the speaker for choices. */
+    #stage.skinned #dialogue {
+      --speech-size: max(calc(.403125 * var(--unit)), 1.75px);
+      --u: min(calc(1.25 * var(--speech-size)), max(1.75px, calc(.75 * var(--unit))), calc(1.2 * var(--unit)));
+      display: none; background: none; border: 0 solid; border-image: var(--frame-img) 9 fill / calc(var(--u) * 9) stretch; box-shadow: none;
+      padding: 0; min-height: 0; left: 50%; right: auto; translate: -50% 0; bottom: calc(var(--u) * var(--frame-bottom));
+      width: calc(var(--u) * var(--frame-w)); height: calc(var(--u) * var(--frame-h)); image-rendering: pixelated;
+      font: var(--reading-weight) calc(var(--u) * var(--font-px)) / calc(var(--u) * var(--line-px)) var(--game-font); color: var(--text-color);
+      font-synthesis: none; }
+    #stage.skinned #dialogue::before, #stage.skinned #dialogue .name::before {
+      content: ""; position: absolute; inset: calc(var(--u) * 5); background: var(--voice); pointer-events: none;
+    }
+    #stage.skinned #dialogue .name::before { inset: calc(var(--u) * 3.75) calc(var(--u) * 5); }
+    #stage.bridge-talk:not(.remembering) #dialogue { top: calc(46 * var(--unit)); bottom: auto; }
+    #stage.skinned:is(.c01-active,.blockhead) #dialogue {
+      width: min(96%, calc(460 * var(--u)));
+      height: min(calc(94 * var(--u)), calc(100 * var(--unit)));
+    }
+    #stage.skinned:is(.c01-active,.blockhead) #dialogue .text {
+      --reading-unit: min(var(--unit), var(--u));
+      font-size: calc(var(--font-px) * var(--reading-unit));
+      line-height: calc(var(--line-px) * var(--reading-unit));
+      white-space: normal; width: auto; height: auto; right: calc(15 * var(--u));
+    }
+    #stage.skinned:is(.c01-active,.blockhead) #dialogue .more {
+      left: auto; top: auto; bottom: calc(5 * var(--u)); right: calc(11 * var(--u));
+    }
+    /* Timed flashback captions share dialogue type but sit above the walk. */
+    #stage.skinned.remembering #dialogue { --u: max(calc(.86 * var(--unit)), min(1.45px, calc(1.2 * var(--unit)))); }
+    @media (min-width: 1152px) and (min-height: 648px) {
+      #stage.remembering #dialogue { scale: .75; transform-origin: center top; }
+    }
+    #stage.remembering #dialogue { top: calc(var(--s) * 32px); bottom: auto; pointer-events: none; }
+    #stage.skinned.remembering #dialogue .text { white-space: pre-wrap; }
+    #stage.remembering #dialogue .portrait img { filter: sepia(1); }
+    #dialogue .portrait { display: none; }
+    #stage.skinned #dialogue.illustrated {
+      --tx: var(--portrait-tx); --ty: var(--portrait-ty); --tw: var(--portrait-tw); --th: var(--portrait-th);
+    }
+    #dialogue.illustrated .portrait {
+      display: block; pointer-events: none; position: absolute; left: calc(var(--u) * var(--portrait-x)); top: calc(var(--u) * var(--portrait-y));
+      width: calc(var(--u) * var(--portrait-w)); height: calc(var(--u) * var(--portrait-h));
+      background: var(--portrait-img) center / 100% 100% no-repeat;
+    }
+    #dialogue .portrait img {
+      position: absolute; left: calc(var(--u) * var(--face-x)); top: calc(var(--u) * var(--face-y));
+      width: calc(var(--u) * var(--face-w)); height: calc(var(--u) * var(--face-h)); image-rendering: pixelated;
+    }
+    /* Allow for Nunito's ascenders without moving the first baseline. */
+    #stage.skinned #dialogue .text { margin-top: calc(-1 * var(--u)); padding-block: var(--u);
+      position: absolute; left: calc(var(--u) * var(--tx)); top: calc(var(--u) * var(--ty));
+      width: calc(var(--u) * var(--tw)); height: calc(var(--u) * var(--th)); white-space: pre; overflow: visible; }
+    #stage.skinned #dialogue .name { transform: scale(var(--np-scale)); transform-origin: left bottom; font-size: calc(var(--u) * var(--font-px)); position: absolute; padding: 0; left: calc(var(--u) * var(--np-x)); top: calc(var(--u) * var(--np-y));
+      width: calc(var(--u) * var(--np-w)); height: calc(var(--u) * var(--np-h)); bottom: auto;
+      background: none; border: 0 solid; border-image: var(--np-img) 8 fill / calc(var(--u) * 10) stretch; image-rendering: pixelated; font-weight: 800; }
+    #stage.skinned #dialogue .name span { position: absolute; left: calc(var(--u) * var(--np-tx)); top: calc(var(--u) * var(--np-ty));
+      right: calc(var(--u) * var(--np-tx)); height: calc(var(--u) * var(--np-th)); display: flex; align-items: center;
+      justify-content: center; white-space: nowrap; color: var(--speaker-color); line-height: 1; }
+    /* Keep the caption above Melvin’s head and clear of the fullscreen button. */
+    @media (max-width: 1151px), (max-height: 647px) {
+      #stage.skinned.remembering #dialogue { top: calc(4 * var(--unit)); height: calc(65 * var(--u)); }
+      #stage.skinned.remembering #dialogue .name {
+        transform: none; top: calc(-2 * var(--u)); left: calc(6 * var(--u)); width: calc(63 * var(--u)); }
+      #stage.skinned.remembering #dialogue .portrait {
+        top: calc(18 * var(--u)); transform-origin: center top; transform: scale(.8); }
+      #stage.skinned.remembering #dialogue .text {
+        left: calc(70 * var(--u)); top: calc(8 * var(--u)); width: min(calc(219 * var(--u)), calc(250 * var(--u) - 48px)); }
+    }
+    /* Continue arrow: two atlas cells, swapped every continueFrameMs. End diamond: one cell. */
+    #stage.skinned #dialogue .more { position: absolute; left: calc(var(--u) * var(--ind-x)); top: calc(var(--u) * var(--ind-y)); right: auto; bottom: auto;
+      width: calc(var(--u) * var(--icon-w)); height: calc(var(--u) * var(--icon-h)); font-size: 0; image-rendering: pixelated;
+      background: var(--icons-img) 0 0 / calc(var(--u) * var(--icons-atlas-w)) 100% no-repeat; animation: none; }
+    /* Use the first continue-indicator atlas frame as a steady icon; no flashing animation. */
+    #stage.skinned #dialogue .more.arrow { background-position: calc(var(--u) * var(--icon-w) * var(--cont-a) * -1) 0; }
+    #stage.skinned #dialogue .more.end { background-position: calc(var(--u) * var(--icon-w) * var(--end-cell) * -1) 0; }
+    #stage.skinned #dialogue .choices { background: none; border-style: solid; box-sizing: border-box; padding: 0; image-rendering: pixelated;
+      border-width: calc(var(--u) * var(--cf-t)) calc(var(--u) * var(--cf-r)) calc(var(--u) * var(--cf-b)) calc(var(--u) * var(--cf-l));
+      border-image: var(--cf-img) var(--cf-t) var(--cf-r) var(--cf-b) var(--cf-l) fill / calc(var(--u) * var(--cf-t)) calc(var(--u) * var(--cf-r)) calc(var(--u) * var(--cf-b)) calc(var(--u) * var(--cf-l)) stretch;
+      bottom: calc(100% + 27 * var(--u)); right: max(calc(4 * var(--u)), calc(46px - 8 * var(--unit)));
+      width: max-content; max-width: min(96%, calc(252 * var(--unit)));
+      /* Reserve the upper 28 stage pixels and the speaker plate. */
+      --choice-room: calc(188 * var(--unit) - (var(--frame-bottom) + var(--frame-h) + 27) * var(--u));
+      max-height: var(--choice-room);
+      white-space: normal; overflow-wrap: anywhere; font: inherit; color: var(--text-color); }
+    #stage.skinned #dialogue .choices .opt { height: auto; min-height: calc(14 * var(--u)); line-height: 1.1; }
+    #dialogue .choices .opt[hidden] { display: none; }
+    #stage.skinned #dialogue .choices.paged { width: min(96%, calc(252 * var(--unit))); height: var(--choice-room); padding-right: calc(22 * var(--u)); }
+    #dialogue .choices button { position: absolute; right: 0; height: 50%; width: calc(20 * var(--u)); border: 0;
+      padding: 0; font: inherit; font-size: .85em; color: var(--speaker-color); background: #102820; cursor: pointer; }
+    #dialogue .choices button:first-of-type { top: 0; }
+    #dialogue .choices button:last-of-type { bottom: 0; }
+    #stage.skinned #dialogue .choices .opt i { width: calc(var(--u) * var(--icon-w)); height: calc(var(--u) * var(--icon-h)); margin-right: calc(var(--u) * 2); }
+    #stage.skinned #dialogue .choices .opt.sel i { background: var(--icons-img) calc(var(--u) * var(--icon-w) * var(--choice-cell) * -1) 0 / calc(var(--u) * var(--icons-atlas-w)) 100% no-repeat; }
+    #stage.skinned #dialogue .choices .opt.sel i::before { content: none; }
+    #stage.skinned #prompt { background: none; color: var(--text-color); box-sizing: border-box; padding: 0; min-width: calc(var(--u) * var(--pf-w));
+      height: calc(var(--u) * var(--pf-h)); bottom: calc(var(--u) * var(--frame-bottom)); border-style: solid; image-rendering: pixelated;
+      border-width: calc(var(--u) * var(--pf-t)) calc(var(--u) * var(--pf-r)) calc(var(--u) * var(--pf-b)) calc(var(--u) * var(--pf-l));
+      border-image: var(--pf-img) var(--pf-t) var(--pf-r) var(--pf-b) var(--pf-l) fill / calc(var(--u) * var(--pf-t)) calc(var(--u) * var(--pf-r)) calc(var(--u) * var(--pf-b)) calc(var(--u) * var(--pf-l)) stretch;
+      font: var(--reading-weight) calc(var(--u) * 8) / 1 var(--game-font); font-synthesis: none;
+      white-space: nowrap; overflow: visible; }
+    #stage.skinned #prompt.show { display: flex; align-items: center; justify-content: center; }
+    #stage.skinned .menu-overlay { font: var(--reading-weight) calc(var(--u) * 8) / 1 var(--game-font); font-synthesis: none; }
+    #stage.skinned .menu-overlay .small { font-size: calc(var(--u) * 10); color: var(--text-color); }
+    #stage.skinned .menu-overlay .note { color: var(--text-color); line-height: 1.25; }
+    #stage.skinned .menu-overlay .big { font-size: calc(var(--u) * 24); color: var(--speaker-color); }
+    #stage.skinned .menu-overlay .menu { background: none; border-style: solid; padding: 0; image-rendering: pixelated; min-width: 0;
+      border-width: calc(var(--u) * var(--cf-t)) calc(var(--u) * var(--cf-r)) calc(var(--u) * var(--cf-b)) calc(var(--u) * var(--cf-l));
+      border-image: var(--cf-img) var(--cf-t) var(--cf-r) var(--cf-b) var(--cf-l) fill / calc(var(--u) * var(--cf-t)) calc(var(--u) * var(--cf-r)) calc(var(--u) * var(--cf-b)) calc(var(--u) * var(--cf-l)) stretch;
+      padding: 0 calc(var(--u) * 10) 0 0; }
+    #stage.skinned .menu-overlay .opt { height: calc(var(--u) * 12); color: var(--text-color); }
+    #stage.skinned .menu-overlay .opt.sel { color: var(--speaker-color); }
+    #stage.skinned .menu-overlay .opt i { width: calc(var(--u) * var(--icon-w)); height: calc(var(--u) * var(--icon-h)); margin-right: calc(var(--u) * 3); }
+    #stage.skinned .menu-overlay .opt.sel i { background: var(--icons-img) calc(var(--u) * var(--icon-w) * var(--choice-cell) * -1) 0 / calc(var(--u) * var(--icons-atlas-w)) 100% no-repeat; }
+    #stage.skinned .menu-overlay .opt.sel i::before { content: none; }
+    /* Title layout (ChatGPT's menu mock): logo and buttons at the left, key art at the right fading into dark green. */
+    /* --title-art-size = how tall the key art is drawn relative to the window (100% = whole picture visible; more crops the bottom). */
+    /* Covers the whole window (not just the picture), so the title never has bars whatever the window shape. */
+    #stage #title { position: fixed; box-sizing: border-box;
+      background: linear-gradient(90deg, #0f1c15 30%, transparent 37%),
+        var(--title-art-url, url("./assets/ui/title-background.png")) right top / auto var(--title-art-size, 112%) no-repeat, #0f1c15; }
+    #stage #title.left { align-items: flex-start; justify-content: flex-start; padding: calc(var(--s) * 20px) 0 0 calc(var(--s) * 20px); }
+    #stage #title:not(.left) { padding-right: 64vw; text-shadow: 0 2px 3px #07110c; }
+    #stage #title:not(.left) .big { font-size: calc(var(--s) * 15px); }
+    #stage #title:not(.left) .small { font-size: calc(var(--s) * 7px); }
+    #stage #title:not(.left) .note { max-width: 94%; overflow-wrap: anywhere; }
+    #stage #title .player-name { max-width: 86%; }
+    #stage #title.dungeon-menu { padding-right: 48vw; }
+    #stage #title.dungeon-menu .menu {
+      width: min(96%, 360px); max-height: 76dvh; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain;
+      box-sizing: border-box; border: 1px solid #b88f55; border-image: none; background: #11261ef6; padding: 5px 8px;
+    }
+    #stage #title.dungeon-menu .opt { min-height: 36px; white-space: normal; font-size: max(13px, 1em); }
+    @media (aspect-ratio > 4/3) {
+      #stage.tavern-ui #title.dungeon-menu:not(.left):has(.campaign-revision) { padding-right: 42vw; }
+    }
+    #stage #title.dungeon-menu .campaign-revision {
+      display: grid; grid-template-columns: auto 1fr; height: auto; align-content: center;
+      line-height: 1.2; padding: .22em 0; box-sizing: border-box;
+    }
+    #stage #title .campaign-revision i { grid-row: span 2; }
+    #stage #title .campaign-revision small { font-size: max(11px, .8em); color: #c0d2bf; }
+    #stage #title .campaign-revision.sel small { color: inherit; }
+    @media (max-width: 700px) {
+      #stage #title.dungeon-menu { padding: 5px 0; }
+      #stage #title.dungeon-menu .menu { max-height: 74dvh; }
+    }
+    #stage #title:has(.scroll) { padding-right: 48vw; }
+    #stage #title .note.scroll { width: 100%; }
+    #stage #title:not(.left) .note:not(.scroll):not(:empty) { background: #0f1c15d9; padding: .2em .4em; }
+    @media (max-aspect-ratio: 4/3) {
+      #stage #title { background: var(--title-art-url, url("./assets/ui/title-background.png")) center / contain no-repeat, #0f1c15; }
+      #stage #title.left::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0f1c15c9, transparent 55%); }
+      #stage #title:not(.left) { padding-right: 0; }
+      #stage #title:not(.left)::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #08140f88; }
+    }
+    #stage .menu-overlay.left .logo { text-align: left; margin-bottom: calc(var(--s) * 14px); }
+    #stage .menu-overlay.left .small { font-size: calc(var(--s) * 9px); }
+    #stage .menu-overlay.left .big { font-size: calc(var(--s) * 19px); line-height: 1; white-space: pre; }
+    #stage .menu-overlay.left .menu { background: none; border: 0; border-image: none; padding: 0; min-width: 0; }
+    #stage .menu-overlay.left .opt { position: relative; justify-content: center; width: calc(var(--s) * 96px); height: calc(var(--s) * 16px); margin-bottom: calc(var(--s) * 5px);
+      box-sizing: border-box; background: #1f3f37; color: #f5e9c8; border: calc(var(--s) * 1px) solid #b79a62; box-shadow: inset 0 0 0 calc(var(--s) * 1px) #12271f; }
+    #stage .menu-overlay.left .opt.sel { background: linear-gradient(#f0cf8e, #d3a55a); color: #3a2d12; border-color: #8a6a30; box-shadow: inset 0 0 0 calc(var(--s) * 1px) #f7e2ae; }
+    #stage .menu-overlay.left .opt i { position: absolute; left: calc(var(--s) * 5px); margin: 0; width: calc(var(--s) * 6px); height: calc(var(--s) * 8px); background: none; }
+    #stage .menu-overlay.left .opt.sel i { background: none; }
+    #stage .menu-overlay.left .opt.sel i::before { content: "\25b6"; color: #3a2d12; font: normal calc(var(--s) * 5px) / calc(var(--s) * 8px) monospace; }
+    #stage .menu-overlay .keys { position: absolute; left: calc(var(--s) * 20px); bottom: calc(var(--s) * 8px); font-size: calc(var(--s) * 6.25px); color: #e6f2e6; display: none; }
+    #stage #pause .keys:not(:empty) { display: block; left: calc(var(--s) * 6px); white-space: pre;
+      background: #101810cf; padding: calc(var(--s) * 4px); color: #f1d38a; text-align: left;
+      font: var(--reading-weight) calc(var(--s) * 6px) / 1.6 var(--game-font); }
+    #stage #title .title-tip {
+      position:absolute; left:calc(100% + 8 * var(--unit)); top:50%; transform:translateY(-50%);
+      width:calc(117 * var(--unit)); padding:calc(5 * var(--unit)); pointer-events:none;
+      background:#211712f5; color:#ffe6ad; border:var(--unit) solid #d8a155;
+      box-shadow:0 calc(2 * var(--unit)) #130e0a90; text-align:left; white-space:normal;
+      font:700 calc(6 * var(--unit))/1.35 var(--game-font); z-index:2;
+    }
+    /* Keep the five Development rows and their side popups outside a scroll clip. */
+    #stage.tavern-ui #title.development-menu:not(.left) { padding-right: 50vw; }
+    #stage #title.development-menu .menu { overflow: visible; max-height: none; }
+    #stage #title.development-menu .opt { min-height: min(36px, 13dvh); }
+    #stage #title.development-menu .title-tip {
+      box-sizing: border-box; width: min(44vw, max(180px, calc(136 * var(--unit))));
+      font-size: max(13px, calc(6 * var(--unit))); text-wrap: balance;
+    }
+    #stage .menu-overlay.left .keys { display: block; }
+    #stage .menu-overlay .big { font-weight: 900; }
+    #stage .menu-overlay .opt, #stage .menu-overlay h3 { font-weight: 800; }
+      #thumbs { position:fixed; inset:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)); pointer-events:none; z-index:9; --key:clamp(42px,12vh,58px); user-select:none; -webkit-user-select:none; }
+    #thumbs button,#thumbs #shoot-move { pointer-events:auto; touch-action:none; border:1px solid #e7be77; color:#fff0c6; background:#14291fea; box-shadow:0 2px 0 #301c12,inset 0 0 0 2px #71482e; font:bold clamp(12px,3.3vh,16px) var(--game-font); padding:0; border-radius:40%; min-height:var(--key); }
+    #thumbs button:active { background:#925923; }
+    #thumbs #shoot-controls { display:grid; bottom:0;right:0;gap:5px;grid-template-columns:repeat(3,calc(var(--key)*1.2));grid-template-rows:repeat(3,var(--key)); }
+    #thumbs [data-touch=attack]{grid-area:3/2}
+    #thumbs [data-touch=block]{grid-area:3/1}
+    #thumbs [data-touch=dodge]{grid-area:3/3}
+    #thumbs [data-touch=splash]{grid-area:2/1;overflow-wrap:anywhere;line-height:1}
+    #thumbs [data-fire]{grid-area:2/2}
+    #thumbs [data-touch=use]{grid-area:2/3;background-color:#694123}
+    #thumbs [data-touch=menu]{position:absolute;left:0;bottom:calc(2.6 * var(--key));width:var(--key);font-size:20px}
+    #thumbs>div:last-child{position:absolute;bottom:calc(2.6 * var(--key));left:calc(var(--key) + 6px);max-width:72%;background:#191411;border-radius:8px}
+    #thumbs>div:last-child button{padding:0 10px;border-radius:8px}
+    #thumbs #shoot-move { left:0;bottom:0;grid-template:1fr / 1fr;width:calc(2.35 * var(--key));height:calc(2.35 * var(--key));border-radius:50%;background:#14291f99;font-size:0 }
+    #shoot-move::after { grid-area:1/1; content:""; width:41%;height:41%;border-radius:50%;background:#f5c878b8;border:2px solid #ffdf98;transform:translate(var(--dx,0),var(--dy,0)) }
+    .thumb-play #stage :is(#abilities,#shortcuts){visibility:hidden}
+    @media(pointer:coarse) and (orientation:portrait) {
+      body::after{content:"Rotate for landscape controls";position:fixed;top:9%;color:#f5d89c;pointer-events:none}
+    }
+    @media(pointer:coarse) and (orientation:landscape){
+      #stage #lesson button, #stage #journal nav button, #stage #inventory [data-close]{min-height:30px;min-width:32px}
+      #stage #pause .keys{visibility:hidden}
+      #stage .menu-overlay:not(.left) .menu{max-height:60dvh;overflow-y:auto;max-width:90vw}
+      #stage .menu-overlay:not(.left) .menu .opt{min-height:32px;font-size:max(13px,1em);white-space:normal;height:auto}
+      #stage .menu-overlay .note:not(.scroll){font-size:max(12px,1em)}
+    }
+  </style>
+  <!-- Relative paths so it works from a GitHub Pages sub-path. Three.js is vendored (r187). -->
+  <!-- Match the iframe revision in index.html for the changed dialogue imports. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "./src/ui/networkJournal.js": "./src/ui/networkJournal.js?v=plain-words-1",
+        "./src/sim/nightCart.js": "./src/sim/nightCart.js?v=plain-words-1",
+        "./src/render/npcNetwork.js": "./src/render/npcNetwork.js?v=plain-words-1",
+        "./src/data/world/npcNetwork/town.js": "./src/data/world/npcNetwork/town.js?v=plain-words-1",
+        "./src/data/world/npcNetwork/talk.js": "./src/data/world/npcNetwork/talk.js?v=plain-words-1",
+        "./src/data/world/npcNetwork/speech.js": "./src/data/world/npcNetwork/speech.js?v=plain-words-1",
+        "./src/data/world/npcNetwork/quests.js": "./src/data/world/npcNetwork/quests.js?v=plain-words-1",
+        "./src/data/world/npcNetwork/flags.js": "./src/data/world/npcNetwork/flags.js?v=plain-words-1",
+        "./src/data/world/npcNetwork/cast.js": "./src/data/world/npcNetwork/cast.js?v=plain-words-1",
+        "./src/save/save.js": "./src/save/save.js?v=plain-words-1",
+        "./src/render/witnessRoad.js": "./src/render/witnessRoad.js?v=plain-words-1",
+        "./src/data/test5/witnessRoad.js": "./src/data/test5/witnessRoad.js?v=plain-words-1",
+        "./src/data/test5/chapters.js": "./src/data/test5/chapters.js?v=plain-words-1",
+        "./src/data/test5/emptyRun.js": "./src/data/test5/emptyRun.js?v=plain-words-1",
+        "./src/sim/maltMoves.js": "./src/sim/maltMoves.js?v=plain-words-1",
+        "./src/sim/state.js": "./src/sim/state.js?v=plain-words-1",
+        "./src/ui/trialHud.js": "./src/ui/trialHud.js?v=plain-words-1",
+        "./src/sim/progression.js": "./src/sim/progression.js?v=plain-words-1",
+        "./src/sim/malt.js": "./src/sim/malt.js?v=plain-words-1",
+        "./src/render/malt.js": "./src/render/malt.js?v=plain-words-1",
+        "./src/data/world/maltTrials.js": "./src/data/world/maltTrials.js?v=plain-words-1",
+        "./src/data/world/dungeonSmash.js": "./src/data/world/dungeonSmash.js?v=plain-words-1",
+        "./src/data/world/smashRun.js": "./src/data/world/smashRun.js?v=plain-words-1",
+        "./src/render/guild.js": "./src/render/guild.js?v=plain-words-1",
+        "./src/sim/house.js": "./src/sim/house.js?v=plain-words-1",
+        "./src/ui/smashMap.js": "./src/ui/smashMap.js?v=plain-words-1",
+        "./src/data/world/smashRooms.js": "./src/data/world/smashRooms.js?v=plain-words-1",
+        "./src/render/underworksArt.js": "./src/render/underworksArt.js?v=plain-words-1",
+        "./src/sim/wild.js": "./src/sim/wild.js?v=plain-words-1",
+        "./src/main.js": "./src/main.js?v=plain-words-1",
+        "./src/data/world/wildHalls.js": "./src/data/world/wildHalls.js?v=plain-words-1",
+        "./src/data/music.js": "./src/data/music.js?v=plain-words-1",
+        "./src/data/world/awakening.js": "./src/data/world/awakening.js?v=plain-words-1",
+        "./src/data/test5/wickHalls.js": "./src/data/test5/wickHalls.js?v=plain-words-1",
+        "./src/story/journalGuidance.js": "./src/story/journalGuidance.js?v=plain-words-1",
+        "./src/render/blackthorn.js": "./src/render/blackthorn.js?v=plain-words-1",
+        "./src/ui/bossBar.js": "./src/ui/bossBar.js?v=plain-words-1",
+        "./src/data/world/keepStory.js": "./src/data/world/keepStory.js?v=plain-words-1",
+        "./src/data/world/blackthorn.js": "./src/data/world/blackthorn.js?v=plain-words-1",
+        "./src/sim/blackthorn.js": "./src/sim/blackthorn.js?v=plain-words-1",
+        "./src/sim/mechanisms.js": "./src/sim/mechanisms.js?v=plain-words-1",
+        "./src/sim/snapshot.js": "./src/sim/snapshot.js?v=plain-words-1",
+        "./src/render/pipeEffects.js": "./src/render/pipeEffects.js?v=plain-words-1",
+        "./src/render/gateArt.js": "./src/render/gateArt.js?v=plain-words-1",
+        "./src/render/freight.js": "./src/render/freight.js?v=plain-words-1",
+        "./src/sim/freight.js": "./src/sim/freight.js?v=plain-words-1",
+        "./src/data/world/dungeon20.js": "./src/data/world/dungeon20.js?v=plain-words-1",
+        "./src/data/world/claudeBoss1.js": "./src/data/world/claudeBoss1.js?v=plain-words-1",
+        "./src/data/world/dungeonTemplates.js": "./src/data/world/dungeonTemplates.js?v=plain-words-1",
+        "three": "./vendor/three.module.js",
+        "./src/data/tutorials.js": "./src/data/tutorials.js?v=plain-words-1",
+        "./src/data/adventureHints.js": "./src/data/adventureHints.js?v=plain-words-1",
+        "./src/data/smashLessons.js": "./src/data/smashLessons.js?v=plain-words-1",
+        "./src/ui/smashIntro.js": "./src/ui/smashIntro.js?v=plain-words-1",
+        "./src/input/touch.js": "./src/input/touch.js?v=plain-words-1",
+        "./src/audio/music.js": "./src/audio/music.js?v=plain-words-1",
+        "./src/render/c01Art.js": "./src/render/c01Art.js?v=plain-words-1",
+        "./src/render/cutsceneTime.js": "./src/render/cutsceneTime.js?v=plain-words-1",
+        "./src/render/descent.js": "./src/render/descent.js?v=plain-words-1",
+        "./src/render/c01.js": "./src/render/c01.js?v=plain-words-1",
+        "./src/data/test5/c01.js": "./src/data/test5/c01.js?v=plain-words-1",
+        "./src/render/companyStage.js": "./src/render/companyStage.js?v=plain-words-1",
+        "./src/render/test5.js": "./src/render/test5.js?v=plain-words-1",
+        "./src/render/hareSeal.js": "./src/render/hareSeal.js?v=plain-words-1",
+        "./src/render/table.js": "./src/render/table.js?v=plain-words-1",
+        "./src/render/enemyArt.js": "./src/render/enemyArt.js?v=plain-words-1",
+        "./src/render/renderer.js": "./src/render/renderer.js?v=plain-words-1",
+        "./src/data/world/tradeTown.js": "./src/data/world/tradeTown.js?v=plain-words-1",
+        "./src/render/camera.js": "./src/render/camera.js?v=plain-words-1",
+        "./src/render/ground.js": "./src/render/ground.js?v=plain-words-1",
+        "./src/render/environment.js": "./src/render/environment.js?v=plain-words-1",
+        "./src/ui/maps.js": "./src/ui/maps.js?v=plain-words-1",
+        "./src/data/test5/cottages.js": "./src/data/test5/cottages.js?v=plain-words-1",
+        "./src/render/meshes.js": "./src/render/meshes.js?v=plain-words-1",
+        "./src/ui/titleView.js": "./src/ui/titleView.js?v=plain-words-1",
+        "./src/ui/smashPicker.js": "./src/ui/smashPicker.js?v=plain-words-1",
+        "./src/ui/nameKeyboard.js": "./src/ui/nameKeyboard.js?v=plain-words-1",
+        "./src/ui/pauseMenu.js": "./src/ui/pauseMenu.js?v=plain-words-1",
+        "./src/ui/journal.js": "./src/ui/journal.js?v=plain-words-1",
+        "./src/ui/controls.js": "./src/ui/controls.js?v=plain-words-1",
+        "./src/ui/objectiveCompass.js": "./src/ui/objectiveCompass.js?v=plain-words-1",
+        "./src/story/adventureCompass.js": "./src/story/adventureCompass.js?v=plain-words-1",
+        "./src/story/ledgerCompass.js": "./src/story/ledgerCompass.js?v=plain-words-1",
+        "./src/story/questWaypoint.js": "./src/story/questWaypoint.js?v=plain-words-1",
+        "./src/data/test5/route.js": "./src/data/test5/route.js?v=plain-words-1",
+        "./src/story/firstFight.js": "./src/story/firstFight.js?v=plain-words-1",
+        "./src/ui/hud.js": "./src/ui/hud.js?v=plain-words-1",
+        "./src/ui/tutorialView.js": "./src/ui/tutorialView.js?v=plain-words-1",
+        "./src/sim/step.js": "./src/sim/step.js?v=plain-words-1",
+        "./src/sim/attacks.js": "./src/sim/attacks.js?v=plain-words-1",
+        "./src/sim/actions.js": "./src/sim/actions.js?v=plain-words-1",
+        "./src/sim/projectiles.js": "./src/sim/projectiles.js?v=plain-words-1",
+        "./src/story/tutorials.js": "./src/story/tutorials.js?v=plain-words-1",
+        "./src/story/questSelection.js": "./src/story/questSelection.js?v=plain-words-1",
+        "./src/sim/market.js": "./src/sim/market.js?v=plain-words-1",
+        "./src/sim/enemies.js": "./src/sim/enemies.js?v=plain-words-1",
+        "./src/sim/damage.js": "./src/sim/damage.js?v=plain-words-1",
+        "./src/ui/titleMenu.js": "./src/ui/titleMenu.js?v=plain-words-1",
+        "./src/data/campaigns.js": "./src/data/campaigns.js?v=plain-words-1",
+        "./src/ui/market.js": "./src/ui/market.js?v=plain-words-1",
+        "./src/ui/inventoryMenu.js": "./src/ui/inventoryMenu.js?v=plain-words-1",
+        "./src/ui/inventoryView.js": "./src/ui/inventoryView.js?v=plain-words-1",
+        "./src/ui/skin.js": "./src/ui/skin.js?v=plain-words-1",
+        "./src/ui/dialogueView.js": "./src/ui/dialogueView.js?v=plain-words-1",
+        "./src/ui/portraits.js": "./src/ui/portraits.js?v=plain-words-1",
+        "./src/dialogue/dialogue.js": "./src/dialogue/dialogue.js?v=plain-words-1",
+        "./src/data/bitterRivals.js": "./src/data/bitterRivals.js?v=plain-words-1",
+        "./src/data/test5/index.js": "./src/data/test5/index.js?v=plain-words-1",
+        "./src/data/test5/journal.js": "./src/data/test5/journal.js?v=plain-words-1",
+        "./src/data/test5/fieldNotes.js": "./src/data/test5/fieldNotes.js?v=plain-words-1",
+        "./src/data/test5/lines.js": "./src/data/test5/lines.js?v=plain-words-1",
+        "./src/data/test5/scenes.js": "./src/data/test5/scenes.js?v=plain-words-1",
+        "./src/data/test5/performance.js": "./src/data/test5/performance.js?v=plain-words-1",
+        "./src/render/melvinMemory.js": "./src/render/melvinMemory.js?v=plain-words-1"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./src/ui/nameKeyboard.css?v=plain-words-1">
+  <link rel="stylesheet" href="./src/ui/tutorials.css?v=plain-words-1">
+  <link rel="stylesheet" href="./assets/art-staging/tavern-menu-ui/tavern-menu.css?v=popup-only">
+</head>
+<body>
+  <button id="fs" type="button" title="Fullscreen (F)" aria-label="Toggle fullscreen" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  <div id="stage" class="tavern-ui">
+    <canvas id="game"></canvas>
+    <div id="upper-hud"></div>
+    <div id="guide-label" hidden></div>
+    <div id="chapter" hidden></div>
+    <div id="combat-collision-legend" hidden>
+      <span class="receiver">Enemy hit area</span>
+      <span class="flank">Wooden Tankard side allowance</span>
+      <span class="swing">Active swing or foam area</span>
+      <span class="projectile">Beer shot + flown path</span>
+    </div>
+    <div id="shoot-aim-marker" aria-hidden="true" hidden></div>
+    <div id="shoot-move" aria-label="Eight-direction movement" hidden></div>
+    <div id="shoot-controls" hidden>
+      <button type="button" data-turn="-1" aria-label="Turn or cycle left">←</button>
+      <button type="button" data-fire aria-label="Tap to fire or hold to aim">Blast</button>
+      <button type="button" data-turn="1" aria-label="Turn or cycle right">→</button>
+    </div>
+    <div id="hint" role="status"></div>
+  </div>
+  <div id="area-load" role="status" hidden>
+    <span>Loading…</span>
+    <button id="load-retry" type="button" hidden>Try again</button>
+  </div>
+  <style>
+    #area-load:not([hidden]) { position:fixed; inset:0; z-index:1000; display:grid; place-content:center;
+      justify-items:center; gap:1em; background:#101810; color:#ffe6ad; font-size:clamp(16px,2vw,24px); }
+    #load-retry { font-size:inherit; background:#244733; color:inherit; border:2px solid #c79546;
+      padding:.45em 1.1em; cursor:pointer; border-radius:5px; }
+  </style>
+  <script type="module">
+    // The revision belongs only to the network request, never a bookmark,
+    // campaign launch or saved route. Direct game.html links still work.
+    const page = new URL(location.href);
+    if (page.searchParams.has("_ui")) {
+      page.searchParams.delete("_ui");
+      history.replaceState(null, "", page);
+    }
+    window.replaceRoom = url => {
+      const shell = window.frameElement?.id === "game-frame" && window.parent;
+      location.replace(shell ? shell.prepareRoom?.(url) ?? url : url);
+    };
+    // Kept inline so a failed module request also has a recovery path.
+    const panel = document.getElementById("area-load");
+    const retry = document.getElementById("load-retry");
+    retry.onclick = () => location.reload();
+    async function boot(){
+      if (window.frameElement?.id === "game-frame") window.parent.roomBooting?.();
+      let loading = setTimeout(() => { panel.hidden = false; }, 550);
+      function offerRetry(message) {
+        panel.querySelector("span").textContent = message;
+        panel.hidden = retry.hidden = false;
+        retry.focus();
+      }
+      let slow = setTimeout(() => offerRetry("Loading is taking longer than usual."), 18000);
+      try {
+        const url = new URL(location.href);
+        if (url.searchParams.get("campaign")==="smash" && url.searchParams.get("newgame")==="1" && !url.searchParams.has("fighter")) {
+          const {chooseFighter}=await import("./src/ui/smashPicker.js");
+          clearTimeout(loading);
+          clearTimeout(slow);
+          panel.hidden=true;
+          const fighter=await chooseFighter();
+          if (!fighter) {
+            if (window.frameElement?.id==="game-frame") window.parent.history.replaceState(null,"",window.parent.location.pathname);
+            window.replaceRoom(location.pathname+"?returnToTitle=1");
+            return;
+          }
+          url.searchParams.set("fighter",fighter);
+          history.replaceState(null,"",url);
+          loading=setTimeout(()=>{panel.hidden=false;},550);
+          slow=setTimeout(()=>offerRetry("Loading is taking longer than usual."),18000);
+        }
+        await import("./src/main.js?v=plain-words-1");
+        panel.remove();
+      } catch (error) {
+        console.error("Room startup failed", error);
+        offerRetry("Couldn’t load the game area.");
+      } finally {
+        clearTimeout(loading);
+        clearTimeout(slow);
+      }
+    }
+    boot();
+  </script>
+</body>
+</html>

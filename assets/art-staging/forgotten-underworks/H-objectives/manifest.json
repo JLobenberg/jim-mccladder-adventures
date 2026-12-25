@@ -1,0 +1,394 @@
+{
+  "status": "review-only; native PNG checks separate, not integrated",
+  "referenceCommit": "34a843f06ae25a39af826c49e7b2be0cb4ec4b5b",
+  "tileSize": 16,
+  "palette": {
+    "ink": "#20242e",
+    "void": "#181923",
+    "deep": "#2a2e3e",
+    "joint": "#353b4c",
+    "slate": "#41495c",
+    "stone": "#525c6c",
+    "light": "#697884",
+    "rim": "#879394",
+    "stDark": "#41474c",
+    "stMid": "#686d66",
+    "stLit": "#929487",
+    "stHi": "#b0ac95",
+    "moss": "#40574e",
+    "mossL": "#5a794d",
+    "grass": "#527f48",
+    "grassL": "#6c9d59",
+    "grassH": "#91bb78",
+    "dirt": "#736348",
+    "woodD": "#3e2824",
+    "wood": "#694731",
+    "woodM": "#895736",
+    "woodL": "#b07d48",
+    "woodH": "#cea063",
+    "ironD": "#303238",
+    "iron": "#4a5158",
+    "ironM": "#666f73",
+    "ironL": "#9ba49b",
+    "copperD": "#613f30",
+    "copper": "#865334",
+    "bronze": "#b3713b",
+    "gold": "#d49a53",
+    "shine": "#edc178",
+    "cream": "#f6e7b0",
+    "water": "#41696d",
+    "waterL": "#69928b",
+    "rust": "#a34b24"
+  },
+  "provenance": "Original native-scale pixel artwork (integer clusters); explicitly flagged reuse of existing project or earlier original review artwork only. No external copyrighted sprites.",
+  "assets": [
+    {
+      "id": "under-warden-seal-world",
+      "file": "png/under-warden-seal-world.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "layer": "pickup",
+      "footprint": null,
+      "notes": "",
+      "sha256": "918783b144433ef5c274f56f5f4139a9accbb7e26abf72ae8aba1cd14ce63b00",
+      "provenance": "Original bespoke motif, drawn on 16px canvas; distinct from existing named quest items."
+    },
+    {
+      "id": "under-warden-seal-icon",
+      "file": "png/under-warden-seal-icon.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "layer": "ui",
+      "footprint": null,
+      "notes": "",
+      "sha256": "7899c02979f2c5f2458f32d63d5c6c9b8b5b3c9e33e2e838db84ddb35675e425",
+      "provenance": "Original bespoke motif, drawn on 16px canvas; distinct from existing named quest items. Matching original native art centered on 24px inventory cell."
+    },
+    {
+      "id": "under-regulator-key-world",
+      "file": "png/under-regulator-key-world.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "layer": "pickup",
+      "footprint": null,
+      "notes": "",
+      "sha256": "b1e27ea9b9b213474fbad55181ef7ebb44c4d5bc1d98e94d654dcb80be4407de",
+      "provenance": "Original bespoke motif, drawn on 16px canvas; distinct from existing named quest items."
+    },
+    {
+      "id": "under-regulator-key-icon",
+      "file": "png/under-regulator-key-icon.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "layer": "ui",
+      "footprint": null,
+      "notes": "",
+      "sha256": "89a0c64cc476bfeecf46773986229aed5a83bd818711de0eaf0babb1c3ee6d72",
+      "provenance": "Original bespoke motif, drawn on 16px canvas; distinct from existing named quest items. Matching original native art centered on 24px inventory cell."
+    },
+    {
+      "id": "under-ordinary-dungeon-key-world",
+      "file": "png/under-ordinary-dungeon-key-world.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "layer": "pickup",
+      "footprint": null,
+      "notes": "",
+      "sha256": "4fab0b14bcc4105d1f1e6b69a40924b9c1a4ec17513afac3b30bd24e7e0b5679",
+      "provenance": "Original bespoke motif, drawn on 16px canvas; distinct from existing named quest items."
+    },
+    {
+      "id": "under-ordinary-dungeon-key-icon",
+      "file": "png/under-ordinary-dungeon-key-icon.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "layer": "ui",
+      "footprint": null,
+      "notes": "",
+      "sha256": "ac92774f5ebb07e7ceb6174c53211d3647fbe635d7780d7f80398cc822cdf380",
+      "provenance": "Original bespoke motif, drawn on 16px canvas; distinct from existing named quest items. Matching original native art centered on 24px inventory cell."
+    },
+    {
+      "id": "under-dungeon-survey-map-world",
+      "file": "png/under-dungeon-survey-map-world.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "layer": "pickup",
+      "footprint": null,
+      "notes": "",
+      "sha256": "5e7ba40e5fa8b85f9b79d4a0f2aa2f10be84ca59b2417bb01fdc53754209dd4f",
+      "provenance": "Original bespoke motif, drawn on 16px canvas; distinct from existing named quest items."
+    },
+    {
+      "id": "under-dungeon-survey-map-icon",
+      "file": "png/under-dungeon-survey-map-icon.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "layer": "ui",
+      "footprint": null,
+      "notes": "",
+      "sha256": "32fd7f261977588d17da67b8fcac34a3a54ea9325d8f7838fcbd2c77b50bd801",
+      "provenance": "Original bespoke motif, drawn on 16px canvas; distinct from existing named quest items. Matching original native art centered on 24px inventory cell."
+    },
+    {
+      "id": "under-engineering-blueprint-world",
+      "file": "png/under-engineering-blueprint-world.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "layer": "pickup",
+      "footprint": null,
+      "notes": "",
+      "sha256": "126e59eb2a7ea65d44e21c159d0f593851c15e49a391b6b097abffb755bb4342",
+      "provenance": "Original bespoke motif, drawn on 16px canvas; distinct from existing named quest items."
+    },
+    {
+      "id": "under-engineering-blueprint-icon",
+      "file": "png/under-engineering-blueprint-icon.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "layer": "ui",
+      "footprint": null,
+      "notes": "",
+      "sha256": "2472377b0f00af9317b30aae6c446d87b0ffc57c4736db34a94b50262588f408",
+      "provenance": "Original bespoke motif, drawn on 16px canvas; distinct from existing named quest items. Matching original native art centered on 24px inventory cell."
+    },
+    {
+      "id": "under-hook-emblem-world",
+      "file": "png/under-hook-emblem-world.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "layer": "pickup",
+      "footprint": null,
+      "notes": "",
+      "sha256": "3b932c6449e459ed5098b15c570ad9e9db91bca5236a176c4e745c1537738603",
+      "provenance": "Reuse pack C same emblem, exact shape and pixels."
+    },
+    {
+      "id": "under-hook-emblem-icon",
+      "file": "png/under-hook-emblem-icon.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "layer": "ui",
+      "footprint": null,
+      "notes": "",
+      "sha256": "906312b14f814763e35f501d59bcf61e34df1699458d0475b286bbdfc66d1b7b",
+      "provenance": "Reuse pack C same emblem, exact shape and pixels. Matching original native art centered on 24px inventory cell."
+    },
+    {
+      "id": "under-wheel-emblem-world",
+      "file": "png/under-wheel-emblem-world.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "layer": "pickup",
+      "footprint": null,
+      "notes": "",
+      "sha256": "34e0b97f8efc48cb498413ca81b2febf0f4ed14be965d56ff845109a25fc678b",
+      "provenance": "Reuse pack C same emblem, exact shape and pixels."
+    },
+    {
+      "id": "under-wheel-emblem-icon",
+      "file": "png/under-wheel-emblem-icon.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "layer": "ui",
+      "footprint": null,
+      "notes": "",
+      "sha256": "e6053230cdc940492ecbc92ecb9445cfb021ed874aa8c6526804f558179f4b8c",
+      "provenance": "Reuse pack C same emblem, exact shape and pixels. Matching original native art centered on 24px inventory cell."
+    },
+    {
+      "id": "under-dispatch-ledger-world",
+      "file": "png/under-dispatch-ledger-world.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "layer": "pickup",
+      "footprint": null,
+      "notes": "",
+      "sha256": "a37f43627a59c6e02e04acda4a68f52da8bd0208098f2fbe020928031d49651e",
+      "provenance": "Original bespoke motif, drawn on 16px canvas; distinct from existing named quest items."
+    },
+    {
+      "id": "under-dispatch-ledger-icon",
+      "file": "png/under-dispatch-ledger-icon.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "layer": "ui",
+      "footprint": null,
+      "notes": "",
+      "sha256": "3fa0b66e9869b8680e1c48e7df45d094c1f7b4a8fa41f546ee1047d30af4c98d",
+      "provenance": "Original bespoke motif, drawn on 16px canvas; distinct from existing named quest items. Matching original native art centered on 24px inventory cell."
+    },
+    {
+      "id": "under-ancient-brass-component-world",
+      "file": "png/under-ancient-brass-component-world.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "layer": "pickup",
+      "footprint": null,
+      "notes": "",
+      "sha256": "197b03d79b66f5a5332bef300bc486cc160ba0a1d342a14512b1343fad74413f",
+      "provenance": "Original bespoke motif, drawn on 16px canvas; distinct from existing named quest items."
+    },
+    {
+      "id": "under-ancient-brass-component-icon",
+      "file": "png/under-ancient-brass-component-icon.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "layer": "ui",
+      "footprint": null,
+      "notes": "",
+      "sha256": "d8688525fc5c560b80a8c2e26cf6156bb8b44fd58a10d64c45956e7f552c6c5b",
+      "provenance": "Original bespoke motif, drawn on 16px canvas; distinct from existing named quest items. Matching original native art centered on 24px inventory cell."
+    },
+    {
+      "id": "under-surveyor-desk-occupied",
+      "file": "png/under-surveyor-desk-occupied.png",
+      "size": [
+        48,
+        40
+      ],
+      "anchor": [
+        24,
+        40
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.5,
+        "d": 1
+      },
+      "notes": "Same anchor, only survey map absent once collected; no automatic reward changes.",
+      "sha256": "e7aa8e28c462110182c36b9cd45a0b0288b48efe14791f32a00b4a6bc52c8713",
+      "family": "surveyor-desk",
+      "state": "occupied"
+    },
+    {
+      "id": "under-surveyor-desk-collected",
+      "file": "png/under-surveyor-desk-collected.png",
+      "size": [
+        48,
+        40
+      ],
+      "anchor": [
+        24,
+        40
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.5,
+        "d": 1
+      },
+      "notes": "Same anchor, only survey map absent once collected; no automatic reward changes.",
+      "sha256": "3ad87298b2b17bbfe882f08aa23ad4dedce5343d56ce628e87569b2c8beaeda4",
+      "family": "surveyor-desk",
+      "state": "collected"
+    }
+  ]
+}

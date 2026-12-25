@@ -1,0 +1,625 @@
+{
+  "name": "The Old Wayroad \u00b7 compact regional art kit",
+  "referenceCommit": "c6fd3374707210688c3c9b0dd7d53faac12452f6",
+  "nativeTile": [
+    16,
+    16
+  ],
+  "logicalViewport": [
+    384,
+    216
+  ],
+  "recommendedRoot": "assets/old-wayroad/",
+  "artScope": [
+    "directional milestone",
+    "ruined coaching inn",
+    "damaged stone bridge and restored goods platform",
+    "passenger timetable",
+    "abandoned toll boom",
+    "sealed freight arch",
+    "fresh muddy wagon ruts"
+  ],
+  "governingBrief": "User seven-visual handoff; Plot selected The Old Wayroad north of Trade Town, civilization reclaimed by nature. Exact private Plot and World message links could not be opened without sign-in; personal context confirmed tentative route, crossing and sealed arch. All map coordinates/footprints here are recommendations, not canon.",
+  "references": [
+    {
+      "path": "assets/art-staging/forgotten-underworks/A-entrances/png/under-hillside-arch-sealed.png",
+      "sha": "0f3f18ab3b3e02db3ba40950fa819dbde144e492",
+      "err": false,
+      "localGitBlobVerified": true
+    },
+    {
+      "path": "assets/art-staging/forgotten-underworks/A-entrances/png/under-woodland-iron-gate-closed.png",
+      "sha": "f096427712033932ad304a7966f287e849153c3b",
+      "err": false,
+      "localGitBlobVerified": true
+    },
+    {
+      "path": "assets/art-staging/forgotten-underworks/A-entrances/png/under-woodland-iron-gate-open.png",
+      "sha": "562b1c375fa2acb3975a1cc01befb60c46e882a5",
+      "err": false,
+      "localGitBlobVerified": true
+    },
+    {
+      "path": "assets/art-staging/forgotten-underworks/B-architecture/png/under-stone-bridge-ns.png",
+      "sha": "bb4d26b190925c3e2ecb5ad73333614fc2cf9453",
+      "err": false,
+      "localGitBlobVerified": true
+    },
+    {
+      "path": "assets/art-staging/forgotten-underworks/F-machinery/png/under-service-bridge-extended.png",
+      "sha": "bceb9e15f15c6ac7dfed8b947fee15394fbf0d51",
+      "err": false,
+      "localGitBlobVerified": true
+    },
+    {
+      "path": "assets/art-staging/forgotten-underworks/F-machinery/png/under-service-bridge-retracted.png",
+      "sha": "5bd326ad3f0780b69a439173f09f33836e9eb126",
+      "err": false,
+      "localGitBlobVerified": true
+    },
+    {
+      "path": "assets/art-staging/environmental-batch-2/tracks/wagon-ruts-ns-a.png",
+      "sha": "22fb24e28086d34117270aa048edf43ff68b2889",
+      "err": false,
+      "localGitBlobVerified": true
+    },
+    {
+      "path": "assets/art-staging/environmental-batch-2/tracks/wagon-ruts-ew-a.png",
+      "sha": "9ccd62380557e2793f962209fa6496980ec568f9",
+      "err": false,
+      "localGitBlobVerified": true
+    },
+    {
+      "path": "assets/art-staging/environmental-batch-5/props/brewery-lever.png",
+      "sha": "94dbfd4e1a06d50a0486ad343fd2ea77e7162a06",
+      "err": false,
+      "localGitBlobVerified": true
+    },
+    {
+      "path": "assets/art-staging/environmental-batch-5/props/brewery-lever-open.png",
+      "sha": "2db8cb7747baedfe817150d74cc7d3aaaf7e70a4",
+      "err": false,
+      "localGitBlobVerified": true
+    },
+    {
+      "path": "assets/art-staging/forgotten-underworks/F-machinery/png/under-chain-horizontal.png",
+      "sha": "0acd198a0f4bf0ed9f65af65a0cdf7120b897cd1",
+      "err": false,
+      "localGitBlobVerified": true
+    },
+    {
+      "path": "assets/art-staging/forgotten-underworks/F-machinery/png/under-chain-vertical.png",
+      "sha": "e84e691dc129c6ad606a5c779e391eef4c3aa1a8",
+      "err": false,
+      "localGitBlobVerified": true
+    },
+    {
+      "path": "assets/art-staging/environmental-batch-5/environment-palette.json",
+      "sha": "84ce720943e68f1defff06baefd65b045c47c353",
+      "err": false,
+      "localGitBlobVerified": true
+    },
+    {
+      "path": "assets/trade-town/buildings/trade-taproom.png",
+      "sha": "ea13f4fa68794a7361a242c6b41cb2d6597c2098",
+      "err": false,
+      "localGitBlobVerified": true
+    }
+  ],
+  "productionAssets": {
+    "props/wayroad-milestone.png": {
+      "id": "wayroad-milestone",
+      "file": "props/wayroad-milestone.png",
+      "size": [
+        24,
+        32
+      ],
+      "pivot": [
+        12,
+        32
+      ],
+      "layer": "standing",
+      "sha256": "98072c58e851c1b4ab0b4f59efdcec31fa0e51c7076b03c986d6903d3c55363b",
+      "collision": {
+        "type": "fixed",
+        "widthTiles": 0.85,
+        "depthTiles": 0.5
+      },
+      "note": "Blank inset face; game supplies Ireland inscription and chipped distance in inspect UI. Chevron is non-lettering; no story direction encoded in text."
+    },
+    "props/wayroad-inn-wall.png": {
+      "id": "wayroad-inn-wall",
+      "file": "props/wayroad-inn-wall.png",
+      "size": [
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        96
+      ],
+      "layer": "building-composition",
+      "sha256": "aab335a03297c04f6c8d22578853873fb8a240153d79138d1f8dfc8928dd3dcf",
+      "collision": {
+        "type": "none"
+      },
+      "note": "Optional layer. Compose wall then roof at identical pivot. No standalone collision."
+    },
+    "props/wayroad-inn-damaged-roof.png": {
+      "id": "wayroad-inn-damaged-roof",
+      "file": "props/wayroad-inn-damaged-roof.png",
+      "size": [
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        96
+      ],
+      "layer": "building-composition",
+      "sha256": "bd895be65c753f0b6c0e6fd7a40030536f17668725c176718f6e43892694bd24",
+      "collision": {
+        "type": "none"
+      },
+      "note": "Optional roof/eave occlusion layer, combine at same owner Y; never render globally above foreground actors."
+    },
+    "props/wayroad-ruined-coaching-inn.png": {
+      "id": "wayroad-ruined-coaching-inn",
+      "file": "props/wayroad-ruined-coaching-inn.png",
+      "size": [
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        96
+      ],
+      "layer": "standing",
+      "sha256": "79acf7ac22f55fbd75d69b0e3da0f5eac1f5a0a0e51c245c1f40faebe29a8e85",
+      "collision": {
+        "type": "fixed",
+        "widthTiles": 6,
+        "depthTiles": 5.6
+      },
+      "entrance": {
+        "relativeToPivotPx": [
+          0,
+          0
+        ],
+        "suggestedTriggerTiles": [
+          0,
+          0.45
+        ],
+        "clearWidthPx": 20,
+        "triggerWidthTiles": 1.6,
+        "triggerDepthTiles": 0.7
+      },
+      "components": [
+        "props/wayroad-inn-wall.png",
+        "props/wayroad-inn-damaged-roof.png"
+      ],
+      "note": "Use combined art by default, same solid body plus door interaction as Trade Town. No baked NPCs; interior via actual authored transition. The exact physical barrier is a design recommendation, not a map edit."
+    },
+    "tiles/wayroad-bridge-deck.png": {
+      "id": "wayroad-bridge-deck",
+      "file": "tiles/wayroad-bridge-deck.png",
+      "size": [
+        16,
+        16
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "sha256": "8a26234f5e069e5347e0d8153a73948b487bbd9ae5e6476ad10790e79a1e4ebc",
+      "collision": {
+        "type": "none"
+      },
+      "note": "Opaque repeating central deck; walkability comes from map, not pixels."
+    },
+    "tiles/wayroad-bridge-parapet-west.png": {
+      "id": "wayroad-bridge-parapet-west",
+      "file": "tiles/wayroad-bridge-parapet-west.png",
+      "size": [
+        16,
+        16
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "sha256": "622c6b93e0b40167ac562cf22de132982c28fdee35ed856dbc1ecf2604041283",
+      "collision": {
+        "type": "authored-blocking-strip",
+        "widthTiles": 1,
+        "depthTiles": 1
+      },
+      "note": "Nonwalkable outer column; repeat along intact span. Paint on ground, not on actors. Use actual authored rail barrier."
+    },
+    "tiles/wayroad-bridge-parapet-east.png": {
+      "id": "wayroad-bridge-parapet-east",
+      "file": "tiles/wayroad-bridge-parapet-east.png",
+      "size": [
+        16,
+        16
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "sha256": "87c85f0bffc77d3b5e258675c7365bce3661a2ed389333e424983ca9a726bea8",
+      "collision": {
+        "type": "authored-blocking-strip",
+        "widthTiles": 1,
+        "depthTiles": 1
+      },
+      "note": "Nonwalkable outer column; repeat along intact span. Paint on ground, not on actors. Use actual authored rail barrier."
+    },
+    "tiles/wayroad-bridge-broken-lip-south.png": {
+      "id": "wayroad-bridge-broken-lip-south",
+      "file": "tiles/wayroad-bridge-broken-lip-south.png",
+      "size": [
+        16,
+        16
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "sha256": "3063d1cb2437a493fce74f8a4ca3bceecd03088531676a34825e3cb09307de45",
+      "collision": {
+        "type": "authored-blocked-gap-until-platform",
+        "widthTiles": 1,
+        "depthTiles": 1
+      },
+      "note": "Direction indicates side of gap. South lip is stone in north half; north lip stone in south half. Underlay existing water/void. Keep entire partial lip cell blocked unless platform covers it."
+    },
+    "tiles/wayroad-bridge-broken-lip-north.png": {
+      "id": "wayroad-bridge-broken-lip-north",
+      "file": "tiles/wayroad-bridge-broken-lip-north.png",
+      "size": [
+        16,
+        16
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "sha256": "164d31f6ad155526d75d5654e1f8d47bd9bda7ff65ec61aa4392aca9de1f8309",
+      "collision": {
+        "type": "authored-blocked-gap-until-platform",
+        "widthTiles": 1,
+        "depthTiles": 1
+      },
+      "note": "Direction indicates side of gap. South lip is stone in north half; north lip stone in south half. Underlay existing water/void. Keep entire partial lip cell blocked unless platform covers it."
+    },
+    "tiles/wayroad-goods-platform-north.png": {
+      "id": "wayroad-goods-platform-north",
+      "file": "tiles/wayroad-goods-platform-north.png",
+      "size": [
+        48,
+        16
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "sha256": "384a9b3a8d4de60bcb5484c4fe4cd8e9b8df217b077f20ef950ecb7a126833d1",
+      "collision": {
+        "type": "none"
+      },
+      "note": "3\u00d71 native-tile section; N end, repeated middle or S end. Paint as ground on span only in restored state, preserve bank walkability."
+    },
+    "tiles/wayroad-goods-platform-middle.png": {
+      "id": "wayroad-goods-platform-middle",
+      "file": "tiles/wayroad-goods-platform-middle.png",
+      "size": [
+        48,
+        16
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "sha256": "a2b169c9fabc7cf223fce2b95816a5dc00177ea4540b78a4d857571ac4220293",
+      "collision": {
+        "type": "none"
+      },
+      "note": "3\u00d71 native-tile section; N end, repeated middle or S end. Paint as ground on span only in restored state, preserve bank walkability."
+    },
+    "tiles/wayroad-goods-platform-south.png": {
+      "id": "wayroad-goods-platform-south",
+      "file": "tiles/wayroad-goods-platform-south.png",
+      "size": [
+        48,
+        16
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "sha256": "41134ba9054a5bd7d3b91a4fb9aad41724b901aacdad274431c3bb9b72e2de54",
+      "collision": {
+        "type": "none"
+      },
+      "note": "3\u00d71 native-tile section; N end, repeated middle or S end. Paint as ground on span only in restored state, preserve bank walkability."
+    },
+    "tiles/wayroad-goods-platform-restored.png": {
+      "id": "wayroad-goods-platform-restored",
+      "file": "tiles/wayroad-goods-platform-restored.png",
+      "size": [
+        48,
+        80
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "sha256": "eed260cd5fa66515525f79090842da80aa33c1e1698585a223d4bd470d2177e4",
+      "collision": {
+        "type": "walkable-corridor-when-restored",
+        "widthTiles": 3,
+        "depthTiles": 5
+      },
+      "components": [
+        "tiles/wayroad-goods-platform-north.png",
+        "tiles/wayroad-goods-platform-middle.png",
+        "tiles/wayroad-goods-platform-middle.png",
+        "tiles/wayroad-goods-platform-middle.png",
+        "tiles/wayroad-goods-platform-south.png"
+      ],
+      "note": "3\u00d75 tile sample. Stamp across both broken lip rows and gap; fit larger/smaller maps with modular sections. Only authored 3-wide lane becomes walkable. Other missing deck stays blocked."
+    },
+    "tiles/wayroad-goods-platform-withdrawn.png": {
+      "id": "wayroad-goods-platform-withdrawn",
+      "file": "tiles/wayroad-goods-platform-withdrawn.png",
+      "size": [
+        48,
+        80
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "sha256": "dcde4509ddedf3b750c7cb212e51db599c7f85b1307207eae571e356549ea4ad",
+      "collision": {
+        "type": "blocked-until-restored",
+        "widthTiles": 3,
+        "depthTiles": 5
+      },
+      "note": "Same origin as restored 3\u00d75 sample; parked end only, transparent water. Gap and lips remain blocked. Use existing chain/lever states outside sprite."
+    },
+    "props/wayroad-passenger-timetable.png": {
+      "id": "wayroad-passenger-timetable",
+      "file": "props/wayroad-passenger-timetable.png",
+      "size": [
+        32,
+        24
+      ],
+      "pivot": [
+        16,
+        24
+      ],
+      "layer": "mounted",
+      "sha256": "8cb318ccfd35b5ba418267028450449bf36e01a9929870f4e945b1e7820bf8e2",
+      "collision": {
+        "type": "none"
+      },
+      "note": "No printed words/time/distance. Blank ruled weathered paper. Mount on inn wall (parent anchor or y-order just after wall), not on a traversable passage; inspection UI supplies content. No collider."
+    },
+    "props/wayroad-toll-barrier-closed.png": {
+      "id": "wayroad-toll-barrier-closed",
+      "file": "props/wayroad-toll-barrier-closed.png",
+      "size": [
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        80
+      ],
+      "layer": "standing",
+      "sha256": "bcc31aea083f66e58a8c44aa7d91b37aabac5ec4c965c914099e21d6ea001b95",
+      "collision": {
+        "type": "persistent-posts",
+        "rectsLocalTiles": [
+          [
+            -2,
+            -0.28,
+            0.65,
+            0.55
+          ],
+          [
+            2,
+            -0.28,
+            0.65,
+            0.55
+          ]
+        ],
+        "closedSpanRectLocalTiles": [
+          0,
+          -0.25,
+          3.4,
+          0.5
+        ],
+        "openSpanRectLocalTiles": null,
+        "rectFormat": "center x/y, width/depth relative to bottom-center pivot in tiles; recommended, not authored"
+      },
+      "state": "closed",
+      "note": "EW crossing across a N/S road. Closed arm blocks center span; open raised arm stays over left post. Retain both stone-post footprints always. The state changes only the center span, not the posts."
+    },
+    "props/wayroad-toll-barrier-open.png": {
+      "id": "wayroad-toll-barrier-open",
+      "file": "props/wayroad-toll-barrier-open.png",
+      "size": [
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        80
+      ],
+      "layer": "standing",
+      "sha256": "f032577114be5d58192ffa4c6c30605094f3a14ef4503471639431bfd8678f82",
+      "collision": {
+        "type": "persistent-posts",
+        "rectsLocalTiles": [
+          [
+            -2,
+            -0.28,
+            0.65,
+            0.55
+          ],
+          [
+            2,
+            -0.28,
+            0.65,
+            0.55
+          ]
+        ],
+        "closedSpanRectLocalTiles": [
+          0,
+          -0.25,
+          3.4,
+          0.5
+        ],
+        "openSpanRectLocalTiles": null,
+        "rectFormat": "center x/y, width/depth relative to bottom-center pivot in tiles; recommended, not authored"
+      },
+      "state": "open",
+      "note": "EW crossing across a N/S road. Closed arm blocks center span; open raised arm stays over left post. Retain both stone-post footprints always. The state changes only the center span, not the posts."
+    },
+    "props/wayroad-sealed-freight-arch.png": {
+      "id": "wayroad-sealed-freight-arch",
+      "file": "props/wayroad-sealed-freight-arch.png",
+      "size": [
+        96,
+        80
+      ],
+      "pivot": [
+        48,
+        80
+      ],
+      "layer": "standing",
+      "sha256": "302d298ecab9eee35af01fb1b9c4c2a82f76a3ab5277a40c520cd2ed075a3563",
+      "collision": {
+        "type": "permanently-solid-in-pilot",
+        "widthTiles": 5.7,
+        "depthTiles": 1.65
+      },
+      "note": "Solid infilled arch, no open/activated art or portal implied. Use separate inspect prompt for freight evidence and preserve Plot seal constraint."
+    },
+    "overlays/wayroad-muddy-rut-ns-a.png": {
+      "id": "wayroad-muddy-rut-ns-a",
+      "file": "overlays/wayroad-muddy-rut-ns-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "sha256": "4729d0e142b614cfff39c97fe9a0c414f7148c43289a1fcabbd367944f138537",
+      "collision": {
+        "type": "none"
+      },
+      "note": "Transparent fresh wet track overlay. Reuses original dry tread centers (4,11). Alternate A/B with stable cell hash. Draw above road ground, no collider."
+    },
+    "overlays/wayroad-muddy-rut-ns-b.png": {
+      "id": "wayroad-muddy-rut-ns-b",
+      "file": "overlays/wayroad-muddy-rut-ns-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "sha256": "a01a012fcf535a1ceca4d8f72d03fceb9ad5cb30655cc78d3acd0dec61d0b35f",
+      "collision": {
+        "type": "none"
+      },
+      "note": "Transparent fresh wet track overlay. Reuses original dry tread centers (4,11). Alternate A/B with stable cell hash. Draw above road ground, no collider."
+    },
+    "overlays/wayroad-muddy-rut-ew-a.png": {
+      "id": "wayroad-muddy-rut-ew-a",
+      "file": "overlays/wayroad-muddy-rut-ew-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "sha256": "b8e88d3e51c6026e2933a23f4daabf83aea7adb994083b0820e3891d68a4793d",
+      "collision": {
+        "type": "none"
+      },
+      "note": "Transparent fresh wet track overlay. Reuses original dry tread centers (4,11). Alternate A/B with stable cell hash. Draw above road ground, no collider."
+    },
+    "overlays/wayroad-muddy-rut-ew-b.png": {
+      "id": "wayroad-muddy-rut-ew-b",
+      "file": "overlays/wayroad-muddy-rut-ew-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "sha256": "66603dca0ccf3a303f96cb386f92c22d35687ef28075092f032d3c36095823fb",
+      "collision": {
+        "type": "none"
+      },
+      "note": "Transparent fresh wet track overlay. Reuses original dry tread centers (4,11). Alternate A/B with stable cell hash. Draw above road ground, no collider."
+    }
+  },
+  "placement": {
+    "milestone": "At first road bend or junction; anchor at feet; interact from adjacent lane. Runtime inspect Ireland and chipped distance, not sprite lettering.",
+    "inn": "South-facing frontage, 6\u00d76 art frame; suggested visual-footprint depth 5.6 tiles. Door at front pivot, prompt y+.45. Keep whole building blocked except authored transition/interaction. Put timetable on wall or interior; if parent-mounted offsets differ, clip only to wall, not over doorway.",
+    "bridge": "N/S, adaptable 5 or 7 tiles overall width; outermost W/E columns parapets on intact rows, repeat central deck. South-lip row north of gap, north-lip row south of gap. Both broken lip rows and missing central span are initially blocked. Three-wide restored platform passes over center lip rows and gap; if e.g. gap is 3 tiles with one lip row on each bank, use 48\u00d780 composed state covering 5 rows. Otherwise use 48\u00d716 modular sections (N + repeated M + S), matching endpoints and footprint. Platform paint on ground only; authored collider/state changes only three-wide corridor when story permits. Do not make rail or other water/partial lip cells walkable.",
+    "toll": "EW boom across N/S road. x\u00b12 post colliders relative to anchor, closed central bar blocks lane, open clears central lane; use authored route trigger and collision. No new gate mechanics.",
+    "freightArch": "Freestanding sealed fill, place in far clearing at road end, solid walls and seal. Approach from south for inspect; remains sealed in this pilot.",
+    "ruts": "Use existing dry tracks elsewhere, wet new decals only in contiguous segments where fresh traffic is a clue. Repeat A/B in same NS/EW direction; switch to exact existing dry cap if appropriate. No evidence icon or magic effect."
+  },
+  "drawOrder": [
+    "existing terrain/water",
+    "bridge ground tiles and optional unused-span water",
+    "goods-platform state at same origin (no collider via art)",
+    "wet rut decals only on existing road ground",
+    "existing shadows",
+    "standing props and actors in bottom-center Y order; wall/roof compose once under same owner; mounted timetable after wall, before actor in front",
+    "UI supplied inspect text and interactions"
+  ],
+  "reused": [
+    "Existing wooded grass, dirt/path transitions, oak/woodland trees, ferns, bushes, mossy rocks, water (already available), crates/casks, cart pieces, tools, interior door/furnished room assets, generic NPCs. Use existing under-chain-horizontal/vertical and brewery-lever/open (references verified). Existing dry tracks remain. Existing iron gate and hillside arch are inappropriate for old toll-boom/standing commercial arch; new art only covers requested distinction."
+  ],
+  "verification": {
+    "hardAlpha": "all 22 production PNGs validated RGBA binary alpha",
+    "dimensions": "all exact native; 16\u00d716 terrain and ruts; 48\u00d716 platform modules; 48\u00d780 state frame; 96\u00d796 inn; bottom-center standing pivots",
+    "innComposition": "two layers byte-equal decoded RGBA combined",
+    "rutVariants": "opposing edges/variants match exactly, wet NS/EW series",
+    "productionCount": 22,
+    "preview": "native mock compositions, not integrated game; no source/runtime edits",
+    "platformComposition": "48\u00d780 restored state recomposes from N + M\u00d73 + S with exact decoded RGBA equality",
+    "referenceGitBlobsVerified": 14
+  }
+}

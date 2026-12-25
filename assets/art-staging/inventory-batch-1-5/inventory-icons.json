@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "columns": 8,
+  "rows": 4,
+  "atlases": {
+    "24": {
+      "file": "inventory-icons-24.png",
+      "cellSize": 24,
+      "width": 192,
+      "height": 96
+    },
+    "32": {
+      "file": "inventory-icons-32.png",
+      "cellSize": 32,
+      "width": 256,
+      "height": 128
+    }
+  },
+  "icons": {
+    "chipped_pub_glass": {
+      "category": "weapon",
+      "col": 0,
+      "row": 0
+    },
+    "lager": {
+      "category": "drink",
+      "col": 4,
+      "row": 0
+    },
+    "banded_pint_mug": {
+      "category": "weapon",
+      "col": 1,
+      "row": 0
+    },
+    "stout": {
+      "category": "drink",
+      "col": 5,
+      "row": 0
+    },
+    "pressurized_tap_tankard": {
+      "category": "weapon",
+      "col": 2,
+      "row": 0
+    },
+    "ipa": {
+      "category": "drink",
+      "col": 6,
+      "row": 0
+    },
+    "royal_keg_mug": {
+      "category": "weapon",
+      "col": 3,
+      "row": 0
+    },
+    "shandy": {
+      "category": "drink",
+      "col": 7,
+      "row": 0
+    },
+    "hops": {
+      "category": "ingredient",
+      "col": 0,
+      "row": 1
+    },
+    "water": {
+      "category": "ingredient",
+      "col": 1,
+      "row": 1
+    },
+    "yeast_clump": {
+      "category": "ingredient",
+      "col": 2,
+      "row": 1
+    },
+    "spiced_peat": {
+      "category": "ingredient",
+      "col": 3,
+      "row": 1
+    },
+    "iron_band": {
+      "category": "weapon_part",
+      "col": 4,
+      "row": 1
+    },
+    "brass_tap": {
+      "category": "weapon_part",
+      "col": 5,
+      "row": 1
+    },
+    "oak_stave": {
+      "category": "weapon_part",
+      "col": 6,
+      "row": 1
+    },
+    "fresh_foam_refill": {
+      "category": "consumable",
+      "col": 7,
+      "row": 1
+    },
+    "stout_charge_flask": {
+      "category": "consumable",
+      "col": 0,
+      "row": 2
+    },
+    "pub_pretzel": {
+      "category": "consumable",
+      "col": 1,
+      "row": 2
+    },
+    "chamomile_flask": {
+      "category": "consumable",
+      "col": 2,
+      "row": 2
+    },
+    "jameson_shot": {
+      "category": "consumable",
+      "col": 3,
+      "row": 2
+    },
+    "mismatched_sock": {
+      "category": "curio",
+      "col": 4,
+      "row": 2
+    },
+    "painted_pebble": {
+      "category": "curio",
+      "col": 5,
+      "row": 2
+    },
+    "corkscrew_token": {
+      "category": "curio",
+      "col": 6,
+      "row": 2
+    },
+    "master_tap_key": {
+      "category": "key_item",
+      "col": 0,
+      "row": 3
+    },
+    "cellar_deed": {
+      "category": "key_item",
+      "col": 1,
+      "row": 3
+    },
+    "mason_ledger": {
+      "category": "key_item",
+      "col": 2,
+      "row": 3
+    },
+    "melvins_underwear": {
+      "category": "key_item",
+      "col": 3,
+      "row": 3
+    }
+  }
+}

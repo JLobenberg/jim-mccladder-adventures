@@ -1,0 +1,833 @@
+{
+  "schemaVersion": 1,
+  "batch": 5,
+  "status": "staged-not-wired",
+  "palette": "environment-palette.json",
+  "tiles": [
+    {
+      "id": "brewery-stone-a",
+      "file": "tiles/brewery-stone-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "brewery-stone",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "brewery-stone-b",
+      "file": "tiles/brewery-stone-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "brewery-stone",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "brewery-stone-c",
+      "file": "tiles/brewery-stone-c.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "brewery-stone",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": "brewery-stone-d",
+      "file": "tiles/brewery-stone-d.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "brewery-stone",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        3,
+        0
+      ]
+    },
+    {
+      "id": "ale-board-a",
+      "file": "tiles/ale-board-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "ale-board",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "ale-board-b",
+      "file": "tiles/ale-board-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "ale-board",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "ale-board-c",
+      "file": "tiles/ale-board-c.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "ale-board",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "ale-board-d",
+      "file": "tiles/ale-board-d.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "ale-board",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": "damp-flagstone-a",
+      "file": "tiles/damp-flagstone-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "damp-flagstone",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "damp-flagstone-b",
+      "file": "tiles/damp-flagstone-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "damp-flagstone",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "damp-flagstone-c",
+      "file": "tiles/damp-flagstone-c.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "damp-flagstone",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "damp-flagstone-d",
+      "file": "tiles/damp-flagstone-d.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "damp-flagstone",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "cracked-dungeon-a",
+      "file": "tiles/cracked-dungeon-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "cracked-dungeon",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "cracked-dungeon-b",
+      "file": "tiles/cracked-dungeon-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "cracked-dungeon",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "cracked-dungeon-c",
+      "file": "tiles/cracked-dungeon-c.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "cracked-dungeon",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "cracked-dungeon-d",
+      "file": "tiles/cracked-dungeon-d.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "cracked-dungeon",
+      "kind": "base",
+      "connections": [],
+      "atlas": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "drain-ns",
+      "file": "tiles/drain-ns.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "drainage",
+      "kind": "detail",
+      "connections": [
+        "north",
+        "south"
+      ],
+      "atlas": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "drain-ew",
+      "file": "tiles/drain-ew.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "drainage",
+      "kind": "detail",
+      "connections": [
+        "east",
+        "west"
+      ],
+      "atlas": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "drain-ne",
+      "file": "tiles/drain-ne.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "drainage",
+      "kind": "detail",
+      "connections": [
+        "north",
+        "east"
+      ],
+      "atlas": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "drain-es",
+      "file": "tiles/drain-es.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "drainage",
+      "kind": "detail",
+      "connections": [
+        "east",
+        "south"
+      ],
+      "atlas": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "drain-sw",
+      "file": "tiles/drain-sw.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "drainage",
+      "kind": "detail",
+      "connections": [
+        "south",
+        "west"
+      ],
+      "atlas": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "drain-wn",
+      "file": "tiles/drain-wn.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "drainage",
+      "kind": "detail",
+      "connections": [
+        "west",
+        "north"
+      ],
+      "atlas": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "drain-cross",
+      "file": "tiles/drain-cross.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "drainage",
+      "kind": "detail",
+      "connections": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "atlas": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": "drain-grate-ns",
+      "file": "tiles/drain-grate-ns.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "drainage",
+      "kind": "detail",
+      "connections": [
+        "north",
+        "south"
+      ],
+      "atlas": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": "drain-grate-ew",
+      "file": "tiles/drain-grate-ew.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "drainage",
+      "kind": "detail",
+      "connections": [
+        "east",
+        "west"
+      ],
+      "atlas": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "drain-square-grate",
+      "file": "tiles/drain-square-grate.png",
+      "size": [
+        16,
+        16
+      ],
+      "family": "drainage",
+      "kind": "detail",
+      "connections": [],
+      "atlas": [
+        1,
+        6
+      ]
+    }
+  ],
+  "decals": [
+    {
+      "id": "ale-spill-a",
+      "file": "decals/ale-spill-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "layer": "ground",
+      "blocks": false
+    },
+    {
+      "id": "beer-foam-a",
+      "file": "decals/beer-foam-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "layer": "ground",
+      "blocks": false
+    },
+    {
+      "id": "cellar-moisture-a",
+      "file": "decals/cellar-moisture-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "layer": "ground",
+      "blocks": false
+    },
+    {
+      "id": "cellar-moss-a",
+      "file": "decals/cellar-moss-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "layer": "ground",
+      "blocks": false
+    },
+    {
+      "id": "ale-spill-b",
+      "file": "decals/ale-spill-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "layer": "ground",
+      "blocks": false
+    },
+    {
+      "id": "beer-foam-b",
+      "file": "decals/beer-foam-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "layer": "ground",
+      "blocks": false
+    },
+    {
+      "id": "cellar-moisture-b",
+      "file": "decals/cellar-moisture-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "layer": "ground",
+      "blocks": false
+    },
+    {
+      "id": "cellar-moss-b",
+      "file": "decals/cellar-moss-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "layer": "ground",
+      "blocks": false
+    }
+  ],
+  "props": [
+    {
+      "id": "cellar-wall-a",
+      "file": "cellar-wall-a.png",
+      "size": [
+        16,
+        32
+      ],
+      "anchor": [
+        8,
+        32
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 1
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "notes": ""
+    },
+    {
+      "id": "cellar-wall-moss-a",
+      "file": "cellar-wall-moss-a.png",
+      "size": [
+        16,
+        32
+      ],
+      "anchor": [
+        8,
+        32
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 1
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "notes": ""
+    },
+    {
+      "id": "cellar-wall-knot-a",
+      "file": "cellar-wall-knot-a.png",
+      "size": [
+        16,
+        32
+      ],
+      "anchor": [
+        8,
+        32
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 1
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "notes": ""
+    },
+    {
+      "id": "cellar-pillar-a",
+      "file": "cellar-pillar-a.png",
+      "size": [
+        24,
+        48
+      ],
+      "anchor": [
+        12,
+        48
+      ],
+      "footprint": {
+        "w": 0.75,
+        "d": 0.75
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "notes": ""
+    },
+    {
+      "id": "cellar-pillar-knot-a",
+      "file": "cellar-pillar-knot-a.png",
+      "size": [
+        24,
+        48
+      ],
+      "anchor": [
+        12,
+        48
+      ],
+      "footprint": {
+        "w": 0.75,
+        "d": 0.75
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "notes": ""
+    },
+    {
+      "id": "cellar-door-arched-a",
+      "file": "cellar-door-arched-a.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "footprint": {
+        "w": 3,
+        "d": 1
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "notes": "Closed entrance art; no automatic destination."
+    },
+    {
+      "id": "cellar-arch-ruin-a",
+      "file": "cellar-arch-ruin-a.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "footprint": {
+        "w": 3,
+        "d": 1
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "notes": "Blocked ruined arch facade; do not treat as passable opening without authored collision."
+    },
+    {
+      "id": "brewery-barrel-a",
+      "file": "brewery-barrel-a.png",
+      "size": [
+        24,
+        32
+      ],
+      "anchor": [
+        12,
+        32
+      ],
+      "footprint": {
+        "w": 0.875,
+        "d": 0.75
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "notes": ""
+    },
+    {
+      "id": "brewery-tapped-barrel-a",
+      "file": "brewery-tapped-barrel-a.png",
+      "size": [
+        24,
+        32
+      ],
+      "anchor": [
+        12,
+        32
+      ],
+      "footprint": {
+        "w": 0.875,
+        "d": 0.75
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "notes": ""
+    },
+    {
+      "id": "brewery-copper-vat-a",
+      "file": "brewery-copper-vat-a.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "footprint": {
+        "w": 2,
+        "d": 0.875
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "notes": "Static frame zero; matching animation in environmental batch 6."
+    },
+    {
+      "id": "brewery-bottle-rack-a",
+      "file": "brewery-bottle-rack-a.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "footprint": {
+        "w": 3,
+        "d": 1
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "notes": "Wall-mounted shelving, full footprint."
+    },
+    {
+      "id": "brewery-hearth-a",
+      "file": "brewery-hearth-a.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "footprint": {
+        "w": 3,
+        "d": 1
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "notes": "Static frame zero; matching animation in environmental batch 6."
+    }
+  ],
+  "buildings": [
+    {
+      "id": "cottage-thatch-a",
+      "file": "cottage-thatch-a.png",
+      "size": [
+        64,
+        80
+      ],
+      "anchor": [
+        32,
+        80
+      ],
+      "footprint": {
+        "w": 4,
+        "d": 3
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [
+        {
+          "id": "front",
+          "x": 0,
+          "w": 1,
+          "d": 0.5,
+          "target": "house-small-a-interior"
+        }
+      ],
+      "notes": "Replacement candidate only for the existing house-small-a placeholder; preserve its actual door target."
+    },
+    {
+      "id": "brewery-front-a",
+      "file": "brewery-front-a.png",
+      "size": [
+        96,
+        112
+      ],
+      "anchor": [
+        48,
+        112
+      ],
+      "footprint": {
+        "w": 6,
+        "d": 4
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "notes": "Exterior art; no invented room destination. Add a real door target during world integration."
+    }
+  ]
+}

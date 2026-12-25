@@ -1,0 +1,1 @@
+Placeholder art for Kilderkin (Claude Town 1), written by `tools/make-kilderkin-art.py`. Built from the approved palette, Trade Town modules, Doug and the three approved villagers. Redraw any file at the same size and it is picked up as is. See `docs/TOWNS.md`.

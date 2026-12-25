@@ -1,0 +1,79 @@
+{
+  "status": "staged-not-wired",
+  "existingNonPlaceholderTrees": [
+    "valley-oak",
+    "valley-alder"
+  ],
+  "suggestedPlaceholderReplacements": [
+    {
+      "liveId": "tree-large-a",
+      "stagedId": "tree-oak-a",
+      "source": "props/tree-oak-a.png",
+      "target": "assets/props/tree-large-a.png",
+      "note": "Only replace if live manifest still says placeholder:true; preserve live id and footprint."
+    },
+    {
+      "liveId": "tree-small-a",
+      "stagedId": "tree-woodland-a",
+      "source": "props/tree-woodland-a.png",
+      "target": "assets/props/tree-small-a.png",
+      "note": "Only replace if live manifest still says placeholder:true; preserve live id and footprint."
+    },
+    {
+      "liveId": "bush-a",
+      "stagedId": "bush-woodland-a",
+      "source": "props/bush-woodland-a.png",
+      "target": "assets/props/bush-a.png",
+      "note": "Only replace if live manifest still says placeholder:true; preserve live id and footprint."
+    },
+    {
+      "liveId": "rock-small-a",
+      "stagedId": "rock-moss-small-a",
+      "source": "props/rock-moss-small-a.png",
+      "target": "assets/props/rock-small-a.png",
+      "note": "Only replace if live manifest still says placeholder:true; preserve live id and footprint."
+    },
+    {
+      "liveId": "rock-large-a",
+      "stagedId": "rock-moss-large-a",
+      "source": "props/rock-moss-large-a.png",
+      "target": "assets/props/rock-large-a.png",
+      "note": "Only replace if live manifest still says placeholder:true; preserve live id and footprint."
+    }
+  ],
+  "additionalProps": [
+    "tree-oak-a",
+    "tree-oak-b",
+    "tree-woodland-a",
+    "tree-woodland-b",
+    "tree-birch-a",
+    "tree-birch-b",
+    "tree-willow-a",
+    "tree-willow-b",
+    "bush-woodland-a",
+    "bush-woodland-b",
+    "bush-flowering-a",
+    "hedge-h-a",
+    "hedge-h-b",
+    "hedge-cap-left",
+    "hedge-cap-right",
+    "fern-a",
+    "fern-b",
+    "mushrooms-gold-a",
+    "mushrooms-red-a",
+    "mushrooms-woodland-a",
+    "stump-a",
+    "stump-b",
+    "fallen-log-a",
+    "fallen-log-b",
+    "rock-moss-small-a",
+    "rock-moss-small-b",
+    "rock-moss-large-a",
+    "rock-moss-large-b"
+  ],
+  "notes": [
+    "No live prop manifest or files modified. New prop IDs may be added separately after review.",
+    "Do not replace or remove valley-oak or valley-alder; they are non-placeholder live assets.",
+    "Ferns and mushrooms are nonblocking y-sorted props, not terrain/collision changes."
+  ]
+}

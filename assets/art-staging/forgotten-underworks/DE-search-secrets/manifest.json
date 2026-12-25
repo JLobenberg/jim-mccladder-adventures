@@ -1,0 +1,718 @@
+{
+  "status": "review-only; native PNG checks separate, not integrated",
+  "referenceCommit": "34a843f06ae25a39af826c49e7b2be0cb4ec4b5b",
+  "tileSize": 16,
+  "palette": {
+    "ink": "#20242e",
+    "void": "#181923",
+    "deep": "#2a2e3e",
+    "joint": "#353b4c",
+    "slate": "#41495c",
+    "stone": "#525c6c",
+    "light": "#697884",
+    "rim": "#879394",
+    "stDark": "#41474c",
+    "stMid": "#686d66",
+    "stLit": "#929487",
+    "stHi": "#b0ac95",
+    "moss": "#40574e",
+    "mossL": "#5a794d",
+    "grass": "#527f48",
+    "grassL": "#6c9d59",
+    "grassH": "#91bb78",
+    "dirt": "#736348",
+    "woodD": "#3e2824",
+    "wood": "#694731",
+    "woodM": "#895736",
+    "woodL": "#b07d48",
+    "woodH": "#cea063",
+    "ironD": "#303238",
+    "iron": "#4a5158",
+    "ironM": "#666f73",
+    "ironL": "#9ba49b",
+    "copperD": "#613f30",
+    "copper": "#865334",
+    "bronze": "#b3713b",
+    "gold": "#d49a53",
+    "shine": "#edc178",
+    "cream": "#f6e7b0",
+    "water": "#41696d",
+    "waterL": "#69928b",
+    "rust": "#a34b24"
+  },
+  "provenance": "Original native-scale pixel artwork (integer clusters); explicitly flagged reuse of existing project or earlier original review artwork only. No external copyrighted sprites.",
+  "assets": [
+    {
+      "id": "under-reinforced-crate-closed",
+      "file": "png/under-reinforced-crate-closed.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.5,
+        "d": 0.75
+      },
+      "notes": "Searchable, not breakable by default.",
+      "sha256": "48958c5a4104db868b3e6952ad4d42f1ac310c986080f485f0d793b389403156",
+      "family": "reinforced-crate",
+      "state": "closed"
+    },
+    {
+      "id": "under-supply-sacks-closed",
+      "file": "png/under-supply-sacks-closed.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.5,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "9a6a46305b3e546a123a15616e51f3a2c7c6a8f57fc3d3d88fd9a916e88c8538",
+      "family": "supply-sacks",
+      "state": "closed"
+    },
+    {
+      "id": "under-toolbox-closed",
+      "file": "png/under-toolbox-closed.png",
+      "size": [
+        24,
+        16
+      ],
+      "anchor": [
+        12,
+        16
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.25,
+        "d": 0.5
+      },
+      "notes": "",
+      "sha256": "26e7921f39a8370b837c9481ca616eae2ce6b186cce901e1cd04d1c02aaa67e5",
+      "family": "toolbox",
+      "state": "closed"
+    },
+    {
+      "id": "under-satchel-closed",
+      "file": "png/under-satchel-closed.png",
+      "size": [
+        24,
+        20
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "notes": "",
+      "sha256": "54a6b2a5b5329b31d295621ed367a980bcab56fb5cc136132581505611588565",
+      "family": "satchel",
+      "state": "closed"
+    },
+    {
+      "id": "under-reinforced-crate-open",
+      "file": "png/under-reinforced-crate-open.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.5,
+        "d": 0.75
+      },
+      "notes": "Searchable, not breakable by default.",
+      "sha256": "a294ffbd7e1d27f25feef572b438c7271af8d6513c981977a9eae6eb283451af",
+      "family": "reinforced-crate",
+      "state": "open"
+    },
+    {
+      "id": "under-supply-sacks-open",
+      "file": "png/under-supply-sacks-open.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.5,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "69b76c6d9a1a5c4da0f5a763d1c1f6d5cf497448cc0de00b1cc727156d57815e",
+      "family": "supply-sacks",
+      "state": "open"
+    },
+    {
+      "id": "under-toolbox-open",
+      "file": "png/under-toolbox-open.png",
+      "size": [
+        24,
+        16
+      ],
+      "anchor": [
+        12,
+        16
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.25,
+        "d": 0.5
+      },
+      "notes": "",
+      "sha256": "e63d566320ac56e94022f4308770236e59f425c6ba05b2c5fccfd939e90ec1c2",
+      "family": "toolbox",
+      "state": "open"
+    },
+    {
+      "id": "under-satchel-open",
+      "file": "png/under-satchel-open.png",
+      "size": [
+        24,
+        20
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "notes": "",
+      "sha256": "401ffe241e8928d62410ccd384e5f23abce973c22ce9621acec8b723b6b7c888",
+      "family": "satchel",
+      "state": "open"
+    },
+    {
+      "id": "under-supply-shelf-stocked",
+      "file": "png/under-supply-shelf-stocked.png",
+      "size": [
+        40,
+        48
+      ],
+      "anchor": [
+        20,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.25,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "4498a2d1a233110cca0bda273a182dd1bbf3e78fa5b6879b63d1f85acbd22c04",
+      "family": "supply-shelf",
+      "state": "stocked"
+    },
+    {
+      "id": "under-supply-shelf-searched",
+      "file": "png/under-supply-shelf-searched.png",
+      "size": [
+        40,
+        48
+      ],
+      "anchor": [
+        20,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.25,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "acdfbfedad685fcacc2c0b8fbe3b3650d5c184f8625b7274acc510cc2e153ab1",
+      "family": "supply-shelf",
+      "state": "searched"
+    },
+    {
+      "id": "under-scroll-cabinet-stocked",
+      "file": "png/under-scroll-cabinet-stocked.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.75,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "83e39822113e502299d95a5ea1d83bdf7f1543092da1faedd0f9affffb1e73b1",
+      "family": "scroll-cabinet",
+      "state": "stocked"
+    },
+    {
+      "id": "under-scroll-cabinet-searched",
+      "file": "png/under-scroll-cabinet-searched.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.75,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "2f56bac5fc0afa1c593eecbf53bd710cab629289776a4e0e4b6e128d269f3ef6",
+      "family": "scroll-cabinet",
+      "state": "searched"
+    },
+    {
+      "id": "under-dusty-bookshelf-stocked",
+      "file": "png/under-dusty-bookshelf-stocked.png",
+      "size": [
+        40,
+        48
+      ],
+      "anchor": [
+        20,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.25,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "84ca2135f89ea082bceb1cf985f7105fd077e5c77047badf14c12570e87f7411",
+      "family": "dusty-bookshelf",
+      "state": "stocked"
+    },
+    {
+      "id": "under-dusty-bookshelf-searched",
+      "file": "png/under-dusty-bookshelf-searched.png",
+      "size": [
+        40,
+        48
+      ],
+      "anchor": [
+        20,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.25,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "2c72bc94abe2d77aad5b414b81bb41657959d015426deb08ad8f2992b7697683",
+      "family": "dusty-bookshelf",
+      "state": "searched"
+    },
+    {
+      "id": "under-broken-cabinet-stocked",
+      "file": "png/under-broken-cabinet-stocked.png",
+      "size": [
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        40
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.75,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "5d196d9c6bd42159a3549176f2c39002877784844ee677a565fa68dc69b023aa",
+      "family": "broken-cabinet",
+      "state": "stocked"
+    },
+    {
+      "id": "under-broken-cabinet-searched",
+      "file": "png/under-broken-cabinet-searched.png",
+      "size": [
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        40
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.75,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "7898541e19bd988ddfa9a26ec20f83cd287f6148feef20845a889246346a9441",
+      "family": "broken-cabinet",
+      "state": "searched"
+    },
+    {
+      "id": "under-discarded-helmet",
+      "file": "png/under-discarded-helmet.png",
+      "size": [
+        20,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "notes": "",
+      "sha256": "7ce8733548d21425032053ac89e1c98a4d5bc882b1f4598593f3a66ca6590f96"
+    },
+    {
+      "id": "under-damaged-shield",
+      "file": "png/under-damaged-shield.png",
+      "size": [
+        24,
+        20
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "notes": "",
+      "sha256": "f5b14d12b98fd15dc53c35bc6e18d2aab7ef02aef5b06c496bf8ef5e3d4bee98"
+    },
+    {
+      "id": "under-scattered-tools",
+      "file": "png/under-scattered-tools.png",
+      "size": [
+        24,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "notes": "",
+      "sha256": "d77e68f198651fe9dae78ff63b1609210557926a553af5004d2883c0c95e1895"
+    },
+    {
+      "id": "under-cracked-wall-intact",
+      "file": "png/under-cracked-wall-intact.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2,
+        "d": 0.75
+      },
+      "notes": "Match approved Underkeep wall; breach collider must be explicitly authored.",
+      "sha256": "4499871bd4c2cd54d222e2e6d5382e7a029da6ee2e8765ff73b30b334c931d8b",
+      "provenance": "Adapted own existing Underkeep wall module.",
+      "family": "cracked-wall",
+      "state": "intact"
+    },
+    {
+      "id": "under-cracked-wall-breached",
+      "file": "png/under-cracked-wall-breached.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2,
+        "d": 0.75
+      },
+      "notes": "Match approved Underkeep wall; breach collider must be explicitly authored.",
+      "sha256": "2addc7a0389451350b2c0f5de7e2dccf25b8c6620603fdf9fc66ca50b8780610",
+      "provenance": "Adapted own existing Underkeep wall module.",
+      "family": "cracked-wall",
+      "state": "breached"
+    },
+    {
+      "id": "under-cracked-wall-displaced",
+      "file": "png/under-cracked-wall-displaced.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2,
+        "d": 0.75
+      },
+      "notes": "Match approved Underkeep wall; breach collider must be explicitly authored.",
+      "sha256": "fe9a9fd9e4d5d8de67a41c55d3a846d08504d5d805b8f499e82fce27d654562e",
+      "provenance": "Adapted own existing Underkeep wall module.",
+      "family": "cracked-wall",
+      "state": "displaced"
+    },
+    {
+      "id": "under-loose-floor-tile",
+      "file": "png/under-loose-floor-tile.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "notes": "Nonblocking clue; do not highlight or attach automatic prompt.",
+      "sha256": "d7f3a4171758382d545a4db65b24d03cc43976f6aa2da26931a432881356f38f"
+    },
+    {
+      "id": "under-scratched-mark",
+      "file": "png/under-scratched-mark.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "notes": "Nonblocking clue; do not highlight or attach automatic prompt.",
+      "sha256": "9a4922edaec1d55902777752a054bc58fbfb8ee4123d69261214dc75720157ce"
+    },
+    {
+      "id": "under-dust-disturbed",
+      "file": "png/under-dust-disturbed.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "notes": "Nonblocking clue; do not highlight or attach automatic prompt.",
+      "sha256": "dc3c104b43c8ea181fe6690d9dedeba70009d699988eb4811d986696d065b3fe"
+    },
+    {
+      "id": "under-faint-masonry-symbol",
+      "file": "png/under-faint-masonry-symbol.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "notes": "Nonblocking clue; do not highlight or attach automatic prompt.",
+      "sha256": "80e11595df2600641ce36dd29edbb3bcb1030a60c7072a7193bbba17f792137d"
+    },
+    {
+      "id": "under-concealed-chain-trace",
+      "file": "png/under-concealed-chain-trace.png",
+      "size": [
+        16,
+        24
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "",
+      "sha256": "5713af0c5df94b85cad6601a7187d148884bc68663817f55a02cb0a1b2d63b44"
+    },
+    {
+      "id": "under-protruding-lever-tip",
+      "file": "png/under-protruding-lever-tip.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "",
+      "sha256": "d603078114460253af8f0a5906858ee42c8c406c24278e146ab4ba44b956450a"
+    },
+    {
+      "id": "under-loose-brick-closed",
+      "file": "png/under-loose-brick-closed.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "b58922ef6de43fe944331d2ff5a46f3674e292afb90b270e47e6e15e915eca8f",
+      "provenance": "Adaptation of approved wall repeat.",
+      "family": "loose-brick",
+      "state": "closed"
+    },
+    {
+      "id": "under-loose-brick-open",
+      "file": "png/under-loose-brick-open.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "4c5ab5ce4c3e8480abe11227a3264f442edd712860e492d617673d8516504f8b",
+      "provenance": "Adaptation of approved wall repeat.",
+      "family": "loose-brick",
+      "state": "open"
+    },
+    {
+      "id": "under-supply-recess-stocked",
+      "file": "png/under-supply-recess-stocked.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "6765cc4ff8139a07a929c7d595b50cf53361d74fbbcab9c6cedadefcccb7e3f1",
+      "provenance": "Adaptation of approved wall repeat.",
+      "family": "supply-recess",
+      "state": "stocked"
+    },
+    {
+      "id": "under-supply-recess-empty",
+      "file": "png/under-supply-recess-empty.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "e68c7cbe5b7d2a5184fb307860eacd3288ac5456ef843b705ebfe0ece124f372",
+      "provenance": "Adaptation of approved wall repeat.",
+      "family": "supply-recess",
+      "state": "empty"
+    },
+    {
+      "id": "under-secret-bookshelf-closed",
+      "file": "png/under-secret-bookshelf-closed.png",
+      "size": [
+        64,
+        48
+      ],
+      "anchor": [
+        32,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2,
+        "d": 0.75
+      },
+      "notes": "Earlier unintegrated review draft; exact reuse, not newly approved. Confirm room and collision before adoption.",
+      "sha256": "68826e13d4818144956500abd19f706127e761130b8fa2266aa6eb2a035384f8",
+      "provenance": "Reuse original village-interior review draft, unchanged pixels.",
+      "family": "secret-bookshelf",
+      "state": "closed"
+    },
+    {
+      "id": "under-secret-bookshelf-open",
+      "file": "png/under-secret-bookshelf-open.png",
+      "size": [
+        64,
+        48
+      ],
+      "anchor": [
+        32,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2,
+        "d": 0.75
+      },
+      "notes": "Earlier unintegrated review draft; exact reuse, not newly approved. Confirm room and collision before adoption.",
+      "sha256": "418306412fbaa7cc4590f8bb2563d6a7f219640be54ea1d5c4a78624d9a13cd9",
+      "provenance": "Reuse original village-interior review draft, unchanged pixels.",
+      "family": "secret-bookshelf",
+      "state": "open"
+    }
+  ]
+}

@@ -1,0 +1,508 @@
+{
+  "status": "passed",
+  "tiles": 26,
+  "baseFamilies": 4,
+  "subtleVariants": 16,
+  "decals": 8,
+  "props": 12,
+  "buildings": 2,
+  "engineCheckPropPassed": 14,
+  "engineCheckTerrainDefPassed": true,
+  "engineCollisionBoxes": 14,
+  "doorTriggers": 1,
+  "compatiblePlaceholderCandidates": 2,
+  "drainageConnectorPairs": 50,
+  "priorPaletteUnchanged": true,
+  "stats": [
+    {
+      "file": "tiles/brewery-stone-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 3
+    },
+    {
+      "file": "tiles/brewery-stone-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 3
+    },
+    {
+      "file": "tiles/brewery-stone-c.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 3
+    },
+    {
+      "file": "tiles/brewery-stone-d.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 4
+    },
+    {
+      "file": "tiles/ale-board-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 5
+    },
+    {
+      "file": "tiles/ale-board-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 5
+    },
+    {
+      "file": "tiles/ale-board-c.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 7
+    },
+    {
+      "file": "tiles/ale-board-d.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 7
+    },
+    {
+      "file": "tiles/damp-flagstone-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 5
+    },
+    {
+      "file": "tiles/damp-flagstone-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 5
+    },
+    {
+      "file": "tiles/damp-flagstone-c.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 5
+    },
+    {
+      "file": "tiles/damp-flagstone-d.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 7
+    },
+    {
+      "file": "tiles/cracked-dungeon-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 4
+    },
+    {
+      "file": "tiles/cracked-dungeon-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 5
+    },
+    {
+      "file": "tiles/cracked-dungeon-c.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 4
+    },
+    {
+      "file": "tiles/cracked-dungeon-d.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 6
+    },
+    {
+      "file": "tiles/drain-ns.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 6
+    },
+    {
+      "file": "tiles/drain-ew.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 6
+    },
+    {
+      "file": "tiles/drain-ne.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 6
+    },
+    {
+      "file": "tiles/drain-es.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 6
+    },
+    {
+      "file": "tiles/drain-sw.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 6
+    },
+    {
+      "file": "tiles/drain-wn.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 6
+    },
+    {
+      "file": "tiles/drain-cross.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 6
+    },
+    {
+      "file": "tiles/drain-grate-ns.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 8
+    },
+    {
+      "file": "tiles/drain-grate-ew.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 8
+    },
+    {
+      "file": "tiles/drain-square-grate.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 256,
+      "transparentPixels": 0,
+      "colors": 8
+    },
+    {
+      "file": "decals/ale-spill-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 76,
+      "transparentPixels": 180,
+      "colors": 5
+    },
+    {
+      "file": "decals/beer-foam-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 67,
+      "transparentPixels": 189,
+      "colors": 4
+    },
+    {
+      "file": "decals/cellar-moisture-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 81,
+      "transparentPixels": 175,
+      "colors": 3
+    },
+    {
+      "file": "decals/cellar-moss-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 38,
+      "transparentPixels": 218,
+      "colors": 3
+    },
+    {
+      "file": "decals/ale-spill-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 80,
+      "transparentPixels": 176,
+      "colors": 5
+    },
+    {
+      "file": "decals/beer-foam-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 54,
+      "transparentPixels": 202,
+      "colors": 4
+    },
+    {
+      "file": "decals/cellar-moisture-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 27,
+      "transparentPixels": 229,
+      "colors": 2
+    },
+    {
+      "file": "decals/cellar-moss-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaquePixels": 43,
+      "transparentPixels": 213,
+      "colors": 3
+    },
+    {
+      "file": "props/cellar-wall-a.png",
+      "size": [
+        16,
+        32
+      ],
+      "opaquePixels": 512,
+      "transparentPixels": 0,
+      "colors": 9
+    },
+    {
+      "file": "props/cellar-wall-moss-a.png",
+      "size": [
+        16,
+        32
+      ],
+      "opaquePixels": 512,
+      "transparentPixels": 0,
+      "colors": 12
+    },
+    {
+      "file": "props/cellar-wall-knot-a.png",
+      "size": [
+        16,
+        32
+      ],
+      "opaquePixels": 512,
+      "transparentPixels": 0,
+      "colors": 12
+    },
+    {
+      "file": "props/cellar-pillar-a.png",
+      "size": [
+        24,
+        48
+      ],
+      "opaquePixels": 656,
+      "transparentPixels": 496,
+      "colors": 10
+    },
+    {
+      "file": "props/cellar-pillar-knot-a.png",
+      "size": [
+        24,
+        48
+      ],
+      "opaquePixels": 656,
+      "transparentPixels": 496,
+      "colors": 14
+    },
+    {
+      "file": "props/cellar-door-arched-a.png",
+      "size": [
+        48,
+        64
+      ],
+      "opaquePixels": 3072,
+      "transparentPixels": 0,
+      "colors": 17
+    },
+    {
+      "file": "props/cellar-arch-ruin-a.png",
+      "size": [
+        48,
+        64
+      ],
+      "opaquePixels": 3072,
+      "transparentPixels": 0,
+      "colors": 13
+    },
+    {
+      "file": "props/brewery-barrel-a.png",
+      "size": [
+        24,
+        32
+      ],
+      "opaquePixels": 583,
+      "transparentPixels": 185,
+      "colors": 7
+    },
+    {
+      "file": "props/brewery-tapped-barrel-a.png",
+      "size": [
+        24,
+        32
+      ],
+      "opaquePixels": 583,
+      "transparentPixels": 185,
+      "colors": 10
+    },
+    {
+      "file": "props/brewery-copper-vat-a.png",
+      "size": [
+        48,
+        48
+      ],
+      "opaquePixels": 1470,
+      "transparentPixels": 834,
+      "colors": 17
+    },
+    {
+      "file": "props/brewery-bottle-rack-a.png",
+      "size": [
+        48,
+        48
+      ],
+      "opaquePixels": 2106,
+      "transparentPixels": 198,
+      "colors": 9
+    },
+    {
+      "file": "props/brewery-hearth-a.png",
+      "size": [
+        48,
+        48
+      ],
+      "opaquePixels": 1968,
+      "transparentPixels": 336,
+      "colors": 16
+    },
+    {
+      "file": "buildings/cottage-thatch-a.png",
+      "size": [
+        64,
+        80
+      ],
+      "opaquePixels": 3890,
+      "transparentPixels": 1230,
+      "colors": 23
+    },
+    {
+      "file": "buildings/brewery-front-a.png",
+      "size": [
+        96,
+        112
+      ],
+      "opaquePixels": 9365,
+      "transparentPixels": 1387,
+      "colors": 22
+    },
+    {
+      "file": "tiles/cellar-atlas.png",
+      "size": [
+        64,
+        112
+      ],
+      "opaquePixels": 7168,
+      "transparentPixels": 0,
+      "colors": 21
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "buildings": [
+    {
+      "id": "house-small-a",
+      "file": "house-small-a.png",
+      "size": [
+        64,
+        80
+      ],
+      "anchor": [
+        32,
+        80
+      ],
+      "footprint": {
+        "w": 4,
+        "d": 3
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [
+        {
+          "id": "front",
+          "x": 0,
+          "w": 1,
+          "d": 0.5,
+          "target": "house-small-a-interior"
+        }
+      ],
+      "placeholder": true
+    }
+  ]
+}

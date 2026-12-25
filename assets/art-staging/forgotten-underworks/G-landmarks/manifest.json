@@ -1,0 +1,509 @@
+{
+  "status": "review-only; native PNG checks separate, not integrated",
+  "referenceCommit": "34a843f06ae25a39af826c49e7b2be0cb4ec4b5b",
+  "tileSize": 16,
+  "palette": {
+    "ink": "#20242e",
+    "void": "#181923",
+    "deep": "#2a2e3e",
+    "joint": "#353b4c",
+    "slate": "#41495c",
+    "stone": "#525c6c",
+    "light": "#697884",
+    "rim": "#879394",
+    "stDark": "#41474c",
+    "stMid": "#686d66",
+    "stLit": "#929487",
+    "stHi": "#b0ac95",
+    "moss": "#40574e",
+    "mossL": "#5a794d",
+    "grass": "#527f48",
+    "grassL": "#6c9d59",
+    "grassH": "#91bb78",
+    "dirt": "#736348",
+    "woodD": "#3e2824",
+    "wood": "#694731",
+    "woodM": "#895736",
+    "woodL": "#b07d48",
+    "woodH": "#cea063",
+    "ironD": "#303238",
+    "iron": "#4a5158",
+    "ironM": "#666f73",
+    "ironL": "#9ba49b",
+    "copperD": "#613f30",
+    "copper": "#865334",
+    "bronze": "#b3713b",
+    "gold": "#d49a53",
+    "shine": "#edc178",
+    "cream": "#f6e7b0",
+    "water": "#41696d",
+    "waterL": "#69928b",
+    "rust": "#a34b24"
+  },
+  "provenance": "Original native-scale pixel artwork (integer clusters); explicitly flagged reuse of existing project or earlier original review artwork only. No external copyrighted sprites.",
+  "assets": [
+    {
+      "id": "under-lift-frame-raised",
+      "file": "png/under-lift-frame-raised.png",
+      "size": [
+        112,
+        96
+      ],
+      "anchor": [
+        56,
+        96
+      ],
+      "layer": "y-sorted",
+      "footprint": null,
+      "notes": "Fixed side support volumes only; no full-frame collider. Place platform at corresponding height, separately.",
+      "sha256": "8efe1d5ef00d4b8899e95c69aef1f96291befe63673063a5730af0085baa6407",
+      "family": "lift-frame",
+      "state": "raised"
+    },
+    {
+      "id": "under-lift-frame-lowered",
+      "file": "png/under-lift-frame-lowered.png",
+      "size": [
+        112,
+        96
+      ],
+      "anchor": [
+        56,
+        96
+      ],
+      "layer": "y-sorted",
+      "footprint": null,
+      "notes": "Fixed side support volumes only; no full-frame collider. Place platform at corresponding height, separately.",
+      "sha256": "0b2ead2132be1ec32363ec57481b8256c24912ea6a85b7a152dd496475eb2e62",
+      "family": "lift-frame",
+      "state": "lowered"
+    },
+    {
+      "id": "under-freight-lift-platform",
+      "file": "png/under-freight-lift-platform.png",
+      "size": [
+        96,
+        48
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Separate walkable platform; only author floor/collision when raised to accessible level.",
+      "sha256": "363d8e3e40dcd6e0a40f4790e90670f8f4cecabadac33b584a89c998afd74739"
+    },
+    {
+      "id": "under-lift-seal-pedestal-empty",
+      "file": "png/under-lift-seal-pedestal-empty.png",
+      "size": [
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        40
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.5,
+        "d": 0.8
+      },
+      "notes": "",
+      "sha256": "91d34b75bb747096d4032244d540d7aec14ef6971a43cc5956280ca5630d22c9",
+      "family": "lift-seal-pedestal",
+      "state": "empty"
+    },
+    {
+      "id": "under-lift-seal-pedestal-activated",
+      "file": "png/under-lift-seal-pedestal-activated.png",
+      "size": [
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        40
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.5,
+        "d": 0.8
+      },
+      "notes": "",
+      "sha256": "05561352278650a366866d304404004b954294c6e3792ca30870f2b255a82974",
+      "family": "lift-seal-pedestal",
+      "state": "activated"
+    },
+    {
+      "id": "under-reservoir-floor-deep",
+      "file": "png/under-reservoir-floor-deep.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Deep water is not traversable unless explicitly designed. Drained collision depends on authored floor.",
+      "sha256": "ad9ad134caef1c0744359432d96a510405267b2fb9040502d31fe03b8db19299",
+      "family": "reservoir-floor",
+      "state": "deep"
+    },
+    {
+      "id": "under-reservoir-floor-shallow",
+      "file": "png/under-reservoir-floor-shallow.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Deep water is not traversable unless explicitly designed. Drained collision depends on authored floor.",
+      "sha256": "7633acc2e0360be315bd0cd86b6c6d572c4c086926cb912e712386b664035dcd",
+      "family": "reservoir-floor",
+      "state": "shallow"
+    },
+    {
+      "id": "under-reservoir-floor-drained",
+      "file": "png/under-reservoir-floor-drained.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Deep water is not traversable unless explicitly designed. Drained collision depends on authored floor.",
+      "sha256": "d6614e438fa66cc67ac7d0fe2d9ad97c07e986dc8ce32c905c039b632a3c7dee",
+      "family": "reservoir-floor",
+      "state": "drained"
+    },
+    {
+      "id": "under-reservoir-walkway-flooded",
+      "file": "png/under-reservoir-walkway-flooded.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Flooded walkway remains visibly submerged; expose via existing water mechanic.",
+      "sha256": "963a0f5503189b415e76f1466f055023a67bf6f0755e286ee798c50ee2ae91c4",
+      "family": "reservoir-walkway",
+      "state": "flooded"
+    },
+    {
+      "id": "under-reservoir-walkway-exposed",
+      "file": "png/under-reservoir-walkway-exposed.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Flooded walkway remains visibly submerged; expose via existing water mechanic.",
+      "sha256": "a3ec555edc8b851ba0f06ef3e46f0471baf2bbab31cb1515dd4031205084915e",
+      "family": "reservoir-walkway",
+      "state": "exposed"
+    },
+    {
+      "id": "under-reservoir-retaining-wall",
+      "file": "png/under-reservoir-retaining-wall.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "",
+      "sha256": "b257baef367c66b31df15c66d0cb4008bb6181b3a6002a8a307998be22dce64a"
+    },
+    {
+      "id": "under-reservoir-drainage-channel",
+      "file": "png/under-reservoir-drainage-channel.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "",
+      "sha256": "cbc603a33d0c43057ab2167373bd749978dab9269d6f5857230367afafe0c676"
+    },
+    {
+      "id": "under-reservoir-waterline-stain",
+      "file": "png/under-reservoir-waterline-stain.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "",
+      "sha256": "ca0083f1b6942885e6c11bea6777c34d39f17c8d3fe805dc52603efa2527c162"
+    },
+    {
+      "id": "under-reservoir-maintenance-ladder",
+      "file": "png/under-reservoir-maintenance-ladder.png",
+      "size": [
+        16,
+        32
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "",
+      "sha256": "f079de824552c619fd11c5b0126a1d593f18f3a5d69a8e5f6a9824acba09c1c8"
+    },
+    {
+      "id": "under-reservoir-treasure-submerged",
+      "file": "png/under-reservoir-treasure-submerged.png",
+      "size": [
+        24,
+        20
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "notes": "",
+      "sha256": "af7b4e6eda9cc5265fb40548787b6e6fe8981426dd858e418215b21f1aafcfe1",
+      "family": "reservoir-treasure",
+      "state": "submerged"
+    },
+    {
+      "id": "under-reservoir-treasure-exposed",
+      "file": "png/under-reservoir-treasure-exposed.png",
+      "size": [
+        24,
+        20
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "notes": "",
+      "sha256": "c87df27e34ba98c9f7d1219b43eab39a26704118d87e94978fb206f1e916bad1",
+      "family": "reservoir-treasure",
+      "state": "exposed"
+    },
+    {
+      "id": "under-warden-guardian-statue",
+      "file": "png/under-warden-guardian-statue.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.25,
+        "d": 1.1
+      },
+      "notes": "Original stone silhouette, not an enemy sprite; y-sort at plinth.",
+      "sha256": "2306e8e1434d213cf7c85070e1cfddf4c8fbed1c5ebac3df8956fde2dc9aad2a"
+    },
+    {
+      "id": "under-warden-mechanical-bell",
+      "file": "png/under-warden-mechanical-bell.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "overhead",
+      "footprint": null,
+      "notes": "Optional hung decor. Support and contact volumes authored separately.",
+      "sha256": "8df3f3fea9185e383ee0fe7ebdbb7379c734089505cce08ccd8c17c1805faa47"
+    },
+    {
+      "id": "under-warden-floor-centerpiece",
+      "file": "png/under-warden-floor-centerpiece.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "notes": "",
+      "sha256": "8e92dddf18efe6a5c6c730611ceee904a56c91f16a0f71f611c1946568e09705"
+    },
+    {
+      "id": "under-warden-seal-plinth-empty",
+      "file": "png/under-warden-seal-plinth-empty.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.5,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "1e58ed2420e760d201209656db295e749e04f6ad184cbb038bab0410e9453cd0",
+      "family": "warden-seal-plinth",
+      "state": "empty"
+    },
+    {
+      "id": "under-warden-seal-plinth-activated",
+      "file": "png/under-warden-seal-plinth-activated.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.5,
+        "d": 0.75
+      },
+      "notes": "",
+      "sha256": "f7b0a46155693b1b8f15d7e746c1387d3aa0765e92d76a868e8783f3b546b5c8",
+      "family": "warden-seal-plinth",
+      "state": "activated"
+    },
+    {
+      "id": "under-warden-emergency-hoist",
+      "file": "png/under-warden-emergency-hoist.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.5,
+        "d": 1
+      },
+      "notes": "Visual emergency hoist frame; reuse existing brewery lever and author transition separately.",
+      "sha256": "371a28cde2ab60c491c433a6c0346abcc9af80246d6e99c7b9ff88771b11a62d"
+    },
+    {
+      "id": "under-warden-damaged-masonry",
+      "file": "png/under-warden-damaged-masonry.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.75,
+        "d": 1
+      },
+      "notes": "",
+      "sha256": "f71a8a5a5d6f554668841d3771c97465f6b7789cd051559786a941b1699c0ab2"
+    },
+    {
+      "id": "under-reservoir-water-variation-1",
+      "file": "png/under-reservoir-water-variation-1.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Subtle repeat variation in deep water. Combine with reservoir-floor-deep; no collision inference.",
+      "sha256": "72286b8fd4ebaffb7b21f3dca4fb7f517ebadc3f2226a9ffae375d6d89582040"
+    },
+    {
+      "id": "under-reservoir-water-variation-2",
+      "file": "png/under-reservoir-water-variation-2.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Subtle repeat variation in deep water. Combine with reservoir-floor-deep; no collision inference.",
+      "sha256": "9cb90ad08390547088c4ceaaad3adf20f55bf2f81a2e9a5e27bc389d73c06d7b"
+    },
+    {
+      "id": "under-freight-lift-platform-lowered",
+      "file": "png/under-freight-lift-platform-lowered.png",
+      "size": [
+        96,
+        48
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Same silhouette and canvas as accessible platform; darker recessed state, not walkable unless authored.",
+      "sha256": "f465a0e10b888f2b96b57e07244b4739bc106afc093c006bfa354a7ef380d0c0"
+    }
+  ]
+}

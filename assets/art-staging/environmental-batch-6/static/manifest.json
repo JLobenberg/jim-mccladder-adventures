@@ -1,0 +1,61 @@
+{
+  "props": [
+    {
+      "id": "lantern-flicker-a",
+      "file": "lantern-flicker-a.png",
+      "size": [
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        24
+      ],
+      "footprint": {
+        "w": 0.25,
+        "d": 0.25
+      },
+      "blocks": false,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "torch-flicker-a",
+      "file": "torch-flicker-a.png",
+      "size": [
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        24
+      ],
+      "footprint": {
+        "w": 0.25,
+        "d": 0.25
+      },
+      "blocks": false,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "celtic-stone-pulse-a",
+      "file": "celtic-stone-pulse-a.png",
+      "size": [
+        24,
+        40
+      ],
+      "anchor": [
+        12,
+        40
+      ],
+      "footprint": {
+        "w": 0.875,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    }
+  ]
+}

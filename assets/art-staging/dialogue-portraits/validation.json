@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "assets": [
+    {
+      "id": "jack",
+      "size": [
+        32,
+        32
+      ],
+      "opaquePixels": 660,
+      "transparentPixels": 364,
+      "paletteColors": 20,
+      "opaqueBounds": {
+        "minX": 0,
+        "minY": 1,
+        "maxX": 32,
+        "maxY": 32
+      },
+      "hardAlpha": true,
+      "connectedSilhouette": true,
+      "sha": "f2cb5e9649691e1536614b8b5a63c4ca03d225f2"
+    },
+    {
+      "id": "melvin",
+      "size": [
+        32,
+        32
+      ],
+      "opaquePixels": 535,
+      "transparentPixels": 489,
+      "paletteColors": 16,
+      "opaqueBounds": {
+        "minX": 2,
+        "minY": 1,
+        "maxX": 29,
+        "maxY": 32
+      },
+      "hardAlpha": true,
+      "connectedSilhouette": true,
+      "sha": "59307aa69764f7c27dc1db61840a6a20f6c39f98"
+    },
+    {
+      "id": "mr-farty-pants",
+      "size": [
+        32,
+        32
+      ],
+      "opaquePixels": 744,
+      "transparentPixels": 280,
+      "paletteColors": 22,
+      "opaqueBounds": {
+        "minX": 0,
+        "minY": 2,
+        "maxX": 32,
+        "maxY": 32
+      },
+      "hardAlpha": true,
+      "connectedSilhouette": true,
+      "sha": "f57a8b5337345aba79b01c2e6718032878c19e70"
+    }
+  ],
+  "verifiedRefs": [
+    {
+      "path": "assets/sprites/jack.png",
+      "unchangedAtAudit": true
+    },
+    {
+      "path": "assets/sprites/melvin.png",
+      "unchangedAtAudit": true
+    },
+    {
+      "path": "assets/sprites/mr-farty-pants.png",
+      "unchangedAtAudit": true
+    },
+    {
+      "path": "assets/ui/dialogue-frame.png",
+      "unchangedAtAudit": true
+    },
+    {
+      "path": "assets/ui/dialogue-ui.json",
+      "unchangedAtAudit": true
+    },
+    {
+      "path": "assets/ui/nameplate.png",
+      "unchangedAtAudit": true
+    },
+    {
+      "path": "assets/ui/portrait-frame.png",
+      "unchangedAtAudit": true
+    },
+    {
+      "path": "assets/ui/title-background.png",
+      "unchangedAtAudit": true
+    }
+  ],
+  "fitExistingPortraitFrame": true,
+  "dialogueTextRectangleClear": true,
+  "browserIntegration": "Not implemented; static concept previews only."
+}

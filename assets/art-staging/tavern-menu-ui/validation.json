@@ -1,0 +1,210 @@
+{
+  "status": "passed",
+  "artAssets": 15,
+  "viewport": [
+    384,
+    216
+  ],
+  "allNativeSizes": true,
+  "allHardAlpha": true,
+  "nineSlicesValid": true,
+  "cssAssetReferencesExist": true,
+  "assets": [
+    {
+      "id": "panel",
+      "size": [
+        36,
+        36
+      ],
+      "hardAlpha": true,
+      "nineSlice": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "ledger",
+      "size": [
+        36,
+        36
+      ],
+      "hardAlpha": true,
+      "nineSlice": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "header",
+      "size": [
+        48,
+        24
+      ],
+      "hardAlpha": true,
+      "nineSlice": [
+        5,
+        8,
+        5,
+        8
+      ]
+    },
+    {
+      "id": "button",
+      "size": [
+        32,
+        16
+      ],
+      "hardAlpha": true,
+      "nineSlice": [
+        4,
+        6,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "selected",
+      "size": [
+        32,
+        16
+      ],
+      "hardAlpha": true,
+      "nineSlice": [
+        4,
+        6,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "slot",
+      "size": [
+        28,
+        28
+      ],
+      "hardAlpha": true,
+      "nineSlice": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "slotCursor",
+      "size": [
+        28,
+        28
+      ],
+      "hardAlpha": true,
+      "nineSlice": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "slotPicked",
+      "size": [
+        28,
+        28
+      ],
+      "hardAlpha": true,
+      "nineSlice": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "slotPartner",
+      "size": [
+        28,
+        28
+      ],
+      "hardAlpha": true,
+      "nineSlice": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "cursor",
+      "size": [
+        8,
+        8
+      ],
+      "hardAlpha": true,
+      "nineSlice": null
+    },
+    {
+      "id": "divider",
+      "size": [
+        16,
+        8
+      ],
+      "hardAlpha": true,
+      "nineSlice": null
+    },
+    {
+      "id": "compactButton",
+      "size": [
+        24,
+        10
+      ],
+      "hardAlpha": true,
+      "nineSlice": [
+        2,
+        3,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "compactSelected",
+      "size": [
+        24,
+        10
+      ],
+      "hardAlpha": true,
+      "nineSlice": [
+        2,
+        3,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "knot",
+      "size": [
+        12,
+        12
+      ],
+      "hardAlpha": true,
+      "nineSlice": null
+    },
+    {
+      "id": "notePanel",
+      "size": [
+        28,
+        28
+      ],
+      "hardAlpha": true,
+      "nineSlice": [
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  ],
+  "browserLayout": "Not executed: local Chromium executable missing. Static layout concept renders reviewed; review.html provides a fixture using current DOM implementations for in-browser testing."
+}

@@ -1,0 +1,75 @@
+{
+  "placeholder": true,
+  "tileSize": 16,
+  "image": "terrain.png",
+  "base": {
+    "grass": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "dirt": [
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "stone": [
+      [
+        6,
+        0
+      ],
+      [
+        7,
+        0
+      ]
+    ],
+    "path": [
+      [
+        8,
+        0
+      ],
+      [
+        9,
+        0
+      ]
+    ]
+  },
+  "transitionBase": "grass",
+  "transitions": {
+    "dirt": [
+      0,
+      1
+    ],
+    "stone": [
+      4,
+      1
+    ],
+    "path": [
+      8,
+      1
+    ]
+  },
+  "priority": [
+    "path",
+    "stone",
+    "dirt"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "tracks": [
+    {
+      "id": "quiet-morning-in-schnitzlefritz",
+      "file": "quiet-morning-in-schnitzlefritz.mp3",
+      "title": "A Quiet Morning in Schnitzlefritz Fallvalley",
+      "loop": true,
+      "volume": 0.6,
+      "use": "Title screen only"
+    },
+    {
+      "id": "winding-roads-of-fallvalley",
+      "file": "winding-roads-of-fallvalley.mp3",
+      "title": "The Winding Roads of Fallvalley",
+      "loop": true,
+      "volume": 0.6,
+      "use": "Clearing, valley and woods"
+    },
+    {
+      "id": "rambling-through-schnitzelfritz-valley-take-1",
+      "file": "rambling-through-schnitzelfritz-valley-take-1.mp3",
+      "title": "Rambling Through Schnitzelfritz Valley (Take 1)",
+      "loop": false,
+      "volume": 0.67
+    },
+    {
+      "id": "rambling-through-schnitzelfritz-valley-take-2",
+      "file": "rambling-through-schnitzelfritz-valley-take-2.mp3",
+      "title": "Rambling Through Schnitzelfritz Valley (Take 2)",
+      "loop": false,
+      "volume": 0.7
+    },
+    {
+      "id": "a-shortcut-through-the-sillywood-take-1",
+      "file": "a-shortcut-through-the-sillywood-take-1.mp3",
+      "title": "A Shortcut Through the Sillywood (Take 1)",
+      "loop": false,
+      "volume": 0.68
+    },
+    {
+      "id": "a-shortcut-through-the-sillywood-take-2",
+      "file": "a-shortcut-through-the-sillywood-take-2.mp3",
+      "title": "A Shortcut Through the Sillywood (Take 2)",
+      "loop": true,
+      "volume": 0.68
+    },
+    {
+      "id": "beyond-the-burping-hills-take-1",
+      "file": "beyond-the-burping-hills-take-1.mp3",
+      "title": "Beyond the Burping Hills (Take 1)",
+      "loop": false,
+      "volume": 0.68
+    },
+    {
+      "id": "beyond-the-burping-hills-take-2",
+      "file": "beyond-the-burping-hills-take-2.mp3",
+      "title": "Beyond the Burping Hills (Take 2)",
+      "loop": false,
+      "volume": 0.7
+    },
+    {
+      "id": "mr-farty-pants-magnificent-entrance-take-1",
+      "file": "mr-farty-pants-magnificent-entrance-take-1.mp3",
+      "title": "Mr. Farty Pants’ Magnificent Entrance (Take 1)",
+      "loop": false,
+      "volume": 0.78
+    },
+    {
+      "id": "mr-farty-pants-magnificent-entrance-take-2",
+      "file": "mr-farty-pants-magnificent-entrance-take-2.mp3",
+      "title": "Mr. Farty Pants’ Magnificent Entrance (Take 2)",
+      "loop": true,
+      "volume": 0.72
+    }
+  ]
+}

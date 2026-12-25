@@ -1,0 +1,719 @@
+{
+  "assetCount": 59,
+  "checks": {
+    "pngModeDimensionsHashesAlphaNonempty": "pass",
+    "uniqueIDsCompleteManifest": "pass",
+    "sameCanvasAndAnchorAcrossStates": "pass",
+    "384x216ViewportCrops": "pass",
+    "tileMaskSet": "not applicable",
+    "openDoorApertureAndSplitReassembly": "pass",
+    "effectStripFramesAndAnchor": "pass",
+    "gameIntegration": "not performed; review mockups only"
+  },
+  "nativePngs": [
+    {
+      "id": "under-door-wood-closed",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "6688948884a263c76d33ac38c7269a923d46c63846f37fbb6a36a06fc330bdf1"
+    },
+    {
+      "id": "under-door-wood-open",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "2cbccf12165897cc09650be78e3b3009b3286cf8828fcbec176b37161674308e"
+    },
+    {
+      "id": "under-door-iron-closed",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "71b6f2db72179d7d39a36ccc9b92ca78edf3238878870d3aef99964cce67a94a"
+    },
+    {
+      "id": "under-door-iron-open",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "2cbccf12165897cc09650be78e3b3009b3286cf8828fcbec176b37161674308e"
+    },
+    {
+      "id": "under-door-key-closed",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "0e612999527bc59473c80f83d0dddce0372f5de37a0393e6ef048d4b58af8834"
+    },
+    {
+      "id": "under-door-key-open",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "2cbccf12165897cc09650be78e3b3009b3286cf8828fcbec176b37161674308e"
+    },
+    {
+      "id": "under-door-boss-closed",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "fc7a800937d23b654e8babf6b0aa91a20921ac62d17cd2255bb01c3a43d3248e"
+    },
+    {
+      "id": "under-door-boss-open",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "89c4786fbe4a52fa3fb914f218e167b8c0c93da30568c04db51b669a6b8e7138"
+    },
+    {
+      "id": "under-door-twin-closed",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "41192045b1ca7d33def8cdea83c523041a752487bc36a331bd7fe823e3794cc9"
+    },
+    {
+      "id": "under-door-twin-open",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "6896181a6dfa60975e825d704be94a0533e6dd268909ec14c17b691302e3ca31"
+    },
+    {
+      "id": "under-door-seal-closed",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "ea73315dc596fc82d34db38e941bb3ae6821128f18b3f6d53d5bf904fca289e2"
+    },
+    {
+      "id": "under-door-seal-activated",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "d23753ac0b309805d42175d570df6e88c55d7f9150d204bac179462a22329f2f"
+    },
+    {
+      "id": "under-door-seal-open",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "89c4786fbe4a52fa3fb914f218e167b8c0c93da30568c04db51b669a6b8e7138"
+    },
+    {
+      "id": "under-door-service-closed",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "845b9fb79f6d6bfb32ed1a0a7dd9d9f1738890e1832ae2f71474123cf28b534a"
+    },
+    {
+      "id": "under-door-service-open",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "2cbccf12165897cc09650be78e3b3009b3286cf8828fcbec176b37161674308e"
+    },
+    {
+      "id": "under-door-freight-closed",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "d135918a2eb87f683b7248ab3e69676b25642d05295b068ce41dcb21729c726b"
+    },
+    {
+      "id": "under-door-freight-open",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "89c4786fbe4a52fa3fb914f218e167b8c0c93da30568c04db51b669a6b8e7138"
+    },
+    {
+      "id": "under-emblem-hook-inactive",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "56d3151934045cb150ad39105d74067658d1483315d7c186646163dc428bb191"
+    },
+    {
+      "id": "under-emblem-hook-active",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "3b932c6449e459ed5098b15c570ad9e9db91bca5236a176c4e745c1537738603"
+    },
+    {
+      "id": "under-emblem-wheel-inactive",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "dee270637c78e5956ce95217dede6af4bb9a00a7d644937d90e4729cfcc2f953"
+    },
+    {
+      "id": "under-emblem-wheel-active",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "34e0b97f8efc48cb498413ca81b2febf0f4ed14be965d56ff845109a25fc678b"
+    },
+    {
+      "id": "under-barrel-small-intact",
+      "size": [
+        20,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "b25d58a5f666529efb8f5634d9e4f605ebe857ab810db3c2efe54f28fc83ded0"
+    },
+    {
+      "id": "under-barrel-small-damaged",
+      "size": [
+        20,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "c0c38a395083c98b8902a848d9fa0cda5348c452f07a4aa68f84d5ea8104536c"
+    },
+    {
+      "id": "under-barrel-small-destroyed",
+      "size": [
+        20,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "e2648a472a28adb798007128b6d5101eb363d1c63b413ecbb6a0b2dd6ae595eb"
+    },
+    {
+      "id": "under-barrel-large-intact",
+      "size": [
+        28,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "ae6e69321e4085f2538ac6234fa0ff9d404d40d52917c121850fa65aea173270"
+    },
+    {
+      "id": "under-barrel-large-damaged",
+      "size": [
+        28,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "b84403c2ed9c830b361b9812a65ecda6224ca601ba45d3d61dd76e44faa0e4a4"
+    },
+    {
+      "id": "under-barrel-large-destroyed",
+      "size": [
+        28,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "aa0f2ea53cd08fd331c250c7ee69fcbd5400643ab55d1e602aa2891372a4e157"
+    },
+    {
+      "id": "under-barrel-pair-intact",
+      "size": [
+        48,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "bf56ca64222856fbf25bc43fa83b2f58ef2cc8a87170351493ead3d473dbd13c"
+    },
+    {
+      "id": "under-barrel-pair-damaged",
+      "size": [
+        48,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "83429d49fc780e8f6f0ec376de55a6df3f0e5825e84be4441e8523f662f9f1c7"
+    },
+    {
+      "id": "under-barrel-pair-destroyed",
+      "size": [
+        48,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "98c5dee41c2794a2423329d617131cb0faf7e499ac27f8afb88d0616b76c0992"
+    },
+    {
+      "id": "under-barrel-stack-intact",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "9e8a75fb7a67c0d51638242a18a68046167af60664622486bb46d68ef3c23e0b"
+    },
+    {
+      "id": "under-barrel-stack-damaged",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "8c4f5b5fb15d9e52a5de8a5634d9ae5b5df7f9397ba8bcf6b8aa9c928c7607f9"
+    },
+    {
+      "id": "under-barrel-stack-destroyed",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "d6603054182f37a9786237042b3435fb803ab0e3882de404f850d375663368bf"
+    },
+    {
+      "id": "under-barrel-reinforced-intact",
+      "size": [
+        28,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "50ab1e804e96a3a8cfbbe5bfeb9723cac58499eb3624ec53dbaefec495627f72"
+    },
+    {
+      "id": "under-barrel-break-fx",
+      "size": [
+        128,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "79350818a6a614876fd4c53673cf2de4ace8e6815d81d13a594da05bafd39572"
+    },
+    {
+      "id": "under-secret-drag-marks",
+      "size": [
+        32,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "a459b2b09ea424b46a99ddbd3f03e141e8532c5b36e54d659af7f9e4d4abc753"
+    },
+    {
+      "id": "under-maintenance-hatch",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "9da42dee518a04f1cb3ebbd7ed8348eb332c036901b00659ec96db746d91dffb"
+    },
+    {
+      "id": "under-search-crate-closed",
+      "size": [
+        32,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "738c4a08d00d4ce098527fd15493ea0dee1f9cd99979f6a145f56d8144b98e66"
+    },
+    {
+      "id": "under-search-crate-open",
+      "size": [
+        32,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "5050d2d5d727c1903df1032f697b6eeaa9c8c5ba1baee40bb30464e984ad90e4"
+    },
+    {
+      "id": "under-door-secret-closed",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "54b5505d0dcf1c1a7a9b93123a7ea9b8cf657fffd7567672603249eccfcce55a"
+    },
+    {
+      "id": "under-door-secret-open",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "de162d3690fd535a51d161ef209a71fceea28a56d9e32dda32af9087b78074a0"
+    },
+    {
+      "id": "under-door-wood-open-lintel",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "76e4f82bf3caa2bb7062d48fde52b18d5da42068786cb16c3e0bd92232ecb61b"
+    },
+    {
+      "id": "under-door-wood-open-sides",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "ee0aa689ccdd69c32276b7af2a4170f2df5dffd9ea01b3e5f2102186414fd3ec"
+    },
+    {
+      "id": "under-door-boss-open-lintel",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "2ec042d9eba9dd9a00df6b0849b21e4a5b82cf3f9fed692ab8f87463d284f9b0"
+    },
+    {
+      "id": "under-door-boss-open-sides",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "c1df15538f57298bfec844cbf7577aacc39f55a0165a80c16ab5d25f2c47e8b2"
+    },
+    {
+      "id": "under-door-twin-open-lintel",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "5c20eaf3056cc84e84a0011cd99a53935daa2c8672e852345f28bfc597fccf74"
+    },
+    {
+      "id": "under-door-twin-open-sides",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "c1df15538f57298bfec844cbf7577aacc39f55a0165a80c16ab5d25f2c47e8b2"
+    },
+    {
+      "id": "under-door-secret-open-lintel",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "1f8744349e67dd4d249ac13336ac884f5254b4e0eb4e1aecd5efa6c3f2d0ffea"
+    },
+    {
+      "id": "under-door-secret-open-sides",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "f1ee46898a6852a112ab52b9594daba12f1a0f607413e10943b96665bb2c3760"
+    },
+    {
+      "id": "under-door-iron-open-lintel",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "76e4f82bf3caa2bb7062d48fde52b18d5da42068786cb16c3e0bd92232ecb61b"
+    },
+    {
+      "id": "under-door-iron-open-sides",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "ee0aa689ccdd69c32276b7af2a4170f2df5dffd9ea01b3e5f2102186414fd3ec"
+    },
+    {
+      "id": "under-door-key-open-lintel",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "76e4f82bf3caa2bb7062d48fde52b18d5da42068786cb16c3e0bd92232ecb61b"
+    },
+    {
+      "id": "under-door-key-open-sides",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "ee0aa689ccdd69c32276b7af2a4170f2df5dffd9ea01b3e5f2102186414fd3ec"
+    },
+    {
+      "id": "under-door-seal-open-lintel",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "2ec042d9eba9dd9a00df6b0849b21e4a5b82cf3f9fed692ab8f87463d284f9b0"
+    },
+    {
+      "id": "under-door-seal-open-sides",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "c1df15538f57298bfec844cbf7577aacc39f55a0165a80c16ab5d25f2c47e8b2"
+    },
+    {
+      "id": "under-door-service-open-lintel",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "76e4f82bf3caa2bb7062d48fde52b18d5da42068786cb16c3e0bd92232ecb61b"
+    },
+    {
+      "id": "under-door-service-open-sides",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "ee0aa689ccdd69c32276b7af2a4170f2df5dffd9ea01b3e5f2102186414fd3ec"
+    },
+    {
+      "id": "under-door-freight-open-lintel",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "2ec042d9eba9dd9a00df6b0849b21e4a5b82cf3f9fed692ab8f87463d284f9b0"
+    },
+    {
+      "id": "under-door-freight-open-sides",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "c1df15538f57298bfec844cbf7577aacc39f55a0165a80c16ab5d25f2c47e8b2"
+    }
+  ]
+}

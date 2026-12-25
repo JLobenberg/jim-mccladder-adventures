@@ -1,0 +1,56 @@
+{
+  "source": "Current repository buildTileGrid/tileFor",
+  "note": "Illustrative maps, not game rooms; optional accents composited manually.",
+  "road": [
+    "gggggggggggggggggddggggg",
+    "gggggggggggggggggddggggg",
+    "gggggggggggggggggddggggg",
+    "ggggggggggggggggddgggggg",
+    "ggggggggggggggggddgggggg",
+    "ggggggggggggggggddgggggg",
+    "ggggggggddddggdddggggggg",
+    "ggggdddddddddddddgggdddd",
+    "ddddddddggggdddddddddddd",
+    "ddddgggggggggggdddddgggg",
+    "gggggggggggggggggggggggg",
+    "gggggggggggggggggggggggg",
+    "gggggggggggggggggggggggg",
+    "gggggggggggggggggggggggg"
+  ],
+  "footpath": [
+    "gggggggggggpgggggggggggg",
+    "gggggggggggpgggggggggggg",
+    "ggggggggggppgggggggggggg",
+    "gggggggggggpgggggggggggg",
+    "gggggggggggpgggggggggggg",
+    "gggggggggggpgggggggggppp",
+    "ggggggggpppppggggggpppgg",
+    "gggggppppggppppggpppgggg",
+    "gggpppggggggggppppgggggg",
+    "ppppggggggggggggpggggggg",
+    "ggggggggggggggggpggggggg",
+    "ggggggggggggggggpggggggg",
+    "ggggggggggggggggpggggggg",
+    "ggggggggggggggggpggggggg"
+  ],
+  "dirt8x8": [
+    "gggdgggg",
+    "gggdgggg",
+    "gggdgggg",
+    "gggddggg",
+    "dddddddd",
+    "gggdgggg",
+    "gggdgggg",
+    "gggdgggg"
+  ],
+  "path8x8": [
+    "ggggggpg",
+    "ggggggpg",
+    "ggggggpg",
+    "gggggppp",
+    "gggpppgg",
+    "ppppgggg",
+    "gggggggg",
+    "gggggggg"
+  ]
+}

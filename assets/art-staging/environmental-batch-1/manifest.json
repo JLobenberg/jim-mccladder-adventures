@@ -1,0 +1,931 @@
+{
+  "schemaVersion": 1,
+  "status": "staged-not-wired",
+  "tileSize": 16,
+  "atlas": {
+    "file": "grass-meadows.png",
+    "size": [
+      64,
+      128
+    ],
+    "columns": 4,
+    "rows": 8,
+    "padding": 0
+  },
+  "palette": "environment-palette.json",
+  "base": {
+    "grass": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ]
+  },
+  "families": {
+    "lush-grass": {
+      "label": "Lush meadow",
+      "edgeGroup": "grass",
+      "variants": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    "village-grass": {
+      "label": "Short village grass",
+      "edgeGroup": "grass",
+      "variants": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    "woodland-grass": {
+      "label": "Dark woodland",
+      "edgeGroup": "woods",
+      "variants": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    "clover-grass": {
+      "label": "Clover patches",
+      "edgeGroup": "grass",
+      "variants": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "mossy-ground": {
+      "label": "Mossy woodland",
+      "edgeGroup": "woods",
+      "variants": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    "wildflower-grass": {
+      "label": "Wildflower patches",
+      "edgeGroup": "grass",
+      "variants": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    "tall-grass": {
+      "label": "Tall grass tufts",
+      "edgeGroup": "grass",
+      "variants": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    "worn-grass": {
+      "label": "Worn and trampled",
+      "edgeGroup": "grass",
+      "variants": [
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ]
+      ]
+    }
+  },
+  "tiles": [
+    {
+      "id": "lush-grass-a",
+      "file": "tiles/lush-grass-a.png",
+      "col": 0,
+      "row": 0,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "lush-grass",
+      "variant": "a",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "lush-grass-b",
+      "file": "tiles/lush-grass-b.png",
+      "col": 1,
+      "row": 0,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "lush-grass",
+      "variant": "b",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "lush-grass-c",
+      "file": "tiles/lush-grass-c.png",
+      "col": 2,
+      "row": 0,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "lush-grass",
+      "variant": "c",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "lush-grass-d",
+      "file": "tiles/lush-grass-d.png",
+      "col": 3,
+      "row": 0,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "lush-grass",
+      "variant": "d",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "village-grass-a",
+      "file": "tiles/village-grass-a.png",
+      "col": 0,
+      "row": 1,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "village-grass",
+      "variant": "a",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "village-grass-b",
+      "file": "tiles/village-grass-b.png",
+      "col": 1,
+      "row": 1,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "village-grass",
+      "variant": "b",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "village-grass-c",
+      "file": "tiles/village-grass-c.png",
+      "col": 2,
+      "row": 1,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "village-grass",
+      "variant": "c",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "village-grass-d",
+      "file": "tiles/village-grass-d.png",
+      "col": 3,
+      "row": 1,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "village-grass",
+      "variant": "d",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "woodland-grass-a",
+      "file": "tiles/woodland-grass-a.png",
+      "col": 0,
+      "row": 2,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "woods",
+      "category": "woodland-grass",
+      "variant": "a",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "woodland-grass-b",
+      "file": "tiles/woodland-grass-b.png",
+      "col": 1,
+      "row": 2,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "woods",
+      "category": "woodland-grass",
+      "variant": "b",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "woodland-grass-c",
+      "file": "tiles/woodland-grass-c.png",
+      "col": 2,
+      "row": 2,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "woods",
+      "category": "woodland-grass",
+      "variant": "c",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "woodland-grass-d",
+      "file": "tiles/woodland-grass-d.png",
+      "col": 3,
+      "row": 2,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "woods",
+      "category": "woodland-grass",
+      "variant": "d",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "clover-grass-a",
+      "file": "tiles/clover-grass-a.png",
+      "col": 0,
+      "row": 3,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "clover-grass",
+      "variant": "a",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "clover-grass-b",
+      "file": "tiles/clover-grass-b.png",
+      "col": 1,
+      "row": 3,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "clover-grass",
+      "variant": "b",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "clover-grass-c",
+      "file": "tiles/clover-grass-c.png",
+      "col": 2,
+      "row": 3,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "clover-grass",
+      "variant": "c",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "clover-grass-d",
+      "file": "tiles/clover-grass-d.png",
+      "col": 3,
+      "row": 3,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "clover-grass",
+      "variant": "d",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "mossy-ground-a",
+      "file": "tiles/mossy-ground-a.png",
+      "col": 0,
+      "row": 4,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "woods",
+      "category": "mossy-ground",
+      "variant": "a",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "mossy-ground-b",
+      "file": "tiles/mossy-ground-b.png",
+      "col": 1,
+      "row": 4,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "woods",
+      "category": "mossy-ground",
+      "variant": "b",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "mossy-ground-c",
+      "file": "tiles/mossy-ground-c.png",
+      "col": 2,
+      "row": 4,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "woods",
+      "category": "mossy-ground",
+      "variant": "c",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "mossy-ground-d",
+      "file": "tiles/mossy-ground-d.png",
+      "col": 3,
+      "row": 4,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "woods",
+      "category": "mossy-ground",
+      "variant": "d",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "wildflower-grass-a",
+      "file": "tiles/wildflower-grass-a.png",
+      "col": 0,
+      "row": 5,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "wildflower-grass",
+      "variant": "a",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "wildflower-grass-b",
+      "file": "tiles/wildflower-grass-b.png",
+      "col": 1,
+      "row": 5,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "wildflower-grass",
+      "variant": "b",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "wildflower-grass-c",
+      "file": "tiles/wildflower-grass-c.png",
+      "col": 2,
+      "row": 5,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "wildflower-grass",
+      "variant": "c",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "wildflower-grass-d",
+      "file": "tiles/wildflower-grass-d.png",
+      "col": 3,
+      "row": 5,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "wildflower-grass",
+      "variant": "d",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "tall-grass-a",
+      "file": "tiles/tall-grass-a.png",
+      "col": 0,
+      "row": 6,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "tall-grass",
+      "variant": "a",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "tall-grass-b",
+      "file": "tiles/tall-grass-b.png",
+      "col": 1,
+      "row": 6,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "tall-grass",
+      "variant": "b",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "tall-grass-c",
+      "file": "tiles/tall-grass-c.png",
+      "col": 2,
+      "row": 6,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "tall-grass",
+      "variant": "c",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "tall-grass-d",
+      "file": "tiles/tall-grass-d.png",
+      "col": 3,
+      "row": 6,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "tall-grass",
+      "variant": "d",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "worn-grass-a",
+      "file": "tiles/worn-grass-a.png",
+      "col": 0,
+      "row": 7,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "worn-grass",
+      "variant": "a",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "worn-grass-b",
+      "file": "tiles/worn-grass-b.png",
+      "col": 1,
+      "row": 7,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "worn-grass",
+      "variant": "b",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "worn-grass-c",
+      "file": "tiles/worn-grass-c.png",
+      "col": 2,
+      "row": 7,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "worn-grass",
+      "variant": "c",
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "worn-grass-d",
+      "file": "tiles/worn-grass-d.png",
+      "col": 3,
+      "row": 7,
+      "size": [
+        16,
+        16
+      ],
+      "edgeGroup": "grass",
+      "category": "worn-grass",
+      "variant": "d",
+      "opaque": true,
+      "walkable": true
+    }
+  ],
+  "decals": [
+    {
+      "id": "clover-a",
+      "file": "decals/clover-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "hardAlpha": true
+    },
+    {
+      "id": "clover-b",
+      "file": "decals/clover-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "hardAlpha": true
+    },
+    {
+      "id": "clover-c",
+      "file": "decals/clover-c.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "hardAlpha": true
+    },
+    {
+      "id": "clover-d",
+      "file": "decals/clover-d.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "hardAlpha": true
+    },
+    {
+      "id": "wildflowers-a",
+      "file": "decals/wildflowers-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "hardAlpha": true
+    },
+    {
+      "id": "wildflowers-b",
+      "file": "decals/wildflowers-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "hardAlpha": true
+    },
+    {
+      "id": "wildflowers-c",
+      "file": "decals/wildflowers-c.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "hardAlpha": true
+    },
+    {
+      "id": "wildflowers-d",
+      "file": "decals/wildflowers-d.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "hardAlpha": true
+    },
+    {
+      "id": "grass-tuft-a",
+      "file": "decals/grass-tuft-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "hardAlpha": true
+    },
+    {
+      "id": "grass-tuft-b",
+      "file": "decals/grass-tuft-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "hardAlpha": true
+    },
+    {
+      "id": "grass-tuft-c",
+      "file": "decals/grass-tuft-c.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "hardAlpha": true
+    },
+    {
+      "id": "grass-tuft-d",
+      "file": "decals/grass-tuft-d.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "hardAlpha": true
+    }
+  ],
+  "engineNotes": [
+    "Only the first atlas row maps to the four current grass slots; copy those tiles into a future integrated atlas without disturbing other regions.",
+    "Other terrain families require explicit integration decisions. Grass and woodland use separate edge groups; no transition artwork in Batch 1.",
+    "Decals are optional nonblocking ground decorations. No code, live manifest or active art replaced."
+  ]
+}

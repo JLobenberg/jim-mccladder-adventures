@@ -1,0 +1,61 @@
+{
+  "status": "proposed-master-environment-palette",
+  "lighting": "upper-left",
+  "groups": {
+    "grass": {
+      "shade": "#416C43",
+      "low": "#527F48",
+      "base": "#609251",
+      "mid": "#6C9D59",
+      "light": "#7BAD68",
+      "tip": "#91BB78"
+    },
+    "woods": {
+      "shade": "#354C3B",
+      "low": "#415C41",
+      "base": "#4E6D49",
+      "mid": "#5B794F",
+      "light": "#6D8958",
+      "tip": "#819865"
+    },
+    "clover": {
+      "shade": "#427747",
+      "leaf": "#579256",
+      "light": "#7EB66B",
+      "tip": "#9AB878"
+    },
+    "soil": {
+      "shade": "#6F654A",
+      "base": "#867653",
+      "light": "#9C875D",
+      "pebble": "#B49B78"
+    },
+    "flower": {
+      "stem": "#527B44",
+      "cream": "#E6D6AC",
+      "white": "#F4E6C5",
+      "gold": "#E8BD54",
+      "pink": "#C58B9A",
+      "pinkShade": "#AA7185"
+    },
+    "future": {
+      "ink": "#29252B",
+      "woodShadow": "#563B29",
+      "pubWood": "#A34B24",
+      "stoneDark": "#565953",
+      "stone": "#76796F",
+      "stoneLight": "#A5A69A",
+      "plaster": "#DBCFB2",
+      "thatch": "#B69C62",
+      "amber": "#E8BD54",
+      "water": "#69928B",
+      "jackGreen": "#315C38",
+      "jackHighlight": "#66945B"
+    }
+  },
+  "notes": [
+    "Grass and woodland ramps locked for this staged batch; future-material ramps are provisional until their batches are reviewed.",
+    "Exact shared colors from live Jim: #29252B, #563B29, #A34B24, #E6D6AC, #E8BD54, #315C38, #66945B.",
+    "No existing assets recolored."
+  ]
+}

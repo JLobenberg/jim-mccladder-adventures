@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": 1,
+  "status": "staged-not-wired",
+  "batch": 2,
+  "tileSize": 16,
+  "baseAtlas": {
+    "file": "dirt-paths.png",
+    "size": [
+      64,
+      64
+    ],
+    "columns": 4,
+    "rows": 4,
+    "padding": 0
+  },
+  "palette": "environment-palette.json",
+  "tiles": [
+    {
+      "id": "country-dirt-a",
+      "file": "tiles/country-dirt-a.png",
+      "col": 0,
+      "row": 0,
+      "category": "country-dirt",
+      "edgeGroup": "dirt",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "country-dirt-b",
+      "file": "tiles/country-dirt-b.png",
+      "col": 1,
+      "row": 0,
+      "category": "country-dirt",
+      "edgeGroup": "dirt",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "country-dirt-c",
+      "file": "tiles/country-dirt-c.png",
+      "col": 2,
+      "row": 0,
+      "category": "country-dirt",
+      "edgeGroup": "dirt",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "country-dirt-d",
+      "file": "tiles/country-dirt-d.png",
+      "col": 3,
+      "row": 0,
+      "category": "country-dirt",
+      "edgeGroup": "dirt",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "worn-footpath-a",
+      "file": "tiles/worn-footpath-a.png",
+      "col": 0,
+      "row": 1,
+      "category": "worn-footpath",
+      "edgeGroup": "path",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "worn-footpath-b",
+      "file": "tiles/worn-footpath-b.png",
+      "col": 1,
+      "row": 1,
+      "category": "worn-footpath",
+      "edgeGroup": "path",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "worn-footpath-c",
+      "file": "tiles/worn-footpath-c.png",
+      "col": 2,
+      "row": 1,
+      "category": "worn-footpath",
+      "edgeGroup": "path",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "worn-footpath-d",
+      "file": "tiles/worn-footpath-d.png",
+      "col": 3,
+      "row": 1,
+      "category": "worn-footpath",
+      "edgeGroup": "path",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "muddy-dirt-a",
+      "file": "tiles/muddy-dirt-a.png",
+      "col": 0,
+      "row": 2,
+      "category": "muddy-dirt",
+      "edgeGroup": "dirt",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "muddy-dirt-b",
+      "file": "tiles/muddy-dirt-b.png",
+      "col": 1,
+      "row": 2,
+      "category": "muddy-dirt",
+      "edgeGroup": "dirt",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "muddy-dirt-c",
+      "file": "tiles/muddy-dirt-c.png",
+      "col": 2,
+      "row": 2,
+      "category": "muddy-dirt",
+      "edgeGroup": "dirt",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "muddy-dirt-d",
+      "file": "tiles/muddy-dirt-d.png",
+      "col": 3,
+      "row": 2,
+      "category": "muddy-dirt",
+      "edgeGroup": "dirt",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "pebbly-dirt-a",
+      "file": "tiles/pebbly-dirt-a.png",
+      "col": 0,
+      "row": 3,
+      "category": "pebbly-dirt",
+      "edgeGroup": "dirt",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "pebbly-dirt-b",
+      "file": "tiles/pebbly-dirt-b.png",
+      "col": 1,
+      "row": 3,
+      "category": "pebbly-dirt",
+      "edgeGroup": "dirt",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "pebbly-dirt-c",
+      "file": "tiles/pebbly-dirt-c.png",
+      "col": 2,
+      "row": 3,
+      "category": "pebbly-dirt",
+      "edgeGroup": "dirt",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "pebbly-dirt-d",
+      "file": "tiles/pebbly-dirt-d.png",
+      "col": 3,
+      "row": 3,
+      "category": "pebbly-dirt",
+      "edgeGroup": "dirt",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    }
+  ],
+  "families": {
+    "country-dirt": {
+      "label": "Country dirt road",
+      "edgeGroup": "dirt",
+      "variants": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    "worn-footpath": {
+      "label": "Worn footpath",
+      "edgeGroup": "path",
+      "variants": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    "muddy-dirt": {
+      "label": "Damp and muddy dirt",
+      "edgeGroup": "dirt",
+      "variants": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    "pebbly-dirt": {
+      "label": "Scattered pebbles",
+      "edgeGroup": "dirt",
+      "variants": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    }
+  },
+  "transitionSets": {
+    "dirt": {
+      "file": "grass-to-dirt.png",
+      "size": [
+        64,
+        64
+      ],
+      "columns": 4,
+      "rows": 4,
+      "padding": 0,
+      "origin": [
+        0,
+        1
+      ],
+      "order": "mask-index",
+      "bits": {
+        "north": 1,
+        "east": 2,
+        "south": 4,
+        "west": 8
+      },
+      "masks": [
+        {
+          "index": 0,
+          "col": 0,
+          "row": 0,
+          "file": "transitions/grass-to-dirt-00.png"
+        },
+        {
+          "index": 1,
+          "col": 1,
+          "row": 0,
+          "file": "transitions/grass-to-dirt-01.png"
+        },
+        {
+          "index": 2,
+          "col": 2,
+          "row": 0,
+          "file": "transitions/grass-to-dirt-02.png"
+        },
+        {
+          "index": 3,
+          "col": 3,
+          "row": 0,
+          "file": "transitions/grass-to-dirt-03.png"
+        },
+        {
+          "index": 4,
+          "col": 0,
+          "row": 1,
+          "file": "transitions/grass-to-dirt-04.png"
+        },
+        {
+          "index": 5,
+          "col": 1,
+          "row": 1,
+          "file": "transitions/grass-to-dirt-05.png"
+        },
+        {
+          "index": 6,
+          "col": 2,
+          "row": 1,
+          "file": "transitions/grass-to-dirt-06.png"
+        },
+        {
+          "index": 7,
+          "col": 3,
+          "row": 1,
+          "file": "transitions/grass-to-dirt-07.png"
+        },
+        {
+          "index": 8,
+          "col": 0,
+          "row": 2,
+          "file": "transitions/grass-to-dirt-08.png"
+        },
+        {
+          "index": 9,
+          "col": 1,
+          "row": 2,
+          "file": "transitions/grass-to-dirt-09.png"
+        },
+        {
+          "index": 10,
+          "col": 2,
+          "row": 2,
+          "file": "transitions/grass-to-dirt-10.png"
+        },
+        {
+          "index": 11,
+          "col": 3,
+          "row": 2,
+          "file": "transitions/grass-to-dirt-11.png"
+        },
+        {
+          "index": 12,
+          "col": 0,
+          "row": 3,
+          "file": "transitions/grass-to-dirt-12.png"
+        },
+        {
+          "index": 13,
+          "col": 1,
+          "row": 3,
+          "file": "transitions/grass-to-dirt-13.png"
+        },
+        {
+          "index": 14,
+          "col": 2,
+          "row": 3,
+          "file": "transitions/grass-to-dirt-14.png"
+        },
+        {
+          "index": 15,
+          "col": 3,
+          "row": 3,
+          "file": "transitions/grass-to-dirt-15.png"
+        }
+      ]
+    },
+    "path": {
+      "file": "grass-to-path.png",
+      "size": [
+        64,
+        64
+      ],
+      "columns": 4,
+      "rows": 4,
+      "padding": 0,
+      "origin": [
+        8,
+        1
+      ],
+      "order": "mask-index",
+      "bits": {
+        "north": 1,
+        "east": 2,
+        "south": 4,
+        "west": 8
+      },
+      "masks": [
+        {
+          "index": 0,
+          "col": 0,
+          "row": 0,
+          "file": "transitions/grass-to-path-00.png"
+        },
+        {
+          "index": 1,
+          "col": 1,
+          "row": 0,
+          "file": "transitions/grass-to-path-01.png"
+        },
+        {
+          "index": 2,
+          "col": 2,
+          "row": 0,
+          "file": "transitions/grass-to-path-02.png"
+        },
+        {
+          "index": 3,
+          "col": 3,
+          "row": 0,
+          "file": "transitions/grass-to-path-03.png"
+        },
+        {
+          "index": 4,
+          "col": 0,
+          "row": 1,
+          "file": "transitions/grass-to-path-04.png"
+        },
+        {
+          "index": 5,
+          "col": 1,
+          "row": 1,
+          "file": "transitions/grass-to-path-05.png"
+        },
+        {
+          "index": 6,
+          "col": 2,
+          "row": 1,
+          "file": "transitions/grass-to-path-06.png"
+        },
+        {
+          "index": 7,
+          "col": 3,
+          "row": 1,
+          "file": "transitions/grass-to-path-07.png"
+        },
+        {
+          "index": 8,
+          "col": 0,
+          "row": 2,
+          "file": "transitions/grass-to-path-08.png"
+        },
+        {
+          "index": 9,
+          "col": 1,
+          "row": 2,
+          "file": "transitions/grass-to-path-09.png"
+        },
+        {
+          "index": 10,
+          "col": 2,
+          "row": 2,
+          "file": "transitions/grass-to-path-10.png"
+        },
+        {
+          "index": 11,
+          "col": 3,
+          "row": 2,
+          "file": "transitions/grass-to-path-11.png"
+        },
+        {
+          "index": 12,
+          "col": 0,
+          "row": 3,
+          "file": "transitions/grass-to-path-12.png"
+        },
+        {
+          "index": 13,
+          "col": 1,
+          "row": 3,
+          "file": "transitions/grass-to-path-13.png"
+        },
+        {
+          "index": 14,
+          "col": 2,
+          "row": 3,
+          "file": "transitions/grass-to-path-14.png"
+        },
+        {
+          "index": 15,
+          "col": 3,
+          "row": 3,
+          "file": "transitions/grass-to-path-15.png"
+        }
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "id": "wagon-ruts-ns-a",
+      "file": "tracks/wagon-ruts-ns-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "orientation": "ns",
+      "connectAlong": [
+        "north",
+        "south"
+      ],
+      "note": "Repeating wheel rut; intentional alpha at connection border."
+    },
+    {
+      "id": "wagon-ruts-ns-b",
+      "file": "tracks/wagon-ruts-ns-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "orientation": "ns",
+      "connectAlong": [
+        "north",
+        "south"
+      ],
+      "note": "Repeating wheel rut; intentional alpha at connection border."
+    },
+    {
+      "id": "wagon-ruts-ew-a",
+      "file": "tracks/wagon-ruts-ew-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "orientation": "ew",
+      "connectAlong": [
+        "east",
+        "west"
+      ],
+      "note": "Repeating wheel rut; intentional alpha at connection border."
+    },
+    {
+      "id": "wagon-ruts-ew-b",
+      "file": "tracks/wagon-ruts-ew-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "orientation": "ew",
+      "connectAlong": [
+        "east",
+        "west"
+      ],
+      "note": "Repeating wheel rut; intentional alpha at connection border."
+    },
+    {
+      "id": "wagon-ruts-cap-north",
+      "file": "tracks/wagon-ruts-cap-north.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "orientation": "ns",
+      "connectAlong": [
+        "north"
+      ],
+      "note": "Fade cap: connects only on the named border."
+    },
+    {
+      "id": "wagon-ruts-cap-east",
+      "file": "tracks/wagon-ruts-cap-east.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "orientation": "ew",
+      "connectAlong": [
+        "east"
+      ],
+      "note": "Fade cap: connects only on the named border."
+    },
+    {
+      "id": "wagon-ruts-cap-south",
+      "file": "tracks/wagon-ruts-cap-south.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "orientation": "ns",
+      "connectAlong": [
+        "south"
+      ],
+      "note": "Fade cap: connects only on the named border."
+    },
+    {
+      "id": "wagon-ruts-cap-west",
+      "file": "tracks/wagon-ruts-cap-west.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0,
+        "d": 0
+      },
+      "blocks": false,
+      "layer": "ground-decal",
+      "orientation": "ew",
+      "connectAlong": [
+        "west"
+      ],
+      "note": "Fade cap: connects only on the named border."
+    }
+  ],
+  "integration": {
+    "purpose": "Staged illustration of atlas patch; never auto-replace the live atlas. Stone art remains placeholder until Batch 3.",
+    "expectedLiveAtlasSize": [
+      256,
+      80
+    ],
+    "base": {
+      "grass": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "dirt": [
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ]
+      ],
+      "path": [
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          13,
+          0
+        ]
+      ]
+    },
+    "transitionOrigins": {
+      "dirt": [
+        0,
+        1
+      ],
+      "path": [
+        8,
+        1
+      ]
+    },
+    "copyOperations": [
+      {
+        "from": "../environmental-batch-1/tiles/lush-grass-a.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          0,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "../environmental-batch-1/tiles/lush-grass-b.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          1,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "../environmental-batch-1/tiles/lush-grass-c.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          2,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "../environmental-batch-1/tiles/lush-grass-d.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          3,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "tiles/country-dirt-a.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          4,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "tiles/country-dirt-b.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          5,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "tiles/country-dirt-c.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          10,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "tiles/country-dirt-d.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          11,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "tiles/worn-footpath-a.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          8,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "tiles/worn-footpath-b.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          9,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "tiles/worn-footpath-c.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          12,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "tiles/worn-footpath-d.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          13,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "grass-to-dirt.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          0,
+          1
+        ],
+        "extent": [
+          4,
+          4
+        ]
+      },
+      {
+        "from": "grass-to-path.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          8,
+          1
+        ],
+        "extent": [
+          4,
+          4
+        ]
+      }
+    ],
+    "keepUnchanged": "Live stone base slots and grass-to-stone transition block; all other existing atlas art. Preserve placeholder flag until all placeholder terrain has been replaced and asset checker passes. Optional mud/pebble/track placement requires separate implementation decisions.",
+    "additionalBaseSlots": "Columns 10–13 in first row were transparent at audited revision. Verify before applying if repository changes.",
+    "originalTerrainSha": "bc4a5727b95e07702f4ac1b4ee1b3e05384ea0dc"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "status": "passed",
+  "animationSheets": 19,
+  "nativeFrames": 114,
+  "checkedYSortedFrames": 38,
+  "exactStaticReferences": 4,
+  "unchangedEquipmentStructures": 2,
+  "waterInteriorEdgeFrames": 24,
+  "waterBankEdgeFrames": 12,
+  "staticProps": 3,
+  "staticBlockingColliders": 1,
+  "priorPaletteUnchanged": true,
+  "hardAlpha": true,
+  "stats": [
+    {
+      "id": "grass-sway-a",
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frames": 6,
+      "distinctFrames": 4,
+      "fps": 6,
+      "layer": "ground"
+    },
+    {
+      "id": "grass-sway-b",
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frames": 6,
+      "distinctFrames": 4,
+      "fps": 6,
+      "layer": "ground"
+    },
+    {
+      "id": "foliage-sway-a",
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frames": 6,
+      "distinctFrames": 3,
+      "fps": 5,
+      "layer": "y-sorted"
+    },
+    {
+      "id": "foliage-sway-b",
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frames": 6,
+      "distinctFrames": 3,
+      "fps": 5,
+      "layer": "y-sorted"
+    },
+    {
+      "id": "lantern-flicker-a",
+      "sheetSize": [
+        96,
+        24
+      ],
+      "frames": 6,
+      "distinctFrames": 3,
+      "fps": 8,
+      "layer": "y-sorted"
+    },
+    {
+      "id": "torch-flicker-a",
+      "sheetSize": [
+        96,
+        24
+      ],
+      "frames": 6,
+      "distinctFrames": 6,
+      "fps": 10,
+      "layer": "y-sorted"
+    },
+    {
+      "id": "leaf-drift-a",
+      "sheetSize": [
+        128,
+        16
+      ],
+      "frames": 8,
+      "distinctFrames": 8,
+      "fps": 7,
+      "layer": "ambient"
+    },
+    {
+      "id": "stream-water-a",
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frames": 6,
+      "distinctFrames": 6,
+      "fps": 6,
+      "layer": "ground-tile"
+    },
+    {
+      "id": "stream-water-b",
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frames": 6,
+      "distinctFrames": 6,
+      "fps": 6,
+      "layer": "ground-tile"
+    },
+    {
+      "id": "stream-water-c",
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frames": 6,
+      "distinctFrames": 6,
+      "fps": 6,
+      "layer": "ground-tile"
+    },
+    {
+      "id": "stream-water-d",
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frames": 6,
+      "distinctFrames": 6,
+      "fps": 6,
+      "layer": "ground-tile"
+    },
+    {
+      "id": "stream-bank-west",
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frames": 6,
+      "distinctFrames": 6,
+      "fps": 6,
+      "layer": "ground-tile"
+    },
+    {
+      "id": "stream-bank-east",
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frames": 6,
+      "distinctFrames": 6,
+      "fps": 6,
+      "layer": "ground-tile"
+    },
+    {
+      "id": "vat-bubbles-a",
+      "sheetSize": [
+        192,
+        48
+      ],
+      "frames": 4,
+      "distinctFrames": 4,
+      "fps": 5,
+      "layer": "y-sorted"
+    },
+    {
+      "id": "hearth-flicker-a",
+      "sheetSize": [
+        192,
+        48
+      ],
+      "frames": 4,
+      "distinctFrames": 4,
+      "fps": 8,
+      "layer": "y-sorted"
+    },
+    {
+      "id": "chimney-smoke-a",
+      "sheetSize": [
+        192,
+        40
+      ],
+      "frames": 8,
+      "distinctFrames": 8,
+      "fps": 5,
+      "layer": "ambient-overhead"
+    },
+    {
+      "id": "fireflies-a",
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frames": 6,
+      "distinctFrames": 6,
+      "fps": 4,
+      "layer": "ambient-overhead"
+    },
+    {
+      "id": "celtic-stone-pulse-a",
+      "sheetSize": [
+        144,
+        40
+      ],
+      "frames": 6,
+      "distinctFrames": 3,
+      "fps": 4,
+      "layer": "y-sorted"
+    },
+    {
+      "id": "celtic-ground-pulse-a",
+      "sheetSize": [
+        192,
+        32
+      ],
+      "frames": 6,
+      "distinctFrames": 5,
+      "fps": 5,
+      "layer": "ground-decal"
+    }
+  ]
+}

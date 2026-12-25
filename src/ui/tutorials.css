@@ -1,0 +1,530 @@
+#stage {
+  --unit: calc(var(--s) * 1px);
+}
+#stage #journal,
+#lesson {
+  background: #13271f;
+  color: #fff2cb;
+  border: var(--unit) solid #d5a756;
+  box-shadow: 0 0 0 var(--unit) #221912;
+  pointer-events: auto;
+  font:
+    var(--reading-weight) calc(6.75 * var(--unit)) / 1.35 var(--game-font);
+  padding: calc(5 * var(--unit));
+  box-sizing: border-box;
+}
+#stage #journal {
+  z-index: 30;
+  width: calc(268 * var(--unit));
+  max-height: 94%;
+  overflow: auto;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+}
+/* Keep the tab strip and scroll bindings visible on longer quest pages. */
+#stage #journal.quest-log.show {
+  display: flex;
+  flex-direction: column;
+}
+#journal.quest-log > section {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+#journal nav {
+  display: flex;
+  gap: 0.5em;
+  margin-bottom: 0.8em;
+}
+#journal nav button:last-child {
+  margin-left: auto;
+}
+#journal footer {
+  color: #add2bb;
+  margin-top: 1em;
+  text-align: center;
+}
+#journal .library {
+  display: grid;
+  grid-template-columns: 46% auto;
+  gap: 1.2em;
+}
+#journal article {
+  border-left: var(--unit) solid #51634e;
+  padding-left: 1.1em;
+}
+#journal .group {
+  color: #f1d38a;
+  margin: 0.24em 0 0.1em;
+}
+#journal .library button {
+  display: block;
+  margin: 0.1em 0;
+}
+#journal button,
+#lesson button,
+#inventory .link {
+  color: #e8f3e8;
+  border: var(--unit) solid #647b62;
+  background: #0e1a14;
+  padding: 0.2em 0.55em;
+  font: inherit;
+  cursor: pointer;
+}
+#inventory .link {
+  font-size: calc(6 * var(--unit));
+  padding: 0.08em 0.35em;
+}
+#journal button[aria-pressed="true"],
+#journal button:hover,
+#lesson button:hover,
+#inventory .link:hover {
+  color: #251912;
+  background: #f1d38a;
+  border-color: #fff1c7;
+}
+#lesson,
+#ledger-compass.collapsible:not([hidden]) {
+  background: rgb(10 26 19 / 25%);
+  text-shadow: 0 1px 2px #000, 0 0 3px #000, 0 0 5px #000;
+}
+#lesson {
+  zoom: .75;
+  position: relative;
+  width: clamp(calc(80 * var(--unit)), calc(128 * var(--unit) - 48px), calc(108 * var(--unit)));
+  z-index: 9;
+}
+/* The backpack hides Party. Use the free strip to its right, below fullscreen. */
+#upper-hud:has(#lesson.beside:not([hidden])) {
+  right: calc(6 * var(--unit));
+  top: max(48px, calc(4 * var(--unit)));
+}
+#lesson.beside {
+  width: calc(90 * var(--unit));
+}
+#lesson strong {
+  color: #f1d38a;
+  font-weight: 800;
+  font-size: 1.1em;
+}
+#lesson div {
+  margin: 0.45em 0;
+  display: flow-root;
+}
+#lesson .ic,
+#journal .ic {
+  float: right;
+  margin-left: 0.5em;
+}
+#stage .guided,
+#hearts[data-restore] {
+  outline: var(--unit) solid #ffd373;
+  outline-offset: var(--unit);
+  box-shadow: 0 0 calc(5 * var(--unit)) #f6b150;
+}
+#stage #hearts.guided,
+#hearts[data-restore] {
+  z-index: 10;
+  background: #251912;
+}
+#hearts[data-restore]::after {
+  content: attr(data-restore);
+  position: absolute;
+  left: 113%;
+  white-space: nowrap;
+  background: #13271f;
+  color: #adffae;
+  padding: 0.16em 0.5em;
+  font: calc(6 * var(--unit)) var(--game-font);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hearts[data-restore] .heart {
+    animation: restore 0.45s ease-out;
+  }
+  @keyframes restore {
+    50% {
+      transform: translateY(-20%) scale(1.22);
+    }
+  }
+}
+#journal-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 29;
+  background: #09140f99;
+}
+#journal .library > div,
+#journal article {
+  max-height: 18em;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+#journal .library > div button {
+  font-size: 0.95em;
+}
+#journal article p {
+  margin: 0.65em 0;
+}
+
+#stage #journal.cartography {
+  width: min(96%, calc(310 * var(--unit)));
+}
+#journal.cartography svg { font-family: var(--game-font); }
+#lesson button.pad-selected {
+  outline: var(--unit) solid #fff1ca;
+  outline-offset: var(--unit);
+}
+
+#journal [data-track] {
+  float: right;
+  margin: 0 0 .25em .5em;
+  min-height: 24px;
+}
+#ledger-compass:not([hidden]) {
+  position: absolute;
+  pointer-events: none;
+  top: calc(5 * var(--unit));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  max-width: 32%;
+  box-sizing: border-box;
+  text-align: center;
+  overflow-wrap: anywhere;
+  gap: .36em;
+  padding: .4em .8em;
+  border: var(--unit) solid #ae8146;
+  border-radius: 1.25em;
+  background: #14271fee;
+  color: #ffe6ad;
+  font: 700 calc(6.5 * var(--unit))/1.2 var(--game-font);
+}
+#ledger-compass.collapsible {
+  filter: drop-shadow(0 1px 2px #0009);
+}
+#ledger-compass.compact:not([hidden]) {
+  padding: .36em;
+  border-radius: 50%;
+}
+#upper-hud #ledger-compass.compact:not([hidden]) {
+  position: static;
+  transform: none;
+  flex: none;
+  max-width: none;
+}
+#ledger-compass.compact span { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #ledger-compass.collapsible:not([hidden]) {
+    transform-origin: top center;
+    animation: compass-expand .2s ease-out;
+  }
+  #ledger-compass.collapsible.compact:not([hidden]) {
+    animation: compass-settle .16s ease-out;
+  }
+}
+/* A measured slide replaces the scale pulse on these compasses. */
+#ledger-compass.slide-to-wallet.collapsible.compact:not([hidden]),
+#ledger-compass.smash-route.collapsible.compact:not([hidden]) { animation: none; }
+@keyframes compass-expand {
+  from { transform: translateX(-50%) scale(.8); opacity: .65; }
+}
+@keyframes compass-settle {
+  from { scale: 1.2; }
+}
+#ledger-compass i {
+  width: 1.25em;
+  height: 1.25em;
+  background: linear-gradient(#ffe19b 50%, #d69742 50%);
+  clip-path: polygon(0 6%, 100% 50%, 0 94%, 25% 50%);
+}
+#ledger-compass i.local {
+  clip-path: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe19b 22%, transparent 25% 45%, #efbe6c 48% 68%, transparent 71%);
+}
+#ledger-compass.side-quest:not([hidden]) {
+  border-color: #a5b5c6;
+  color: #edf5ff;
+}
+#ledger-compass.side-quest i {
+  background: linear-gradient(#f2f8ff 50%, #98aec6 50%);
+}
+#ledger-compass.side-quest i.local {
+  background: radial-gradient(circle, #f2f8ff 22%, transparent 25% 45%, #b8cce0 48% 68%, transparent 71%);
+}
+#ledger-compass.neutral:not([hidden]) {
+  border-color: #79a795;
+  color: #d6ede2;
+}
+#ledger-compass.neutral i.local {
+  background: radial-gradient(circle, transparent 43%, #addbc5 48% 65%, transparent 70%);
+}
+#stage.remembering #ledger-compass { visibility: hidden; }
+/* Leave the upper right free for the cellar lesson and party. */
+#stage:has(#lesson:not([hidden])) #ledger-compass {
+  left: 36%;
+}
+
+#smash-intro {
+  position:absolute; inset:0; z-index:1100; display:grid; place-items:center;
+  background:#04130fd4; color:#fff2d2; pointer-events:auto;
+  font:700 calc(7 * var(--unit))/1.35 var(--game-font);
+}
+#smash-intro article {
+  width:39em; padding:1.3em 1.6em; background:linear-gradient(#244b3c,#102a24);
+  border:.16em solid #dfb56b; box-shadow:0 0 0 .26em #2b1713,inset 0 0 0 .18em #10221b,0 1em 3em #0009;
+}
+#smash-intro header, #smash-intro footer, #smash-intro nav {
+  display:flex; justify-content:space-between; align-items:center; gap:.55em;
+}
+#smash-intro header {color:#ffd481; letter-spacing:.12em; font-size:.9em; text-transform:uppercase}
+#smash-intro .lesson-body {display:flex; align-items:center; gap:1.35em; min-height:10em; margin:1em 0}
+#smash-intro .emblem {display:grid; place-items:center; width:6em; height:6em; flex:none;
+  background:#11271e; border:.14em solid #98723d; box-shadow:inset 0 0 0 .2em #091511}
+#smash-intro .ic {--cs:4.7em}
+#smash-intro img {width:5em; image-rendering:pixelated}
+#smash-intro h2 {font-size:1.55em; margin:0 0 .3em; color:#ffda8c}
+#smash-intro p {margin:0; line-height:1.45; text-wrap:pretty}
+#smash-intro button {font:inherit; color:#fff3cd; cursor:pointer; border:.12em solid #a6854d;
+  padding:.6em .75em; background:#10231e; white-space:nowrap}
+#smash-intro nav button {flex:auto}
+#smash-intro button:disabled {opacity:.42; cursor:default}
+#smash-intro button:enabled:hover, #smash-intro button:focus-visible {outline:.14em solid #fff6cd; outline-offset:.1em}
+#smash-intro .chosen {background:#ffce78; color:#31200f; border-color:#ffe3a8}
+#smash-intro footer {margin-top:1em; border-top:.1em solid #688168; padding-top:1em; color:#cce2cf}
+#smash-intro [data-action=all] {background:#78332b; border-color:#efa46c; font-weight:900}
+#smash-intro kbd {font:inherit; font-size:.86em; border:1px solid currentColor; padding:0 .28em; margin-left:.3em; border-radius:.2em}
+#smash-intro p {white-space:pre-line}
+
+#ledger-compass.smash-route {left:33%}
+
+#journal .quest-picker {
+  display: grid;
+  gap: .22em;
+  margin: .25em 0 .65em;
+}
+#journal .quest-picker button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  gap: .5em;
+}
+#stage #journal .quest-picker button[data-quest] {
+  font-size: max(12px, calc(7 * var(--unit)));
+  min-height: max(24px, calc(13 * var(--unit)));
+}
+#stage #journal .quest-picker button[aria-pressed=false]:hover {
+  color: #fff2cb;
+  outline: 1px solid #e5bd79;
+  outline-offset: -1px;
+}
+#stage.tavern-ui #journal .quest-picker button[aria-pressed=false]:hover::before {
+  border-image-source: url("../../assets/art-staging/tavern-menu-ui/art/compact-green-button.png");
+}
+#journal .quest-picker button.cursor {
+  outline: max(2px, var(--unit)) solid #fff1bd;
+  outline-offset: min(-2px, calc(-1 * var(--unit)));
+}
+#journal .quest-picker strong {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  font-size: 1em;
+  white-space: nowrap;
+}
+/* Three leaves and a stem, including on devices without a clover glyph. */
+#journal .quest-picker strong i {
+  width: 1.2em;
+  height: 1.2em;
+  background: radial-gradient(circle at 50% 26%, #15552e 24%, transparent 26%),
+              radial-gradient(circle at 25% 57%, #15552e 23%, transparent 25%),
+              radial-gradient(circle at 75% 57%, #15552e 23%, transparent 25%),
+              linear-gradient(#15552e, #15552e) center bottom / 13% 60% no-repeat;
+}
+#journal .q .context {
+  margin: .15em 0 .3em;
+  color: #b4c6b6;
+  font-style: italic;
+}
+#journal .context + span {
+  border-top: var(--unit) solid #415c4d;
+  padding-top: .25em;
+  color: #edf7ea;
+}
+/* The barrel pickup often coincides with Jim’s first clear shot. */
+#stage:has(#lesson.brief:not([hidden])) #say {
+  top: 63%;
+}
+#stage:has(#lesson.brief:not([hidden])) #hint:not(:empty) {
+  top: 72%;
+}
+/* Keep the needle beside the coins. The caption takes no space
+   from the wallet row, even when the objective wraps. */
+#stage #upper-hud #ledger-compass.slide-to-wallet.compact:not([hidden]),
+#upper-hud #ledger-compass.smash-route.compact:not([hidden]) {
+  position: relative;
+  inset: auto;
+}
+#ledger-compass.slide-to-wallet.compact span,
+#ledger-compass.smash-route.compact span {
+  display: block;
+  position: absolute;
+  top: max(50%, 1.12em);
+  right: calc(100% + .45em);
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: min(10em, 27vw);
+  font-size: clamp(12px, calc(5.5 * var(--unit)), 21px);
+  line-height: 1.12;
+  text-align: right;
+  text-wrap: balance;
+  text-shadow: 0 1px 2px #000, 0 0 3px #000, 0 0 5px #000;
+}
+
+/* Leave the caption clear when a field reference appears alongside Party. */
+#upper-hud:has(#ledger-compass.slide-to-wallet.compact:not([hidden])) #lesson {
+  position: absolute;
+  top: calc(100% + 8 * var(--unit));
+  right: 0;
+}
+
+/* The journal raises the real compass above the shade and leaves the tabs clear. */
+#stage #ledger-compass.journal-preview:not([hidden]) {
+  z-index: 31;
+  top: calc(2 * var(--unit));
+  left: 50%;
+  flex-direction: row;
+  max-width: 84%;
+  font-size: max(11px, calc(7 * var(--unit)));
+  line-height: 1.1;
+  padding: .25em .7em;
+  background: #13271f;
+}
+#stage:has(.journal-preview:not([hidden])) #journal.show {
+  top: calc(50% + max(13px, 9 * var(--unit)));
+  max-height: calc(96% - max(26px, 18 * var(--unit)));
+}
+#stage #journal:has(.quest-picker) footer {
+  font-size: max(9px, calc(6.5 * var(--unit)));
+  margin-top: .45em;
+}
+
+/* The Test 5 journal keeps both navigation rows outside scrolling text. */
+#stage #journal.test5-journal {
+  width: min(96%, calc(328 * var(--unit)));
+  font-size: max(9px, calc(6.75 * var(--unit)));
+}
+#stage #journal.test5-journal nav {
+  flex-wrap: wrap;
+  gap: .25em;
+  flex-shrink: 0;
+}
+#stage #journal.test5-journal h3 { font-size: 1.08em; }
+#journal .quest-tabs { display: flex; gap: .4em; margin-bottom: .4em; }
+#journal.test5-journal .objective-label {
+  display: block;
+  color: var(--tav-brass, #f1d38a);
+  font-weight: bold;
+}
+#journal.test5-journal .q { margin-bottom: .8em; }
+#journal.test5-journal .done p { margin: .25em 0; }
+#journal.test5-journal footer { margin-top: .45em; }
+#stage #journal.reading article { outline: 2px solid #ffe595; outline-offset: -2px; }
+#stage #journal.show:has(.library) { display: flex; flex-direction: column; }
+#journal section:has(.library), #journal .library { min-height: 0; display: grid; }
+#journal .library { grid-template-rows: minmax(0,1fr); }
+#journal.field-notes .library {
+  grid-template-columns: 39% minmax(0,1fr);
+  gap: .8em;
+}
+#journal.field-notes .library > div button { width: 100%; text-align: left; margin: 0 0 .28em; }
+#journal.field-notes article p { white-space: pre-line; }
+@media (max-height: 400px), (max-width: 680px) {
+  #journal.test5-journal .quest-picker { grid-template-columns: repeat(2,1fr); }
+  #journal.test5-journal .quest-picker button:only-child { grid-column: 1/-1; }
+  #stage #journal.test5-journal .quest-picker button[data-quest] {
+    font-size: 1em;
+    min-height: 2em;
+    line-height: 1.15;
+  }
+}
+
+#upper-hud .test5-status {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+}
+#upper-hud .test5-status .wallet { transform-origin: right center; }
+#stage #lesson.practice-pause {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  zoom:1;
+  width:min(92%, calc(196 * var(--unit)));
+  background:#13271f;
+  text-align:center;
+  z-index:25;
+}
+
+#stage #journal.test5-journal .primary b,
+#stage #journal.test5-journal [data-quest="0"] span { color:#ffda78; }
+#stage #journal.test5-journal .secondary b,
+#stage #journal.test5-journal [data-quest]:not([data-quest="0"]) span { color:#d3dfed; }
+#objective-update {
+  --metal:#ffda78;
+  pointer-events:none;
+  position:absolute;
+  z-index:5;
+  left:50%;
+  transform:translateX(-50%);
+  top:15%;
+  width:max-content;
+  max-width:48%;
+  box-sizing:border-box;
+  padding:.4em .8em;
+  background:rgba(27,19,17,.94);
+  border:1px solid var(--metal);
+  border-radius:.45em;
+  text-align:center;
+  text-wrap:balance;
+  color:#fff5dd;
+  font: 500 clamp(12px,calc(6.6 * var(--unit)),28px)/1.23 system-ui,sans-serif;
+}
+#objective-update.side { --metal:#d3dfed; }
+#objective-update b { display:block; color:var(--metal); }
+#objective-update.compact { padding:.22em .7em; }
+@media (prefers-reduced-motion:no-preference) {
+  #objective-update.compact { animation:journal-collapse .22s ease-out; }
+}
+@keyframes journal-collapse {
+  from { transform:translate(-50%,.5em) scale(1.22); }
+}
+
+#journal .quest-section h4 {
+  margin: .4em 0 .3em;
+  font-size: 1em;
+}
+#journal .quest-section + .quest-section {
+  border-top: 1px solid #d3dfed54;
+  margin-top: .65em;
+  padding-top: .35em;
+}
+#stage #journal .quest-section.primary h4,
+#stage #journal .quest-section.primary button[data-quest] span { color: #ffda78; }
+#stage #journal .quest-section.secondary h4,
+#stage #journal .quest-section.secondary button[data-quest] span { color: #d3dfed; }
+#journal .quest-objectives { padding-inline-start: .65em; }
+#journal .quest-progress,
+#journal .quest-completed {
+  color: #c6cbc3;
+  font-size: .95em;
+}
+#journal .quest-completed { margin: .25em 0; }
+#journal .quest-detail { margin: .4em 0 0; }
+#stage #journal .quest-section button[data-quest][aria-pressed="true"] span {
+  color: inherit;
+}

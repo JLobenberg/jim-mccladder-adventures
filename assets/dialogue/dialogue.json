@@ -1,0 +1,1687 @@
+{
+  "placeholder": true,
+  "conversations": {
+    "melvin-greeting": {
+      "variants": [
+        {
+          "when": {
+            "q_ledger_found": true,
+            "q_ledger_done": false
+          },
+          "lines": [
+            {
+              "speaker": "Jim",
+              "text": "Found your ledger. It's soggy. Page one says bricks laid: zero. The other pages are complaints about birds."
+            },
+            "Zero bricks! Three pages of birds! Jim, they were expecting us. Write that down. I would, but my pen fell out of my arm.",
+            {
+              "speaker": "Jim",
+              "text": "Nobody was expecting us. Nobody was expecting anything."
+            },
+            "Exactly what a conspirator would say. Thank you, friend. I shall file this under 'Evidence' and then lose it."
+          ],
+          "set": {
+            "q_ledger_done": true
+          }
+        },
+        {
+          "when": {
+            "sign_back_read": true,
+            "trail_north_checked": true,
+            "path_checked": true,
+            "q_audit_done": false
+          },
+          "lines": [
+            {
+              "speaker": "Jim",
+              "text": "The sign's second line checks out, and so do both trails. East is regret. North is the road. The road is real."
+            },
+            "Splendid. Then the road north is finally worth crossing. I took the liberty of nudging the barricade. Paperwork is a state of mind.",
+            "The trail north leads toward my old stomping grounds, you know. Somewhere in those woods is a cellar deed, or a tap key. One of the two. Possibly a sandwich.",
+            "If you meet my grave out there, it's either ahead of you or behind. Give it my regards either way.",
+            {
+              "speaker": "Jim",
+              "text": "Comforting. Truly."
+            }
+          ],
+          "set": {
+            "q_audit_done": true,
+            "exit_unlocked": true
+          }
+        },
+        {
+          "when": {
+            "met_melvin": false
+          },
+          "lines": [
+            "Braaains... I mean, good morning.",
+            {
+              "speaker": "Jim",
+              "text": "Morning. Do you remember the floor disappearing? Last I checked I was on a barstool."
+            },
+            "The ground here has opinions about weight. Mind it. The trail north leads toward bigger trouble, though I forget whether my grave is ahead or behind.",
+            "While you wander: would you find the mason's ledger? Try the unfinished wall, and anything rocky or leafy. I'd go myself, but I keep drifting off in other tenses.",
+            {
+              "choices": [
+                {
+                  "text": "Sure, I'll look around."
+                },
+                {
+                  "text": "Why a ledger?",
+                  "lines": [
+                    "It says who built the wall and who paid for it. Also, possibly, birds."
+                  ],
+                  "again": true
+                },
+                {
+                  "text": "Who are you, exactly?",
+                  "lines": [
+                    "Melvin. Formerly alive-adjacent. Currently a consultant."
+                  ],
+                  "again": true
+                }
+              ]
+            }
+          ],
+          "set": {
+            "met_melvin": true,
+            "q_ledger_started": true
+          }
+        },
+        {
+          "when": {
+            "wall_checked": true,
+            "melvin_lore": false
+          },
+          "lines": [
+            "You've seen the wall? Funny thing. They built it after the rumors started. Somebody expected company.",
+            {
+              "speaker": "Jim",
+              "text": "Or somebody expected a long weekend."
+            },
+            "Also possible. Both are suspicious."
+          ],
+          "set": {
+            "melvin_lore": true
+          }
+        },
+        {
+          "when": {
+            "exit_unlocked": true
+          },
+          "cycle": [
+            [
+              "Off you go. The road north awaits. My old stomping grounds are up there: woods, chickens, and a rumored cellar deed. Mind the chickens."
+            ],
+            [
+              "Remember: grave, ahead or behind. Report back if it waves."
+            ]
+          ]
+        },
+        {
+          "when": {
+            "q_ledger_done": true
+          },
+          "cycle": [
+            [
+              "Still thinking about those birds. Organized, they were."
+            ],
+            [
+              "If the ledger proves anything, it's that birds file complaints in triplicate."
+            ]
+          ]
+        },
+        {
+          "cycle": [
+            [
+              "The ledger? Wall, rocks, bushes. Somewhere in there, or I dreamed it."
+            ],
+            [
+              "Try the wall again. Walls hold grudges, and sometimes clues."
+            ]
+          ]
+        }
+      ]
+    },
+    "mr-farty-pants-greeting": {
+      "variants": [
+        {
+          "when": {
+            "q_fence_checked": true,
+            "q_farty_paid": false
+          },
+          "lines": [
+            {
+              "speaker": "Jim",
+              "text": "Your fence isn't containing anything. The latch is jammed with a shiny stone."
+            },
+            "A stone? Nonsense. That is aesthetic tension. ...Still, one must reward diligence. Take this coupon, redeemable at a tavern that burned down in the eleventh century.",
+            {
+              "choices": [
+                {
+                  "text": "Accept the coupon gracefully.",
+                  "set": {
+                    "farty_coupon_kept": true,
+                    "drink_shandy": true
+                  },
+                  "lines": [
+                    "Mr. Farty Pants also presses a fizzy bottle on you. 'Shandy. Half lemonade, all dignity.' You can now switch to it (press 4)."
+                  ]
+                },
+                {
+                  "text": "Demand real payment.",
+                  "set": {
+                    "farty_haggled": true
+                  },
+                  "lines": [
+                    "Real payment? How crass. The coupon is real paper, and real paper is all the reality I can afford."
+                  ],
+                  "end": true
+                }
+              ]
+            },
+            {
+              "speaker": "Jim",
+              "text": "I'll treasure it. Somewhere. Far away."
+            }
+          ],
+          "set": {
+            "q_farty_paid": true
+          }
+        },
+        {
+          "when": {
+            "met_farty": false
+          },
+          "lines": [
+            "Ah! Jim McCladder! Careful where you stand. I'm told the air around me is... 'a lot'.",
+            {
+              "speaker": "Jim",
+              "text": "Are you expecting someone? You greeted me like a caterer."
+            },
+            "A caterer, a hero, a witness; one cannot be picky. Now, a crisis: the fence in the southeast pen is behaving oddly, and I cannot be seen examining it. Dignity.",
+            "Also look over the stone path east of here. Something went missing near the rocks or the wall. I can't say what. It's the principle.",
+            {
+              "speaker": "Jim",
+              "text": "Your name is Mr. Farty Pants?"
+            },
+            "An unfortunate acoustic legacy. We do not discuss it."
+          ],
+          "set": {
+            "met_farty": true,
+            "q_fence_started": true
+          }
+        },
+        {
+          "when": {
+            "wall_checked": true,
+            "fence_checked": true,
+            "two_spot_said": false
+          },
+          "lines": [
+            "You've looked at the wall and the fence? Two suspicious sites. Either it's a pattern or a hobby. Likely both."
+          ],
+          "set": {
+            "two_spot_said": true
+          }
+        },
+        {
+          "when": {
+            "q_farty_paid": true,
+            "farty_haggled": true
+          },
+          "cycle": [
+            [
+              "Still sore about the coupon, I see. Gracious losers are the only kind who get invited back."
+            ]
+          ]
+        },
+        {
+          "when": {
+            "q_farty_paid": true
+          },
+          "cycle": [
+            [
+              "Do spend the coupon wisely. Or don't. It has no known expiry, only a history."
+            ],
+            [
+              "The cottage is under renovation, you understand. Interiors are coming. Eventually. Like most things in Schnitzelfritz Valley."
+            ]
+          ]
+        },
+        {
+          "cycle": [
+            [
+              "The fence, my dear Jim. Do take a look. Discreetly. I'm not here."
+            ],
+            [
+              "The southeast pen, and the stone path. Please. My dignity is on the line."
+            ]
+          ]
+        }
+      ]
+    },
+    "signpost": {
+      "variants": [
+        {
+          "when": {
+            "sign_front_read": true,
+            "cottage_checked": true,
+            "sign_back_read": false
+          },
+          "lines": [
+            "On the back, in smaller and much newer handwriting:",
+            "EAST: Cottage & Mild Regret. NORTH: Melvin. SOUTH: Do not ask the fence.",
+            {
+              "speaker": "Jim",
+              "text": "Noted. Not asking the fence."
+            }
+          ],
+          "set": {
+            "sign_back_read": true
+          }
+        },
+        {
+          "when": {
+            "sign_front_read": false
+          },
+          "lines": [
+            "A crooked municipal marker. EAST: Mr. Farty Pants' Cottage (knock politely). NORTH: the road, probably.",
+            {
+              "speaker": "Jim",
+              "text": "'Probably' is carrying a lot of weight on that sign."
+            }
+          ],
+          "set": {
+            "sign_front_read": true
+          }
+        },
+        {
+          "when": {
+            "sign_back_read": true
+          },
+          "lines": [
+            "EAST: Cottage & Mild Regret. NORTH: Melvin. SOUTH: Do not ask the fence."
+          ]
+        },
+        {
+          "lines": [
+            "The front still says east for the cottage, north for the road, probably.",
+            "The back is blank. It looks like it's waiting for something."
+          ]
+        }
+      ]
+    },
+    "cottage-door": {
+      "variants": [
+        {
+          "when": {
+            "cottage_checked": false
+          },
+          "lines": [
+            "Locked. A hand-painted notice: CURRENTLY UNDERGOING RENOVATIONS. INTERIORS COMING SOON.",
+            {
+              "speaker": "Jim",
+              "text": "Even the cottage has a roadmap."
+            }
+          ],
+          "set": {
+            "cottage_checked": true
+          }
+        },
+        {
+          "lines": [
+            "Still locked. Still renovating."
+          ]
+        }
+      ]
+    },
+    "trail-north": {
+      "variants": [
+        {
+          "when": {
+            "trail_north_checked": false
+          },
+          "lines": [
+            "The road north: boot prints in both directions, and one set of very confident hoofprints that stops at the barricade."
+          ],
+          "set": {
+            "trail_north_checked": true
+          }
+        },
+        {
+          "lines": [
+            "The same road. The same confident hoofprints."
+          ]
+        }
+      ]
+    },
+    "trail-east": {
+      "variants": [
+        {
+          "when": {
+            "path_checked": false,
+            "fence_checked": true,
+            "q_fence_started": true
+          },
+          "lines": [
+            "The stone path east is paved with enthusiasm that ran out at the cottage. Nothing missing but a few stones. One looks a lot like the one in the fence.",
+            {
+              "speaker": "Jim",
+              "text": "That's the fence and the path covered. Time to report to Farty."
+            }
+          ],
+          "set": {
+            "path_checked": true,
+            "q_fence_checked": true
+          }
+        },
+        {
+          "when": {
+            "path_checked": false
+          },
+          "lines": [
+            "The stone path east: paving that stops mid-sentence. Someone laid it with enthusiasm and lost interest at the cottage."
+          ],
+          "set": {
+            "path_checked": true
+          }
+        },
+        {
+          "lines": [
+            "The same stone path. Still unfinished, still confident."
+          ]
+        }
+      ]
+    },
+    "wall-gap": {
+      "variants": [
+        {
+          "when": {
+            "wall_checked": true
+          },
+          "lines": [
+            "An unfinished wall. It stops mid-sentence, like most of the clearing. You've already checked here."
+          ]
+        },
+        {
+          "when": {
+            "q_ledger_started": true,
+            "ledger_clues": {
+              ">=": 2
+            }
+          },
+          "lines": [
+            "Wedged in a gap in the stones: a soggy ledger. Page one: BRICKS LAID: 0. Pages two to four: complaints about birds.",
+            {
+              "speaker": "Jim",
+              "text": "Found it. Melvin will have opinions."
+            }
+          ],
+          "set": {
+            "wall_checked": true,
+            "ledger_clues": {
+              "add": 1
+            },
+            "q_ledger_found": true
+          }
+        },
+        {
+          "when": {
+            "q_ledger_started": true
+          },
+          "lines": [
+            "A gap where a brick should be. Tool marks, half a lunch, and a note: 'Back in five minutes.' It's three weeks old."
+          ],
+          "set": {
+            "wall_checked": true,
+            "ledger_clues": {
+              "add": 1
+            }
+          }
+        },
+        {
+          "lines": [
+            "An unfinished wall. It stops mid-sentence, like most of the clearing."
+          ]
+        }
+      ]
+    },
+    "rock-cluster": {
+      "variants": [
+        {
+          "when": {
+            "cluster_rock_checked": true
+          },
+          "lines": [
+            "A very large rock. Unremarkable, in a confident way. You've already checked here."
+          ]
+        },
+        {
+          "when": {
+            "q_ledger_started": true,
+            "ledger_clues": {
+              ">=": 2
+            }
+          },
+          "lines": [
+            "Under the big rock: a damp ledger with a bird doodled on every page. Page one: BRICKS LAID: 0.",
+            {
+              "speaker": "Jim",
+              "text": "That's the ledger. Melvin will want to see this."
+            }
+          ],
+          "set": {
+            "cluster_rock_checked": true,
+            "ledger_clues": {
+              "add": 1
+            },
+            "q_ledger_found": true
+          }
+        },
+        {
+          "when": {
+            "q_ledger_started": true
+          },
+          "lines": [
+            "Under the big rock: a torn page, mostly doodles of angry birds. Possibly part of something longer."
+          ],
+          "set": {
+            "cluster_rock_checked": true,
+            "ledger_clues": {
+              "add": 1
+            }
+          }
+        },
+        {
+          "lines": [
+            "A very large rock. Unremarkable, in a confident way."
+          ]
+        }
+      ]
+    },
+    "bush-cluster": {
+      "variants": [
+        {
+          "when": {
+            "cluster_bush_checked": true
+          },
+          "lines": [
+            "A bush. It rustles in a way you choose not to investigate. You've already checked here."
+          ]
+        },
+        {
+          "when": {
+            "q_ledger_started": true,
+            "ledger_clues": {
+              ">=": 2
+            }
+          },
+          "lines": [
+            "Deep in the bush: a ledger, swollen with rain. BRICKS LAID: 0. The rest is about birds.",
+            {
+              "speaker": "Jim",
+              "text": "Case closed. Back to Melvin."
+            }
+          ],
+          "set": {
+            "cluster_bush_checked": true,
+            "ledger_clues": {
+              "add": 1
+            },
+            "q_ledger_found": true
+          }
+        },
+        {
+          "when": {
+            "q_ledger_started": true
+          },
+          "lines": [
+            "In the bush: a chewed pencil stub and a crumpled receipt for 'one (1) oath, reusable'."
+          ],
+          "set": {
+            "cluster_bush_checked": true,
+            "ledger_clues": {
+              "add": 1
+            }
+          }
+        },
+        {
+          "lines": [
+            "A bush. It rustles in a way you choose not to investigate."
+          ]
+        }
+      ]
+    },
+    "pen-fence": {
+      "variants": [
+        {
+          "when": {
+            "fence_checked": true
+          },
+          "lines": [
+            "The fence remains aesthetically tense."
+          ]
+        },
+        {
+          "when": {
+            "q_fence_started": true,
+            "path_checked": true
+          },
+          "lines": [
+            "The gate latch is jammed by a shiny stone. Nothing is escaping. Nothing was ever escaping.",
+            {
+              "speaker": "Jim",
+              "text": "That's both the fence and the path. Farty will want a word, probably a long one."
+            }
+          ],
+          "set": {
+            "fence_checked": true,
+            "q_fence_checked": true,
+            "discoveries": {
+              "add": 1
+            }
+          }
+        },
+        {
+          "when": {
+            "q_fence_started": true
+          },
+          "lines": [
+            "The gate latch is jammed by a shiny stone. Nothing is escaping. Nothing was ever escaping.",
+            {
+              "speaker": "Jim",
+              "text": "Better check the stone path too before I tell him it's nothing."
+            }
+          ],
+          "set": {
+            "fence_checked": true,
+            "discoveries": {
+              "add": 1
+            }
+          }
+        },
+        {
+          "lines": [
+            "A fenced pen. Whatever was inside is either gone or very patient. Better ask someone about it first."
+          ]
+        }
+      ]
+    },
+    "tree-trinket": {
+      "variants": [
+        {
+          "when": {
+            "trinket_found": true
+          },
+          "lines": [
+            "Nothing else behind the tree but the tree."
+          ]
+        },
+        {
+          "lines": [
+            "Tucked behind the tree: a glinting trinket, a tiny brass tankard charm. Jim pockets it.",
+            {
+              "speaker": "Jim",
+              "text": "Finders keepers. Presumably."
+            }
+          ],
+          "set": {
+            "trinket_found": true,
+            "discoveries": {
+              "add": 1
+            }
+          }
+        }
+      ]
+    },
+    "tankard-check": {
+      "variants": [
+        {
+          "when": {
+            "tankard_checked": false
+          },
+          "lines": [
+            {
+              "speaker": "Jim",
+              "text": "Status check. Headache: mild. Memory: absent. Tankard: intact, and still faintly warm."
+            }
+          ],
+          "set": {
+            "tankard_checked": true,
+            "discoveries": {
+              "add": 1
+            }
+          }
+        },
+        {
+          "cycle": [
+            [
+              {
+                "speaker": "Jim",
+                "text": "Tankard: intact. Headache: negotiating."
+              }
+            ],
+            [
+              {
+                "speaker": "Jim",
+                "text": "Tankard: ready. Jim: less so."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "exit-gate": {
+      "variants": [
+        {
+          "when": {
+            "exit_unlocked": true
+          },
+          "lines": [
+            "The barricade has been politely pushed aside. The road north is open."
+          ]
+        },
+        {
+          "lines": [
+            "A barricade of crates stamped PATH UNVERIFIED. Someone sat on it for a long time.",
+            {
+              "speaker": "Jim",
+              "text": "Unverified by whom? Somebody must be able to vouch for this road."
+            }
+          ]
+        }
+      ]
+    },
+    "wake-up": {
+      "lines": [
+        "Schnitzelfritz Valley. Morning. The air smells of grass and mild regret.",
+        {
+          "speaker": "Jim",
+          "text": "Where's my barstool? I was definitely on a barstool."
+        },
+        "Somewhere in the valley a tap has run dry, and the rumor is already louder than the birds.",
+        {
+          "speaker": "Jim",
+          "text": "A dry tap. Right. Somebody should fix that. Probably me, armed with one chipped pub glass."
+        },
+        "(Move with WASD or the arrow keys. Swing the glass with J. Talk with E. Esc opens the menu.)"
+      ],
+      "set": {
+        "woke_up": true
+      }
+    },
+    "woods-entry": {
+      "lines": [
+        "The road narrows into trees, fog, and the faint smell of mushrooms that have given up.",
+        {
+          "speaker": "Melvin",
+          "text": "Jim! Ah. I took a shortcut. Please don't ask which dimension."
+        },
+        {
+          "speaker": "Melvin",
+          "text": "I know this smell. Bad decisions, aged in the soil. I can't recall my own headstone, but I'd know that smell anywhere."
+        },
+        {
+          "speaker": "Jim",
+          "text": "Reassuring. Where's this cellar deed you mentioned?"
+        },
+        {
+          "speaker": "Melvin",
+          "text": "Somewhere between the chickens and the shrubbery. The chickens are territorial. The shrubbery is merely rude."
+        }
+      ],
+      "set": {
+        "q_woods_started": true
+      }
+    },
+    "melvin-woods": {
+      "variants": [
+        {
+          "when": {
+            "brewery_gate_unlocked": true
+          },
+          "cycle": [
+            [
+              "The gate's open. I'd come with you, but I have a prior engagement with this mushroom."
+            ],
+            [
+              "The Brewery of Doom is named honestly. Bring hops. And an exit strategy."
+            ]
+          ]
+        },
+        {
+          "when": {
+            "q_woods_key_found": true,
+            "melvin_saw_key": true
+          },
+          "cycle": [
+            [
+              "The key opens the Brewery's north gate. Probably. It opened my diary once, and that was worse."
+            ],
+            [
+              "North, Jim. Past the cart. I'd walk you, but my legs have opinions."
+            ]
+          ]
+        },
+        {
+          "when": {
+            "q_woods_key_found": true
+          },
+          "lines": [
+            {
+              "speaker": "Jim",
+              "text": "Found a key in the stump. It's soggy."
+            },
+            {
+              "speaker": "Melvin",
+              "text": "The Master Tap Key! It unlocks every barrel in the valley and, I'm told, one very dramatic gate."
+            },
+            {
+              "speaker": "Melvin",
+              "text": "Try the north wall. The Brewery of Doom has been waiting for someone who can't read the warnings."
+            },
+            {
+              "speaker": "Melvin",
+              "text": "Oh, and take this recipe. An IPA, brewed from your hops. Bitter, a bit smug, and wonderful against anything cursed. Like me."
+            },
+            {
+              "speaker": "Jim",
+              "text": "Press 3 for IPA. Got it."
+            }
+          ],
+          "set": {
+            "melvin_saw_key": true,
+            "drink_ipa": true
+          }
+        },
+        {
+          "when": {
+            "woods_patrol_cleared": true
+          },
+          "cycle": [
+            [
+              "The thicket's loosened up. Check the hollow stump in the west alcove. I buried something there. Or it buried me. Memory's a mess."
+            ],
+            [
+              "Hops and water in the cart, friend. Take them. Nobody ever won a war on an empty sack."
+            ]
+          ]
+        },
+        {
+          "cycle": [
+            [
+              "Clear the clearing first. Three chickens and one gentleman who forgot to lie down."
+            ],
+            [
+              "Don't stand still when they wind up. Chickens are very honest about their intentions."
+            ]
+          ]
+        }
+      ]
+    },
+    "woods-sign": {
+      "lines": [
+        "WARNING: CHICKENS. BEYOND THIS POINT THEY HAVE OPINIONS.",
+        {
+          "speaker": "Jim",
+          "text": "That's not a sign. That's a complaint."
+        }
+      ]
+    },
+    "woods-mushrooms": {
+      "lines": [
+        "A ring of mushrooms, glowing faintly. They seem to be listening.",
+        {
+          "speaker": "Jim",
+          "text": "Stop that. Nobody's asking you."
+        }
+      ]
+    },
+    "woods-cart": {
+      "variants": [
+        {
+          "when": {
+            "cart_salvaged": true
+          },
+          "lines": [
+            "Nothing left on the cart but splinters and a very old receipt for 'one (1) barrel, unpaid'."
+          ]
+        },
+        {
+          "when": {
+            "woods_patrol_cleared": true
+          },
+          "lines": [
+            "The toppled cart looks surprisingly un-pecked now.",
+            {
+              "speaker": "Jim",
+              "text": "A sack of hops. A waterskin with only a little mold in it. And... a tankard?"
+            },
+            "Under the sacks: a battered wooden tankard, stamped 'PROPERTY OF THE BREWERY. (STOLEN FROM THE BREWERY.)'",
+            "You collected 3 hops and 2 water, and swapped your chipped glass for the Wooden Tankard. It holds more, and hits harder. (R brews a top-up from 1 hops + 1 water.)"
+          ],
+          "set": {
+            "cart_salvaged": true,
+            "hops": {
+              "add": 3
+            },
+            "water": {
+              "add": 2
+            },
+            "mug_tier": 2
+          }
+        },
+        {
+          "lines": [
+            "A toppled cart with barrels and sacks. Something clucks at you from behind it, menacingly.",
+            {
+              "speaker": "Jim",
+              "text": "Salvage later. Hostile poultry first."
+            }
+          ]
+        }
+      ]
+    },
+    "woods-stump": {
+      "variants": [
+        {
+          "when": {
+            "q_woods_key_found": true
+          },
+          "lines": [
+            "The stump is empty now, apart from an affronted beetle."
+          ]
+        },
+        {
+          "lines": [
+            "Inside the hollow stump: a soggy brass key on a ribbon, tagged 'MASTER TAP - DO NOT DUPLICATE (duplicated)'.",
+            {
+              "speaker": "Jim",
+              "text": "The Master Tap Key. The deed's still missing, but this opens something. It has to."
+            },
+            "You found the Master Tap Key."
+          ],
+          "set": {
+            "q_woods_key_found": true
+          }
+        }
+      ]
+    },
+    "woods-thicket": {
+      "variants": [
+        {
+          "when": {
+            "woods_patrol_cleared": true
+          },
+          "lines": [
+            "The thicket has parted, as if embarrassed."
+          ]
+        },
+        {
+          "lines": [
+            "Thick, thorny and very sure it is busy. The clucking nearby has it on edge."
+          ]
+        }
+      ]
+    },
+    "brewery-gate": {
+      "variants": [
+        {
+          "when": {
+            "brewery_gate_unlocked": true
+          },
+          "lines": [
+            "The gate stands open. Beyond it, a road toward the Brewery of Doom."
+          ]
+        },
+        {
+          "when": {
+            "q_woods_key_found": true
+          },
+          "lines": [
+            "A great iron gate under a sign: THE BREWERY OF DOOM. NO REFUNDS. The keyhole is shaped like a tap handle.",
+            {
+              "speaker": "Jim",
+              "text": "Master Tap Key, meet keyhole."
+            },
+            {
+              "text": "Use the Master Tap Key?",
+              "choices": [
+                {
+                  "text": "Turn the key.",
+                  "set": {
+                    "brewery_gate_unlocked": true
+                  },
+                  "lines": [
+                    "The key turns with a wet clunk. The gate swings open, groaning like it has waited years."
+                  ]
+                },
+                {
+                  "text": "Not yet."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "lines": [
+            "A great iron gate under a sign: THE BREWERY OF DOOM. NO REFUNDS. The keyhole is shaped like a tap handle. Locked.",
+            {
+              "speaker": "Jim",
+              "text": "There must be a key somewhere in these woods."
+            }
+          ]
+        }
+      ]
+    },
+    "pilot-complete": {
+      "variants": [
+        {
+          "when": {
+            "pilot_complete": false
+          },
+          "lines": [
+            "Beyond the gate, the road bends toward a very large, very unfinished building. Something inside is brewing. Something is also brooding.",
+            {
+              "speaker": "Jim",
+              "text": "The Brewery of Doom. Of course it is."
+            },
+            "END OF THE PILOT. Thank you for playing."
+          ],
+          "set": {
+            "pilot_complete": true
+          }
+        },
+        {
+          "lines": [
+            "The Brewery of Doom waits, patient and unfinished. More soon."
+          ]
+        }
+      ]
+    },
+    "tavern-tap": {
+      "variants": [
+        {
+          "when": {
+            "drink_stout": false
+          },
+          "lines": [
+            "A rusted tavern tap juts out of a barrel by the glade, miraculously still dripping.",
+            {
+              "text": "Fill your mug?",
+              "choices": [
+                {
+                  "text": "Fill it up.",
+                  "set": {
+                    "tap_refill": {
+                      "add": 1
+                    }
+                  },
+                  "lines": [
+                    "The mug fills to the brim. Lager, mostly. Possibly lager."
+                  ]
+                },
+                {
+                  "text": "Try the dark tap.",
+                  "set": {
+                    "tap_refill": {
+                      "add": 1
+                    },
+                    "drink_stout": true
+                  },
+                  "lines": [
+                    "Stout! Thick enough to stand a spoon in. You can switch drinks with the number keys. Stout leaves a puddle that slows enemies."
+                  ]
+                },
+                {
+                  "text": "Leave it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "lines": [
+            "The tavern tap, still dripping with ambition.",
+            {
+              "text": "Fill your mug?",
+              "choices": [
+                {
+                  "text": "Fill it up.",
+                  "set": {
+                    "tap_refill": {
+                      "add": 1
+                    }
+                  },
+                  "lines": [
+                    "Full to the brim. Refilling at a tap is free, which is why it's popular."
+                  ]
+                },
+                {
+                  "text": "Leave it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "dry-fall": {
+      "variants": [
+        {
+          "lines": [
+            "At his local pub, Jim lifts his first pint of the evening.",
+            {
+              "speaker": "Jim",
+              "text": "To a quiet night."
+            },
+            "A brass latch clicks. The trapdoor under his barstool swings open.",
+            "He lands in Schnitzelfritz Valley. His tankard is still in his hand. The stool lands a moment later.",
+            {
+              "speaker": "Jim",
+              "text": "Well. At least I kept the deposit."
+            },
+            "Three chickens turn at exactly the same time. Their beaks are stained blue."
+          ],
+          "set": {
+            "dry_fell": true
+          }
+        }
+      ]
+    },
+    "dry-guide": {
+      "variants": [
+        {
+          "when": {
+            "dry_hens": false
+          },
+          "lines": [
+            "Duck! No, sorry. Chicken. There are three on the road."
+          ]
+        },
+        {
+          "when": {
+            "dry_guide": true
+          },
+          "lines": [
+            "North. If you reach yesterday, you've gone too far."
+          ]
+        },
+        {
+          "lines": [
+            "I'm Melvin. The affliction got me out of bed. Six feet of soil between me and the alarm clock.",
+            {
+              "speaker": "Jim",
+              "text": "Any chance of a pub?"
+            },
+            "I'll guide you to the village. I knew every doorstep once.",
+            {
+              "text": "Would you mind walking in front?",
+              "choices": [
+                {
+                  "text": "How long have you been lost?",
+                  "lines": [
+                    "Seventeen years. I still get Christmas cards addressed to 'the vicinity'."
+                  ],
+                  "set": {
+                    "dry_years": true
+                  }
+                },
+                {
+                  "text": "Afraid of the chickens?",
+                  "lines": [
+                    "Of getting there. What if nobody remembers me?"
+                  ],
+                  "set": {
+                    "dry_friend": true
+                  }
+                }
+              ]
+            },
+            "North, then. Cross the bridge. Ask McWuzzle about the pub."
+          ],
+          "set": {
+            "dry_guide": true
+          }
+        }
+      ]
+    },
+    "dry-mayor": {
+      "variants": [
+        {
+          "when": {
+            "dry_done": true
+          },
+          "lines": [
+            "Tomorrow we open the school again. Tonight I'm taking down the missing persons notices myself."
+          ]
+        },
+        {
+          "when": {
+            "dry_key": true,
+            "dry_paid": false
+          },
+          "lines": [
+            "You brought them home. I kept writing speeches for the day I'd have to stop looking.",
+            "Your reward. The village copper brewmaster mug, and all the rights of a licensed nuisance.",
+            "We brewed one small batch from your supplies. Knock at the pub door behind me."
+          ],
+          "set": {
+            "dry_paid": true,
+            "mug_tier": 4
+          }
+        },
+        {
+          "when": {
+            "dry_paid": true
+          },
+          "lines": [
+            "Your pint is waiting at the door behind me."
+          ]
+        },
+        {
+          "when": {
+            "dry_job": true
+          },
+          "lines": [
+            "The farms feed us. The brewery employs us. I can't afford to write either of them off."
+          ]
+        },
+        {
+          "when": {
+            "dry_guide": false
+          },
+          "lines": [
+            "Our guide is missing across the southern bridge. Green fellow. Answers to Melvin."
+          ]
+        },
+        {
+          "when": {
+            "dry_brief": true
+          },
+          "lines": [
+            "Talk to the chap in the fine trousers at the southeast cottage. He keeps a better census than I do."
+          ]
+        },
+        {
+          "lines": [
+            "McWuzzle. Mayor, acting publican and, as of noon, custodian of an empty keg.",
+            "Every brewer I sent for help vanished or came back swinging. Their families still set places for them.",
+            {
+              "text": "Bring them back and the village brewmaster mug is yours.",
+              "choices": [
+                {
+                  "text": "I'll find your people.",
+                  "lines": [
+                    "Thank you. I hate how easy it is to say 'missing' now."
+                  ],
+                  "set": {
+                    "dry_people": true
+                  }
+                },
+                {
+                  "text": "Can I take payment in beer?",
+                  "lines": [
+                    "I admire a man prepared to invest in a hypothetical commodity."
+                  ],
+                  "set": {
+                    "dry_beer": true
+                  }
+                }
+              ]
+            },
+            "My self-appointed adviser is at the southeast cottage. Ask him why the grain carts stopped."
+          ],
+          "set": {
+            "dry_brief": true
+          }
+        }
+      ]
+    },
+    "dry-adviser": {
+      "variants": [
+        {
+          "when": {
+            "dry_key": true
+          },
+          "lines": [
+            "I counted every head twice. The second time was for the pleasure of it."
+          ]
+        },
+        {
+          "when": {
+            "dry_job": true
+          },
+          "lines": [
+            "East for the farms. When he lowers his comb, step sideways. He's a stickler for straight lines."
+          ]
+        },
+        {
+          "when": {
+            "dry_brief": false
+          },
+          "lines": [
+            "Chief adviser, at your service. The mayor is west of me. She'll deny the appointment."
+          ]
+        },
+        {
+          "lines": [
+            "Mr. Farty Pants. I'm your chief adviser. My qualifications are impeccable. Nobody's ever found one.",
+            "I deliver supper to the widows. Yesterday a rooster sent my cart back with a written demand for oats.",
+            {
+              "speaker": "Jim",
+              "text": "Written?"
+            },
+            "Excellent penmanship. He controls the east farms. Free the grain and check the big trough beyond him.",
+            "Take my wooden tankard. It was doing very little for the soup."
+          ],
+          "set": {
+            "dry_job": true,
+            "mug_tier": 2,
+            "hops": 2,
+            "water": 2
+          }
+        }
+      ]
+    },
+    "dry-water": {
+      "variants": [
+        {
+          "when": {
+            "dry_flock": false
+          },
+          "lines": [
+            "A rooster's decree reads NO SAMPLING WITHOUT A PERMIT. The seal is a perfectly formed claw print."
+          ]
+        },
+        {
+          "when": {
+            "dry_sample": true
+          },
+          "lines": [
+            "The trough is drained. Hooves rattle down the grain road again."
+          ]
+        },
+        {
+          "lines": [
+            "A thread of blue syrup seeps from a cracked clay pipe. Jim closes the sluice. The hens stop marching in formation.",
+            "A grain cart rolls west. A scrap tied to its axle bears Melvin's handwriting.",
+            {
+              "speaker": "Melvin",
+              "text": "They're digging up the cemetery. Please come. I think one of the holes is mine. West road from the village."
+            }
+          ],
+          "set": {
+            "dry_sample": true
+          }
+        }
+      ]
+    },
+    "dry-grave": {
+      "variants": [
+        {
+          "when": {
+            "dry_rest": false
+          },
+          "lines": [
+            "Two restless wardens stand watch over the excavation."
+          ]
+        },
+        {
+          "lines": [
+            "Someone has dug UP from below. Blue fingerprints cover the cut end of a pipe.",
+            "Under the spoil lies a brass seal. MELVIN, KEEPER OF THE VALLEY WATERS.",
+            {
+              "speaker": "Jim",
+              "text": "Seventeen years lost, and he knew the way here."
+            }
+          ],
+          "set": {
+            "dry_seal": true
+          }
+        }
+      ]
+    },
+    "dry-memory": {
+      "variants": [
+        {
+          "when": {
+            "dry_seal": false
+          },
+          "lines": [
+            "Read the broken stone at the southeast cottage. I can't bring myself to look."
+          ]
+        },
+        {
+          "when": {
+            "dry_memory": true
+          },
+          "lines": [
+            "Flushmore has his workshop east of the pub. He knows pipes. Social conventions, less so."
+          ]
+        },
+        {
+          "lines": [
+            "Keeper? I thought I was the man who swept up after meetings.",
+            "I remember a little girl ringing a bell. I remember being terribly late. What if I let them down?",
+            {
+              "text": "What shall we tell them?",
+              "choices": [
+                {
+                  "text": "Let them know who you were.",
+                  "lines": [
+                    "Would you stand beside me when we do?"
+                  ],
+                  "set": {
+                    "dry_public": true,
+                    "dry_private": false
+                  }
+                },
+                {
+                  "text": "Your story. Your time.",
+                  "lines": [
+                    "Thank you. For now I'd just like to be Melvin."
+                  ],
+                  "set": {
+                    "dry_private": true,
+                    "dry_public": false
+                  }
+                }
+              ]
+            },
+            "Take the pipe to Grandmaster Flushmore. East to the village, then east of the pub."
+          ],
+          "set": {
+            "dry_memory": true
+          }
+        }
+      ]
+    },
+    "dry-pipes": {
+      "variants": [
+        {
+          "lines": [
+            "Grandmaster Flushmore, Toilet Wizard. Emergency callouts by appointment. No wishes."
+          ]
+        }
+      ]
+    },
+    "dry-wizard": {
+      "variants": [
+        {
+          "when": {
+            "dry_memory": false
+          },
+          "lines": [
+            "Every privy in the parish just flushed uphill. Please tell me you have a sample."
+          ]
+        },
+        {
+          "when": {
+            "dry_map": true
+          },
+          "lines": [
+            "Northern gate. Search the overturned cart, then the sign to the east. And bring my apprentice back."
+          ]
+        },
+        {
+          "lines": [
+            "Grandmaster Flushmore, Toilet Wizard. You may laugh once. Then hold this end.",
+            "Farm water and grave mud. Same blue dye. I put it in the brewery overflow to trace a leak. It should never have reached either place.",
+            {
+              "speaker": "Jim",
+              "text": "Can you shut it off?"
+            },
+            "The valve's behind a sealed brewery door. My old apprentice has its key. These days they call him Brewmaster.",
+            "I told him he was a fool to take the job. I'd like a chance to tell him I was wrong.",
+            "North into the Rotten Woods. Find his cart, then check the east sign. Take this stein and my stout recipe."
+          ],
+          "set": {
+            "dry_map": true,
+            "mug_tier": 3,
+            "drink_stout": true,
+            "hops": 3,
+            "water": 3
+          }
+        }
+      ]
+    },
+    "dry-cart": {
+      "variants": [
+        {
+          "when": {
+            "dry_supplies": true
+          },
+          "lines": [
+            "Jim has packed the sealed malt and yeast. The empty rack fits a pump, not a barrel."
+          ]
+        },
+        {
+          "lines": [
+            "Jim salvages a sealed sack of malt and a tin of yeast. Underneath, a shipping docket lists six pumps delivered after the brewery closed.",
+            "A note is scratched into the cart bed. WHEN THE BELL SOUNDS, MY HANDS STOP BELONGING TO ME."
+          ],
+          "set": {
+            "dry_supplies": true
+          }
+        }
+      ]
+    },
+    "dry-sign": {
+      "variants": [
+        {
+          "when": {
+            "dry_supplies": false
+          },
+          "lines": [
+            "The marks match a cart wheel. Search the wreck to the west."
+          ]
+        },
+        {
+          "when": {
+            "dry_workers": false
+          },
+          "lines": [
+            "Two workers hammer the same nail in time with a distant bell. Break their trance first."
+          ]
+        },
+        {
+          "lines": [
+            "The workers drop their tools and cover their ears. One points east.",
+            {
+              "speaker": "Brewery hand",
+              "text": "The roots took the boss alive. We dug the tunnels. I could feel every blister. I couldn't stop."
+            },
+            "Beyond the sign, a muffled voice counts the seconds between bell strikes."
+          ],
+          "set": {
+            "dry_trail": true
+          }
+        }
+      ]
+    },
+    "dry-rescue": {
+      "variants": [
+        {
+          "when": {
+            "dry_guardian": false
+          },
+          "lines": [
+            "Get back! Those roots bloom under your feet. Keep moving!"
+          ]
+        },
+        {
+          "when": {
+            "dry_key": true
+          },
+          "lines": [
+            "West through the woods, then south. Tell Flushmore I kept his wrench."
+          ]
+        },
+        {
+          "lines": [
+            "I counted every bell so I'd know when to hold my breath. You can't imagine how good silence sounds.",
+            "Below the brewery, the pump ran backwards. Somebody filed off the safety pin and put it back with wax. That wasn't wear.",
+            {
+              "text": "I ran before I saw who did it.",
+              "choices": [
+                {
+                  "text": "What did you hear?",
+                  "lines": [
+                    "Three knocks. Then someone answering from inside the wall."
+                  ],
+                  "set": {
+                    "dry_knocks": true
+                  }
+                },
+                {
+                  "text": "Your teacher wants you home.",
+                  "lines": [
+                    "He called me a fool. I kept the letter. It was the last one he sent."
+                  ],
+                  "set": {
+                    "dry_letter": true
+                  }
+                }
+              ]
+            },
+            "Here's the Master Tap Key. We need the village behind us before we open that door. West, then south to the mayor."
+          ],
+          "set": {
+            "dry_key": true
+          }
+        }
+      ]
+    },
+    "dry-stool": {
+      "lines": [
+        "The underside bears a little brass plate. PROPERTY OF THE PUBLICAN. DO NOT REMOVE FROM THE PREMISES.",
+        { "speaker": "Jim", "text": "In my defense, the premises moved first." }
+      ]
+    },
+    "dry-garden-road": {
+      "lines": ["Old Parish Garden, west. Please shut the gate.", "The hinges are still here. The gate seems to have gone for a walk."]
+    },
+    "dry-meadow-road": {
+      "lines": ["East to Barstool Meadow. For the Old Graveyard, take the path north between the beds."]
+    },
+    "dry-lane": {
+      "lines": ["Eastern Lane. Follow the washing round the bend to the cottage of Mr. Farty Pants.", "A smaller plaque reads CHIEF ADVISER. The paint is still wet."]
+    },
+    "dry-farm-road": {
+      "variants": [
+        { "when": { "dry_sample": true }, "lines": ["Eastern Farms. The old cart ruts are full of fresh grain again."] },
+        { "lines": ["Eastern Farms. Grain deliveries suspended by order of the rooster."] }
+      ]
+    },
+    "dry-laundry": {
+      "lines": ["Three pairs of trousers, each with a little card pinned to the waistband. Monday. Tuesday. Ceremonial."]
+    },
+    "dry-north-sign": {
+      "lines": [
+        "Schnitzelfritz Village, north. The name used to fit on the board before the goats got at it."
+      ]
+    },
+    "dry-bridge": {
+      "lines": ["Southern Bridge. Barstool Meadow across the water. One cart at a time, however urgent the thirst."]
+    },
+    "dry-gate": {
+      "lines": ["Northern Gate. Rotten Woods beyond. If the trees start counting, come back."]
+    },
+    "dry-garden": {
+      "lines": ["Parish Garden. The Old Graveyard lies north. Barstool Meadow lies east.", "A row of tiny watering cans hangs from the fence. Each has a name. The last says MELVIN, in very careful handwriting."]
+    },
+    "dry-west-sign": {
+      "lines": [
+        "Old Graveyard, west through the gap in the fences.",
+        "Someone has scratched a note underneath. 'Melvin, if you can read this, turn round. You're nearly home.'"
+      ]
+    },
+    "dry-roads": {
+      "variants": [
+        {
+          "lines": [
+            "West to the Old Graveyard. Eastern Lane to the farms. North to the Rotten Woods. South across the bridge to Barstool Meadow. The pub is behind you."
+          ]
+        }
+      ]
+    },
+    "dry-pub": {
+      "variants": [
+        {
+          "when": {
+            "dry_done": true
+          },
+          "lines": [
+            "One empty glass. A trail of blue drops leads towards the brewery. The key is still in Jim's pocket."
+          ]
+        },
+        {
+          "when": {
+            "dry_paid": true,
+            "dry_public": true
+          },
+          "lines": [
+            "The grain carts are running. Flushmore and his apprentice argue over a clean copper kettle. For the first time in weeks, everyone has a seat.",
+            {
+              "speaker": "Mayor McWuzzle",
+              "text": "A toast to Melvin, Keeper of the Valley Waters. And to the friend standing beside him."
+            },
+            {
+              "speaker": "Mr. Farty Pants",
+              "text": "I checked the floorboards personally."
+            },
+            {
+              "speaker": "Jim",
+              "text": "To a quiet night."
+            },
+            "Jim takes a long, uninterrupted swallow. It is a very good pint.",
+            "From the abandoned brewery comes a rumble deep enough to lift every glass off the table.",
+            {
+              "speaker": "Jim",
+              "text": "I'm finishing this one."
+            }
+          ],
+          "set": {
+            "dry_done": true
+          }
+        },
+        {
+          "when": {
+            "dry_paid": true
+          },
+          "lines": [
+            "The grain carts are running. Flushmore and his apprentice argue over a clean copper kettle. For the first time in weeks, everyone has a seat.",
+            {
+              "speaker": "Melvin",
+              "text": "Just Melvin, please. And this is Jim. He found me."
+            },
+            {
+              "speaker": "Mr. Farty Pants",
+              "text": "I checked the floorboards personally."
+            },
+            {
+              "speaker": "Jim",
+              "text": "To a quiet night."
+            },
+            "Jim takes a long, uninterrupted swallow. It is a very good pint.",
+            "From the abandoned brewery comes a rumble deep enough to lift every glass off the table.",
+            {
+              "speaker": "Jim",
+              "text": "I'm finishing this one."
+            }
+          ],
+          "set": {
+            "dry_done": true
+          }
+        },
+        {
+          "lines": [
+            "The last pub in Schnitzelfritz. The chalkboard reads CLOSED FOR LACK OF CONTENTS. Talk to Mayor McWuzzle outside."
+          ]
+        }
+      ]
+    }
+  }
+}

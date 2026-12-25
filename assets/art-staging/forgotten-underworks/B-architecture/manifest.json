@@ -1,0 +1,921 @@
+{
+  "status": "review-only/native art validated; not integrated",
+  "referenceCommit": "34a843f06ae25a39af826c49e7b2be0cb4ec4b5b",
+  "tileSize": 16,
+  "provenance": "New original pixel art drawn directly at native scale using integer-coordinate clusters; no third-party art included.",
+  "palette": {
+    "ink": "#20242e",
+    "void": "#181923",
+    "deep": "#2a2e3e",
+    "joint": "#353b4c",
+    "slate": "#41495c",
+    "stone": "#525c6c",
+    "light": "#697884",
+    "rim": "#879394",
+    "stDark": "#41474c",
+    "stMid": "#686d66",
+    "stLit": "#929487",
+    "stHi": "#b0ac95",
+    "moss": "#40574e",
+    "mossL": "#5a794d",
+    "grass": "#527f48",
+    "grassL": "#6c9d59",
+    "grassH": "#91bb78",
+    "dirt": "#736348",
+    "woodD": "#3e2824",
+    "wood": "#694731",
+    "woodM": "#895736",
+    "woodL": "#b07d48",
+    "woodH": "#cea063",
+    "ironD": "#303238",
+    "iron": "#4a5158",
+    "ironM": "#666f73",
+    "ironL": "#9ba49b",
+    "copperD": "#613f30",
+    "copper": "#865334",
+    "bronze": "#b3713b",
+    "gold": "#d49a53",
+    "shine": "#edc178",
+    "cream": "#f6e7b0",
+    "water": "#41696d",
+    "waterL": "#69928b",
+    "rust": "#a34b24"
+  },
+  "assets": [
+    {
+      "id": "under-thick-wall-block",
+      "file": "png/under-thick-wall-block.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2,
+        "d": 2
+      },
+      "notes": "Y-sort by feet, explicit footprint; collision and overlays separate",
+      "sha256": "476147063e10a9989627cc3775772eee518021ec38b526f0702ee335ee63b4e7"
+    },
+    {
+      "id": "under-square-column",
+      "file": "png/under-square-column.png",
+      "size": [
+        24,
+        48
+      ],
+      "anchor": [
+        12,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1,
+        "d": 1
+      },
+      "notes": "Y-sort by feet, explicit footprint; collision and overlays separate",
+      "sha256": "a452f35f7faa47b30973bdd966c907076f0bda3e8618b4754dd1e42a19fdb7dc"
+    },
+    {
+      "id": "under-load-bearing-pillar",
+      "file": "png/under-load-bearing-pillar.png",
+      "size": [
+        32,
+        64
+      ],
+      "anchor": [
+        16,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.5,
+        "d": 1.5
+      },
+      "notes": "Y-sort by feet, explicit footprint; collision and overlays separate",
+      "sha256": "73328eee7559252de142c0d0b6ed2b482d91a1754b717e4512a8947e104d03ad"
+    },
+    {
+      "id": "under-recessed-alcove",
+      "file": "png/under-recessed-alcove.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 3,
+        "d": 1
+      },
+      "notes": "Y-sort by feet, explicit footprint; collision and overlays separate",
+      "sha256": "ba4d389f2f5d7f1c4ec831bca5149e24ee3e15decf561ecc20854e5baea1de8b"
+    },
+    {
+      "id": "under-broken-wall-end",
+      "file": "png/under-broken-wall-end.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2,
+        "d": 1
+      },
+      "notes": "Y-sort by feet, explicit footprint; collision and overlays separate",
+      "sha256": "1e863c4697ac6efdee4b1526b944dad736aba342714d83a415c6acd3577d322b"
+    },
+    {
+      "id": "under-stone-stair-up",
+      "file": "png/under-stone-stair-up.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Walkable ground art, no implicit collider",
+      "sha256": "c3b008f4f5d868a9b2ed32e362b520ac2d3c9c5a457ee23905aea0ae5ec24b81"
+    },
+    {
+      "id": "under-stone-stair-down",
+      "file": "png/under-stone-stair-down.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Walkable ground art, no implicit collider",
+      "sha256": "4df214c0f81db35469f2fa312199a1475bc89040e5678ca7f69ca5daedd44287"
+    },
+    {
+      "id": "under-stone-parapet",
+      "file": "png/under-stone-parapet.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2,
+        "d": 0.5
+      },
+      "notes": "Y-sort by feet, explicit footprint; collision and overlays separate",
+      "sha256": "9cb3da141b5626cf873f2b6518d839b8eba17275c0a1a2ebd156b3de9aa14955"
+    },
+    {
+      "id": "under-raised-platform-edge",
+      "file": "png/under-raised-platform-edge.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2,
+        "d": 1
+      },
+      "notes": "Y-sort by feet, explicit footprint; collision and overlays separate",
+      "sha256": "f3869d78d3c03df6643860381d451ae8a56c9d339452d2c188d997ff740d12b0"
+    },
+    {
+      "id": "under-stone-bridge-ns",
+      "file": "png/under-stone-bridge-ns.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Walkable ground art, no implicit collider",
+      "sha256": "b4680b7166f1cd47ff76f7dad285fc19b55beb9cceec44ce5d6ce7d078d57dc7"
+    },
+    {
+      "id": "under-maintenance-walkway-ns",
+      "file": "png/under-maintenance-walkway-ns.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Walkable ground art, no implicit collider",
+      "sha256": "bd119a17eb77a3ae8a1b2b8aefa2cdbe931a012a5d2519413ba4b2d84a9b328b"
+    },
+    {
+      "id": "under-stone-bridge-ew",
+      "file": "png/under-stone-bridge-ew.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Walkable ground art, no implicit collider",
+      "sha256": "9b0cdd7d95d6f840f374a1536d0eabbb20049521cb7cfd88b0643643ccea9924"
+    },
+    {
+      "id": "under-maintenance-walkway-ew",
+      "file": "png/under-maintenance-walkway-ew.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Walkable ground art, no implicit collider",
+      "sha256": "b75382c160b0564074f733b6ed1eb612164a9281124fdcb3072eac910a93830a"
+    },
+    {
+      "id": "under-pit-center",
+      "file": "png/under-pit-center.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Pit region requires authored blocking/fall rules; this tile does not add a collider",
+      "sha256": "09ca45617892d2c370f11e4ba5767b20034c3822975a9a3602b8c9c23a916ec6"
+    },
+    {
+      "id": "under-pit-n",
+      "file": "png/under-pit-n.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Pit region requires authored blocking/fall rules; this tile does not add a collider",
+      "sha256": "189ffaa1e814e99b25e999355540aa90642648bcf8be6db03786d5a249d4e7dd"
+    },
+    {
+      "id": "under-pit-e",
+      "file": "png/under-pit-e.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Pit region requires authored blocking/fall rules; this tile does not add a collider",
+      "sha256": "aa3334873b4cc33085d8795f58d84978623b852d523c923f031bbf8112fa1ab4"
+    },
+    {
+      "id": "under-pit-s",
+      "file": "png/under-pit-s.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Pit region requires authored blocking/fall rules; this tile does not add a collider",
+      "sha256": "15a5ce6a3818e92b8858e8d1a074caa0bafec25d33f49f7105eb692717baac9d"
+    },
+    {
+      "id": "under-pit-w",
+      "file": "png/under-pit-w.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Pit region requires authored blocking/fall rules; this tile does not add a collider",
+      "sha256": "8d1b8cc5f725cdf467f7490fd0fe29025e4441e1da35b92206a4d53db8ef6c2d"
+    },
+    {
+      "id": "under-collapsed-passage",
+      "file": "png/under-collapsed-passage.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.5,
+        "d": 1
+      },
+      "sha256": "bee963950a5d8b58db6bd12d3ffd9fecd0b0abe0b90b1429b2e5f3f99cfa4ff5"
+    },
+    {
+      "id": "under-wall-cap-00",
+      "file": "png/under-wall-cap-00.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "2f2e1e7c2a09ab248587bd9affabc8896a86989305ab002bfeea6c21672efb86",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 0,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-cap-01",
+      "file": "png/under-wall-cap-01.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "5cc854ec6395f9bcb104bc7e243664cf94f79eb8f409318f730ce8ad9ee162c2",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 1,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-cap-02",
+      "file": "png/under-wall-cap-02.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "ba221e744b1fcf590da5bc9c974b4e850ef45e70a965008c75555d32648dc0fd",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 2,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-cap-03",
+      "file": "png/under-wall-cap-03.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "7cd87b2c7fcfd0df459de175bb1b69e93ed480bf3dbdbe5c5e4b6b534aafd6f7",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 3,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-cap-04",
+      "file": "png/under-wall-cap-04.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "235e1d9046343fc92285e4f31fe549d953c03b7465569851ae23a0cb3fb437a6",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 4,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-cap-05",
+      "file": "png/under-wall-cap-05.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "e6d1e23504639303133ada172611fe19f64f83e87463ee07ff9a317343cdb2b1",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 5,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-cap-06",
+      "file": "png/under-wall-cap-06.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "d769fe8d14a0f541d3fab001d10627f1d2658814254c300613d6680b2e6c0593",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 6,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-cap-07",
+      "file": "png/under-wall-cap-07.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "2e9d51dc82f1473ab9d40276a25a9aa9a6976fd0cf28722daba1ed8d139350e9",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 7,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-cap-08",
+      "file": "png/under-wall-cap-08.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "626d54a9530df91d94c05af1a2525dfbe4b2ab030ba21226c7ce27868267903f",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 8,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-cap-09",
+      "file": "png/under-wall-cap-09.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "5a2d4a3d05be7a6d6b22c149bd20299fa0788314e4de332c5224d9957cae6fcf",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 9,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-cap-10",
+      "file": "png/under-wall-cap-10.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "4b4a77547f63cc05e30e6a09c3b4d6ee51eb786edaf007e87a485fb3a97295e5",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 10,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-cap-11",
+      "file": "png/under-wall-cap-11.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "5b5eb70ae99c9252f081fc4f5da187e1a7317e7b4356a8072b6c893dbe9a607d",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 11,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-cap-12",
+      "file": "png/under-wall-cap-12.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "f21175ff4da59acd4d0b3e832ffd65fb37d238cc014b5421f11fcf198d45856e",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 12,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-cap-13",
+      "file": "png/under-wall-cap-13.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "58328eb807f5554ebe054ae04e1162a66915e83100d12ab2a8a2566755b7836a",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 13,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-cap-14",
+      "file": "png/under-wall-cap-14.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "f99e64dcf843f27de80706fb1f74d33d5d3a73c6185c66011aaf286f943540cb",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 14,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-cap-15",
+      "file": "png/under-wall-cap-15.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "b47b19ff2c70da95abc9de58e0c193f630c2f6a93c9d9f5e6058f70be793c43f",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "mask": 15,
+      "maskBits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      }
+    },
+    {
+      "id": "under-wall-face-east",
+      "file": "png/under-wall-face-east.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "559b87b39ade0f48e14a9aac766a32a134af75e2d87d71b8dd8172f936e16f08",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep."
+    },
+    {
+      "id": "under-wall-face-seam",
+      "file": "png/under-wall-face-seam.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "f892f1147911257dd879060082907f2928e81a45f976dad640183f3a6d8e691f",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep."
+    },
+    {
+      "id": "under-wall-face-west",
+      "file": "png/under-wall-face-west.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "3254818b5550d2b5d9bc5454b4fce9dc3159a3af3d3e52bdd465727c3656e7f7",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep."
+    },
+    {
+      "id": "under-wall-inner-ne",
+      "file": "png/under-wall-inner-ne.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "dd7b4a0c2b14a1e0e4d79f04a5709cb500169f6de1a803206eabda02593e901e",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "notes": "Overlay at missing diagonal of a concave corner; no extra collider."
+    },
+    {
+      "id": "under-wall-inner-nw",
+      "file": "png/under-wall-inner-nw.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "c58389579b71c52143bc1b3587fc5b6d3c837571039cf92159acb99d3bd78e5b",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "notes": "Overlay at missing diagonal of a concave corner; no extra collider."
+    },
+    {
+      "id": "under-wall-inner-se",
+      "file": "png/under-wall-inner-se.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "e78a1e30d07b4055834b4a823832bac5ffb2bef14c0f26ac5bc3dce20725c88a",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "notes": "Overlay at missing diagonal of a concave corner; no extra collider."
+    },
+    {
+      "id": "under-wall-inner-sw",
+      "file": "png/under-wall-inner-sw.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "b9de40e76f09f487246337707ef1fc9f20c93f42d30d0098ee860d84e0e0f2a6",
+      "provenance": "Material adaptation of earlier original Wild Labyrinth review draft; geometry reused, palette harmonized to current darker Underkeep.",
+      "notes": "Overlay at missing diagonal of a concave corner; no extra collider."
+    },
+    {
+      "id": "under-pit-corner-nw",
+      "file": "png/under-pit-corner-nw.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "8596ff49ae85564b1148d1e4f6cc2964d827ea9e486bbf59f2d4e364488c2798",
+      "notes": "Corner pit boundary; match pit edge orientation; pit collision separately authored"
+    },
+    {
+      "id": "under-pit-corner-sw",
+      "file": "png/under-pit-corner-sw.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "57473761892e103c8573f42c29a412caf877f72f5a6fd8ef5a638e075eeaf6d2",
+      "notes": "Corner pit boundary; match pit edge orientation; pit collision separately authored"
+    },
+    {
+      "id": "under-pit-corner-se",
+      "file": "png/under-pit-corner-se.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "3691d18a43e0bea81a9fede5b502837db0a94b2a6239e212b612b7ef1b5af3f5",
+      "notes": "Corner pit boundary; match pit edge orientation; pit collision separately authored"
+    },
+    {
+      "id": "under-pit-corner-ne",
+      "file": "png/under-pit-corner-ne.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "sha256": "52c9e76911cdf9ed8485b97cade69bd3fd621fe43a20a523badf779c71c2d47d",
+      "notes": "Corner pit boundary; match pit edge orientation; pit collision separately authored"
+    }
+  ]
+}

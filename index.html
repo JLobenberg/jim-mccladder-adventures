@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Adventures of Jim McCladder</title>
+  <!-- Thin shell around the game (game.html). Why: the game reloads its page to change room or exit to the
+       main menu, and a reload always leaves browser fullscreen. Fullscreen is requested on THIS page instead,
+       so it survives the game frame reloading. Query strings (?newgame=1, ?room=..., ?debug=1) pass through. -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #101810; overflow: hidden; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #101810; }
+    #page-status { position:fixed; inset:0; margin:auto; width:max-content; height:max-content;
+      font:bold 18px system-ui; color:#ffe6ad; pointer-events:none; }
+    #page-retry { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); padding:1em;
+      font:bold 18px system-ui; color:#ffe6ad; background:#244733; border:2px solid #c79546; }
+  </style>
+</head>
+<body>
+  <iframe id="game-frame" title="The Adventures of Jim McCladder" allow="fullscreen; gamepad; autoplay" tabindex="-1"></iframe>
+  <div id="page-status" role="status" hidden>Loading…</div>
+  <button id="page-retry" hidden>Area unavailable · Try again</button>
+  <script type="module">
+    const frame = document.getElementById("game-frame");
+    const retry = document.getElementById("page-retry");
+    const message = document.getElementById("page-status");
+    let destination, loading, slow;
+    // Until game.html starts, the outgoing room can be frozen behind its fade.
+    // Hand off to the new document's own loader as soon as it can take over.
+    window.roomBooting = () => {
+      clearTimeout(loading);
+      clearTimeout(slow);
+      message.hidden = retry.hidden = true;
+    };
+    function offerRetry() {
+      window.roomBooting();
+      retry.hidden = false;
+      retry.focus();
+    }
+    window.prepareRoom = url => {
+      window.roomBooting();
+      // Pages caches each iframe URL independently. Keep the HTML and
+      // dialogue module revisions together, including on room changes.
+      const room = new URL(url, location.href);
+      room.searchParams.set("_ui", "plain-words-1");
+      destination = room.href;
+      loading = setTimeout(() => { message.hidden = false; }, 1000);
+      slow = setTimeout(offerRetry, 18000);
+      return destination;
+    };
+    retry.onclick = () => {
+      window.prepareRoom(destination);
+      frame.src = destination;
+    };
+    frame.addEventListener("load", () => {
+      if (frame.contentDocument?.getElementById("game")) window.roomBooting();
+      else offerRetry();
+    });
+    // A failure to start shared music must not prevent the frame from loading.
+    import("./src/audio/music.js?v=plain-words-1").then(({createDungeonPlayer}) => {
+      window.dungeonPlayer = createDungeonPlayer();
+    }).catch(error => console.warn("Shared music unavailable", error));
+    window.prepareRoom("./game.html" + location.search);
+    frame.src = destination;
+    // Forward a reset once. Refreshing the shell must not erase a second time.
+    const params = new URLSearchParams(location.search);
+    if (params.get("newgame") === "1") {
+      params.delete("newgame");
+      params.set("skiptitle", "1");
+      history.replaceState(null, "", "?" + params + location.hash);
+    }
+    // Keys and gamepad go to the focused frame: keep it on the game.
+    const focusGame = () => { if (!retry.hidden) return; try { frame.contentWindow.focus(); } catch (e) { /* not ready yet */ } };
+    frame.addEventListener("load", focusGame);
+    window.addEventListener("focus", focusGame);
+    document.addEventListener("pointerdown", () => setTimeout(focusGame, 0));
+    document.addEventListener("fullscreenchange", focusGame);
+  </script>
+</body>
+</html>

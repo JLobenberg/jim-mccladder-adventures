@@ -1,0 +1,1 @@
+Placeholder art for the NPC Network prototype, written by `tools/make-npc-network-art.py`: the three approved villagers in new clothes, and simple props from the approved palette. Redraw any file at the same size and it is picked up as is. See `docs/NPC_NETWORK.md`.

@@ -1,0 +1,183 @@
+{
+  "assetCount": 14,
+  "checks": {
+    "pngModeDimensionsHashesAlphaNonempty": "pass",
+    "uniqueIDsCompleteManifest": "pass",
+    "sameCanvasAndAnchorAcrossStates": "pass",
+    "384x216ViewportCrops": "pass",
+    "tileMaskSet": "not applicable",
+    "openDoorApertureAndSplitReassembly": "not applicable",
+    "effectStripFramesAndAnchor": "not applicable",
+    "gameIntegration": "not performed; review mockups only"
+  },
+  "nativePngs": [
+    {
+      "id": "under-hillside-arch-sealed",
+      "size": [
+        112,
+        80
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "05ae10cda0e62ae7bace772de38ccbd97df348203ba5772497c0ad665257b407"
+    },
+    {
+      "id": "under-hillside-arch-open",
+      "size": [
+        112,
+        80
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "0f9f04f909983c3175f763c0c61a132d4168b616db406b97f27d95e53343427f"
+    },
+    {
+      "id": "under-woodland-iron-gate-closed",
+      "size": [
+        96,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "b13a3866f0907102444a5a463f01331973db311efc3fd98c484ff1c18ad23875"
+    },
+    {
+      "id": "under-woodland-iron-gate-open",
+      "size": [
+        96,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "bdfcb240bb061914f61bcadaf332e346faaa0ffee84388a185148dfc25f1aceb"
+    },
+    {
+      "id": "under-wooden-cellar-hatch-closed",
+      "size": [
+        64,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "c44da3408878857d079a72a985c0501e80705a4423ed29312e77a46f49d53a5f"
+    },
+    {
+      "id": "under-wooden-cellar-hatch-open",
+      "size": [
+        64,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "459fbca4741a66d3f5462d1e5fe2f6956971b5d040f4030e5c8f65b752f77bc1"
+    },
+    {
+      "id": "under-abandoned-mine-boarded",
+      "size": [
+        96,
+        72
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "0ea6e87b4ae64732fa9c985a65ac86e03579127fbe5beaa17f6201c3a77eb936"
+    },
+    {
+      "id": "under-abandoned-mine-open",
+      "size": [
+        96,
+        72
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "f903de14605bb420c156918344fc9ef5b7e3f3699e415400aceb281693670653"
+    },
+    {
+      "id": "under-monumental-gateway-closed",
+      "size": [
+        112,
+        96
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "777e606680a7c067dd438eeb7068870658f07d603694f067228b886789663115"
+    },
+    {
+      "id": "under-monumental-gateway-activated",
+      "size": [
+        112,
+        96
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "e239c7df8c610b9766db8a158511619a9e933d2ed461a53233feb42c398e132a"
+    },
+    {
+      "id": "under-monumental-gateway-open",
+      "size": [
+        112,
+        96
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "57b07664b85c588829c39a7043aa220b3add1ea2732233e10948ee1f89c96031"
+    },
+    {
+      "id": "under-stone-stairwell-open",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "886aee1ec85b98fa73ecfd7af4cc5eb79909a7f8e9820131be244d88230aed6a"
+    },
+    {
+      "id": "under-industrial-freight-entrance-closed",
+      "size": [
+        112,
+        80
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "21f6fe7c3f94e90d4d76d34876f3de487c49df69fabbdc59b81ebeb272802d3d"
+    },
+    {
+      "id": "under-industrial-freight-entrance-open",
+      "size": [
+        112,
+        80
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "991cc419fcf5c4ae301619b92405060e47eb53090b5a79aceb343f5a58aa74d1"
+    }
+  ]
+}

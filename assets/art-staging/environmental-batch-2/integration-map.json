@@ -1,0 +1,288 @@
+{
+  "purpose": "Staged illustration of atlas patch; never auto-replace the live atlas. Stone art remains placeholder until Batch 3.",
+  "expectedLiveAtlasSize": [
+    256,
+    80
+  ],
+  "base": {
+    "grass": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "dirt": [
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        11,
+        0
+      ]
+    ],
+    "path": [
+      [
+        8,
+        0
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        13,
+        0
+      ]
+    ]
+  },
+  "transitionOrigins": {
+    "dirt": [
+      0,
+      1
+    ],
+    "path": [
+      8,
+      1
+    ]
+  },
+  "copyOperations": [
+    {
+      "from": "../environmental-batch-1/tiles/lush-grass-a.png",
+      "src": [
+        0,
+        0
+      ],
+      "dest": [
+        0,
+        0
+      ],
+      "extent": [
+        1,
+        1
+      ]
+    },
+    {
+      "from": "../environmental-batch-1/tiles/lush-grass-b.png",
+      "src": [
+        0,
+        0
+      ],
+      "dest": [
+        1,
+        0
+      ],
+      "extent": [
+        1,
+        1
+      ]
+    },
+    {
+      "from": "../environmental-batch-1/tiles/lush-grass-c.png",
+      "src": [
+        0,
+        0
+      ],
+      "dest": [
+        2,
+        0
+      ],
+      "extent": [
+        1,
+        1
+      ]
+    },
+    {
+      "from": "../environmental-batch-1/tiles/lush-grass-d.png",
+      "src": [
+        0,
+        0
+      ],
+      "dest": [
+        3,
+        0
+      ],
+      "extent": [
+        1,
+        1
+      ]
+    },
+    {
+      "from": "tiles/country-dirt-a.png",
+      "src": [
+        0,
+        0
+      ],
+      "dest": [
+        4,
+        0
+      ],
+      "extent": [
+        1,
+        1
+      ]
+    },
+    {
+      "from": "tiles/country-dirt-b.png",
+      "src": [
+        0,
+        0
+      ],
+      "dest": [
+        5,
+        0
+      ],
+      "extent": [
+        1,
+        1
+      ]
+    },
+    {
+      "from": "tiles/country-dirt-c.png",
+      "src": [
+        0,
+        0
+      ],
+      "dest": [
+        10,
+        0
+      ],
+      "extent": [
+        1,
+        1
+      ]
+    },
+    {
+      "from": "tiles/country-dirt-d.png",
+      "src": [
+        0,
+        0
+      ],
+      "dest": [
+        11,
+        0
+      ],
+      "extent": [
+        1,
+        1
+      ]
+    },
+    {
+      "from": "tiles/worn-footpath-a.png",
+      "src": [
+        0,
+        0
+      ],
+      "dest": [
+        8,
+        0
+      ],
+      "extent": [
+        1,
+        1
+      ]
+    },
+    {
+      "from": "tiles/worn-footpath-b.png",
+      "src": [
+        0,
+        0
+      ],
+      "dest": [
+        9,
+        0
+      ],
+      "extent": [
+        1,
+        1
+      ]
+    },
+    {
+      "from": "tiles/worn-footpath-c.png",
+      "src": [
+        0,
+        0
+      ],
+      "dest": [
+        12,
+        0
+      ],
+      "extent": [
+        1,
+        1
+      ]
+    },
+    {
+      "from": "tiles/worn-footpath-d.png",
+      "src": [
+        0,
+        0
+      ],
+      "dest": [
+        13,
+        0
+      ],
+      "extent": [
+        1,
+        1
+      ]
+    },
+    {
+      "from": "grass-to-dirt.png",
+      "src": [
+        0,
+        0
+      ],
+      "dest": [
+        0,
+        1
+      ],
+      "extent": [
+        4,
+        4
+      ]
+    },
+    {
+      "from": "grass-to-path.png",
+      "src": [
+        0,
+        0
+      ],
+      "dest": [
+        8,
+        1
+      ],
+      "extent": [
+        4,
+        4
+      ]
+    }
+  ],
+  "keepUnchanged": "Live stone base slots and grass-to-stone transition block; all other existing atlas art. Preserve placeholder flag until all placeholder terrain has been replaced and asset checker passes. Optional mud/pebble/track placement requires separate implementation decisions.",
+  "additionalBaseSlots": "Columns 10–13 in first row were transparent at audited revision. Verify before applying if repository changes.",
+  "originalTerrainSha": "bc4a5727b95e07702f4ac1b4ee1b3e05384ea0dc"
+}

@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "batch": "7-opening-character-actions",
+  "status": "integrated",
+  "sourceCharacterManifest": "assets/sprites/manifest.json",
+  "rowsConvention": "south, north, west, east (unless scene-specific single south row)",
+  "sheets": [
+    {
+      "id": "jack-drink",
+      "character": "jack",
+      "file": "sprites/jack-drink.png",
+      "frameSize": [
+        24,
+        32
+      ],
+      "sheetSize": [
+        192,
+        32
+      ],
+      "anchor": [
+        12,
+        32
+      ],
+      "baselineOpaqueRow": 30,
+      "frameCount": 8,
+      "rows": [
+        "south"
+      ],
+      "loop": false,
+      "durationsMs": [
+        130,
+        120,
+        300,
+        160,
+        320,
+        160,
+        140,
+        180
+      ],
+      "description": "South-facing opening pose from rest to toast, sip, lower, rest. No baked mug.",
+      "attachment": {
+        "file": "assets/sprites/combat/beer-tankard-game.png",
+        "sourceSize": [
+          50,
+          48
+        ],
+        "unchanged": true,
+        "sourceGripUV": [
+          0.82,
+          0.4791666666666667
+        ],
+        "mirrorX": true,
+        "drawFistOnTop": true,
+        "openingDrawSizePx": [
+          43,
+          41
+        ],
+        "openingActorDrawSizePx": [
+          60,
+          80
+        ],
+        "gripFramePx": [
+          [
+            18,
+            22
+          ],
+          [
+            20,
+            18
+          ],
+          [
+            20,
+            15
+          ],
+          [
+            17,
+            16
+          ],
+          [
+            16,
+            15
+          ],
+          [
+            19,
+            17
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            18,
+            22
+          ]
+        ],
+        "rotationDegrees": [
+          0,
+          -8,
+          -15,
+          -48,
+          -60,
+          -21,
+          -4,
+          0
+        ],
+        "note": "Grip coordinates are 24\u00d732 frame top-left local pixels. Translate, rotate and mirror only the existing mug texture around its grip, in the same order as the current pub renderer; retain its existing drawFist overlay if desired. Never draw a second mug. Opening draw size is the current cinematic canvas size, not a new asset.",
+        "sourceBlob": "e80e603205c5b8682e2f9dfec7591f228f7b7694",
+        "canonicalOriginal": {
+          "file": "assets/sprites/combat/beer-tankard.png",
+          "blob": "a4854666b05f4c012a27b2b0de18e3ebd9d52228"
+        }
+      },
+      "sceneCues": {
+        "pint": {
+          "0": {
+            "frames": [
+              0,
+              1,
+              2
+            ],
+            "holdLast": true
+          },
+          "1": {
+            "frames": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "holdLast": true
+          }
+        }
+      }
+    },
+    {
+      "id": "melvin-search",
+      "character": "melvin",
+      "file": "sprites/melvin-search.png",
+      "frameSize": [
+        24,
+        32
+      ],
+      "sheetSize": [
+        144,
+        128
+      ],
+      "anchor": [
+        12,
+        32
+      ],
+      "baselineOpaqueRow": 30,
+      "frameCount": 6,
+      "rows": [
+        "south",
+        "north",
+        "west",
+        "east"
+      ],
+      "loop": false,
+      "durationsMs": [
+        140,
+        140,
+        260,
+        160,
+        340,
+        200
+      ],
+      "description": "Bend, search, lift a leaf, puzzled inspection, pat pockets.",
+      "sceneCues": {
+        "leaf": {
+          "0": {
+            "frames": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "holdLast": true
+          },
+          "1": {
+            "frames": [
+              4,
+              5
+            ],
+            "holdLast": true
+          },
+          "notes": "End on existing idle when he turns to Jim."
+        }
+      }
+    },
+    {
+      "id": "mr-farty-pants-laugh",
+      "character": "mr-farty-pants",
+      "file": "sprites/mr-farty-pants-laugh.png",
+      "frameSize": [
+        24,
+        32
+      ],
+      "sheetSize": [
+        144,
+        128
+      ],
+      "anchor": [
+        12,
+        32
+      ],
+      "baselineOpaqueRow": 30,
+      "frameCount": 6,
+      "rows": [
+        "south",
+        "north",
+        "west",
+        "east"
+      ],
+      "loop": true,
+      "durationsMs": [
+        100,
+        120,
+        100,
+        100,
+        100,
+        120
+      ],
+      "description": "Shoulders and belly shake; open-mouthed laugh, clutch, settle. North row uses body motion.",
+      "sceneCues": {
+        "pies": [
+          4,
+          18
+        ],
+        "friends": [
+          5
+        ],
+        "business": [
+          15
+        ],
+        "notes": "Trigger only for laughing lines; finish by returning to the existing idle frame."
+      }
+    },
+    {
+      "id": "mr-farty-pants-fight",
+      "character": "mr-farty-pants",
+      "file": "sprites/mr-farty-pants-fight.png",
+      "frameSize": [
+        24,
+        32
+      ],
+      "sheetSize": [
+        144,
+        128
+      ],
+      "anchor": [
+        12,
+        32
+      ],
+      "baselineOpaqueRow": 30,
+      "frameCount": 6,
+      "rows": [
+        "south",
+        "north",
+        "west",
+        "east"
+      ],
+      "loop": false,
+      "frameTicks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "tickRate": 60,
+      "description": "Contact-first unarmed punch; extension, recoil, guard, idle. Four facings.",
+      "sceneCues": {
+        "partySwing": {
+          "countdownTicks": 18,
+          "frameRule": "clamp(floor((18-c.swing)/3),0,5)",
+          "notes": "Damage is already applied when c.swing=18. Do not delay, add damage or modify the existing hit logic."
+        }
+      }
+    }
+  ],
+  "auditCommit": "bf33a8185763b366c09959a43f6b46aa840b6bd9",
+  "sourceCharacterBlobs": {
+    "jack": "b83c07c49fcb98de26803f48a43e04a6f62026a1",
+    "melvin": "eed9685dc91ed4ad5b198dde1e84e4889d9185a7",
+    "mr-farty-pants": "2e32a08e13c879361c9eac9f7453d2bb30ef4a70"
+  },
+  "notes": [
+    "Native character body poses only. The updated scene separately mirrors the original tankard around its handle and draws the fist overlay; keep that exact source, mirror and pivot. Use frame grip coordinates instead of the procedural arm and grip routine only when the new posed body is active.",
+    "Reference character sheets have one transparent pixel at the bottom; new sheets preserve this exact foot baseline to avoid vertical popping.",
+    "No attack timing, damage, room, dialogue or renderer behavior changed."
+  ]
+}

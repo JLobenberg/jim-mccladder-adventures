@@ -1,0 +1,536 @@
+{
+  "props": [
+    {
+      "id": "tree-oak-a",
+      "file": "tree-oak-a.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.75
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "tree-oak-b",
+      "file": "tree-oak-b.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.75
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "tree-woodland-a",
+      "file": "tree-woodland-a.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ],
+      "footprint": {
+        "w": 0.75,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "tree-woodland-b",
+      "file": "tree-woodland-b.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ],
+      "footprint": {
+        "w": 0.75,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "tree-birch-a",
+      "file": "tree-birch-a.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ],
+      "footprint": {
+        "w": 0.75,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "tree-birch-b",
+      "file": "tree-birch-b.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.75
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "tree-willow-a",
+      "file": "tree-willow-a.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.75
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "tree-willow-b",
+      "file": "tree-willow-b.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.75
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "bush-woodland-a",
+      "file": "bush-woodland-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "bush-woodland-b",
+      "file": "bush-woodland-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "bush-flowering-a",
+      "file": "bush-flowering-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "hedge-h-a",
+      "file": "hedge-h-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "hedge-h-b",
+      "file": "hedge-h-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "hedge-cap-left",
+      "file": "hedge-cap-left.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "hedge-cap-right",
+      "file": "hedge-cap-right.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "fern-a",
+      "file": "fern-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.5,
+        "d": 0.25
+      },
+      "blocks": false,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "fern-b",
+      "file": "fern-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.5,
+        "d": 0.25
+      },
+      "blocks": false,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "mushrooms-gold-a",
+      "file": "mushrooms-gold-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.5,
+        "d": 0.25
+      },
+      "blocks": false,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "mushrooms-red-a",
+      "file": "mushrooms-red-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.5,
+        "d": 0.25
+      },
+      "blocks": false,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "mushrooms-woodland-a",
+      "file": "mushrooms-woodland-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.75,
+        "d": 0.25
+      },
+      "blocks": false,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "stump-a",
+      "file": "stump-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.875,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "stump-b",
+      "file": "stump-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.875,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "fallen-log-a",
+      "file": "fallen-log-a.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "footprint": {
+        "w": 1.75,
+        "d": 1
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "fallen-log-b",
+      "file": "fallen-log-b.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "footprint": {
+        "w": 1.75,
+        "d": 1
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "rock-moss-small-a",
+      "file": "rock-moss-small-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.875,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "rock-moss-small-b",
+      "file": "rock-moss-small-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.875,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "rock-moss-large-a",
+      "file": "rock-moss-large-a.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "footprint": {
+        "w": 1.75,
+        "d": 1
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    },
+    {
+      "id": "rock-moss-large-b",
+      "file": "rock-moss-large-b.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "footprint": {
+        "w": 1.75,
+        "d": 1
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    }
+  ]
+}

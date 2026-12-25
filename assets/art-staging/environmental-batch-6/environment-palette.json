@@ -1,0 +1,158 @@
+{
+  "status": "final-environmental-palette-batch-6",
+  "lighting": "upper-left",
+  "groups": {
+    "grass": {
+      "shade": "#416C43",
+      "low": "#527F48",
+      "base": "#609251",
+      "mid": "#6C9D59",
+      "light": "#7BAD68",
+      "tip": "#91BB78"
+    },
+    "woods": {
+      "shade": "#354C3B",
+      "low": "#415C41",
+      "base": "#4E6D49",
+      "mid": "#5B794F",
+      "light": "#6D8958",
+      "tip": "#819865"
+    },
+    "clover": {
+      "shade": "#427747",
+      "leaf": "#579256",
+      "light": "#7EB66B",
+      "tip": "#9AB878"
+    },
+    "soil": {
+      "shade": "#6F654A",
+      "base": "#867653",
+      "light": "#9C875D",
+      "pebble": "#B49B78"
+    },
+    "flower": {
+      "stem": "#527B44",
+      "cream": "#E6D6AC",
+      "white": "#F4E6C5",
+      "gold": "#E8BD54",
+      "pink": "#C58B9A",
+      "pinkShade": "#AA7185"
+    },
+    "future": {
+      "ink": "#29252B",
+      "woodShadow": "#563B29",
+      "pubWood": "#A34B24",
+      "stoneDark": "#565953",
+      "stone": "#76796F",
+      "stoneLight": "#A5A69A",
+      "plaster": "#DBCFB2",
+      "thatch": "#B69C62",
+      "amber": "#E8BD54",
+      "water": "#69928B",
+      "jackGreen": "#315C38",
+      "jackHighlight": "#66945B"
+    },
+    "earth": {
+      "dirtMid": "#A58E63",
+      "dirtDry": "#AF996C",
+      "footShade": "#A9916C",
+      "footLight": "#BFA785",
+      "mudShade": "#695A46",
+      "mudBase": "#7D6952",
+      "mudLight": "#918167"
+    },
+    "masonry": {
+      "mortar": "#666B62",
+      "bevel": "#70766B",
+      "limestone": "#888A7F",
+      "cool": "#7D8780",
+      "warm": "#969181",
+      "sun": "#A4A397",
+      "groove": "#64685D"
+    },
+    "oakCanopy": {
+      "ink": "#122E27",
+      "deep": "#16412E",
+      "shade": "#215737",
+      "base": "#32723A",
+      "light": "#538939",
+      "tip": "#7DA342"
+    },
+    "alderCanopy": {
+      "ink": "#12292A",
+      "deep": "#153A30",
+      "shade": "#1E4D37",
+      "base": "#286447",
+      "light": "#367950",
+      "tip": "#559649"
+    },
+    "bark": {
+      "ink": "#30211E",
+      "shade": "#39241C",
+      "base": "#563527",
+      "light": "#865432",
+      "tip": "#AA7440"
+    },
+    "fungus": {
+      "shade": "#6D3324",
+      "cap": "#CE7542"
+    },
+    "cellar": {
+      "ink": "#302F35",
+      "joint": "#414247",
+      "deep": "#4B4D50",
+      "shade": "#565B5C",
+      "base": "#656963",
+      "light": "#767C70",
+      "edge": "#8A8D7B"
+    },
+    "copper": {
+      "deep": "#613F30",
+      "shade": "#865334",
+      "base": "#B3713B",
+      "light": "#D49A53",
+      "tip": "#EDC178"
+    },
+    "ale": {
+      "deep": "#705027",
+      "shade": "#A36E28",
+      "base": "#CF963A",
+      "light": "#F2B830",
+      "foam": "#F6E7B0"
+    },
+    "iron": {
+      "deep": "#303238",
+      "shade": "#4A5158",
+      "base": "#666F73",
+      "light": "#9BA49B"
+    },
+    "slate": {
+      "shade": "#35434A",
+      "base": "#4C5B61",
+      "light": "#62737A"
+    },
+    "thatch": {
+      "shade": "#79613D",
+      "base": "#9B7B48",
+      "light": "#C0A062",
+      "tip": "#D7B978"
+    },
+    "stream": {
+      "deep": "#2F525B",
+      "base": "#3E6870",
+      "mid": "#507F82",
+      "light": "#78A5A0",
+      "crest": "#A5C5AC"
+    },
+    "magic": {
+      "deep": "#345D5F",
+      "mid": "#5D9990",
+      "light": "#91C2A5"
+    },
+    "smoke": {
+      "shade": "#76766C",
+      "base": "#9A9888",
+      "light": "#B8B3A0"
+    }
+  }
+}

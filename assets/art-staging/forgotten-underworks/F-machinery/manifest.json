@@ -1,0 +1,760 @@
+{
+  "status": "review-only; native PNG checks separate, not integrated",
+  "referenceCommit": "34a843f06ae25a39af826c49e7b2be0cb4ec4b5b",
+  "tileSize": 16,
+  "palette": {
+    "ink": "#20242e",
+    "void": "#181923",
+    "deep": "#2a2e3e",
+    "joint": "#353b4c",
+    "slate": "#41495c",
+    "stone": "#525c6c",
+    "light": "#697884",
+    "rim": "#879394",
+    "stDark": "#41474c",
+    "stMid": "#686d66",
+    "stLit": "#929487",
+    "stHi": "#b0ac95",
+    "moss": "#40574e",
+    "mossL": "#5a794d",
+    "grass": "#527f48",
+    "grassL": "#6c9d59",
+    "grassH": "#91bb78",
+    "dirt": "#736348",
+    "woodD": "#3e2824",
+    "wood": "#694731",
+    "woodM": "#895736",
+    "woodL": "#b07d48",
+    "woodH": "#cea063",
+    "ironD": "#303238",
+    "iron": "#4a5158",
+    "ironM": "#666f73",
+    "ironL": "#9ba49b",
+    "copperD": "#613f30",
+    "copper": "#865334",
+    "bronze": "#b3713b",
+    "gold": "#d49a53",
+    "shine": "#edc178",
+    "cream": "#f6e7b0",
+    "water": "#41696d",
+    "waterL": "#69928b",
+    "rust": "#a34b24"
+  },
+  "provenance": "Original native-scale pixel artwork (integer clusters); explicitly flagged reuse of existing project or earlier original review artwork only. No external copyrighted sprites.",
+  "assets": [
+    {
+      "id": "under-chain-horizontal",
+      "file": "png/under-chain-horizontal.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "Visual only. For straight runs tile every 16 pixels; no collision.",
+      "sha256": "411fd8c066a0143562f9a575ec6979aac940f0d2bc497147520873a2bda5732c"
+    },
+    {
+      "id": "under-chain-vertical",
+      "file": "png/under-chain-vertical.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "Visual only. For straight runs tile every 16 pixels; no collision.",
+      "sha256": "8770379af93750c89a5f6815b4417d77684b32ce818974057cf41e36f27f35a2"
+    },
+    {
+      "id": "under-hanging-chain",
+      "file": "png/under-hanging-chain.png",
+      "size": [
+        16,
+        48
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "overhead",
+      "footprint": null,
+      "notes": "Visual only. For straight runs tile every 16 pixels; no collision.",
+      "sha256": "f3fd3deb087d1a0df334bc9ae697d2c4d5735204f45e56d253283a376b3ecba5"
+    },
+    {
+      "id": "under-chain-corner-ne",
+      "file": "png/under-chain-corner-ne.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "Visual only. For straight runs tile every 16 pixels; no collision.",
+      "sha256": "0dfdd335b69a97a3b05770c47fa0aff41308fd370cad2b0188aa6cd12002c5e6"
+    },
+    {
+      "id": "under-chain-corner-se",
+      "file": "png/under-chain-corner-se.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "",
+      "sha256": "86b095ca47db921879976d6a8d7e629c831aa3f641c3cb605a2299d58133b8c0"
+    },
+    {
+      "id": "under-chain-corner-sw",
+      "file": "png/under-chain-corner-sw.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "",
+      "sha256": "891c07e7a9ad16eaa6499f395d3c77e9cde995695d3b0c4f007563db038c36ca"
+    },
+    {
+      "id": "under-chain-corner-nw",
+      "file": "png/under-chain-corner-nw.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "",
+      "sha256": "64417a8f524c6288d6290e2d2702cbd0a1589e053c46a67598fa504f279c74eb"
+    },
+    {
+      "id": "under-pulley-wheel",
+      "file": "png/under-pulley-wheel.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "Fixed housing separately; pivot local (16,16).",
+      "sha256": "33f7af3a252c6cb2609b1dcec8f1e8f46ea8ade9d4e26af3e6612563a2b98992"
+    },
+    {
+      "id": "under-suspended-counterweight",
+      "file": "png/under-suspended-counterweight.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.5,
+        "d": 0.8
+      },
+      "notes": "Move vertically by authored mechanism; update interaction/collision only if actually grounded.",
+      "sha256": "2a65c2da2a018829210f2dd35f894b804195a3d06d7d39fb56cb21bca460e067"
+    },
+    {
+      "id": "under-counterweight-channel",
+      "file": "png/under-counterweight-channel.png",
+      "size": [
+        32,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "Repeat along grid; no implicit collision.",
+      "sha256": "5646e7e4e6403587c77c0be51ff6cbbb19c99bed189b4e7cfee2e5f3a29c64d6"
+    },
+    {
+      "id": "under-drive-shaft",
+      "file": "png/under-drive-shaft.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "Repeat along grid; no implicit collision.",
+      "sha256": "c3da9f006fc53fe1854590057e2cf1e155b130c4a33e0e4d4018b92058b8a553"
+    },
+    {
+      "id": "under-freight-rail-ns",
+      "file": "png/under-freight-rail-ns.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Repeat along grid; no implicit collision.",
+      "sha256": "8c0e64ba5da6091589695c2bdf601509a7477127561726c17bad71e3d3161f28"
+    },
+    {
+      "id": "under-freight-rail-ew",
+      "file": "png/under-freight-rail-ew.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Repeat along grid; no implicit collision.",
+      "sha256": "14eb9ad32be6eb269434e190c27732c8622d6c00a22ca99b243d3b70522ff198"
+    },
+    {
+      "id": "under-mechanical-track",
+      "file": "png/under-mechanical-track.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Repeat along grid; no implicit collision.",
+      "sha256": "fd51b025a738d0c0841cdd63cf710a696cb4ff24c2412f6b2f84ff67f8273c00"
+    },
+    {
+      "id": "under-pipe-ns",
+      "file": "png/under-pipe-ns.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "Repeat along grid; no implicit collision.",
+      "sha256": "7eb20255322ed2644f9785afc57fbf858a0813d9bb4f9ec5f5bcce35d02c5b7b"
+    },
+    {
+      "id": "under-pipe-ew",
+      "file": "png/under-pipe-ew.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "Repeat along grid; no implicit collision.",
+      "sha256": "fa0057e10d43294f1fa55f70d0ab055c20438e06e3c88191ac325cf34b893daa"
+    },
+    {
+      "id": "under-pipe-elbow-ne",
+      "file": "png/under-pipe-elbow-ne.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "Repeat along grid; no implicit collision.",
+      "sha256": "2c312e0c00fdc31d56823aada5aa503a830463ed2afc0379e8ee8a9acb2027c3"
+    },
+    {
+      "id": "under-pipe-tee",
+      "file": "png/under-pipe-tee.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "Repeat along grid; no implicit collision.",
+      "sha256": "bc3eaa677c47fc2ba8ea5e47539df1b8c45b98aedf42505d8d8a78e4b9ef416f"
+    },
+    {
+      "id": "under-gearbox-inactive",
+      "file": "png/under-gearbox-inactive.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.5,
+        "d": 1
+      },
+      "notes": "",
+      "sha256": "8af2667749addb2403eb5993e469b5d345867fe5482a003494972021517fa655",
+      "family": "gearbox",
+      "state": "inactive"
+    },
+    {
+      "id": "under-gearbox-active",
+      "file": "png/under-gearbox-active.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.5,
+        "d": 1
+      },
+      "notes": "",
+      "sha256": "d08b87056c410f81cd5ec624e5eba58959297e9607eb998739e83e047e0a0fe6",
+      "family": "gearbox",
+      "state": "active"
+    },
+    {
+      "id": "under-gearbox-damaged",
+      "file": "png/under-gearbox-damaged.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.5,
+        "d": 1
+      },
+      "notes": "",
+      "sha256": "7a19792e7708b73ff26623e4ade4106aa93d7342cc9dc0025af400d870aef808",
+      "family": "gearbox",
+      "state": "damaged"
+    },
+    {
+      "id": "under-gearbox-obstructed",
+      "file": "png/under-gearbox-obstructed.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.5,
+        "d": 1
+      },
+      "notes": "",
+      "sha256": "9412debbe42695b795f71619433605db7c797043162aeeb71b611351a3f3bd9f",
+      "family": "gearbox",
+      "state": "obstructed"
+    },
+    {
+      "id": "under-pressure-gauge-idle",
+      "file": "png/under-pressure-gauge-idle.png",
+      "size": [
+        16,
+        20
+      ],
+      "anchor": [
+        8,
+        20
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "",
+      "sha256": "eb1db09e36587cc9b66db76b1c78b6aef7ea4f0ca130926d19f8376e1dc1f106",
+      "family": "pressure-gauge",
+      "state": "idle"
+    },
+    {
+      "id": "under-pressure-gauge-pressure",
+      "file": "png/under-pressure-gauge-pressure.png",
+      "size": [
+        16,
+        20
+      ],
+      "anchor": [
+        8,
+        20
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "",
+      "sha256": "e38a894649ad8169e25996018b1105e85167a0fbb387e2efb069a6081c8f3503",
+      "family": "pressure-gauge",
+      "state": "pressure"
+    },
+    {
+      "id": "under-pressure-gauge-failed",
+      "file": "png/under-pressure-gauge-failed.png",
+      "size": [
+        16,
+        20
+      ],
+      "anchor": [
+        8,
+        20
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "",
+      "sha256": "a352cad359aed70d928bf2254dff788b160f859e1e1e5b6b69ec5311498f31a8",
+      "family": "pressure-gauge",
+      "state": "failed"
+    },
+    {
+      "id": "under-large-pipe-vertical",
+      "file": "png/under-large-pipe-vertical.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1,
+        "d": 1
+      },
+      "notes": "",
+      "sha256": "614243c54024d9c2c4827bcb9f4b77cd915d111f4f997a3f88eaa6351a4c2580"
+    },
+    {
+      "id": "under-pressure-outlet-closed",
+      "file": "png/under-pressure-outlet-closed.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        24
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1,
+        "d": 0.6
+      },
+      "notes": "",
+      "sha256": "45d12f1a20aa3547d4ba5245b23c419eea51868652ee998c2dfe705e3e6bd1ff",
+      "family": "pressure-outlet",
+      "state": "closed"
+    },
+    {
+      "id": "under-pressure-outlet-released",
+      "file": "png/under-pressure-outlet-released.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        24
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1,
+        "d": 0.6
+      },
+      "notes": "",
+      "sha256": "cd37617215a067e7e5bdef8f0b2f9c7fcdeff5e54a3af53456e7d62f5314cb8d",
+      "family": "pressure-outlet",
+      "state": "released"
+    },
+    {
+      "id": "under-steam-fx",
+      "file": "png/under-steam-fx.png",
+      "size": [
+        96,
+        32
+      ],
+      "anchor": [
+        12,
+        32
+      ],
+      "layer": "effect",
+      "footprint": null,
+      "notes": "Place above released outlet; independent from solid geometry. No opacity tween.",
+      "sha256": "7c84c02286b523b8672dae56d9498e90528e6123c985e01c61e2a398ccd15bc1",
+      "frames": 4,
+      "frameSize": [
+        24,
+        32
+      ],
+      "frameAnchor": [
+        12,
+        32
+      ],
+      "timingMs": 110,
+      "loop": true
+    },
+    {
+      "id": "under-waterwheel-idle",
+      "file": "png/under-waterwheel-idle.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 3,
+        "d": 1
+      },
+      "notes": "Install fixed wheel frame separately if required.",
+      "sha256": "d945759f98571b1f250367a97a4cf371b48c92afcd04fb41311efdfaaa08c74d"
+    },
+    {
+      "id": "under-waterwheel-loop",
+      "file": "png/under-waterwheel-loop.png",
+      "size": [
+        256,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 3,
+        "d": 1
+      },
+      "notes": "",
+      "sha256": "643eb09216135d88815fc354002e6a68b1a5ec886731dd1b9692180636247aea",
+      "frames": 4,
+      "frameSize": [
+        64,
+        64
+      ],
+      "frameAnchor": [
+        32,
+        64
+      ],
+      "timingMs": 140,
+      "loop": true
+    },
+    {
+      "id": "under-service-bridge-extended",
+      "file": "png/under-service-bridge-extended.png",
+      "size": [
+        64,
+        32
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Author walkable bridge only if extended; retracted platform not a closed pit collider automatically.",
+      "sha256": "e6a83551b722540bb0552edd0808a8a7948356da95cf8a5f173e5653e3f14cb6",
+      "family": "service-bridge",
+      "state": "extended"
+    },
+    {
+      "id": "under-service-bridge-retracted",
+      "file": "png/under-service-bridge-retracted.png",
+      "size": [
+        64,
+        32
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Author walkable bridge only if extended; retracted platform not a closed pit collider automatically.",
+      "sha256": "a1ec49f144aaf9cedc1204110097e2c53e7490bb0857bf8e19a8d05e14dfb71f",
+      "family": "service-bridge",
+      "state": "retracted"
+    },
+    {
+      "id": "under-freight-cart-empty",
+      "file": "png/under-freight-cart-empty.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.5,
+        "d": 1
+      },
+      "notes": "",
+      "sha256": "d33c164fede648fe6a0eadde2452d075978a0dba9ccf9aa5e75e9767f585bf67",
+      "family": "freight-cart",
+      "state": "empty"
+    },
+    {
+      "id": "under-freight-cart-loaded",
+      "file": "png/under-freight-cart-loaded.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.5,
+        "d": 1
+      },
+      "notes": "",
+      "sha256": "40bf73d49c673ee7e85927de5f0188f88b6a47311031bac80b89f4ba9487e60a",
+      "family": "freight-cart",
+      "state": "loaded"
+    },
+    {
+      "id": "under-gear-wheel-loop",
+      "file": "png/under-gear-wheel-loop.png",
+      "size": [
+        128,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "",
+      "sha256": "28d99584a49b783b9e2fc89453fa442e5efcf37bb2d0d16abc2d3314bf516602",
+      "frames": 4,
+      "frameSize": [
+        32,
+        32
+      ],
+      "frameAnchor": [
+        16,
+        16
+      ],
+      "timingMs": 120,
+      "loop": true
+    },
+    {
+      "id": "under-interlocking-gears-idle",
+      "file": "png/under-interlocking-gears-idle.png",
+      "size": [
+        64,
+        48
+      ],
+      "anchor": [
+        32,
+        24
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "",
+      "sha256": "30d0444bf6b7cb8ec6ade9ddcaedc7cf51bcd24908eb45c6c52dd9d393ac9ee6"
+    },
+    {
+      "id": "under-interlocking-gears-loop",
+      "file": "png/under-interlocking-gears-loop.png",
+      "size": [
+        256,
+        48
+      ],
+      "anchor": [
+        32,
+        24
+      ],
+      "layer": "wall-overlay",
+      "footprint": null,
+      "notes": "",
+      "sha256": "9ac27bfe5ffb1d25a7bbfbc61cca37a0bb1b5092302a506696b2a0c1306b13bf",
+      "frames": 4,
+      "frameSize": [
+        64,
+        48
+      ],
+      "frameAnchor": [
+        32,
+        24
+      ],
+      "timingMs": 130,
+      "loop": true
+    }
+  ]
+}

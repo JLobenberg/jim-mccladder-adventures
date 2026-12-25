@@ -1,0 +1,24 @@
+{
+  "status": "staged-not-wired",
+  "safePlaceholderCandidates": [
+    {
+      "liveId": "wall-stone-a",
+      "source": "props/cellar-wall-a.png",
+      "target": "assets/props/wall-stone-a.png",
+      "note": "Use only for cellar-specific room; outdoor wall may be left unchanged."
+    },
+    {
+      "liveId": "house-small-a",
+      "source": "buildings/cottage-thatch-a.png",
+      "target": "assets/buildings/house-small-a.png",
+      "note": "Only if still placeholder; retain live door destination and manifest ID."
+    }
+  ],
+  "newInteriorTiles": "tiles/cellar-atlas.json",
+  "notes": [
+    "Do not overwrite previously approved vat concept, cottage concept, outdoor atlas or other artwork.",
+    "Do not apply the enclosed ruin facade as a passable gate.",
+    "New interior tiles are staged; engine support and room placement are separate.",
+    "No new story destinations chosen."
+  ]
+}

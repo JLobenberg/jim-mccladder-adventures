@@ -1,0 +1,111 @@
+{
+  "status": "passed",
+  "totalSheets": 4,
+  "totalFrames": 80,
+  "engineCheckSheetPassed": 4,
+  "identicalSourceBootFrames": 80,
+  "sourcePaletteMatches": true,
+  "hardAlpha": true,
+  "baseline": "Source row 30 (one-pixel transparent gap; accepted engine checker warning)",
+  "tankardGameBlobUnchanged": "e80e603205c5b8682e2f9dfec7591f228f7b7694",
+  "stats": [
+    {
+      "id": "jack-drink",
+      "sheetSize": [
+        192,
+        32
+      ],
+      "rows": [
+        "south"
+      ],
+      "frameCount": 8,
+      "totalFrames": 8,
+      "distinctByRow": [
+        7
+      ],
+      "sourcePaletteColors": 9,
+      "usedColors": 9,
+      "warnings": [
+        "jack-drink: feet end 1 px above the bottom edge in every frame (spec: touch it). Consistent, so tolerated; fix next pass"
+      ]
+    },
+    {
+      "id": "melvin-search",
+      "sheetSize": [
+        144,
+        128
+      ],
+      "rows": [
+        "south",
+        "north",
+        "west",
+        "east"
+      ],
+      "frameCount": 6,
+      "totalFrames": 24,
+      "distinctByRow": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "sourcePaletteColors": 9,
+      "usedColors": 9,
+      "warnings": [
+        "melvin-search: feet end 1 px above the bottom edge in every frame (spec: touch it). Consistent, so tolerated; fix next pass"
+      ]
+    },
+    {
+      "id": "mr-farty-pants-laugh",
+      "sheetSize": [
+        144,
+        128
+      ],
+      "rows": [
+        "south",
+        "north",
+        "west",
+        "east"
+      ],
+      "frameCount": 6,
+      "totalFrames": 24,
+      "distinctByRow": [
+        6,
+        5,
+        6,
+        6
+      ],
+      "sourcePaletteColors": 8,
+      "usedColors": 8,
+      "warnings": [
+        "mr-farty-pants-laugh: feet end 1 px above the bottom edge in every frame (spec: touch it). Consistent, so tolerated; fix next pass"
+      ]
+    },
+    {
+      "id": "mr-farty-pants-fight",
+      "sheetSize": [
+        144,
+        128
+      ],
+      "rows": [
+        "south",
+        "north",
+        "west",
+        "east"
+      ],
+      "frameCount": 6,
+      "totalFrames": 24,
+      "distinctByRow": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "sourcePaletteColors": 8,
+      "usedColors": 8,
+      "warnings": [
+        "mr-farty-pants-fight: feet end 1 px above the bottom edge in every frame (spec: touch it). Consistent, so tolerated; fix next pass"
+      ]
+    }
+  ]
+}

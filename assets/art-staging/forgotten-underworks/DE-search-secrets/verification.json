@@ -1,0 +1,417 @@
+{
+  "assetCount": 34,
+  "checks": {
+    "pngModeDimensionsHashesAlphaNonempty": "pass",
+    "uniqueIDsCompleteManifest": "pass",
+    "sameCanvasAndAnchorAcrossStates": "pass",
+    "384x216ViewportCrops": "pass",
+    "tileMaskSet": "not applicable",
+    "openDoorApertureAndSplitReassembly": "not applicable",
+    "effectStripFramesAndAnchor": "not applicable",
+    "worldInventoryPairPixels": "not applicable",
+    "gameIntegration": "not performed; review mockups only"
+  },
+  "nativePngs": [
+    {
+      "id": "under-reinforced-crate-closed",
+      "size": [
+        32,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "48958c5a4104db868b3e6952ad4d42f1ac310c986080f485f0d793b389403156"
+    },
+    {
+      "id": "under-supply-sacks-closed",
+      "size": [
+        32,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "9a6a46305b3e546a123a15616e51f3a2c7c6a8f57fc3d3d88fd9a916e88c8538"
+    },
+    {
+      "id": "under-toolbox-closed",
+      "size": [
+        24,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "26e7921f39a8370b837c9481ca616eae2ce6b186cce901e1cd04d1c02aaa67e5"
+    },
+    {
+      "id": "under-satchel-closed",
+      "size": [
+        24,
+        20
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "54a6b2a5b5329b31d295621ed367a980bcab56fb5cc136132581505611588565"
+    },
+    {
+      "id": "under-reinforced-crate-open",
+      "size": [
+        32,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "a294ffbd7e1d27f25feef572b438c7271af8d6513c981977a9eae6eb283451af"
+    },
+    {
+      "id": "under-supply-sacks-open",
+      "size": [
+        32,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "69b76c6d9a1a5c4da0f5a763d1c1f6d5cf497448cc0de00b1cc727156d57815e"
+    },
+    {
+      "id": "under-toolbox-open",
+      "size": [
+        24,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "e63d566320ac56e94022f4308770236e59f425c6ba05b2c5fccfd939e90ec1c2"
+    },
+    {
+      "id": "under-satchel-open",
+      "size": [
+        24,
+        20
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "401ffe241e8928d62410ccd384e5f23abce973c22ce9621acec8b723b6b7c888"
+    },
+    {
+      "id": "under-supply-shelf-stocked",
+      "size": [
+        40,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "4498a2d1a233110cca0bda273a182dd1bbf3e78fa5b6879b63d1f85acbd22c04"
+    },
+    {
+      "id": "under-supply-shelf-searched",
+      "size": [
+        40,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "acdfbfedad685fcacc2c0b8fbe3b3650d5c184f8625b7274acc510cc2e153ab1"
+    },
+    {
+      "id": "under-scroll-cabinet-stocked",
+      "size": [
+        32,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "83e39822113e502299d95a5ea1d83bdf7f1543092da1faedd0f9affffb1e73b1"
+    },
+    {
+      "id": "under-scroll-cabinet-searched",
+      "size": [
+        32,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "2f56bac5fc0afa1c593eecbf53bd710cab629289776a4e0e4b6e128d269f3ef6"
+    },
+    {
+      "id": "under-dusty-bookshelf-stocked",
+      "size": [
+        40,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "84ca2135f89ea082bceb1cf985f7105fd077e5c77047badf14c12570e87f7411"
+    },
+    {
+      "id": "under-dusty-bookshelf-searched",
+      "size": [
+        40,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "2c72bc94abe2d77aad5b414b81bb41657959d015426deb08ad8f2992b7697683"
+    },
+    {
+      "id": "under-broken-cabinet-stocked",
+      "size": [
+        32,
+        40
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "5d196d9c6bd42159a3549176f2c39002877784844ee677a565fa68dc69b023aa"
+    },
+    {
+      "id": "under-broken-cabinet-searched",
+      "size": [
+        32,
+        40
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "7898541e19bd988ddfa9a26ec20f83cd287f6148feef20845a889246346a9441"
+    },
+    {
+      "id": "under-discarded-helmet",
+      "size": [
+        20,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "7ce8733548d21425032053ac89e1c98a4d5bc882b1f4598593f3a66ca6590f96"
+    },
+    {
+      "id": "under-damaged-shield",
+      "size": [
+        24,
+        20
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "f5b14d12b98fd15dc53c35bc6e18d2aab7ef02aef5b06c496bf8ef5e3d4bee98"
+    },
+    {
+      "id": "under-scattered-tools",
+      "size": [
+        24,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "d77e68f198651fe9dae78ff63b1609210557926a553af5004d2883c0c95e1895"
+    },
+    {
+      "id": "under-cracked-wall-intact",
+      "size": [
+        32,
+        32
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "4499871bd4c2cd54d222e2e6d5382e7a029da6ee2e8765ff73b30b334c931d8b"
+    },
+    {
+      "id": "under-cracked-wall-breached",
+      "size": [
+        32,
+        32
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "2addc7a0389451350b2c0f5de7e2dccf25b8c6620603fdf9fc66ca50b8780610"
+    },
+    {
+      "id": "under-cracked-wall-displaced",
+      "size": [
+        32,
+        32
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "fe9a9fd9e4d5d8de67a41c55d3a846d08504d5d805b8f499e82fce27d654562e"
+    },
+    {
+      "id": "under-loose-floor-tile",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "d7f3a4171758382d545a4db65b24d03cc43976f6aa2da26931a432881356f38f"
+    },
+    {
+      "id": "under-scratched-mark",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "9a4922edaec1d55902777752a054bc58fbfb8ee4123d69261214dc75720157ce"
+    },
+    {
+      "id": "under-dust-disturbed",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "dc3c104b43c8ea181fe6690d9dedeba70009d699988eb4811d986696d065b3fe"
+    },
+    {
+      "id": "under-faint-masonry-symbol",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "80e11595df2600641ce36dd29edbb3bcb1030a60c7072a7193bbba17f792137d"
+    },
+    {
+      "id": "under-concealed-chain-trace",
+      "size": [
+        16,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "5713af0c5df94b85cad6601a7187d148884bc68663817f55a02cb0a1b2d63b44"
+    },
+    {
+      "id": "under-protruding-lever-tip",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "d603078114460253af8f0a5906858ee42c8c406c24278e146ab4ba44b956450a"
+    },
+    {
+      "id": "under-loose-brick-closed",
+      "size": [
+        32,
+        32
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "b58922ef6de43fe944331d2ff5a46f3674e292afb90b270e47e6e15e915eca8f"
+    },
+    {
+      "id": "under-loose-brick-open",
+      "size": [
+        32,
+        32
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "4c5ab5ce4c3e8480abe11227a3264f442edd712860e492d617673d8516504f8b"
+    },
+    {
+      "id": "under-supply-recess-stocked",
+      "size": [
+        32,
+        32
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "6765cc4ff8139a07a929c7d595b50cf53361d74fbbcab9c6cedadefcccb7e3f1"
+    },
+    {
+      "id": "under-supply-recess-empty",
+      "size": [
+        32,
+        32
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "e68c7cbe5b7d2a5184fb307860eacd3288ac5456ef843b705ebfe0ece124f372"
+    },
+    {
+      "id": "under-secret-bookshelf-closed",
+      "size": [
+        64,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "68826e13d4818144956500abd19f706127e761130b8fa2266aa6eb2a035384f8"
+    },
+    {
+      "id": "under-secret-bookshelf-open",
+      "size": [
+        64,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "418306412fbaa7cc4590f8bb2563d6a7f219640be54ea1d5c4a78624d9a13cd9"
+    }
+  ]
+}

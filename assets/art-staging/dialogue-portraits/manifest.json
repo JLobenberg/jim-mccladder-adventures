@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "batch": "dialogue-portraits",
+  "status": "validated-art-staging",
+  "auditCommit": "a2d22bd94fb4abb85d1f429f586fe16f6dfa19f7",
+  "artDirection": "The approved title illustration controls facial identity and clothing; current movement sprites are references for game scale and silhouette. Movement sprite palette differences are not changed.",
+  "sourceReferences": [
+    {
+      "path": "assets/sprites/jack.png",
+      "sha": "b83c07c49fcb98de26803f48a43e04a6f62026a1"
+    },
+    {
+      "path": "assets/sprites/melvin.png",
+      "sha": "eed9685dc91ed4ad5b198dde1e84e4889d9185a7"
+    },
+    {
+      "path": "assets/sprites/mr-farty-pants.png",
+      "sha": "2e32a08e13c879361c9eac9f7453d2bb30ef4a70"
+    },
+    {
+      "path": "assets/ui/dialogue-frame.png",
+      "sha": "e1f42254965beac9cd0e44996ca724658384da68"
+    },
+    {
+      "path": "assets/ui/dialogue-ui.json",
+      "sha": "61488a9691f50408d4d5582066a91def4304e542"
+    },
+    {
+      "path": "assets/ui/nameplate.png",
+      "sha": "ea90e431091fe6957c7b1c8b4a42691782df7200"
+    },
+    {
+      "path": "assets/ui/portrait-frame.png",
+      "sha": "274bd8a73d939699a13f6675d1e2966eece1f7b6"
+    },
+    {
+      "path": "assets/ui/title-background.png",
+      "sha": "15d0724647f543e2135ab71e641c1ff61ca42b66"
+    }
+  ],
+  "frameSize": [
+    32,
+    32
+  ],
+  "alpha": "binary",
+  "filter": "nearest",
+  "highResolution": {
+    "file": "previews/concept-reference.jpg",
+    "columns": ["jack", "melvin", "mr-farty-pants"]
+  },
+  "portraits": [
+    {
+      "id": "jack",
+      "speakerNames": [
+        "Jim",
+        "Jim McCladder"
+      ],
+      "file": "portraits/jack.png"
+    },
+    {
+      "id": "melvin",
+      "speakerNames": [
+        "Melvin",
+        "Melvin the Zombie"
+      ],
+      "file": "portraits/melvin.png"
+    },
+    {
+      "id": "mr-farty-pants",
+      "speakerNames": [
+        "Mr. Farty Pants",
+        "Mr Farty Pants"
+      ],
+      "file": "portraits/mr-farty-pants.png"
+    }
+  ],
+  "existingDialogueLayout": {
+    "file": "assets/ui/dialogue-ui.json",
+    "portraitFrameFile": "assets/ui/portrait-frame.png",
+    "portraitFrameSize": [
+      42,
+      42
+    ],
+    "positionRelativeToFrame": [
+      9,
+      11
+    ],
+    "portraitRect": [
+      5,
+      5,
+      32,
+      32
+    ],
+    "imagePositionRelativeToDialogueFrame": [
+      14,
+      16
+    ],
+    "textRectWithPortrait": [
+      56,
+      12,
+      236,
+      40
+    ],
+    "textRectWithoutPortrait": [
+      12,
+      12,
+      280,
+      40
+    ]
+  },
+  "previewFiles": [
+    "previews/portrait-contact.png",
+    "previews/dialogue-layout.png",
+    "previews/concept-reference.jpg"
+  ]
+}

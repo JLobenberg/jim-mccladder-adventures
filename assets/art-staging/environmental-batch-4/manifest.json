@@ -1,0 +1,691 @@
+{
+  "schemaVersion": 1,
+  "batch": 4,
+  "status": "staged-not-wired",
+  "palette": "environment-palette.json",
+  "propsDirectory": "props",
+  "engineManifest": "props/manifest.json",
+  "props": [
+    {
+      "id": "tree-oak-a",
+      "file": "tree-oak-a.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.75
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "tree-large",
+      "label": "Ancient broad oak"
+    },
+    {
+      "id": "tree-oak-b",
+      "file": "tree-oak-b.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.75
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "tree-large",
+      "label": "Leaning oak"
+    },
+    {
+      "id": "tree-woodland-a",
+      "file": "tree-woodland-a.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ],
+      "footprint": {
+        "w": 0.75,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "tree-small",
+      "label": "Young broadleaf"
+    },
+    {
+      "id": "tree-woodland-b",
+      "file": "tree-woodland-b.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ],
+      "footprint": {
+        "w": 0.75,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "tree-small",
+      "label": "Cool woodland alder"
+    },
+    {
+      "id": "tree-birch-a",
+      "file": "tree-birch-a.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ],
+      "footprint": {
+        "w": 0.75,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "tree-small",
+      "label": "Silver birch"
+    },
+    {
+      "id": "tree-birch-b",
+      "file": "tree-birch-b.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.75
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "tree-large",
+      "label": "Mature silver birch"
+    },
+    {
+      "id": "tree-willow-a",
+      "file": "tree-willow-a.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.75
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "tree-large",
+      "label": "Drooping willow"
+    },
+    {
+      "id": "tree-willow-b",
+      "file": "tree-willow-b.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.75
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "tree-large",
+      "label": "Willow curtain"
+    },
+    {
+      "id": "bush-woodland-a",
+      "file": "bush-woodland-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "bush",
+      "label": "Oak-green shrub"
+    },
+    {
+      "id": "bush-woodland-b",
+      "file": "bush-woodland-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "bush",
+      "label": "Cool shrub"
+    },
+    {
+      "id": "bush-flowering-a",
+      "file": "bush-flowering-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "bush",
+      "label": "Flowering shrub"
+    },
+    {
+      "id": "hedge-h-a",
+      "file": "hedge-h-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "hedge",
+      "label": "Hedge link A",
+      "connects": [
+        "east",
+        "west"
+      ]
+    },
+    {
+      "id": "hedge-h-b",
+      "file": "hedge-h-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "hedge",
+      "label": "Hedge link B",
+      "connects": [
+        "east",
+        "west"
+      ]
+    },
+    {
+      "id": "hedge-cap-left",
+      "file": "hedge-cap-left.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "hedge",
+      "label": "Left hedge cap",
+      "connects": [
+        "east"
+      ]
+    },
+    {
+      "id": "hedge-cap-right",
+      "file": "hedge-cap-right.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "hedge",
+      "label": "Right hedge cap",
+      "connects": [
+        "west"
+      ]
+    },
+    {
+      "id": "fern-a",
+      "file": "fern-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.5,
+        "d": 0.25
+      },
+      "blocks": false,
+      "overhead": false,
+      "doors": [],
+      "category": "understory",
+      "label": "Spread fern"
+    },
+    {
+      "id": "fern-b",
+      "file": "fern-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.5,
+        "d": 0.25
+      },
+      "blocks": false,
+      "overhead": false,
+      "doors": [],
+      "category": "understory",
+      "label": "Woodland fern"
+    },
+    {
+      "id": "mushrooms-gold-a",
+      "file": "mushrooms-gold-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.5,
+        "d": 0.25
+      },
+      "blocks": false,
+      "overhead": false,
+      "doors": [],
+      "category": "understory",
+      "label": "Golden mushrooms"
+    },
+    {
+      "id": "mushrooms-red-a",
+      "file": "mushrooms-red-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.5,
+        "d": 0.25
+      },
+      "blocks": false,
+      "overhead": false,
+      "doors": [],
+      "category": "understory",
+      "label": "Fantasy red caps"
+    },
+    {
+      "id": "mushrooms-woodland-a",
+      "file": "mushrooms-woodland-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.75,
+        "d": 0.25
+      },
+      "blocks": false,
+      "overhead": false,
+      "doors": [],
+      "category": "understory",
+      "label": "Woodland mushrooms"
+    },
+    {
+      "id": "stump-a",
+      "file": "stump-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.875,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "stump",
+      "label": "Cut stump"
+    },
+    {
+      "id": "stump-b",
+      "file": "stump-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.875,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "stump",
+      "label": "Mossy stump"
+    },
+    {
+      "id": "fallen-log-a",
+      "file": "fallen-log-a.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "footprint": {
+        "w": 1.75,
+        "d": 1
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "log",
+      "label": "Fallen log"
+    },
+    {
+      "id": "fallen-log-b",
+      "file": "fallen-log-b.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "footprint": {
+        "w": 1.75,
+        "d": 1
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "log",
+      "label": "Broken mossy log"
+    },
+    {
+      "id": "rock-moss-small-a",
+      "file": "rock-moss-small-a.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.875,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "rock-small",
+      "label": "Mossy stone"
+    },
+    {
+      "id": "rock-moss-small-b",
+      "file": "rock-moss-small-b.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "footprint": {
+        "w": 0.875,
+        "d": 0.5
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "rock-small",
+      "label": "Weathered mossy stone"
+    },
+    {
+      "id": "rock-moss-large-a",
+      "file": "rock-moss-large-a.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "footprint": {
+        "w": 1.75,
+        "d": 1
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "rock-large",
+      "label": "Mossy boulder"
+    },
+    {
+      "id": "rock-moss-large-b",
+      "file": "rock-moss-large-b.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "footprint": {
+        "w": 1.75,
+        "d": 1
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "category": "rock-large",
+      "label": "Split mossy boulder"
+    }
+  ],
+  "integration": {
+    "status": "staged-not-wired",
+    "existingNonPlaceholderTrees": [
+      "valley-oak",
+      "valley-alder"
+    ],
+    "suggestedPlaceholderReplacements": [
+      {
+        "liveId": "tree-large-a",
+        "stagedId": "tree-oak-a",
+        "source": "props/tree-oak-a.png",
+        "target": "assets/props/tree-large-a.png",
+        "note": "Only replace if live manifest still says placeholder:true; preserve live id and footprint."
+      },
+      {
+        "liveId": "tree-small-a",
+        "stagedId": "tree-woodland-a",
+        "source": "props/tree-woodland-a.png",
+        "target": "assets/props/tree-small-a.png",
+        "note": "Only replace if live manifest still says placeholder:true; preserve live id and footprint."
+      },
+      {
+        "liveId": "bush-a",
+        "stagedId": "bush-woodland-a",
+        "source": "props/bush-woodland-a.png",
+        "target": "assets/props/bush-a.png",
+        "note": "Only replace if live manifest still says placeholder:true; preserve live id and footprint."
+      },
+      {
+        "liveId": "rock-small-a",
+        "stagedId": "rock-moss-small-a",
+        "source": "props/rock-moss-small-a.png",
+        "target": "assets/props/rock-small-a.png",
+        "note": "Only replace if live manifest still says placeholder:true; preserve live id and footprint."
+      },
+      {
+        "liveId": "rock-large-a",
+        "stagedId": "rock-moss-large-a",
+        "source": "props/rock-moss-large-a.png",
+        "target": "assets/props/rock-large-a.png",
+        "note": "Only replace if live manifest still says placeholder:true; preserve live id and footprint."
+      }
+    ],
+    "additionalProps": [
+      "tree-oak-a",
+      "tree-oak-b",
+      "tree-woodland-a",
+      "tree-woodland-b",
+      "tree-birch-a",
+      "tree-birch-b",
+      "tree-willow-a",
+      "tree-willow-b",
+      "bush-woodland-a",
+      "bush-woodland-b",
+      "bush-flowering-a",
+      "hedge-h-a",
+      "hedge-h-b",
+      "hedge-cap-left",
+      "hedge-cap-right",
+      "fern-a",
+      "fern-b",
+      "mushrooms-gold-a",
+      "mushrooms-red-a",
+      "mushrooms-woodland-a",
+      "stump-a",
+      "stump-b",
+      "fallen-log-a",
+      "fallen-log-b",
+      "rock-moss-small-a",
+      "rock-moss-small-b",
+      "rock-moss-large-a",
+      "rock-moss-large-b"
+    ],
+    "notes": [
+      "No live prop manifest or files modified. New prop IDs may be added separately after review.",
+      "Do not replace or remove valley-oak or valley-alder; they are non-placeholder live assets.",
+      "Ferns and mushrooms are nonblocking y-sorted props, not terrain/collision changes."
+    ]
+  }
+}

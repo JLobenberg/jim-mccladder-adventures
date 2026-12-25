@@ -1,0 +1,39 @@
+{
+  "source": "Current repository buildTileGrid/tileFor for grass+stone; manual dirt mask example",
+  "village": [
+    "gggggggggsssssgggggggggg",
+    "gggggggggsssssgggggggggg",
+    "gggggggggsssssgggggggggg",
+    "gggggggggsssssgggggggggg",
+    "gggggggssssssssssggggggg",
+    "ggggggssssssssssssgggggg",
+    "ssssssssssssssssssssssss",
+    "ssssssssssssssssssssssss",
+    "ssssssssssssssssssssssss",
+    "ggggggssssssssssssgggggg",
+    "gggggggssssssssssggggggg",
+    "gggggggggsssssgggggggggg",
+    "gggggggggsssssgggggggggg",
+    "gggggggggsssssgggggggggg"
+  ],
+  "grass8x8": [
+    "ggggssss",
+    "ggggssss",
+    "ggggssss",
+    "gggsssss",
+    "ggssssss",
+    "ggggssss",
+    "ggggssss",
+    "ggggssss"
+  ],
+  "dirt8x8": [
+    "ddddssss",
+    "ddddssss",
+    "ddddssss",
+    "dddsssss",
+    "ddssssss",
+    "ddddssss",
+    "ddddssss",
+    "ddddssss"
+  ]
+}

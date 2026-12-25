@@ -1,0 +1,112 @@
+{
+  "quests": [
+    {
+      "id": "ledger",
+      "title": "The Mason's Missing Ledger",
+      "started": {
+        "q_ledger_started": true
+      },
+      "done": {
+        "q_ledger_done": true
+      },
+      "objective": [
+        {
+          "when": {
+            "q_ledger_found": true
+          },
+          "text": "Take the ledger back to Melvin."
+        },
+        {
+          "when": {},
+          "text": "Search the unfinished wall, the big rock and the bushes ({ledger_clues}/3)."
+        }
+      ]
+    },
+    {
+      "id": "fence",
+      "title": "Cottage Perimeter Check",
+      "started": {
+        "q_fence_started": true
+      },
+      "done": {
+        "q_farty_paid": true
+      },
+      "objective": [
+        {
+          "when": {
+            "q_fence_checked": true
+          },
+          "text": "Report back to Mr. Farty Pants."
+        },
+        {
+          "when": {},
+          "text": "Inspect the southeast fence and check the stone path east."
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "title": "Signpost Audit",
+      "started": {
+        "sign_front_read": true
+      },
+      "done": {
+        "q_audit_done": true
+      },
+      "objective": [
+        {
+          "when": {
+            "sign_back_read": true,
+            "trail_north_checked": true,
+            "path_checked": true
+          },
+          "text": "Confirm the route with Melvin."
+        },
+        {
+          "when": {
+            "sign_front_read": true
+          },
+          "text": "Read the signpost fully (try again after the cottage), and check both trails."
+        },
+        {
+          "when": {},
+          "text": "Read the signpost."
+        }
+      ]
+    },
+    {
+      "id": "tap-key",
+      "title": "The Cellar Deed (and a Key)",
+      "started": {
+        "q_woods_started": true
+      },
+      "done": {
+        "brewery_gate_unlocked": true
+      },
+      "objective": [
+        {
+          "when": {
+            "woods_patrol_cleared": false
+          },
+          "text": "Clear the chickens and the wandering undead around the toppled cart."
+        },
+        {
+          "when": {
+            "q_woods_key_found": false
+          },
+          "text": "Search the hollow stump in the west alcove for the tap key."
+        },
+        {
+          "when": {
+            "brewery_gate_unlocked": false
+          },
+          "text": "Open the Brewery of Doom's gate in the north wall."
+        },
+        {
+          "when": {},
+          "text": "The road to the Brewery of Doom is open."
+        }
+      ]
+    }
+  ]
+}

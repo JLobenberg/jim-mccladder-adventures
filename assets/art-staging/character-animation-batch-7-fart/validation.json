@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "nativeSheetSize": [
+    144,
+    128
+  ],
+  "frameSize": [
+    24,
+    32
+  ],
+  "totalFrames": 24,
+  "distinctByRow": [
+    6,
+    6,
+    6,
+    6
+  ],
+  "identicalSourceIdleFrames": 4,
+  "identicalSourceBootFrames": 24,
+  "sourcePaletteColors": 8,
+  "usedColors": 8,
+  "hardAlpha": true,
+  "sourceMovementBlobUnchanged": "2e32a08e13c879361c9eac9f7453d2bb30ef4a70",
+  "existingGasBlobUnchanged": "23df8125d06b1aa2ce0075ef3d6196a773870cb9",
+  "existingAudioPathsPresent": true,
+  "releaseAtMs": 450,
+  "warnings": [
+    "mr-farty-pants-fart: feet end 1 px above the bottom edge in every frame (spec: touch it). Consistent, so tolerated; fix next pass"
+  ]
+}

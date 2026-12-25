@@ -1,0 +1,254 @@
+{
+  "assetCount": 20,
+  "checks": {
+    "pngModeDimensionsHashesAlphaNonempty": "pass",
+    "uniqueIDsCompleteManifest": "pass",
+    "sameCanvasAndAnchorAcrossStates": "pass",
+    "384x216ViewportCrops": "pass",
+    "tileMaskSet": "not applicable",
+    "openDoorApertureAndSplitReassembly": "not applicable",
+    "effectStripFramesAndAnchor": "not applicable",
+    "worldInventoryPairPixels": "pass",
+    "gameIntegration": "not performed; review mockups only"
+  },
+  "nativePngs": [
+    {
+      "id": "under-warden-seal-world",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "918783b144433ef5c274f56f5f4139a9accbb7e26abf72ae8aba1cd14ce63b00"
+    },
+    {
+      "id": "under-warden-seal-icon",
+      "size": [
+        24,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "7899c02979f2c5f2458f32d63d5c6c9b8b5b3c9e33e2e838db84ddb35675e425"
+    },
+    {
+      "id": "under-regulator-key-world",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "b1e27ea9b9b213474fbad55181ef7ebb44c4d5bc1d98e94d654dcb80be4407de"
+    },
+    {
+      "id": "under-regulator-key-icon",
+      "size": [
+        24,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "89a0c64cc476bfeecf46773986229aed5a83bd818711de0eaf0babb1c3ee6d72"
+    },
+    {
+      "id": "under-ordinary-dungeon-key-world",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "4fab0b14bcc4105d1f1e6b69a40924b9c1a4ec17513afac3b30bd24e7e0b5679"
+    },
+    {
+      "id": "under-ordinary-dungeon-key-icon",
+      "size": [
+        24,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "ac92774f5ebb07e7ceb6174c53211d3647fbe635d7780d7f80398cc822cdf380"
+    },
+    {
+      "id": "under-dungeon-survey-map-world",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "5e7ba40e5fa8b85f9b79d4a0f2aa2f10be84ca59b2417bb01fdc53754209dd4f"
+    },
+    {
+      "id": "under-dungeon-survey-map-icon",
+      "size": [
+        24,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "32fd7f261977588d17da67b8fcac34a3a54ea9325d8f7838fcbd2c77b50bd801"
+    },
+    {
+      "id": "under-engineering-blueprint-world",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "126e59eb2a7ea65d44e21c159d0f593851c15e49a391b6b097abffb755bb4342"
+    },
+    {
+      "id": "under-engineering-blueprint-icon",
+      "size": [
+        24,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "2472377b0f00af9317b30aae6c446d87b0ffc57c4736db34a94b50262588f408"
+    },
+    {
+      "id": "under-hook-emblem-world",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "3b932c6449e459ed5098b15c570ad9e9db91bca5236a176c4e745c1537738603"
+    },
+    {
+      "id": "under-hook-emblem-icon",
+      "size": [
+        24,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "906312b14f814763e35f501d59bcf61e34df1699458d0475b286bbdfc66d1b7b"
+    },
+    {
+      "id": "under-wheel-emblem-world",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "34e0b97f8efc48cb498413ca81b2febf0f4ed14be965d56ff845109a25fc678b"
+    },
+    {
+      "id": "under-wheel-emblem-icon",
+      "size": [
+        24,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "e6053230cdc940492ecbc92ecb9445cfb021ed874aa8c6526804f558179f4b8c"
+    },
+    {
+      "id": "under-dispatch-ledger-world",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "a37f43627a59c6e02e04acda4a68f52da8bd0208098f2fbe020928031d49651e"
+    },
+    {
+      "id": "under-dispatch-ledger-icon",
+      "size": [
+        24,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "3fa0b66e9869b8680e1c48e7df45d094c1f7b4a8fa41f546ee1047d30af4c98d"
+    },
+    {
+      "id": "under-ancient-brass-component-world",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "197b03d79b66f5a5332bef300bc486cc160ba0a1d342a14512b1343fad74413f"
+    },
+    {
+      "id": "under-ancient-brass-component-icon",
+      "size": [
+        24,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "d8688525fc5c560b80a8c2e26cf6156bb8b44fd58a10d64c45956e7f552c6c5b"
+    },
+    {
+      "id": "under-surveyor-desk-occupied",
+      "size": [
+        48,
+        40
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "e7aa8e28c462110182c36b9cd45a0b0288b48efe14791f32a00b4a6bc52c8713"
+    },
+    {
+      "id": "under-surveyor-desk-collected",
+      "size": [
+        48,
+        40
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "3ad87298b2b17bbfe882f08aa23ad4dedce5343d56ce628e87569b2c8beaeda4"
+    }
+  ]
+}

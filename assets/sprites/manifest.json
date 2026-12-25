@@ -1,0 +1,52 @@
+{
+  "frameWidth": 24,
+  "frameHeight": 32,
+  "columns": [
+    "idle",
+    "walk1",
+    "walk2",
+    "walk3",
+    "walk4"
+  ],
+  "rows": [
+    "south",
+    "north",
+    "west",
+    "east"
+  ],
+  "anchor": [
+    12,
+    32
+  ],
+  "characters": [
+    {
+      "id": "jack",
+      "file": "jack.png"
+    },
+    {
+      "id": "mr-farty-pants",
+      "file": "mr-farty-pants.png"
+    },
+    {
+      "id": "melvin",
+      "file": "melvin.png"
+    },
+    {
+      "id": "grunt",
+      "file": "grunt.png"
+    },
+    {
+      "id": "chicken",
+      "file": "chicken.png"
+    },
+    {
+      "id": "shambler",
+      "file": "shambler.png"
+    },
+    {
+      "id": "keg-lobber",
+      "file": "keg-lobber.png"
+    }
+  ],
+  "status": "first-pass pixel art; movement only"
+}

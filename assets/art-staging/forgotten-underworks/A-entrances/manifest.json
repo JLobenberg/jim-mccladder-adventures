@@ -1,0 +1,776 @@
+{
+  "status": "review-only/native art validated; not integrated",
+  "referenceCommit": "34a843f06ae25a39af826c49e7b2be0cb4ec4b5b",
+  "tileSize": 16,
+  "provenance": "New original pixel art drawn directly at native scale using integer-coordinate clusters; no third-party art included.",
+  "palette": {
+    "ink": "#20242e",
+    "void": "#181923",
+    "deep": "#2a2e3e",
+    "joint": "#353b4c",
+    "slate": "#41495c",
+    "stone": "#525c6c",
+    "light": "#697884",
+    "rim": "#879394",
+    "stDark": "#41474c",
+    "stMid": "#686d66",
+    "stLit": "#929487",
+    "stHi": "#b0ac95",
+    "moss": "#40574e",
+    "mossL": "#5a794d",
+    "grass": "#527f48",
+    "grassL": "#6c9d59",
+    "grassH": "#91bb78",
+    "dirt": "#736348",
+    "woodD": "#3e2824",
+    "wood": "#694731",
+    "woodM": "#895736",
+    "woodL": "#b07d48",
+    "woodH": "#cea063",
+    "ironD": "#303238",
+    "iron": "#4a5158",
+    "ironM": "#666f73",
+    "ironL": "#9ba49b",
+    "copperD": "#613f30",
+    "copper": "#865334",
+    "bronze": "#b3713b",
+    "gold": "#d49a53",
+    "shine": "#edc178",
+    "cream": "#f6e7b0",
+    "water": "#41696d",
+    "waterL": "#69928b",
+    "rust": "#a34b24"
+  },
+  "assets": [
+    {
+      "id": "under-hillside-arch-sealed",
+      "file": "png/under-hillside-arch-sealed.png",
+      "size": [
+        112,
+        80
+      ],
+      "anchor": [
+        56,
+        80
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 7.0,
+        "d": 2
+      },
+      "family": "hillside-arch",
+      "state": "sealed",
+      "collisionPolicy": "compound side volumes + conditional threshold; do not use full footprint as one blocking box",
+      "threshold": {
+        "width": 2.125,
+        "depth": 0.5,
+        "offsetWorld": [
+          0,
+          0.25
+        ],
+        "approach": "south",
+        "notes": "Trigger transition immediately south of doorway once open; interior depth is independent. Do not let player enter misleading solid art."
+      },
+      "sha256": "05ae10cda0e62ae7bace772de38ccbd97df348203ba5772497c0ad665257b407",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -2.28125,
+          "y": -1.0,
+          "w": 2.4375,
+          "h": 2
+        },
+        {
+          "x": 2.28125,
+          "y": -1.0,
+          "w": 2.4375,
+          "h": 2
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.25,
+        "w": 2.125,
+        "h": 0.5,
+        "enabledUnless": "open"
+      },
+      "provenance": "Original arch and mound; sparse edge pixels adapted from approved lush-grass-a for seamless-looking environmental placement."
+    },
+    {
+      "id": "under-hillside-arch-open",
+      "file": "png/under-hillside-arch-open.png",
+      "size": [
+        112,
+        80
+      ],
+      "anchor": [
+        56,
+        80
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 7.0,
+        "d": 2
+      },
+      "family": "hillside-arch",
+      "state": "open",
+      "collisionPolicy": "compound side volumes + conditional threshold; do not use full footprint as one blocking box",
+      "threshold": {
+        "width": 2.125,
+        "depth": 0.5,
+        "offsetWorld": [
+          0,
+          0.25
+        ],
+        "approach": "south",
+        "notes": "Trigger transition immediately south of doorway once open; interior depth is independent. Do not let player enter misleading solid art."
+      },
+      "sha256": "0f9f04f909983c3175f763c0c61a132d4168b616db406b97f27d95e53343427f",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -2.28125,
+          "y": -1.0,
+          "w": 2.4375,
+          "h": 2
+        },
+        {
+          "x": 2.28125,
+          "y": -1.0,
+          "w": 2.4375,
+          "h": 2
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.25,
+        "w": 2.125,
+        "h": 0.5,
+        "enabledUnless": "open"
+      },
+      "provenance": "Original arch and mound; sparse edge pixels adapted from approved lush-grass-a for seamless-looking environmental placement."
+    },
+    {
+      "id": "under-woodland-iron-gate-closed",
+      "file": "png/under-woodland-iron-gate-closed.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": [
+        48,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 6.0,
+        "d": 1
+      },
+      "family": "woodland-iron-gate",
+      "state": "closed",
+      "collisionPolicy": "compound side volumes + conditional threshold; do not use full footprint as one blocking box",
+      "threshold": {
+        "width": 1.875,
+        "depth": 0.5,
+        "offsetWorld": [
+          0,
+          0.25
+        ],
+        "approach": "south",
+        "notes": "Trigger transition immediately south of doorway once open; interior depth is independent. Do not let player enter misleading solid art."
+      },
+      "sha256": "b13a3866f0907102444a5a463f01331973db311efc3fd98c484ff1c18ad23875",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.96875,
+          "y": -0.5,
+          "w": 2.0625,
+          "h": 1
+        },
+        {
+          "x": 1.96875,
+          "y": -0.5,
+          "w": 2.0625,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.25,
+        "w": 1.875,
+        "h": 0.5,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-woodland-iron-gate-open",
+      "file": "png/under-woodland-iron-gate-open.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": [
+        48,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 6.0,
+        "d": 1
+      },
+      "family": "woodland-iron-gate",
+      "state": "open",
+      "collisionPolicy": "compound side volumes + conditional threshold; do not use full footprint as one blocking box",
+      "threshold": {
+        "width": 1.875,
+        "depth": 0.5,
+        "offsetWorld": [
+          0,
+          0.25
+        ],
+        "approach": "south",
+        "notes": "Trigger transition immediately south of doorway once open; interior depth is independent. Do not let player enter misleading solid art."
+      },
+      "sha256": "bdfcb240bb061914f61bcadaf332e346faaa0ffee84388a185148dfc25f1aceb",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.96875,
+          "y": -0.5,
+          "w": 2.0625,
+          "h": 1
+        },
+        {
+          "x": 1.96875,
+          "y": -0.5,
+          "w": 2.0625,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.25,
+        "w": 1.875,
+        "h": 0.5,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-wooden-cellar-hatch-closed",
+      "file": "png/under-wooden-cellar-hatch-closed.png",
+      "size": [
+        64,
+        48
+      ],
+      "anchor": [
+        32,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 4.0,
+        "d": 2
+      },
+      "family": "wooden-cellar-hatch",
+      "state": "closed",
+      "collisionPolicy": "compound side volumes + conditional threshold; do not use full footprint as one blocking box",
+      "threshold": {
+        "width": 2.0,
+        "depth": 0.5,
+        "offsetWorld": [
+          0,
+          0.25
+        ],
+        "approach": "south",
+        "notes": "Trigger transition immediately south of doorway once open; interior depth is independent. Do not let player enter misleading solid art."
+      },
+      "sha256": "c44da3408878857d079a72a985c0501e80705a4423ed29312e77a46f49d53a5f",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.5,
+          "y": -1.0,
+          "w": 1.0,
+          "h": 2
+        },
+        {
+          "x": 1.5,
+          "y": -1.0,
+          "w": 1.0,
+          "h": 2
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.25,
+        "w": 2.0,
+        "h": 0.5,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-wooden-cellar-hatch-open",
+      "file": "png/under-wooden-cellar-hatch-open.png",
+      "size": [
+        64,
+        48
+      ],
+      "anchor": [
+        32,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 4.0,
+        "d": 2
+      },
+      "family": "wooden-cellar-hatch",
+      "state": "open",
+      "collisionPolicy": "compound side volumes + conditional threshold; do not use full footprint as one blocking box",
+      "threshold": {
+        "width": 2.0,
+        "depth": 0.5,
+        "offsetWorld": [
+          0,
+          0.25
+        ],
+        "approach": "south",
+        "notes": "Trigger transition immediately south of doorway once open; interior depth is independent. Do not let player enter misleading solid art."
+      },
+      "sha256": "459fbca4741a66d3f5462d1e5fe2f6956971b5d040f4030e5c8f65b752f77bc1",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.5,
+          "y": -1.0,
+          "w": 1.0,
+          "h": 2
+        },
+        {
+          "x": 1.5,
+          "y": -1.0,
+          "w": 1.0,
+          "h": 2
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.25,
+        "w": 2.0,
+        "h": 0.5,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-abandoned-mine-boarded",
+      "file": "png/under-abandoned-mine-boarded.png",
+      "size": [
+        96,
+        72
+      ],
+      "anchor": [
+        48,
+        72
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 6.0,
+        "d": 2
+      },
+      "family": "abandoned-mine",
+      "state": "boarded",
+      "collisionPolicy": "compound side volumes + conditional threshold; do not use full footprint as one blocking box",
+      "threshold": {
+        "width": 2.625,
+        "depth": 0.5,
+        "offsetWorld": [
+          0,
+          0.25
+        ],
+        "approach": "south",
+        "notes": "Trigger transition immediately south of doorway once open; interior depth is independent. Do not let player enter misleading solid art."
+      },
+      "sha256": "0ea6e87b4ae64732fa9c985a65ac86e03579127fbe5beaa17f6201c3a77eb936",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -2.15625,
+          "y": -1.0,
+          "w": 1.6875,
+          "h": 2
+        },
+        {
+          "x": 2.15625,
+          "y": -1.0,
+          "w": 1.6875,
+          "h": 2
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.25,
+        "w": 2.625,
+        "h": 0.5,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-abandoned-mine-open",
+      "file": "png/under-abandoned-mine-open.png",
+      "size": [
+        96,
+        72
+      ],
+      "anchor": [
+        48,
+        72
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 6.0,
+        "d": 2
+      },
+      "family": "abandoned-mine",
+      "state": "open",
+      "collisionPolicy": "compound side volumes + conditional threshold; do not use full footprint as one blocking box",
+      "threshold": {
+        "width": 2.625,
+        "depth": 0.5,
+        "offsetWorld": [
+          0,
+          0.25
+        ],
+        "approach": "south",
+        "notes": "Trigger transition immediately south of doorway once open; interior depth is independent. Do not let player enter misleading solid art."
+      },
+      "sha256": "f903de14605bb420c156918344fc9ef5b7e3f3699e415400aceb281693670653",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -2.15625,
+          "y": -1.0,
+          "w": 1.6875,
+          "h": 2
+        },
+        {
+          "x": 2.15625,
+          "y": -1.0,
+          "w": 1.6875,
+          "h": 2
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.25,
+        "w": 2.625,
+        "h": 0.5,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-monumental-gateway-closed",
+      "file": "png/under-monumental-gateway-closed.png",
+      "size": [
+        112,
+        96
+      ],
+      "anchor": [
+        56,
+        96
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 7.0,
+        "d": 2
+      },
+      "family": "monumental-gateway",
+      "state": "closed",
+      "collisionPolicy": "compound side volumes + conditional threshold; do not use full footprint as one blocking box",
+      "threshold": {
+        "width": 3.0,
+        "depth": 0.5,
+        "offsetWorld": [
+          0,
+          0.25
+        ],
+        "approach": "south",
+        "notes": "Trigger transition immediately south of doorway once open; interior depth is independent. Do not let player enter misleading solid art."
+      },
+      "sha256": "777e606680a7c067dd438eeb7068870658f07d603694f067228b886789663115",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -2.5,
+          "y": -1.0,
+          "w": 2.0,
+          "h": 2
+        },
+        {
+          "x": 2.5,
+          "y": -1.0,
+          "w": 2.0,
+          "h": 2
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.25,
+        "w": 3.0,
+        "h": 0.5,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-monumental-gateway-activated",
+      "file": "png/under-monumental-gateway-activated.png",
+      "size": [
+        112,
+        96
+      ],
+      "anchor": [
+        56,
+        96
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 7.0,
+        "d": 2
+      },
+      "family": "monumental-gateway",
+      "state": "activated",
+      "collisionPolicy": "compound side volumes + conditional threshold; do not use full footprint as one blocking box",
+      "threshold": {
+        "width": 3.0,
+        "depth": 0.5,
+        "offsetWorld": [
+          0,
+          0.25
+        ],
+        "approach": "south",
+        "notes": "Trigger transition immediately south of doorway once open; interior depth is independent. Do not let player enter misleading solid art."
+      },
+      "sha256": "e239c7df8c610b9766db8a158511619a9e933d2ed461a53233feb42c398e132a",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -2.5,
+          "y": -1.0,
+          "w": 2.0,
+          "h": 2
+        },
+        {
+          "x": 2.5,
+          "y": -1.0,
+          "w": 2.0,
+          "h": 2
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.25,
+        "w": 3.0,
+        "h": 0.5,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-monumental-gateway-open",
+      "file": "png/under-monumental-gateway-open.png",
+      "size": [
+        112,
+        96
+      ],
+      "anchor": [
+        56,
+        96
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 7.0,
+        "d": 2
+      },
+      "family": "monumental-gateway",
+      "state": "open",
+      "collisionPolicy": "compound side volumes + conditional threshold; do not use full footprint as one blocking box",
+      "threshold": {
+        "width": 3.0,
+        "depth": 0.5,
+        "offsetWorld": [
+          0,
+          0.25
+        ],
+        "approach": "south",
+        "notes": "Trigger transition immediately south of doorway once open; interior depth is independent. Do not let player enter misleading solid art."
+      },
+      "sha256": "57b07664b85c588829c39a7043aa220b3add1ea2732233e10948ee1f89c96031",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -2.5,
+          "y": -1.0,
+          "w": 2.0,
+          "h": 2
+        },
+        {
+          "x": 2.5,
+          "y": -1.0,
+          "w": 2.0,
+          "h": 2
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.25,
+        "w": 3.0,
+        "h": 0.5,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-stone-stairwell-open",
+      "file": "png/under-stone-stairwell-open.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 3.0,
+        "d": 2.5
+      },
+      "family": "stone-stairwell",
+      "state": "open",
+      "collisionPolicy": "compound side volumes + conditional threshold; do not use full footprint as one blocking box",
+      "threshold": {
+        "width": 1.75,
+        "depth": 0.5,
+        "offsetWorld": [
+          0,
+          0.25
+        ],
+        "approach": "south",
+        "notes": "Trigger transition immediately south of doorway once open; interior depth is independent. Do not let player enter misleading solid art."
+      },
+      "sha256": "886aee1ec85b98fa73ecfd7af4cc5eb79909a7f8e9820131be244d88230aed6a",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.1875,
+          "y": -1.25,
+          "w": 0.625,
+          "h": 2.5
+        },
+        {
+          "x": 1.1875,
+          "y": -1.25,
+          "w": 0.625,
+          "h": 2.5
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.25,
+        "w": 1.75,
+        "h": 0.5,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-industrial-freight-entrance-closed",
+      "file": "png/under-industrial-freight-entrance-closed.png",
+      "size": [
+        112,
+        80
+      ],
+      "anchor": [
+        56,
+        80
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 7.0,
+        "d": 2
+      },
+      "family": "industrial-freight-entrance",
+      "state": "closed",
+      "collisionPolicy": "compound side volumes + conditional threshold; do not use full footprint as one blocking box",
+      "threshold": {
+        "width": 4.0,
+        "depth": 0.5,
+        "offsetWorld": [
+          0,
+          0.25
+        ],
+        "approach": "south",
+        "notes": "Trigger transition immediately south of doorway once open; interior depth is independent. Do not let player enter misleading solid art."
+      },
+      "sha256": "21f6fe7c3f94e90d4d76d34876f3de487c49df69fabbdc59b81ebeb272802d3d",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -2.75,
+          "y": -1.0,
+          "w": 1.5,
+          "h": 2
+        },
+        {
+          "x": 2.75,
+          "y": -1.0,
+          "w": 1.5,
+          "h": 2
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.25,
+        "w": 4.0,
+        "h": 0.5,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-industrial-freight-entrance-open",
+      "file": "png/under-industrial-freight-entrance-open.png",
+      "size": [
+        112,
+        80
+      ],
+      "anchor": [
+        56,
+        80
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 7.0,
+        "d": 2
+      },
+      "family": "industrial-freight-entrance",
+      "state": "open",
+      "collisionPolicy": "compound side volumes + conditional threshold; do not use full footprint as one blocking box",
+      "threshold": {
+        "width": 4.0,
+        "depth": 0.5,
+        "offsetWorld": [
+          0,
+          0.25
+        ],
+        "approach": "south",
+        "notes": "Trigger transition immediately south of doorway once open; interior depth is independent. Do not let player enter misleading solid art."
+      },
+      "sha256": "991cc419fcf5c4ae301619b92405060e47eb53090b5a79aceb343f5a58aa74d1",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -2.75,
+          "y": -1.0,
+          "w": 1.5,
+          "h": 2
+        },
+        {
+          "x": 2.75,
+          "y": -1.0,
+          "w": 1.5,
+          "h": 2
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.25,
+        "w": 4.0,
+        "h": 0.5,
+        "enabledUnless": "open"
+      }
+    }
+  ]
+}

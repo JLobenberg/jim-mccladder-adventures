@@ -1,0 +1,38 @@
+/* Keep the title painting behind the brass-edged name panel. */
+#stage.tavern-ui #title.naming:not(.left):not(:has(.scroll)),
+#stage #title.naming:not(.left) { padding: 0; }
+#smash-pick form.naming { width: auto; background: none; border: none; padding: 0; box-shadow: none; }
+#title.naming > :not(#name-board), #smash-pick form.naming > :not(#name-board) { display: none; }
+#title #name-board, #smash-pick #name-board {
+  display: grid; gap: .22em; width: 31em; padding: .7em .9em;
+  font: 800 min(4.25dvh, 2.93vw, 24px)/1.15 var(--game-font);
+  color: #ffe3a0; text-align: center; text-shadow: none;
+  background: linear-gradient(#204435, #0d251f);
+  border: .18em double #e7b760; outline: .2em solid #371c13;
+  box-shadow: inset 0 0 0 .18em #462b1a, 0 .5em 2em #06130ec9;
+}
+#name-board > div { display: flex; align-items: center; justify-content: center; gap: .25em; }
+#name-board [role=status] { min-height: 1.4em; font-size: 1.1em; }
+#name-board .name-line { margin: .1em 0 .28em; }
+#name-board output { width: 4em; font-variant-numeric: tabular-nums; }
+#stage #title #name-board input, #smash-pick #name-board input {
+  flex: 1; width: 0; min-width: 0; margin: 0; padding: .14em .3em;
+  background: #fff1cb; color: #27180e; font: 800 1.25em/1.2 var(--game-font);
+  text-align: center; border: .1em solid #d4a655; outline: none; box-shadow: none;
+}
+#name-board input::selection { color: white; background: #78422f; }
+#title #name-board button, #smash-pick #name-board button {
+  flex: 1; min-width: 0; padding: 0; height: 1.95em; cursor: pointer;
+  font: inherit; color: #fff3d1; background: #12332b; border: .1em solid #957048;
+  box-shadow: inset 0 -.12em #0b201b; touch-action: manipulation;
+}
+#title #name-board button.current, #smash-pick #name-board button.current {
+  color: #311c0c; border-color: #fff7c3; background: linear-gradient(#ffec9d,#f0b350);
+  box-shadow: inset 0 -.14em #bc7939;
+}
+#name-board button:hover { outline: .1em solid #ffe9a0; }
+#name-board .name-hints { font-size: .88em; margin-top: .25em; min-height: 1.6em; }
+#smash-pick #name-board .name-hints button { flex: 0 0 6.4em; margin-left: .5em; }
+@media (orientation: portrait) {
+  #title #name-board button, #smash-pick #name-board button { height: 3em; }
+}

@@ -1,0 +1,1671 @@
+{
+  "status": "review-only/native art validated; not integrated",
+  "referenceCommit": "34a843f06ae25a39af826c49e7b2be0cb4ec4b5b",
+  "tileSize": 16,
+  "provenance": "New original pixel art drawn directly at native scale using integer-coordinate clusters; no third-party art included.",
+  "palette": {
+    "ink": "#20242e",
+    "void": "#181923",
+    "deep": "#2a2e3e",
+    "joint": "#353b4c",
+    "slate": "#41495c",
+    "stone": "#525c6c",
+    "light": "#697884",
+    "rim": "#879394",
+    "stDark": "#41474c",
+    "stMid": "#686d66",
+    "stLit": "#929487",
+    "stHi": "#b0ac95",
+    "moss": "#40574e",
+    "mossL": "#5a794d",
+    "grass": "#527f48",
+    "grassL": "#6c9d59",
+    "grassH": "#91bb78",
+    "dirt": "#736348",
+    "woodD": "#3e2824",
+    "wood": "#694731",
+    "woodM": "#895736",
+    "woodL": "#b07d48",
+    "woodH": "#cea063",
+    "ironD": "#303238",
+    "iron": "#4a5158",
+    "ironM": "#666f73",
+    "ironL": "#9ba49b",
+    "copperD": "#613f30",
+    "copper": "#865334",
+    "bronze": "#b3713b",
+    "gold": "#d49a53",
+    "shine": "#edc178",
+    "cream": "#f6e7b0",
+    "water": "#41696d",
+    "waterL": "#69928b",
+    "rust": "#a34b24"
+  },
+  "assets": [
+    {
+      "id": "under-door-wood-closed",
+      "file": "png/under-door-wood-closed.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 3.0,
+        "d": 1
+      },
+      "family": "door-wood",
+      "state": "closed",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 1.625,
+      "overlaySockets": null,
+      "sha256": "6688948884a263c76d33ac38c7269a923d46c63846f37fbb6a36a06fc330bdf1",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        },
+        {
+          "x": 1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 1.625,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-wood-open",
+      "file": "png/under-door-wood-open.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 3.0,
+        "d": 1
+      },
+      "family": "door-wood",
+      "state": "open",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 1.625,
+      "overlaySockets": null,
+      "sha256": "2cbccf12165897cc09650be78e3b3009b3286cf8828fcbec176b37161674308e",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        },
+        {
+          "x": 1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 1.625,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-iron-closed",
+      "file": "png/under-door-iron-closed.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 3.0,
+        "d": 1
+      },
+      "family": "door-iron",
+      "state": "closed",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 1.625,
+      "overlaySockets": null,
+      "sha256": "71b6f2db72179d7d39a36ccc9b92ca78edf3238878870d3aef99964cce67a94a",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        },
+        {
+          "x": 1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 1.625,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-iron-open",
+      "file": "png/under-door-iron-open.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 3.0,
+        "d": 1
+      },
+      "family": "door-iron",
+      "state": "open",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 1.625,
+      "overlaySockets": null,
+      "sha256": "2cbccf12165897cc09650be78e3b3009b3286cf8828fcbec176b37161674308e",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        },
+        {
+          "x": 1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 1.625,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-key-closed",
+      "file": "png/under-door-key-closed.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 3.0,
+        "d": 1
+      },
+      "family": "door-key",
+      "state": "closed",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 1.625,
+      "overlaySockets": null,
+      "sha256": "0e612999527bc59473c80f83d0dddce0372f5de37a0393e6ef048d4b58af8834",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        },
+        {
+          "x": 1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 1.625,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-key-open",
+      "file": "png/under-door-key-open.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 3.0,
+        "d": 1
+      },
+      "family": "door-key",
+      "state": "open",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 1.625,
+      "overlaySockets": null,
+      "sha256": "2cbccf12165897cc09650be78e3b3009b3286cf8828fcbec176b37161674308e",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        },
+        {
+          "x": 1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 1.625,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-boss-closed",
+      "file": "png/under-door-boss-closed.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 4.0,
+        "d": 1
+      },
+      "family": "door-boss",
+      "state": "closed",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 2.375,
+      "overlaySockets": null,
+      "sha256": "fc7a800937d23b654e8babf6b0aa91a20921ac62d17cd2255bb01c3a43d3248e",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        },
+        {
+          "x": 1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 2.375,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-boss-open",
+      "file": "png/under-door-boss-open.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 4.0,
+        "d": 1
+      },
+      "family": "door-boss",
+      "state": "open",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 2.375,
+      "overlaySockets": null,
+      "sha256": "89c4786fbe4a52fa3fb914f218e167b8c0c93da30568c04db51b669a6b8e7138",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        },
+        {
+          "x": 1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 2.375,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-twin-closed",
+      "file": "png/under-door-twin-closed.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 4.0,
+        "d": 1
+      },
+      "family": "door-twin",
+      "state": "closed",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 2.375,
+      "overlaySockets": [
+        [
+          11,
+          3
+        ],
+        [
+          37,
+          3
+        ]
+      ],
+      "sha256": "41192045b1ca7d33def8cdea83c523041a752487bc36a331bd7fe823e3794cc9",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        },
+        {
+          "x": 1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 2.375,
+        "h": 1,
+        "enabledUnless": "open"
+      },
+      "overlayPlacement": "Socket coordinates are local top-left pixels. Each overlay is 16x16; hook first, wheel second. Render over closed/open door; use independent puzzle state for each."
+    },
+    {
+      "id": "under-door-twin-open",
+      "file": "png/under-door-twin-open.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 4.0,
+        "d": 1
+      },
+      "family": "door-twin",
+      "state": "open",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 2.375,
+      "overlaySockets": [
+        [
+          11,
+          3
+        ],
+        [
+          37,
+          3
+        ]
+      ],
+      "sha256": "6896181a6dfa60975e825d704be94a0533e6dd268909ec14c17b691302e3ca31",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        },
+        {
+          "x": 1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 2.375,
+        "h": 1,
+        "enabledUnless": "open"
+      },
+      "overlayPlacement": "Socket coordinates are local top-left pixels. Each overlay is 16x16; hook first, wheel second. Render over closed/open door; use independent puzzle state for each."
+    },
+    {
+      "id": "under-door-seal-closed",
+      "file": "png/under-door-seal-closed.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 4.0,
+        "d": 1
+      },
+      "family": "door-seal",
+      "state": "closed",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 2.375,
+      "overlaySockets": null,
+      "sha256": "ea73315dc596fc82d34db38e941bb3ae6821128f18b3f6d53d5bf904fca289e2",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        },
+        {
+          "x": 1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 2.375,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-seal-activated",
+      "file": "png/under-door-seal-activated.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 4.0,
+        "d": 1
+      },
+      "family": "door-seal",
+      "state": "activated",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 2.375,
+      "overlaySockets": null,
+      "sha256": "d23753ac0b309805d42175d570df6e88c55d7f9150d204bac179462a22329f2f",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        },
+        {
+          "x": 1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 2.375,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-seal-open",
+      "file": "png/under-door-seal-open.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 4.0,
+        "d": 1
+      },
+      "family": "door-seal",
+      "state": "open",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 2.375,
+      "overlaySockets": null,
+      "sha256": "89c4786fbe4a52fa3fb914f218e167b8c0c93da30568c04db51b669a6b8e7138",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        },
+        {
+          "x": 1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 2.375,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-service-closed",
+      "file": "png/under-door-service-closed.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 3.0,
+        "d": 1
+      },
+      "family": "door-service",
+      "state": "closed",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 1.625,
+      "overlaySockets": null,
+      "sha256": "845b9fb79f6d6bfb32ed1a0a7dd9d9f1738890e1832ae2f71474123cf28b534a",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        },
+        {
+          "x": 1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 1.625,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-service-open",
+      "file": "png/under-door-service-open.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 3.0,
+        "d": 1
+      },
+      "family": "door-service",
+      "state": "open",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 1.625,
+      "overlaySockets": null,
+      "sha256": "2cbccf12165897cc09650be78e3b3009b3286cf8828fcbec176b37161674308e",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        },
+        {
+          "x": 1.15625,
+          "y": -0.5,
+          "w": 0.6875,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 1.625,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-freight-closed",
+      "file": "png/under-door-freight-closed.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 4.0,
+        "d": 1
+      },
+      "family": "door-freight",
+      "state": "closed",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 2.375,
+      "overlaySockets": null,
+      "sha256": "d135918a2eb87f683b7248ab3e69676b25642d05295b068ce41dcb21729c726b",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        },
+        {
+          "x": 1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 2.375,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-freight-open",
+      "file": "png/under-door-freight-open.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 4.0,
+        "d": 1
+      },
+      "family": "door-freight",
+      "state": "open",
+      "collisionPolicy": "fixed sides; remove center gate collider only when open; keep open lintel visual. Center aperture must not use whole sprite AABB",
+      "aperture": 2.375,
+      "overlaySockets": null,
+      "sha256": "89c4786fbe4a52fa3fb914f218e167b8c0c93da30568c04db51b669a6b8e7138",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        },
+        {
+          "x": 1.59375,
+          "y": -0.5,
+          "w": 0.8125,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 2.375,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-emblem-hook-inactive",
+      "file": "png/under-emblem-hook-inactive.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "layer": "overlay",
+      "footprint": null,
+      "family": "emblem-hook",
+      "state": "inactive",
+      "notes": "Independent gate socket or matching lever plaque; overlay offsets in door metadata",
+      "sha256": "56d3151934045cb150ad39105d74067658d1483315d7c186646163dc428bb191"
+    },
+    {
+      "id": "under-emblem-hook-active",
+      "file": "png/under-emblem-hook-active.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "layer": "overlay",
+      "footprint": null,
+      "family": "emblem-hook",
+      "state": "active",
+      "notes": "Independent gate socket or matching lever plaque; overlay offsets in door metadata",
+      "sha256": "3b932c6449e459ed5098b15c570ad9e9db91bca5236a176c4e745c1537738603"
+    },
+    {
+      "id": "under-emblem-wheel-inactive",
+      "file": "png/under-emblem-wheel-inactive.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "layer": "overlay",
+      "footprint": null,
+      "family": "emblem-wheel",
+      "state": "inactive",
+      "notes": "Independent gate socket or matching lever plaque; overlay offsets in door metadata",
+      "sha256": "dee270637c78e5956ce95217dede6af4bb9a00a7d644937d90e4729cfcc2f953"
+    },
+    {
+      "id": "under-emblem-wheel-active",
+      "file": "png/under-emblem-wheel-active.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "layer": "overlay",
+      "footprint": null,
+      "family": "emblem-wheel",
+      "state": "active",
+      "notes": "Independent gate socket or matching lever plaque; overlay offsets in door metadata",
+      "sha256": "34e0b97f8efc48cb498413ca81b2febf0f4ed14be965d56ff845109a25fc678b"
+    },
+    {
+      "id": "under-barrel-small-intact",
+      "file": "png/under-barrel-small-intact.png",
+      "size": [
+        20,
+        24
+      ],
+      "anchor": [
+        10,
+        24
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1,
+        "d": 0.7
+      },
+      "family": "barrel-small",
+      "state": "intact",
+      "blocks": true,
+      "notes": "Intact/damaged share collider; destroyed debris is nonblocking",
+      "sha256": "b25d58a5f666529efb8f5634d9e4f605ebe857ab810db3c2efe54f28fc83ded0"
+    },
+    {
+      "id": "under-barrel-small-damaged",
+      "file": "png/under-barrel-small-damaged.png",
+      "size": [
+        20,
+        24
+      ],
+      "anchor": [
+        10,
+        24
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1,
+        "d": 0.7
+      },
+      "family": "barrel-small",
+      "state": "damaged",
+      "blocks": true,
+      "notes": "Intact/damaged share collider; destroyed debris is nonblocking",
+      "sha256": "c0c38a395083c98b8902a848d9fa0cda5348c452f07a4aa68f84d5ea8104536c"
+    },
+    {
+      "id": "under-barrel-small-destroyed",
+      "file": "png/under-barrel-small-destroyed.png",
+      "size": [
+        20,
+        24
+      ],
+      "anchor": [
+        10,
+        24
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "family": "barrel-small",
+      "state": "destroyed",
+      "blocks": false,
+      "notes": "Intact/damaged share collider; destroyed debris is nonblocking",
+      "sha256": "e2648a472a28adb798007128b6d5101eb363d1c63b413ecbb6a0b2dd6ae595eb"
+    },
+    {
+      "id": "under-barrel-large-intact",
+      "file": "png/under-barrel-large-intact.png",
+      "size": [
+        28,
+        32
+      ],
+      "anchor": [
+        14,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.5,
+        "d": 0.9
+      },
+      "family": "barrel-large",
+      "state": "intact",
+      "blocks": true,
+      "notes": "Intact/damaged share collider; destroyed debris is nonblocking",
+      "sha256": "ae6e69321e4085f2538ac6234fa0ff9d404d40d52917c121850fa65aea173270"
+    },
+    {
+      "id": "under-barrel-large-damaged",
+      "file": "png/under-barrel-large-damaged.png",
+      "size": [
+        28,
+        32
+      ],
+      "anchor": [
+        14,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.5,
+        "d": 0.9
+      },
+      "family": "barrel-large",
+      "state": "damaged",
+      "blocks": true,
+      "notes": "Intact/damaged share collider; destroyed debris is nonblocking",
+      "sha256": "b84403c2ed9c830b361b9812a65ecda6224ca601ba45d3d61dd76e44faa0e4a4"
+    },
+    {
+      "id": "under-barrel-large-destroyed",
+      "file": "png/under-barrel-large-destroyed.png",
+      "size": [
+        28,
+        32
+      ],
+      "anchor": [
+        14,
+        32
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "family": "barrel-large",
+      "state": "destroyed",
+      "blocks": false,
+      "notes": "Intact/damaged share collider; destroyed debris is nonblocking",
+      "sha256": "aa0f2ea53cd08fd331c250c7ee69fcbd5400643ab55d1e602aa2891372a4e157"
+    },
+    {
+      "id": "under-barrel-pair-intact",
+      "file": "png/under-barrel-pair-intact.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.5,
+        "d": 0.9
+      },
+      "family": "barrel-pair",
+      "state": "intact",
+      "blocks": true,
+      "notes": "Intact/damaged share collider; destroyed debris is nonblocking",
+      "sha256": "bf56ca64222856fbf25bc43fa83b2f58ef2cc8a87170351493ead3d473dbd13c"
+    },
+    {
+      "id": "under-barrel-pair-damaged",
+      "file": "png/under-barrel-pair-damaged.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.5,
+        "d": 0.9
+      },
+      "family": "barrel-pair",
+      "state": "damaged",
+      "blocks": true,
+      "notes": "Intact/damaged share collider; destroyed debris is nonblocking",
+      "sha256": "83429d49fc780e8f6f0ec376de55a6df3f0e5825e84be4441e8523f662f9f1c7"
+    },
+    {
+      "id": "under-barrel-pair-destroyed",
+      "file": "png/under-barrel-pair-destroyed.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        32
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "family": "barrel-pair",
+      "state": "destroyed",
+      "blocks": false,
+      "notes": "Intact/damaged share collider; destroyed debris is nonblocking",
+      "sha256": "98c5dee41c2794a2423329d617131cb0faf7e499ac27f8afb88d0616b76c0992"
+    },
+    {
+      "id": "under-barrel-stack-intact",
+      "file": "png/under-barrel-stack-intact.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.5,
+        "d": 0.9
+      },
+      "family": "barrel-stack",
+      "state": "intact",
+      "blocks": true,
+      "notes": "Intact/damaged share collider; destroyed debris is nonblocking",
+      "sha256": "9e8a75fb7a67c0d51638242a18a68046167af60664622486bb46d68ef3c23e0b"
+    },
+    {
+      "id": "under-barrel-stack-damaged",
+      "file": "png/under-barrel-stack-damaged.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 2.5,
+        "d": 0.9
+      },
+      "family": "barrel-stack",
+      "state": "damaged",
+      "blocks": true,
+      "notes": "Intact/damaged share collider; destroyed debris is nonblocking",
+      "sha256": "8c4f5b5fb15d9e52a5de8a5634d9ae5b5df7f9397ba8bcf6b8aa9c928c7607f9"
+    },
+    {
+      "id": "under-barrel-stack-destroyed",
+      "file": "png/under-barrel-stack-destroyed.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "ground-decal",
+      "footprint": null,
+      "family": "barrel-stack",
+      "state": "destroyed",
+      "blocks": false,
+      "notes": "Intact/damaged share collider; destroyed debris is nonblocking Debris remains near stack base. Debris remains near stack base.",
+      "sha256": "d6603054182f37a9786237042b3435fb803ab0e3882de404f850d375663368bf"
+    },
+    {
+      "id": "under-barrel-reinforced-intact",
+      "file": "png/under-barrel-reinforced-intact.png",
+      "size": [
+        28,
+        32
+      ],
+      "anchor": [
+        14,
+        32
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.5,
+        "d": 0.9
+      },
+      "family": "barrel-reinforced",
+      "state": "intact",
+      "blocks": true,
+      "notes": "Reinforced is only solid storage, not breakable",
+      "sha256": "50ab1e804e96a3a8cfbbe5bfeb9723cac58499eb3624ec53dbaefec495627f72"
+    },
+    {
+      "id": "under-barrel-break-fx",
+      "file": "png/under-barrel-break-fx.png",
+      "size": [
+        128,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "layer": "effect",
+      "footprint": null,
+      "frames": 4,
+      "frameSize": [
+        32,
+        32
+      ],
+      "frameAnchor": [
+        16,
+        32
+      ],
+      "timingMs": 80,
+      "loop": false,
+      "notes": "Play at feet while changing to settled debris; no physics or collision in this effect Anchor is per frame, strip is 128\u00d732. Anchor is per frame, strip is 128\u00d732. Anchor is per frame, strip is 128\u00d732.",
+      "sha256": "79350818a6a614876fd4c53673cf2de4ace8e6815d81d13a594da05bafd39572"
+    },
+    {
+      "id": "under-secret-drag-marks",
+      "file": "png/under-secret-drag-marks.png",
+      "size": [
+        32,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Place on floor in front of movable/destructible casks; avoid making clue glow",
+      "sha256": "a459b2b09ea424b46a99ddbd3f03e141e8532c5b36e54d659af7f9e4d4abc753"
+    },
+    {
+      "id": "under-maintenance-hatch",
+      "file": "png/under-maintenance-hatch.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "layer": "ground",
+      "footprint": null,
+      "notes": "Ground decal; interaction authored separately",
+      "sha256": "9da42dee518a04f1cb3ebbd7ed8348eb332c036901b00659ec96db746d91dffb"
+    },
+    {
+      "id": "under-search-crate-closed",
+      "file": "png/under-search-crate-closed.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.5,
+        "d": 0.75
+      },
+      "family": "search-crate",
+      "state": "closed",
+      "sha256": "738c4a08d00d4ce098527fd15493ea0dee1f9cd99979f6a145f56d8144b98e66"
+    },
+    {
+      "id": "under-search-crate-open",
+      "file": "png/under-search-crate-open.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 1.5,
+        "d": 0.75
+      },
+      "family": "search-crate",
+      "state": "open",
+      "sha256": "5050d2d5d727c1903df1032f697b6eeaa9c8c5ba1baee40bb30464e984ad90e4"
+    },
+    {
+      "id": "under-door-secret-closed",
+      "file": "png/under-door-secret-closed.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 3,
+        "d": 1
+      },
+      "sha256": "54b5505d0dcf1c1a7a9b93123a7ea9b8cf657fffd7567672603249eccfcce55a",
+      "family": "door-secret",
+      "state": "closed",
+      "aperture": 1.75,
+      "collisionPolicy": "Match neighboring wall placement. Keep fixed sides; remove central blocker only when open. Base wall module reused from project.",
+      "provenance": "Original seam/open edit of existing approved Underkeep wall repeat (project art).",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.1875,
+          "y": -0.5,
+          "w": 0.625,
+          "h": 1
+        },
+        {
+          "x": 1.1875,
+          "y": -0.5,
+          "w": 0.625,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 1.75,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-secret-open",
+      "file": "png/under-door-secret-open.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": {
+        "w": 3,
+        "d": 1
+      },
+      "sha256": "de162d3690fd535a51d161ef209a71fceea28a56d9e32dda32af9087b78074a0",
+      "family": "door-secret",
+      "state": "open",
+      "aperture": 1.75,
+      "collisionPolicy": "Match neighboring wall placement. Keep fixed sides; remove central blocker only when open. Base wall module reused from project.",
+      "provenance": "Original seam/open edit of existing approved Underkeep wall repeat (project art).",
+      "recommendedSolidRectsRelativeToFootAnchor": [
+        {
+          "x": -1.1875,
+          "y": -0.5,
+          "w": 0.625,
+          "h": 1
+        },
+        {
+          "x": 1.1875,
+          "y": -0.5,
+          "w": 0.625,
+          "h": 1
+        }
+      ],
+      "conditionalCenterBlocker": {
+        "x": 0,
+        "y": -0.5,
+        "w": 1.75,
+        "h": 1,
+        "enabledUnless": "open"
+      }
+    },
+    {
+      "id": "under-door-wood-open-lintel",
+      "file": "png/under-door-wood-open-lintel.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "overhead",
+      "footprint": null,
+      "sha256": "76e4f82bf3caa2bb7062d48fde52b18d5da42068786cb16c3e0bd92232ecb61b",
+      "family": "door-wood",
+      "state": "open",
+      "notes": "Alternative to complete open image; render both split layers at identical anchor, do not render complete image simultaneously; independent explicit side collision."
+    },
+    {
+      "id": "under-door-wood-open-sides",
+      "file": "png/under-door-wood-open-sides.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": null,
+      "sha256": "ee0aa689ccdd69c32276b7af2a4170f2df5dffd9ea01b3e5f2102186414fd3ec",
+      "family": "door-wood",
+      "state": "open",
+      "notes": "Alternative to complete open image; render both split layers at identical anchor, do not render complete image simultaneously; independent explicit side collision."
+    },
+    {
+      "id": "under-door-boss-open-lintel",
+      "file": "png/under-door-boss-open-lintel.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "overhead",
+      "footprint": null,
+      "sha256": "2ec042d9eba9dd9a00df6b0849b21e4a5b82cf3f9fed692ab8f87463d284f9b0",
+      "family": "door-boss",
+      "state": "open",
+      "notes": "Alternative to complete open image; render both split layers at identical anchor, do not render complete image simultaneously; independent explicit side collision."
+    },
+    {
+      "id": "under-door-boss-open-sides",
+      "file": "png/under-door-boss-open-sides.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": null,
+      "sha256": "c1df15538f57298bfec844cbf7577aacc39f55a0165a80c16ab5d25f2c47e8b2",
+      "family": "door-boss",
+      "state": "open",
+      "notes": "Alternative to complete open image; render both split layers at identical anchor, do not render complete image simultaneously; independent explicit side collision."
+    },
+    {
+      "id": "under-door-twin-open-lintel",
+      "file": "png/under-door-twin-open-lintel.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "overhead",
+      "footprint": null,
+      "sha256": "5c20eaf3056cc84e84a0011cd99a53935daa2c8672e852345f28bfc597fccf74",
+      "family": "door-twin",
+      "state": "open",
+      "notes": "Alternative to complete open image; render both split layers at identical anchor, do not render complete image simultaneously; independent explicit side collision."
+    },
+    {
+      "id": "under-door-twin-open-sides",
+      "file": "png/under-door-twin-open-sides.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": null,
+      "sha256": "c1df15538f57298bfec844cbf7577aacc39f55a0165a80c16ab5d25f2c47e8b2",
+      "family": "door-twin",
+      "state": "open",
+      "notes": "Alternative to complete open image; render both split layers at identical anchor, do not render complete image simultaneously; independent explicit side collision."
+    },
+    {
+      "id": "under-door-secret-open-lintel",
+      "file": "png/under-door-secret-open-lintel.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "overhead",
+      "footprint": null,
+      "sha256": "1f8744349e67dd4d249ac13336ac884f5254b4e0eb4e1aecd5efa6c3f2d0ffea",
+      "family": "door-secret",
+      "state": "open",
+      "notes": "Alternative to complete open image; render both split layers at identical anchor, do not render complete image simultaneously; independent explicit side collision."
+    },
+    {
+      "id": "under-door-secret-open-sides",
+      "file": "png/under-door-secret-open-sides.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": null,
+      "sha256": "f1ee46898a6852a112ab52b9594daba12f1a0f607413e10943b96665bb2c3760",
+      "family": "door-secret",
+      "state": "open",
+      "notes": "Alternative to complete open image; render both split layers at identical anchor, do not render complete image simultaneously; independent explicit side collision."
+    },
+    {
+      "id": "under-door-iron-open-lintel",
+      "file": "png/under-door-iron-open-lintel.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "overhead",
+      "footprint": null,
+      "sha256": "76e4f82bf3caa2bb7062d48fde52b18d5da42068786cb16c3e0bd92232ecb61b",
+      "family": "door-iron",
+      "state": "open",
+      "notes": "Alternative to complete open sprite; compose both at same foot anchor. Use explicit side collision."
+    },
+    {
+      "id": "under-door-iron-open-sides",
+      "file": "png/under-door-iron-open-sides.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": null,
+      "sha256": "ee0aa689ccdd69c32276b7af2a4170f2df5dffd9ea01b3e5f2102186414fd3ec",
+      "family": "door-iron",
+      "state": "open",
+      "notes": "Alternative to complete open sprite; compose both at same foot anchor. Use explicit side collision."
+    },
+    {
+      "id": "under-door-key-open-lintel",
+      "file": "png/under-door-key-open-lintel.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "overhead",
+      "footprint": null,
+      "sha256": "76e4f82bf3caa2bb7062d48fde52b18d5da42068786cb16c3e0bd92232ecb61b",
+      "family": "door-key",
+      "state": "open",
+      "notes": "Alternative to complete open sprite; compose both at same foot anchor. Use explicit side collision."
+    },
+    {
+      "id": "under-door-key-open-sides",
+      "file": "png/under-door-key-open-sides.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": null,
+      "sha256": "ee0aa689ccdd69c32276b7af2a4170f2df5dffd9ea01b3e5f2102186414fd3ec",
+      "family": "door-key",
+      "state": "open",
+      "notes": "Alternative to complete open sprite; compose both at same foot anchor. Use explicit side collision."
+    },
+    {
+      "id": "under-door-seal-open-lintel",
+      "file": "png/under-door-seal-open-lintel.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "overhead",
+      "footprint": null,
+      "sha256": "2ec042d9eba9dd9a00df6b0849b21e4a5b82cf3f9fed692ab8f87463d284f9b0",
+      "family": "door-seal",
+      "state": "open",
+      "notes": "Alternative to complete open sprite; compose both at same foot anchor. Use explicit side collision."
+    },
+    {
+      "id": "under-door-seal-open-sides",
+      "file": "png/under-door-seal-open-sides.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": null,
+      "sha256": "c1df15538f57298bfec844cbf7577aacc39f55a0165a80c16ab5d25f2c47e8b2",
+      "family": "door-seal",
+      "state": "open",
+      "notes": "Alternative to complete open sprite; compose both at same foot anchor. Use explicit side collision."
+    },
+    {
+      "id": "under-door-service-open-lintel",
+      "file": "png/under-door-service-open-lintel.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "overhead",
+      "footprint": null,
+      "sha256": "76e4f82bf3caa2bb7062d48fde52b18d5da42068786cb16c3e0bd92232ecb61b",
+      "family": "door-service",
+      "state": "open",
+      "notes": "Alternative to complete open sprite; compose both at same foot anchor. Use explicit side collision."
+    },
+    {
+      "id": "under-door-service-open-sides",
+      "file": "png/under-door-service-open-sides.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "layer": "y-sorted",
+      "footprint": null,
+      "sha256": "ee0aa689ccdd69c32276b7af2a4170f2df5dffd9ea01b3e5f2102186414fd3ec",
+      "family": "door-service",
+      "state": "open",
+      "notes": "Alternative to complete open sprite; compose both at same foot anchor. Use explicit side collision."
+    },
+    {
+      "id": "under-door-freight-open-lintel",
+      "file": "png/under-door-freight-open-lintel.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "overhead",
+      "footprint": null,
+      "sha256": "2ec042d9eba9dd9a00df6b0849b21e4a5b82cf3f9fed692ab8f87463d284f9b0",
+      "family": "door-freight",
+      "state": "open",
+      "notes": "Alternative to complete open sprite; compose both at same foot anchor. Use explicit side collision."
+    },
+    {
+      "id": "under-door-freight-open-sides",
+      "file": "png/under-door-freight-open-sides.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        64
+      ],
+      "layer": "y-sorted",
+      "footprint": null,
+      "sha256": "c1df15538f57298bfec844cbf7577aacc39f55a0165a80c16ab5d25f2c47e8b2",
+      "family": "door-freight",
+      "state": "open",
+      "notes": "Alternative to complete open sprite; compose both at same foot anchor. Use explicit side collision."
+    }
+  ]
+}

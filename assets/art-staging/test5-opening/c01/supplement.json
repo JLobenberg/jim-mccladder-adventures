@@ -1,0 +1,60 @@
+{
+  "version": 2,
+  "ordinary_handle": [41,47],
+  "assets": {
+    "jack": {
+      "file": "c01-jack-banishment.png",
+      "size": [320,384], "frame_size": [160,192], "kind": "actor",
+      "frames": [
+        {"id":"stow_tankard","index":0,"rect":[0,0,160,192],"anchor":[80,166],"alpha_bbox_in_cell":[38,28,132,166],"suggested_pose_ms":260,"belt_strap_point_in_cell":[63,102]},
+        {"id":"loss_of_support","index":1,"rect":[160,0,160,192],"anchor":[80,166],"alpha_bbox_in_cell":[22,28,141,164],"suggested_pose_ms":140,"belt_strap_point_in_cell":[62,104]},
+        {"id":"fall_feet_first","index":2,"rect":[0,192,160,192],"anchor":[80,166],"alpha_bbox_in_cell":[26,30,130,174],"suggested_pose_ms":240,"belt_strap_point_in_cell":[65,104]},
+        {"id":"fall_flail","index":3,"rect":[160,192,160,192],"anchor":[80,166],"alpha_bbox_in_cell":[19,35,148,184],"suggested_pose_ms":330,"belt_strap_point_in_cell":[67,105]}
+      ],
+      "bytes": 86364,
+      "sha256": "6c3092492c5197feec9973888ee674199748a3af2a3108f9e80eaf23009c7e28",
+      "recommended_path": "assets/art-staging/test5-opening/c01/banishment/c01-jack-banishment.png"
+    },
+    "publican": {
+      "file": "c01-publican-reach.png",
+      "size": [160,160], "frame_size": [160,160], "kind": "actor",
+      "frames": [
+        {"id":"startled_reach","index":0,"rect":[0,0,160,160],"anchor":[76,153],"alpha_bbox_in_cell":[36,8,156,153],"suggested_pose_ms":600}
+      ],
+      "bytes": 23380,
+      "sha256": "41a520257fd40e3f682bd2e1836721cc4d471357b5411db2bcc3d459b7cf7f10",
+      "recommended_path": "assets/art-staging/test5-opening/c01/banishment/c01-publican-reach.png"
+    },
+    "belt": {
+      "file": "c01-personal-belt-tankard.png",
+      "size": [32,36], "frame_size": [32,36], "kind": "prop",
+      "frames": [
+        {"id":"belt_tankard","index":0,"rect":[0,0,32,36],"anchor":[16,3],"alpha_bbox_in_cell":[7,3,25,33]}
+      ],
+      "bytes": 1270,
+      "sha256": "14a8088bc68a6c2f243f429fe81e7dc9f750d1d9ba320fa2c439f263b5be3e86",
+      "recommended_path": "assets/art-staging/test5-opening/c01/banishment/c01-personal-belt-tankard.png"
+    },
+    "stow_hand": {
+      "file": "c01-stow-hand-overlay.png",
+      "size": [26,23], "frame_size": [26,23], "kind": "overlay",
+      "frames": [
+        {"id":"stow_grip_front","index":0,"rect":[0,0,26,23],"anchor":[1,1],"alpha_bbox_in_cell":[1,1,25,22]}
+      ],
+      "parent_cell_top_left": [50,91],
+      "bytes": 1480,
+      "sha256": "5054a635a6a29787a249cdcb7130a0e22b9289cdeed541c88f1f8985be2d071f",
+      "recommended_path": "assets/art-staging/test5-opening/c01/banishment/c01-stow-hand-overlay.png"
+    }
+  },
+  "belt_attachment": {
+    "old_jack_frame_local_waist_points": {
+      "idle":[55,86],"nod":[51,86],"gesture_left":[55,84],"gesture_right":[56,87],
+      "boast":[54,87],"knot_prepare":[54,86],"knot_pull":[55,86],"delight":[55,87],
+      "reach":[55,87],"grasp":[58,86],"raise_drink":[53,87],"swallow_interrupt":[54,88]
+    },
+    "new_jack_frame_local_waist_points": {
+      "stow_tankard":[63,102],"loss_of_support":[62,104],"fall_feet_first":[65,104],"fall_flail":[67,105]
+    }
+  }
+}

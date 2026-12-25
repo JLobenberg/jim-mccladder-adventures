@@ -1,0 +1,50 @@
+{
+  "buildings": [
+    {
+      "id": "cottage-thatch-a",
+      "file": "cottage-thatch-a.png",
+      "size": [
+        64,
+        80
+      ],
+      "anchor": [
+        32,
+        80
+      ],
+      "footprint": {
+        "w": 4,
+        "d": 3
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [
+        {
+          "id": "front",
+          "x": 0,
+          "w": 1,
+          "d": 0.5,
+          "target": "house-small-a-interior"
+        }
+      ]
+    },
+    {
+      "id": "brewery-front-a",
+      "file": "brewery-front-a.png",
+      "size": [
+        96,
+        112
+      ],
+      "anchor": [
+        48,
+        112
+      ],
+      "footprint": {
+        "w": 6,
+        "d": 4
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": []
+    }
+  ]
+}

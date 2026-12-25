@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "batch": "tavern-menu-ui",
+  "status": "staged-optional-skin",
+  "auditCommit": "1b2bfe1d419b0cd2e059e248a6fe76a48bca3959",
+  "viewport": [
+    384,
+    216
+  ],
+  "alpha": "binary",
+  "scaling": "integer picture-pixel scale --s; CSS border-image 9-slice",
+  "assets": {
+    "panel": {
+      "file": "art/oak-panel.png",
+      "size": [
+        36,
+        36
+      ],
+      "nineSlice": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "ledger": {
+      "file": "art/ledger-panel.png",
+      "size": [
+        36,
+        36
+      ],
+      "nineSlice": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "header": {
+      "file": "art/oak-header.png",
+      "size": [
+        48,
+        24
+      ],
+      "nineSlice": [
+        5,
+        8,
+        5,
+        8
+      ]
+    },
+    "button": {
+      "file": "art/green-button.png",
+      "size": [
+        32,
+        16
+      ],
+      "nineSlice": [
+        4,
+        6,
+        4,
+        6
+      ]
+    },
+    "selected": {
+      "file": "art/gold-button.png",
+      "size": [
+        32,
+        16
+      ],
+      "nineSlice": [
+        4,
+        6,
+        4,
+        6
+      ]
+    },
+    "slot": {
+      "file": "art/slot-well.png",
+      "size": [
+        28,
+        28
+      ],
+      "nineSlice": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "slotCursor": {
+      "file": "art/slot-cursor.png",
+      "size": [
+        28,
+        28
+      ],
+      "nineSlice": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "slotPicked": {
+      "file": "art/slot-picked.png",
+      "size": [
+        28,
+        28
+      ],
+      "nineSlice": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "slotPartner": {
+      "file": "art/slot-partner.png",
+      "size": [
+        28,
+        28
+      ],
+      "nineSlice": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "cursor": {
+      "file": "art/clover-cursor.png",
+      "size": [
+        8,
+        8
+      ]
+    },
+    "divider": {
+      "file": "art/brass-divider.png",
+      "size": [
+        16,
+        8
+      ],
+      "repeat": "x"
+    },
+    "compactButton": {
+      "file": "art/compact-green-button.png",
+      "size": [
+        24,
+        10
+      ],
+      "nineSlice": [
+        2,
+        3,
+        2,
+        3
+      ]
+    },
+    "compactSelected": {
+      "file": "art/compact-gold-button.png",
+      "size": [
+        24,
+        10
+      ],
+      "nineSlice": [
+        2,
+        3,
+        2,
+        3
+      ]
+    },
+    "knot": {
+      "file": "art/celtic-knot.png",
+      "size": [
+        12,
+        12
+      ]
+    },
+    "notePanel": {
+      "file": "art/note-panel.png",
+      "size": [
+        28,
+        28
+      ],
+      "nineSlice": [
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  },
+  "palette": {
+    "ink": "#1a160f",
+    "deep": "#261c13",
+    "oak": "#5c3924",
+    "oakLight": "#92623a",
+    "oakMid": "#70472c",
+    "oakDark": "#38271c",
+    "brass": "#c69a53",
+    "light": "#f0ce86",
+    "shade": "#81582f",
+    "cream": "#fff1ca",
+    "green": "#19332a",
+    "greenLight": "#2a4739",
+    "greenDark": "#11231c"
+  },
+  "preserved": [
+    "title-background.png and titleArt loader",
+    "dialogue-ui.json and fixed dialogue art",
+    "existing inventory icons and data",
+    "existing Pixelify Sans / Meadow Z fonts",
+    "all current UI actions and navigation"
+  ],
+  "stylesheet": "tavern-menu.css",
+  "optInClass": "tavern-ui"
+}

@@ -1,0 +1,438 @@
+{
+  "status": "passed",
+  "nativeProps": 28,
+  "engineCheckPropPassed": 28,
+  "blockingColliders": 23,
+  "nonblockingDecorations": 5,
+  "hedgeConnectorPairs": 9,
+  "compatiblePlaceholderMappings": 5,
+  "preservedLiveTreeIds": [
+    "valley-oak",
+    "valley-alder"
+  ],
+  "previousPaletteUnchanged": true,
+  "nativePngHardAlpha": true,
+  "allBottomContactsWithinFootprints": true,
+  "results": [
+    {
+      "id": "tree-oak-a",
+      "dimensions": [
+        48,
+        64
+      ],
+      "opaquePixels": 1793,
+      "transparentPixels": 1279,
+      "paletteColors": 10,
+      "bottomContact": [
+        17,
+        30
+      ],
+      "blocks": true
+    },
+    {
+      "id": "tree-oak-b",
+      "dimensions": [
+        48,
+        64
+      ],
+      "opaquePixels": 1826,
+      "transparentPixels": 1246,
+      "paletteColors": 10,
+      "bottomContact": [
+        17,
+        30
+      ],
+      "blocks": true
+    },
+    {
+      "id": "tree-woodland-a",
+      "dimensions": [
+        32,
+        48
+      ],
+      "opaquePixels": 937,
+      "transparentPixels": 599,
+      "paletteColors": 10,
+      "bottomContact": [
+        10,
+        21
+      ],
+      "blocks": true
+    },
+    {
+      "id": "tree-woodland-b",
+      "dimensions": [
+        32,
+        48
+      ],
+      "opaquePixels": 894,
+      "transparentPixels": 642,
+      "paletteColors": 10,
+      "bottomContact": [
+        10,
+        21
+      ],
+      "blocks": true
+    },
+    {
+      "id": "tree-birch-a",
+      "dimensions": [
+        32,
+        48
+      ],
+      "opaquePixels": 789,
+      "transparentPixels": 747,
+      "paletteColors": 10,
+      "bottomContact": [
+        11,
+        20
+      ],
+      "blocks": true
+    },
+    {
+      "id": "tree-birch-b",
+      "dimensions": [
+        48,
+        64
+      ],
+      "opaquePixels": 1355,
+      "transparentPixels": 1717,
+      "paletteColors": 10,
+      "bottomContact": [
+        19,
+        28
+      ],
+      "blocks": true
+    },
+    {
+      "id": "tree-willow-a",
+      "dimensions": [
+        48,
+        64
+      ],
+      "opaquePixels": 1972,
+      "transparentPixels": 1100,
+      "paletteColors": 10,
+      "bottomContact": [
+        17,
+        30
+      ],
+      "blocks": true
+    },
+    {
+      "id": "tree-willow-b",
+      "dimensions": [
+        48,
+        64
+      ],
+      "opaquePixels": 1857,
+      "transparentPixels": 1215,
+      "paletteColors": 10,
+      "bottomContact": [
+        17,
+        30
+      ],
+      "blocks": true
+    },
+    {
+      "id": "bush-woodland-a",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 176,
+      "transparentPixels": 80,
+      "paletteColors": 5,
+      "bottomContact": [
+        4,
+        10
+      ],
+      "blocks": true
+    },
+    {
+      "id": "bush-woodland-b",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 176,
+      "transparentPixels": 80,
+      "paletteColors": 5,
+      "bottomContact": [
+        4,
+        10
+      ],
+      "blocks": true
+    },
+    {
+      "id": "bush-flowering-a",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 176,
+      "transparentPixels": 80,
+      "paletteColors": 8,
+      "bottomContact": [
+        4,
+        10
+      ],
+      "blocks": true
+    },
+    {
+      "id": "hedge-h-a",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 199,
+      "transparentPixels": 57,
+      "paletteColors": 6,
+      "bottomContact": [
+        0,
+        15
+      ],
+      "blocks": true
+    },
+    {
+      "id": "hedge-h-b",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 199,
+      "transparentPixels": 57,
+      "paletteColors": 6,
+      "bottomContact": [
+        0,
+        15
+      ],
+      "blocks": true
+    },
+    {
+      "id": "hedge-cap-left",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 181,
+      "transparentPixels": 75,
+      "paletteColors": 6,
+      "bottomContact": [
+        2,
+        15
+      ],
+      "blocks": true
+    },
+    {
+      "id": "hedge-cap-right",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 176,
+      "transparentPixels": 80,
+      "paletteColors": 6,
+      "bottomContact": [
+        0,
+        13
+      ],
+      "blocks": true
+    },
+    {
+      "id": "fern-a",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 70,
+      "transparentPixels": 186,
+      "paletteColors": 4,
+      "bottomContact": [
+        7,
+        8
+      ],
+      "blocks": false
+    },
+    {
+      "id": "fern-b",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 68,
+      "transparentPixels": 188,
+      "paletteColors": 4,
+      "bottomContact": [
+        7,
+        8
+      ],
+      "blocks": false
+    },
+    {
+      "id": "mushrooms-gold-a",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 89,
+      "transparentPixels": 167,
+      "paletteColors": 6,
+      "bottomContact": [
+        9,
+        10
+      ],
+      "blocks": false
+    },
+    {
+      "id": "mushrooms-red-a",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 102,
+      "transparentPixels": 154,
+      "paletteColors": 5,
+      "bottomContact": [
+        9,
+        11
+      ],
+      "blocks": false
+    },
+    {
+      "id": "mushrooms-woodland-a",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 78,
+      "transparentPixels": 178,
+      "paletteColors": 7,
+      "bottomContact": [
+        4,
+        12
+      ],
+      "blocks": false
+    },
+    {
+      "id": "stump-a",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 144,
+      "transparentPixels": 112,
+      "paletteColors": 5,
+      "bottomContact": [
+        6,
+        8
+      ],
+      "blocks": true
+    },
+    {
+      "id": "stump-b",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 146,
+      "transparentPixels": 110,
+      "paletteColors": 9,
+      "bottomContact": [
+        6,
+        8
+      ],
+      "blocks": true
+    },
+    {
+      "id": "fallen-log-a",
+      "dimensions": [
+        32,
+        24
+      ],
+      "opaquePixels": 492,
+      "transparentPixels": 276,
+      "paletteColors": 8,
+      "bottomContact": [
+        12,
+        19
+      ],
+      "blocks": true
+    },
+    {
+      "id": "fallen-log-b",
+      "dimensions": [
+        32,
+        24
+      ],
+      "opaquePixels": 509,
+      "transparentPixels": 259,
+      "paletteColors": 8,
+      "bottomContact": [
+        12,
+        19
+      ],
+      "blocks": true
+    },
+    {
+      "id": "rock-moss-small-a",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 160,
+      "transparentPixels": 96,
+      "paletteColors": 9,
+      "bottomContact": [
+        6,
+        9
+      ],
+      "blocks": true
+    },
+    {
+      "id": "rock-moss-small-b",
+      "dimensions": [
+        16,
+        16
+      ],
+      "opaquePixels": 150,
+      "transparentPixels": 106,
+      "paletteColors": 9,
+      "bottomContact": [
+        6,
+        9
+      ],
+      "blocks": true
+    },
+    {
+      "id": "rock-moss-large-a",
+      "dimensions": [
+        32,
+        24
+      ],
+      "opaquePixels": 487,
+      "transparentPixels": 281,
+      "paletteColors": 9,
+      "bottomContact": [
+        14,
+        17
+      ],
+      "blocks": true
+    },
+    {
+      "id": "rock-moss-large-b",
+      "dimensions": [
+        32,
+        24
+      ],
+      "opaquePixels": 456,
+      "transparentPixels": 312,
+      "paletteColors": 9,
+      "bottomContact": [
+        14,
+        17
+      ],
+      "blocks": true
+    }
+  ]
+}

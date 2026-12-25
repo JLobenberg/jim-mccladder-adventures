@@ -1,0 +1,474 @@
+{
+  "status": "staged native source, not wired into game",
+  "terrain": {
+    "grass-a": [
+      0,
+      0
+    ],
+    "grass-b": [
+      1,
+      0
+    ],
+    "grass-c": [
+      2,
+      0
+    ],
+    "grass-d": [
+      3,
+      0
+    ],
+    "dirt-a": [
+      4,
+      0
+    ],
+    "dirt-b": [
+      5,
+      0
+    ],
+    "cobble-a": [
+      6,
+      0
+    ],
+    "cobble-b": [
+      7,
+      0
+    ],
+    "moss-a": [
+      0,
+      1
+    ],
+    "moss-b": [
+      1,
+      1
+    ],
+    "root-a": [
+      2,
+      1
+    ],
+    "root-b": [
+      3,
+      1
+    ],
+    "wet-dirt-a": [
+      4,
+      1
+    ],
+    "wet-dirt-b": [
+      5,
+      1
+    ],
+    "mossy-rock-a": [
+      6,
+      1
+    ],
+    "mossy-rock-b": [
+      7,
+      1
+    ],
+    "flagstone-a": [
+      0,
+      2
+    ],
+    "flagstone-b": [
+      1,
+      2
+    ],
+    "flagstone-c": [
+      2,
+      2
+    ],
+    "flagstone-d": [
+      3,
+      2
+    ],
+    "grate-a": [
+      4,
+      2
+    ],
+    "grate-b": [
+      5,
+      2
+    ],
+    "cracked-flagstone-a": [
+      6,
+      2
+    ],
+    "cracked-flagstone-b": [
+      7,
+      2
+    ]
+  },
+  "props": [
+    {
+      "id": "crooked-signpost",
+      "file": "props/crooked-signpost.png",
+      "size": [
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        24
+      ]
+    },
+    {
+      "id": "half-built-stone-wall",
+      "file": "props/half-built-stone-wall.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    {
+      "id": "irish-cottage",
+      "file": "props/irish-cottage.png",
+      "size": [
+        64,
+        80
+      ],
+      "anchor": [
+        32,
+        80
+      ]
+    },
+    {
+      "id": "jammed-fence-latch",
+      "file": "props/jammed-fence-latch.png",
+      "size": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        24
+      ]
+    },
+    {
+      "id": "toppled-cart",
+      "file": "props/toppled-cart.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        32
+      ]
+    },
+    {
+      "id": "stump-with-key",
+      "file": "props/stump-with-key.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    {
+      "id": "fermentation-vat",
+      "file": "props/fermentation-vat.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ]
+    },
+    {
+      "id": "celtic-pillar",
+      "file": "props/celtic-pillar.png",
+      "size": [
+        16,
+        32
+      ],
+      "anchor": [
+        8,
+        32
+      ]
+    },
+    {
+      "id": "barrel-pair",
+      "file": "props/barrel-pair.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        32
+      ]
+    },
+    {
+      "id": "duck-unicycle",
+      "file": "props/duck-unicycle.png",
+      "size": [
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        24
+      ],
+      "status": "single pose concept"
+    }
+  ],
+  "effects": [
+    {
+      "id": "hops",
+      "file": "effects/hops.png",
+      "frameSize": [
+        16,
+        16
+      ],
+      "frames": 1
+    },
+    {
+      "id": "water",
+      "file": "effects/water.png",
+      "frameSize": [
+        16,
+        16
+      ],
+      "frames": 1
+    },
+    {
+      "id": "tankard-arc-concept",
+      "file": "effects/tankard-arc-concept.png",
+      "frameSize": [
+        32,
+        32
+      ],
+      "frames": 1
+    },
+    {
+      "id": "foam-ring-concept",
+      "file": "effects/foam-ring-concept.png",
+      "frameSize": [
+        64,
+        64
+      ],
+      "frames": 1
+    },
+    {
+      "id": "fart-cloud",
+      "file": "effects/fart-cloud.png",
+      "frameSize": [
+        32,
+        32
+      ],
+      "frames": 4
+    },
+    {
+      "id": "toilet-projectile",
+      "file": "effects/toilet-projectile.png",
+      "frameSize": [
+        24,
+        24
+      ],
+      "frames": 4
+    },
+    {
+      "id": "toilet-impact",
+      "file": "effects/toilet-impact.png",
+      "frameSize": [
+        32,
+        32
+      ],
+      "frames": 4
+    }
+  ],
+  "enemies": [
+    {
+      "id": "grunt",
+      "file": "enemies/grunt-combat.png",
+      "frameSize": [
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        40
+      ],
+      "frames": [
+        "idle",
+        "windup",
+        "attack"
+      ],
+      "facing": "southeast concept only"
+    },
+    {
+      "id": "chicken",
+      "file": "enemies/chicken-combat.png",
+      "frameSize": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "frames": [
+        "idle",
+        "windup",
+        "attack"
+      ],
+      "facing": "southeast concept only"
+    },
+    {
+      "id": "shambler",
+      "file": "enemies/shambler-combat.png",
+      "frameSize": [
+        40,
+        40
+      ],
+      "anchor": [
+        20,
+        40
+      ],
+      "frames": [
+        "idle",
+        "windup",
+        "attack"
+      ],
+      "facing": "southeast concept only"
+    },
+    {
+      "id": "brewhand",
+      "file": "enemies/brewhand-combat.png",
+      "frameSize": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "frames": [
+        "idle",
+        "windup",
+        "attack"
+      ],
+      "facing": "southeast concept only"
+    },
+    {
+      "id": "keg-lobber",
+      "file": "enemies/keg-lobber-combat.png",
+      "frameSize": [
+        56,
+        56
+      ],
+      "anchor": [
+        28,
+        56
+      ],
+      "frames": [
+        "idle",
+        "windup",
+        "attack"
+      ],
+      "facing": "southeast concept only"
+    }
+  ],
+  "characters": [
+    {
+      "id": "grandmaster-flushmore",
+      "file": "characters/grandmaster-flushmore.png",
+      "size": [
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        40
+      ],
+      "status": "single pose concept"
+    },
+    {
+      "id": "mr-doofy",
+      "file": "characters/mr-doofy.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "status": "single pose concept"
+    },
+    {
+      "id": "mayor-mcwuzzle",
+      "file": "characters/mayor-mcwuzzle.png",
+      "size": [
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        40
+      ],
+      "status": "single pose concept"
+    },
+    {
+      "id": "stagblat-ongadonx",
+      "file": "characters/stagblat-ongadonx.png",
+      "size": [
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        40
+      ],
+      "status": "single pose concept"
+    },
+    {
+      "id": "wimblydumf",
+      "file": "characters/wimblydumf.png",
+      "size": [
+        48,
+        40
+      ],
+      "anchor": [
+        24,
+        40
+      ],
+      "status": "single pose concept"
+    },
+    {
+      "id": "swiggity-swoggity",
+      "file": "characters/swiggity-swoggity.png",
+      "size": [
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        40
+      ],
+      "status": "single pose concept"
+    },
+    {
+      "id": "doug",
+      "file": "characters/doug.png",
+      "size": [
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        24
+      ],
+      "status": "single pose concept"
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "note": "Illustrative placements only; not game room changes. Position units here are native preview pixels, convert /16 to ground units.",
+  "meadow": [
+    {
+      "id": "tree-oak-a",
+      "x": 59,
+      "y": 82,
+      "actor": false
+    },
+    {
+      "id": "tree-oak-b",
+      "x": 119,
+      "y": 97,
+      "actor": false
+    },
+    {
+      "id": "tree-birch-a",
+      "x": 192,
+      "y": 72,
+      "actor": false
+    },
+    {
+      "id": "tree-woodland-b",
+      "x": 258,
+      "y": 86,
+      "actor": false
+    },
+    {
+      "id": "tree-birch-b",
+      "x": 343,
+      "y": 92,
+      "actor": false
+    },
+    {
+      "id": "bush-woodland-a",
+      "x": 32,
+      "y": 102,
+      "actor": false
+    },
+    {
+      "id": "bush-flowering-a",
+      "x": 218,
+      "y": 91,
+      "actor": false
+    },
+    {
+      "id": "fern-a",
+      "x": 88,
+      "y": 99,
+      "actor": false
+    },
+    {
+      "id": "mushrooms-red-a",
+      "x": 277,
+      "y": 103,
+      "actor": false
+    },
+    {
+      "id": "rock-moss-large-a",
+      "x": 49,
+      "y": 195,
+      "actor": false
+    },
+    {
+      "id": "fallen-log-a",
+      "x": 271,
+      "y": 202,
+      "actor": false
+    },
+    {
+      "id": "stump-b",
+      "x": 319,
+      "y": 191,
+      "actor": false
+    },
+    {
+      "id": "tree-willow-a",
+      "x": 357,
+      "y": 207,
+      "actor": false
+    },
+    {
+      "id": "tree-woodland-a",
+      "x": 123,
+      "y": 210,
+      "actor": false
+    },
+    {
+      "id": "fern-b",
+      "x": 150,
+      "y": 193,
+      "actor": false
+    },
+    {
+      "id": "mushrooms-gold-a",
+      "x": 78,
+      "y": 181,
+      "actor": false
+    },
+    {
+      "id": "rock-moss-small-a",
+      "x": 220,
+      "y": 195,
+      "actor": false
+    },
+    {
+      "id": "jack",
+      "x": 167,
+      "y": 134,
+      "actor": true
+    },
+    {
+      "id": "chicken",
+      "x": 92,
+      "y": 150,
+      "actor": true
+    },
+    {
+      "id": "grunt",
+      "x": 254,
+      "y": 151,
+      "actor": true
+    },
+    {
+      "id": "hedge-cap-left",
+      "x": 187,
+      "y": 53,
+      "actor": false
+    },
+    {
+      "id": "hedge-h-a",
+      "x": 203,
+      "y": 53,
+      "actor": false
+    },
+    {
+      "id": "hedge-h-b",
+      "x": 219,
+      "y": 53,
+      "actor": false
+    },
+    {
+      "id": "hedge-h-a",
+      "x": 235,
+      "y": 53,
+      "actor": false
+    },
+    {
+      "id": "hedge-h-b",
+      "x": 251,
+      "y": 53,
+      "actor": false
+    },
+    {
+      "id": "hedge-cap-right",
+      "x": 267,
+      "y": 53,
+      "actor": false
+    }
+  ],
+  "woodland": [
+    {
+      "id": "tree-oak-b",
+      "x": 48,
+      "y": 82,
+      "actor": false
+    },
+    {
+      "id": "tree-woodland-b",
+      "x": 95,
+      "y": 87,
+      "actor": false
+    },
+    {
+      "id": "tree-willow-a",
+      "x": 151,
+      "y": 81,
+      "actor": false
+    },
+    {
+      "id": "tree-birch-b",
+      "x": 209,
+      "y": 79,
+      "actor": false
+    },
+    {
+      "id": "tree-oak-a",
+      "x": 275,
+      "y": 87,
+      "actor": false
+    },
+    {
+      "id": "tree-willow-b",
+      "x": 343,
+      "y": 90,
+      "actor": false
+    },
+    {
+      "id": "fern-b",
+      "x": 30,
+      "y": 103,
+      "actor": false
+    },
+    {
+      "id": "bush-woodland-b",
+      "x": 71,
+      "y": 106,
+      "actor": false
+    },
+    {
+      "id": "mushrooms-woodland-a",
+      "x": 131,
+      "y": 100,
+      "actor": false
+    },
+    {
+      "id": "rock-moss-small-b",
+      "x": 204,
+      "y": 99,
+      "actor": false
+    },
+    {
+      "id": "fern-a",
+      "x": 230,
+      "y": 111,
+      "actor": false
+    },
+    {
+      "id": "mushrooms-red-a",
+      "x": 292,
+      "y": 107,
+      "actor": false
+    },
+    {
+      "id": "stump-a",
+      "x": 49,
+      "y": 179,
+      "actor": false
+    },
+    {
+      "id": "fallen-log-b",
+      "x": 113,
+      "y": 204,
+      "actor": false
+    },
+    {
+      "id": "rock-moss-large-b",
+      "x": 175,
+      "y": 210,
+      "actor": false
+    },
+    {
+      "id": "tree-birch-a",
+      "x": 230,
+      "y": 207,
+      "actor": false
+    },
+    {
+      "id": "tree-oak-a",
+      "x": 329,
+      "y": 210,
+      "actor": false
+    },
+    {
+      "id": "bush-flowering-a",
+      "x": 282,
+      "y": 191,
+      "actor": false
+    },
+    {
+      "id": "fern-a",
+      "x": 76,
+      "y": 189,
+      "actor": false
+    },
+    {
+      "id": "mushrooms-gold-a",
+      "x": 301,
+      "y": 172,
+      "actor": false
+    },
+    {
+      "id": "jack",
+      "x": 188,
+      "y": 143,
+      "actor": true
+    },
+    {
+      "id": "grunt",
+      "x": 260,
+      "y": 149,
+      "actor": true
+    },
+    {
+      "id": "chicken",
+      "x": 95,
+      "y": 153,
+      "actor": true
+    },
+    {
+      "id": "keg",
+      "x": 310,
+      "y": 134,
+      "actor": true
+    }
+  ]
+}

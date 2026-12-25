@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "batch": 6,
+  "status": "staged-not-wired",
+  "layout": "One horizontal row per PNG; exact frame boundaries, no padding",
+  "playback": "Loop all frames at suggested fps; independently phase ambient instances, keep connected water seams aligned; current static renderer not changed.",
+  "palette": "environment-palette.json",
+  "animations": [
+    {
+      "id": "grass-sway-a",
+      "file": "animations/grass-sway-a.png",
+      "frameSize": [
+        16,
+        16
+      ],
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frameCount": 6,
+      "layout": "horizontal",
+      "fps": 6,
+      "loop": true,
+      "layer": "ground",
+      "anchor": [
+        8,
+        16
+      ],
+      "blocks": false,
+      "notes": "Decorative tuft; keep baseline stationary.",
+      "frameZeroFallback": "static/grass-sway-a.png"
+    },
+    {
+      "id": "grass-sway-b",
+      "file": "animations/grass-sway-b.png",
+      "frameSize": [
+        16,
+        16
+      ],
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frameCount": 6,
+      "layout": "horizontal",
+      "fps": 6,
+      "loop": true,
+      "layer": "ground",
+      "anchor": [
+        8,
+        16
+      ],
+      "blocks": false,
+      "notes": "Decorative tuft; alternate phase.",
+      "frameZeroFallback": "static/grass-sway-b.png"
+    },
+    {
+      "id": "foliage-sway-a",
+      "file": "animations/foliage-sway-a.png",
+      "frameSize": [
+        16,
+        16
+      ],
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frameCount": 6,
+      "layout": "horizontal",
+      "fps": 5,
+      "loop": true,
+      "layer": "y-sorted",
+      "anchor": [
+        8,
+        16
+      ],
+      "blocks": true,
+      "staticRef": "../environmental-batch-4/props/bush-woodland-a.png",
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "notes": "Render-only variant of the existing shrub; retain existing collision and ID.",
+      "frameZeroFallback": "static/foliage-sway-a.png"
+    },
+    {
+      "id": "foliage-sway-b",
+      "file": "animations/foliage-sway-b.png",
+      "frameSize": [
+        16,
+        16
+      ],
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frameCount": 6,
+      "layout": "horizontal",
+      "fps": 5,
+      "loop": true,
+      "layer": "y-sorted",
+      "anchor": [
+        8,
+        16
+      ],
+      "blocks": true,
+      "staticRef": "../environmental-batch-4/props/bush-woodland-b.png",
+      "footprint": {
+        "w": 1,
+        "d": 0.5
+      },
+      "notes": "Render-only variant of the existing shrub.",
+      "frameZeroFallback": "static/foliage-sway-b.png"
+    },
+    {
+      "id": "lantern-flicker-a",
+      "file": "animations/lantern-flicker-a.png",
+      "frameSize": [
+        16,
+        24
+      ],
+      "sheetSize": [
+        96,
+        24
+      ],
+      "frameCount": 6,
+      "layout": "horizontal",
+      "fps": 8,
+      "loop": true,
+      "layer": "y-sorted",
+      "anchor": [
+        8,
+        24
+      ],
+      "blocks": false,
+      "footprint": {
+        "w": 0.25,
+        "d": 0.25
+      },
+      "notes": "Nonblocking wall-mounted decorative lantern; hard pixel highlights.",
+      "frameZeroFallback": "static/lantern-flicker-a.png"
+    },
+    {
+      "id": "torch-flicker-a",
+      "file": "animations/torch-flicker-a.png",
+      "frameSize": [
+        16,
+        24
+      ],
+      "sheetSize": [
+        96,
+        24
+      ],
+      "frameCount": 6,
+      "layout": "horizontal",
+      "fps": 10,
+      "loop": true,
+      "layer": "y-sorted",
+      "anchor": [
+        8,
+        24
+      ],
+      "blocks": false,
+      "footprint": {
+        "w": 0.25,
+        "d": 0.25
+      },
+      "notes": "Nonblocking wall sconce.",
+      "frameZeroFallback": "static/torch-flicker-a.png"
+    },
+    {
+      "id": "leaf-drift-a",
+      "file": "animations/leaf-drift-a.png",
+      "frameSize": [
+        16,
+        16
+      ],
+      "sheetSize": [
+        128,
+        16
+      ],
+      "frameCount": 8,
+      "layout": "horizontal",
+      "fps": 7,
+      "loop": true,
+      "layer": "ambient",
+      "anchor": [
+        8,
+        8
+      ],
+      "blocks": false,
+      "notes": "Move world position separately; sprite loop rotates and bobs.",
+      "frameZeroFallback": "static/leaf-drift-a.png"
+    },
+    {
+      "id": "stream-water-a",
+      "file": "animations/stream-water-a.png",
+      "frameSize": [
+        16,
+        16
+      ],
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frameCount": 6,
+      "layout": "horizontal",
+      "fps": 6,
+      "loop": true,
+      "layer": "ground-tile",
+      "anchor": [
+        0,
+        0
+      ],
+      "blocks": false,
+      "opaque": true,
+      "tileSize": 16,
+      "notes": "Loop in sync or offset by tile; no new water collision rules.",
+      "frameZeroFallback": "static/stream-water-a.png"
+    },
+    {
+      "id": "stream-water-b",
+      "file": "animations/stream-water-b.png",
+      "frameSize": [
+        16,
+        16
+      ],
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frameCount": 6,
+      "layout": "horizontal",
+      "fps": 6,
+      "loop": true,
+      "layer": "ground-tile",
+      "anchor": [
+        0,
+        0
+      ],
+      "blocks": false,
+      "opaque": true,
+      "tileSize": 16,
+      "notes": "Alternate water pattern with matching edge colors.",
+      "frameZeroFallback": "static/stream-water-b.png"
+    },
+    {
+      "id": "stream-water-c",
+      "file": "animations/stream-water-c.png",
+      "frameSize": [
+        16,
+        16
+      ],
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frameCount": 6,
+      "layout": "horizontal",
+      "fps": 6,
+      "loop": true,
+      "layer": "ground-tile",
+      "anchor": [
+        0,
+        0
+      ],
+      "blocks": false,
+      "opaque": true,
+      "tileSize": 16,
+      "notes": "Alternate water pattern with matching edge colors.",
+      "frameZeroFallback": "static/stream-water-c.png"
+    },
+    {
+      "id": "stream-water-d",
+      "file": "animations/stream-water-d.png",
+      "frameSize": [
+        16,
+        16
+      ],
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frameCount": 6,
+      "layout": "horizontal",
+      "fps": 6,
+      "loop": true,
+      "layer": "ground-tile",
+      "anchor": [
+        0,
+        0
+      ],
+      "blocks": false,
+      "opaque": true,
+      "tileSize": 16,
+      "notes": "Alternate water pattern with matching edge colors.",
+      "frameZeroFallback": "static/stream-water-d.png"
+    },
+    {
+      "id": "stream-bank-west",
+      "file": "animations/stream-bank-west.png",
+      "frameSize": [
+        16,
+        16
+      ],
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frameCount": 6,
+      "layout": "horizontal",
+      "fps": 6,
+      "loop": true,
+      "layer": "ground-tile",
+      "anchor": [
+        0,
+        0
+      ],
+      "blocks": false,
+      "opaque": true,
+      "tileSize": 16,
+      "connections": [
+        "north",
+        "south",
+        "east-water"
+      ],
+      "notes": "Western grass bank; water joins to the east. Ground art only.",
+      "frameZeroFallback": "static/stream-bank-west.png"
+    },
+    {
+      "id": "stream-bank-east",
+      "file": "animations/stream-bank-east.png",
+      "frameSize": [
+        16,
+        16
+      ],
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frameCount": 6,
+      "layout": "horizontal",
+      "fps": 6,
+      "loop": true,
+      "layer": "ground-tile",
+      "anchor": [
+        0,
+        0
+      ],
+      "blocks": false,
+      "opaque": true,
+      "tileSize": 16,
+      "connections": [
+        "north",
+        "south",
+        "west-water"
+      ],
+      "notes": "Eastern grass bank; water joins to the west. Ground art only.",
+      "frameZeroFallback": "static/stream-bank-east.png"
+    },
+    {
+      "id": "vat-bubbles-a",
+      "file": "animations/vat-bubbles-a.png",
+      "frameSize": [
+        48,
+        48
+      ],
+      "sheetSize": [
+        192,
+        48
+      ],
+      "frameCount": 4,
+      "layout": "horizontal",
+      "fps": 5,
+      "loop": true,
+      "layer": "y-sorted",
+      "anchor": [
+        24,
+        48
+      ],
+      "blocks": true,
+      "footprint": {
+        "w": 2,
+        "d": 0.875
+      },
+      "staticRef": "../environmental-batch-5/props/brewery-copper-vat-a.png",
+      "notes": "Exact static frame 0. Use existing vat collision.",
+      "frameZeroFallback": "static/vat-bubbles-a.png"
+    },
+    {
+      "id": "hearth-flicker-a",
+      "file": "animations/hearth-flicker-a.png",
+      "frameSize": [
+        48,
+        48
+      ],
+      "sheetSize": [
+        192,
+        48
+      ],
+      "frameCount": 4,
+      "layout": "horizontal",
+      "fps": 8,
+      "loop": true,
+      "layer": "y-sorted",
+      "anchor": [
+        24,
+        48
+      ],
+      "blocks": true,
+      "footprint": {
+        "w": 3,
+        "d": 1
+      },
+      "staticRef": "../environmental-batch-5/props/brewery-hearth-a.png",
+      "notes": "Exact static frame 0. Use existing hearth collision.",
+      "frameZeroFallback": "static/hearth-flicker-a.png"
+    },
+    {
+      "id": "chimney-smoke-a",
+      "file": "animations/chimney-smoke-a.png",
+      "frameSize": [
+        24,
+        40
+      ],
+      "sheetSize": [
+        192,
+        40
+      ],
+      "frameCount": 8,
+      "layout": "horizontal",
+      "fps": 5,
+      "loop": true,
+      "layer": "ambient-overhead",
+      "anchor": [
+        12,
+        40
+      ],
+      "blocks": false,
+      "notes": "Place anchor at chimney outlet, not at feet of building. No glow or partial alpha.",
+      "frameZeroFallback": "static/chimney-smoke-a.png"
+    },
+    {
+      "id": "fireflies-a",
+      "file": "animations/fireflies-a.png",
+      "frameSize": [
+        16,
+        16
+      ],
+      "sheetSize": [
+        96,
+        16
+      ],
+      "frameCount": 6,
+      "layout": "horizontal",
+      "fps": 4,
+      "loop": true,
+      "layer": "ambient-overhead",
+      "anchor": [
+        8,
+        8
+      ],
+      "blocks": false,
+      "notes": "Discrete lit pixels only; do not interpret as pickups.",
+      "frameZeroFallback": "static/fireflies-a.png"
+    },
+    {
+      "id": "celtic-stone-pulse-a",
+      "file": "animations/celtic-stone-pulse-a.png",
+      "frameSize": [
+        24,
+        40
+      ],
+      "sheetSize": [
+        144,
+        40
+      ],
+      "frameCount": 6,
+      "layout": "horizontal",
+      "fps": 4,
+      "loop": true,
+      "layer": "y-sorted",
+      "anchor": [
+        12,
+        40
+      ],
+      "blocks": true,
+      "footprint": {
+        "w": 0.875,
+        "d": 0.5
+      },
+      "notes": "Original decorative standing stone; no associated spell or trigger.",
+      "frameZeroFallback": "static/celtic-stone-pulse-a.png"
+    },
+    {
+      "id": "celtic-ground-pulse-a",
+      "file": "animations/celtic-ground-pulse-a.png",
+      "frameSize": [
+        32,
+        32
+      ],
+      "sheetSize": [
+        192,
+        32
+      ],
+      "frameCount": 6,
+      "layout": "horizontal",
+      "fps": 5,
+      "loop": true,
+      "layer": "ground-decal",
+      "anchor": [
+        16,
+        16
+      ],
+      "blocks": false,
+      "notes": "Empty centre; decorative Celtic-inspired stone mark; no combat effect.",
+      "frameZeroFallback": "static/celtic-ground-pulse-a.png"
+    }
+  ]
+}

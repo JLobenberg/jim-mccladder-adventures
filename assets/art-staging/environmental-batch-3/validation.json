@@ -1,0 +1,549 @@
+{
+  "status": "PASS",
+  "productionPngs": 66,
+  "baseTiles": 24,
+  "transitionMasks": 32,
+  "ornamentQuadrants": 4,
+  "paletteSwatches": 52,
+  "baseEdgeComparisons": 9216,
+  "ornamentExternalComparisons": 128,
+  "transitionBorderComparisons": 2048,
+  "transitionPairComparisons": 1024,
+  "engineMaskChecks": 48,
+  "fullyReplacedEngineCells": 64,
+  "candidatePixels": 16384,
+  "preservedCandidatePixels": 4096,
+  "enginePreviewPixels": 82944,
+  "partialAlphaPixels": 0,
+  "offPalettePixels": 0,
+  "pngs": {
+    "village-stonework.png": {
+      "width": 64,
+      "height": 96,
+      "opaque": 6144,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "995440ab3425e40e8abec53bdc413556cec95930ed82a77f847a3ba2802669f9"
+    },
+    "environment-palette.png": {
+      "width": 52,
+      "height": 1,
+      "opaque": 52,
+      "transparent": 0,
+      "colors": 51,
+      "sha256": "86006610fbf47b2fe84e833c5027135cbedd6859473753940954dd4445afc607"
+    },
+    "tiles/cobble-street-a.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "5215c56cdaa2d172393b2c6c2136e3899f666f1a8a581dfac30f7e4692e5d343"
+    },
+    "tiles/cobble-street-b.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 6,
+      "sha256": "4eee7d372ba1cc9d4f4f57992dbbced5610ff39d32d00b6472384c2961663d3a"
+    },
+    "tiles/cobble-street-c.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "7adbde5f65831e0c30a85effa77774ad9d68ab142f54991f0aad72f8f69c8ec3"
+    },
+    "tiles/cobble-street-d.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "a8536a8ca5e4e14895c04bc726909318d30e8586c72800ebe7a0041740071c67"
+    },
+    "tiles/mossy-cobble-a.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 10,
+      "sha256": "9c3c811b5500a73d92f8e67de4e34d14e003dc54d82873ee42280e69db7a84d3"
+    },
+    "tiles/mossy-cobble-b.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 9,
+      "sha256": "83235d8eb60a34cac2147d1d3efe96ce219fe9b77f433152ded3702aa3a80aa1"
+    },
+    "tiles/mossy-cobble-c.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 10,
+      "sha256": "53c773f9b8aaf872c301e07ac22985a51bdd1e2dbea76792746183fed90895c1"
+    },
+    "tiles/mossy-cobble-d.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 10,
+      "sha256": "bc337950c9433c824e94b53df8088d74715b9031c1868e8710d585c5a0dd3b6a"
+    },
+    "tiles/broken-cobble-a.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "fe6b61067fce1c9e92c2799544e8466674000d68d07bca51924f5ca98b8481e8"
+    },
+    "tiles/broken-cobble-b.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "256071da5ae7a31b63bbbbba80314877b64472ab1d3a444534e73e6c33675c41"
+    },
+    "tiles/broken-cobble-c.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "f19e5d3599188da49e8f6bbed3d21bf5f48915566bc4311380092ba2dfd3b691"
+    },
+    "tiles/broken-cobble-d.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "9eaa085e98d4f4761c86be511331cd2bf98d6fce9a598388796a66aa0ade030d"
+    },
+    "tiles/weathered-flagstone-a.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "d5d07d003045a537d010aa39ef9cc3b69cc8ec271aadfd15b285782d78d6c42e"
+    },
+    "tiles/weathered-flagstone-b.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "1094c4ec6b8b7b06a05cddd14297a37e5d9ee602a2b4efa2687a2b044f928096"
+    },
+    "tiles/weathered-flagstone-c.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "34ae13d4bfd1c44fca5878915bd4c441693b53e7011817a6b63f2db345311413"
+    },
+    "tiles/weathered-flagstone-d.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 9,
+      "sha256": "a7db3e7331fddf3e4da0e201f820ca489546f1cf258852c13c1da4dd493557c7"
+    },
+    "tiles/courtyard-flagstone-a.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 5,
+      "sha256": "66041284a0a1a4ee169f4e2e2b2f9da30c7f620839d0b583f188a6e9c1927ed0"
+    },
+    "tiles/courtyard-flagstone-b.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 5,
+      "sha256": "f49fd5222b7a2eec6cba76bdebfabfe33fa8b74644aa254675646695e6002306"
+    },
+    "tiles/courtyard-flagstone-c.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 6,
+      "sha256": "762307f2dc8b4a268a933ac543d1779fa7c0c9722e18663e01ded8b1a55f53ac"
+    },
+    "tiles/courtyard-flagstone-d.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 6,
+      "sha256": "77be64faa53ea64f412bf67c9b10a9cdacab403ecfc99cccf2b1594ca7c3c140"
+    },
+    "tiles/carved-flagstone-a.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 6,
+      "sha256": "9bffc9334586950c8bd86039e9faa7e75f9f290b2203492c5148a579cca9d510"
+    },
+    "tiles/carved-flagstone-b.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 6,
+      "sha256": "4cf0c2750e4d64faf357453ab1defe5446217e2c598ceb374916e089e0c9a314"
+    },
+    "tiles/carved-flagstone-c.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "92cd8957606560ab24acefbeb3dd80daac9615a916745ed6fe74df0354f1ed66"
+    },
+    "tiles/carved-flagstone-d.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "feb24a1486666d1d515c4b2eed663090b3858a008d66a4d3b612c0cd84e4a128"
+    },
+    "ornaments/celtic-spiral-medallion.png": {
+      "width": 32,
+      "height": 32,
+      "opaque": 1024,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "f3922bf9c1ac296775e3072140d6383e58271f85283bfcbe7da6a88de780481d"
+    },
+    "ornaments/celtic-medallion-nw.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "d925e18ec7763fcbb588b7ce9caea2b76025e6fc4b5d964ec3a87c334d721519"
+    },
+    "ornaments/celtic-medallion-ne.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "92e09802640c6527956f51f2ac072c6eed4a413912aafcaf8f25f85bea3d5d37"
+    },
+    "ornaments/celtic-medallion-sw.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "add90f338c1e67da747de2607179886f51bcda9ba885ce860f6ed5c5cf2f2b29"
+    },
+    "ornaments/celtic-medallion-se.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "c238bd501af1d5e0958da287c0babc433b7a81465b99dd9a52dcb73809fc7cdf"
+    },
+    "grass-to-stone.png": {
+      "width": 64,
+      "height": 64,
+      "opaque": 4096,
+      "transparent": 0,
+      "colors": 13,
+      "sha256": "602d0a28b92938f3ba595e13f86c6e0b21c70ad6053b32da568cdab678a452f7"
+    },
+    "transitions/grass-to-stone-00.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 5,
+      "sha256": "e1b616d75139d96dfd3bbe709bd2abfa775b77ae8f2a7d8836067af7c9016098"
+    },
+    "transitions/grass-to-stone-01.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "8bd657741b0e24c642daa17c3ef57d04a1dbdaa3235dcc70a2c19d4aa46c00b0"
+    },
+    "transitions/grass-to-stone-02.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "e3bf6ddb8a37ca3a608687ffe36fda8029646b99f400e31eb2ea4e7a0a6a1ba0"
+    },
+    "transitions/grass-to-stone-03.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "64a38658e8e84f82b10ec8322f504990c00555d9d878ec32aea810ec6c1ecb36"
+    },
+    "transitions/grass-to-stone-04.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "d7a928d881d8c9183cf516e62d092897b68e597c55bfd0dd84a4360142677e92"
+    },
+    "transitions/grass-to-stone-05.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 13,
+      "sha256": "5402ed5095772289b294655af8fc7907d9c8be0bc12dd85f638b26c00bc026fa"
+    },
+    "transitions/grass-to-stone-06.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "a23786958561f6d158fc317aa099656ef6c4471929f121e62ebcb4af2fab7806"
+    },
+    "transitions/grass-to-stone-07.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "ef0fce65a5c74ca0303066d089e25f14127fe75377a3a2ea1223e5af0d74b2c5"
+    },
+    "transitions/grass-to-stone-08.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "05c67e52907e3819872d689f3d65725a22e21bc12e3d2081e67f3e2022e2c190"
+    },
+    "transitions/grass-to-stone-09.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 13,
+      "sha256": "d088cdf1d3fc1e2f89fd4859ba33ca4e9221ccdc6f4159e3c98718cef07e7e14"
+    },
+    "transitions/grass-to-stone-10.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "4c73aeef22de75267d762946f9f9a7b320e4c716e0c81906c44b8c14ff9aff75"
+    },
+    "transitions/grass-to-stone-11.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "d80f534d210c829b55736196c2f9c826486f973dc8a6af22fd2dd4086b2d2b26"
+    },
+    "transitions/grass-to-stone-12.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "5b116f4ae23f34a8a88ec2cfd85fc9c6d6d45f3607be46fb409da34400a1e830"
+    },
+    "transitions/grass-to-stone-13.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 13,
+      "sha256": "59cdba58978be2a9a8230f3c0e5fa87d4893ef062d519c54f919dc3a360c0a33"
+    },
+    "transitions/grass-to-stone-14.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "71f84c0f41e86cf1b1823dd99a7f0219e0072073f6bc02840985044b21c10996"
+    },
+    "transitions/grass-to-stone-15.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "5215c56cdaa2d172393b2c6c2136e3899f666f1a8a581dfac30f7e4692e5d343"
+    },
+    "dirt-to-stone.png": {
+      "width": 64,
+      "height": 64,
+      "opaque": 4096,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "f89544938378bd93f4adee564f0b6530626e991f93d27520a065933f00a3af64"
+    },
+    "transitions/dirt-to-stone-00.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 5,
+      "sha256": "32c2c3646b4a2aea1a8d482a23b447aa533e4453b09e3d016e9c99583e032872"
+    },
+    "transitions/dirt-to-stone-01.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 11,
+      "sha256": "ada91dd3707f6d553af2cc19a72f295135f1a13c49020bec75de016186602ca3"
+    },
+    "transitions/dirt-to-stone-02.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 11,
+      "sha256": "925b825339eba00eb6f9a4615f87e220643d5bf7a523cd1c8807f6e996568b12"
+    },
+    "transitions/dirt-to-stone-03.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 11,
+      "sha256": "afd80a84348913739d61df0c3c966f9008fbf6ebbd8efee060cd35735862d1ff"
+    },
+    "transitions/dirt-to-stone-04.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 11,
+      "sha256": "e20489cf18ede6826de7bc70f89f9e6f8a0f91f1e1b4d4eb44354540c05ba365"
+    },
+    "transitions/dirt-to-stone-05.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "54595cea9c2394e55668260f511de8b8e841269414e874bf4d9d5ea0cc112968"
+    },
+    "transitions/dirt-to-stone-06.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 11,
+      "sha256": "e74a7179a8388c309eba3e2a1cc36123ec5424f9b92be1c1fcb6106b42d6f0c6"
+    },
+    "transitions/dirt-to-stone-07.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 10,
+      "sha256": "31df3d1abe7c44427843c7a79466090484fc7c0d53cb562ca4adf874704c1d77"
+    },
+    "transitions/dirt-to-stone-08.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 11,
+      "sha256": "e5d376b1fe2cd0d7da0089bdea0b042b41c5e2808ebcae48f4bfc2485957dad9"
+    },
+    "transitions/dirt-to-stone-09.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "6d1a5ca2d3611225f48f7f3fe6f15761c382431a810f8932169f43989f6f3512"
+    },
+    "transitions/dirt-to-stone-10.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 11,
+      "sha256": "3e757f465c54a34e62bb980fa4b6a59d1443520841597e42fc02cdf29cbbf579"
+    },
+    "transitions/dirt-to-stone-11.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 10,
+      "sha256": "3e5ae66c0535f4b54c46c239cfcd1d75ed7d5bc2bc8282aedfeec946c046e4a8"
+    },
+    "transitions/dirt-to-stone-12.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 11,
+      "sha256": "b11a7e290ab164458917f4d08381b968f566b062ff9c4d35f4425f17302100e3"
+    },
+    "transitions/dirt-to-stone-13.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 12,
+      "sha256": "5022eb834bde8d2b636529459899ea598ca44e0ee8552da03f33c0d93b80c582"
+    },
+    "transitions/dirt-to-stone-14.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 11,
+      "sha256": "190d212f584fee05224d55cb20f8d1fc101d936081b8f8c4739929fa2ac33df1"
+    },
+    "transitions/dirt-to-stone-15.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "5215c56cdaa2d172393b2c6c2136e3899f666f1a8a581dfac30f7e4692e5d343"
+    },
+    "integration/terrain.png": {
+      "width": 256,
+      "height": 80,
+      "opaque": 16384,
+      "transparent": 4096,
+      "colors": 20,
+      "sha256": "7fde6f8393bacabc4d94927d9accde0bb5415a7c0f638d7c11de3486ed748d33"
+    }
+  }
+}

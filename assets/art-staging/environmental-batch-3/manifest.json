@@ -1,0 +1,1187 @@
+{
+  "schemaVersion": 1,
+  "status": "staged-not-wired",
+  "batch": 3,
+  "tileSize": 16,
+  "baseAtlas": {
+    "file": "village-stonework.png",
+    "size": [
+      64,
+      96
+    ],
+    "columns": 4,
+    "rows": 6,
+    "padding": 0
+  },
+  "palette": "environment-palette.json",
+  "tiles": [
+    {
+      "id": "cobble-street-a",
+      "file": "tiles/cobble-street-a.png",
+      "col": 0,
+      "row": 0,
+      "category": "cobble-street",
+      "edgeGroup": "cobble",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "cobble-street-b",
+      "file": "tiles/cobble-street-b.png",
+      "col": 1,
+      "row": 0,
+      "category": "cobble-street",
+      "edgeGroup": "cobble",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "cobble-street-c",
+      "file": "tiles/cobble-street-c.png",
+      "col": 2,
+      "row": 0,
+      "category": "cobble-street",
+      "edgeGroup": "cobble",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "cobble-street-d",
+      "file": "tiles/cobble-street-d.png",
+      "col": 3,
+      "row": 0,
+      "category": "cobble-street",
+      "edgeGroup": "cobble",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "mossy-cobble-a",
+      "file": "tiles/mossy-cobble-a.png",
+      "col": 0,
+      "row": 1,
+      "category": "mossy-cobble",
+      "edgeGroup": "cobble",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "mossy-cobble-b",
+      "file": "tiles/mossy-cobble-b.png",
+      "col": 1,
+      "row": 1,
+      "category": "mossy-cobble",
+      "edgeGroup": "cobble",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "mossy-cobble-c",
+      "file": "tiles/mossy-cobble-c.png",
+      "col": 2,
+      "row": 1,
+      "category": "mossy-cobble",
+      "edgeGroup": "cobble",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "mossy-cobble-d",
+      "file": "tiles/mossy-cobble-d.png",
+      "col": 3,
+      "row": 1,
+      "category": "mossy-cobble",
+      "edgeGroup": "cobble",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "broken-cobble-a",
+      "file": "tiles/broken-cobble-a.png",
+      "col": 0,
+      "row": 2,
+      "category": "broken-cobble",
+      "edgeGroup": "cobble",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "broken-cobble-b",
+      "file": "tiles/broken-cobble-b.png",
+      "col": 1,
+      "row": 2,
+      "category": "broken-cobble",
+      "edgeGroup": "cobble",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "broken-cobble-c",
+      "file": "tiles/broken-cobble-c.png",
+      "col": 2,
+      "row": 2,
+      "category": "broken-cobble",
+      "edgeGroup": "cobble",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "broken-cobble-d",
+      "file": "tiles/broken-cobble-d.png",
+      "col": 3,
+      "row": 2,
+      "category": "broken-cobble",
+      "edgeGroup": "cobble",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "weathered-flagstone-a",
+      "file": "tiles/weathered-flagstone-a.png",
+      "col": 0,
+      "row": 3,
+      "category": "weathered-flagstone",
+      "edgeGroup": "flagstone",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "weathered-flagstone-b",
+      "file": "tiles/weathered-flagstone-b.png",
+      "col": 1,
+      "row": 3,
+      "category": "weathered-flagstone",
+      "edgeGroup": "flagstone",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "weathered-flagstone-c",
+      "file": "tiles/weathered-flagstone-c.png",
+      "col": 2,
+      "row": 3,
+      "category": "weathered-flagstone",
+      "edgeGroup": "flagstone",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "weathered-flagstone-d",
+      "file": "tiles/weathered-flagstone-d.png",
+      "col": 3,
+      "row": 3,
+      "category": "weathered-flagstone",
+      "edgeGroup": "flagstone",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "courtyard-flagstone-a",
+      "file": "tiles/courtyard-flagstone-a.png",
+      "col": 0,
+      "row": 4,
+      "category": "courtyard-flagstone",
+      "edgeGroup": "flagstone",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "courtyard-flagstone-b",
+      "file": "tiles/courtyard-flagstone-b.png",
+      "col": 1,
+      "row": 4,
+      "category": "courtyard-flagstone",
+      "edgeGroup": "flagstone",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "courtyard-flagstone-c",
+      "file": "tiles/courtyard-flagstone-c.png",
+      "col": 2,
+      "row": 4,
+      "category": "courtyard-flagstone",
+      "edgeGroup": "flagstone",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "courtyard-flagstone-d",
+      "file": "tiles/courtyard-flagstone-d.png",
+      "col": 3,
+      "row": 4,
+      "category": "courtyard-flagstone",
+      "edgeGroup": "flagstone",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "carved-flagstone-a",
+      "file": "tiles/carved-flagstone-a.png",
+      "col": 0,
+      "row": 5,
+      "category": "carved-flagstone",
+      "edgeGroup": "flagstone",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "carved-flagstone-b",
+      "file": "tiles/carved-flagstone-b.png",
+      "col": 1,
+      "row": 5,
+      "category": "carved-flagstone",
+      "edgeGroup": "flagstone",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "carved-flagstone-c",
+      "file": "tiles/carved-flagstone-c.png",
+      "col": 2,
+      "row": 5,
+      "category": "carved-flagstone",
+      "edgeGroup": "flagstone",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    },
+    {
+      "id": "carved-flagstone-d",
+      "file": "tiles/carved-flagstone-d.png",
+      "col": 3,
+      "row": 5,
+      "category": "carved-flagstone",
+      "edgeGroup": "flagstone",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "walkable": true
+    }
+  ],
+  "families": {
+    "cobble-street": {
+      "label": "Medieval cobbled street",
+      "edgeGroup": "cobble",
+      "variants": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    "mossy-cobble": {
+      "label": "Moss-filled cobble",
+      "edgeGroup": "cobble",
+      "variants": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    "broken-cobble": {
+      "label": "Chipped and broken paving",
+      "edgeGroup": "cobble",
+      "variants": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    "weathered-flagstone": {
+      "label": "Weathered limestone slabs",
+      "edgeGroup": "flagstone",
+      "variants": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "courtyard-flagstone": {
+      "label": "Village courtyard slabs",
+      "edgeGroup": "flagstone",
+      "variants": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    "carved-flagstone": {
+      "label": "Celtic-inspired carved insets",
+      "edgeGroup": "flagstone",
+      "variants": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    }
+  },
+  "transitionSets": {
+    "grass": {
+      "file": "grass-to-stone.png",
+      "size": [
+        64,
+        64
+      ],
+      "columns": 4,
+      "rows": 4,
+      "padding": 0,
+      "order": "mask-index",
+      "bits": {
+        "north": 1,
+        "east": 2,
+        "south": 4,
+        "west": 8
+      },
+      "source": "grass",
+      "target": "stone",
+      "engineAuto": true,
+      "origin": [
+        4,
+        1
+      ],
+      "masks": [
+        {
+          "index": 0,
+          "col": 0,
+          "row": 0,
+          "file": "transitions/grass-to-stone-00.png"
+        },
+        {
+          "index": 1,
+          "col": 1,
+          "row": 0,
+          "file": "transitions/grass-to-stone-01.png"
+        },
+        {
+          "index": 2,
+          "col": 2,
+          "row": 0,
+          "file": "transitions/grass-to-stone-02.png"
+        },
+        {
+          "index": 3,
+          "col": 3,
+          "row": 0,
+          "file": "transitions/grass-to-stone-03.png"
+        },
+        {
+          "index": 4,
+          "col": 0,
+          "row": 1,
+          "file": "transitions/grass-to-stone-04.png"
+        },
+        {
+          "index": 5,
+          "col": 1,
+          "row": 1,
+          "file": "transitions/grass-to-stone-05.png"
+        },
+        {
+          "index": 6,
+          "col": 2,
+          "row": 1,
+          "file": "transitions/grass-to-stone-06.png"
+        },
+        {
+          "index": 7,
+          "col": 3,
+          "row": 1,
+          "file": "transitions/grass-to-stone-07.png"
+        },
+        {
+          "index": 8,
+          "col": 0,
+          "row": 2,
+          "file": "transitions/grass-to-stone-08.png"
+        },
+        {
+          "index": 9,
+          "col": 1,
+          "row": 2,
+          "file": "transitions/grass-to-stone-09.png"
+        },
+        {
+          "index": 10,
+          "col": 2,
+          "row": 2,
+          "file": "transitions/grass-to-stone-10.png"
+        },
+        {
+          "index": 11,
+          "col": 3,
+          "row": 2,
+          "file": "transitions/grass-to-stone-11.png"
+        },
+        {
+          "index": 12,
+          "col": 0,
+          "row": 3,
+          "file": "transitions/grass-to-stone-12.png"
+        },
+        {
+          "index": 13,
+          "col": 1,
+          "row": 3,
+          "file": "transitions/grass-to-stone-13.png"
+        },
+        {
+          "index": 14,
+          "col": 2,
+          "row": 3,
+          "file": "transitions/grass-to-stone-14.png"
+        },
+        {
+          "index": 15,
+          "col": 3,
+          "row": 3,
+          "file": "transitions/grass-to-stone-15.png"
+        }
+      ]
+    },
+    "dirt": {
+      "file": "dirt-to-stone.png",
+      "size": [
+        64,
+        64
+      ],
+      "columns": 4,
+      "rows": 4,
+      "padding": 0,
+      "order": "mask-index",
+      "bits": {
+        "north": 1,
+        "east": 2,
+        "south": 4,
+        "west": 8
+      },
+      "source": "dirt",
+      "target": "stone",
+      "engineAuto": false,
+      "origin": null,
+      "masks": [
+        {
+          "index": 0,
+          "col": 0,
+          "row": 0,
+          "file": "transitions/dirt-to-stone-00.png"
+        },
+        {
+          "index": 1,
+          "col": 1,
+          "row": 0,
+          "file": "transitions/dirt-to-stone-01.png"
+        },
+        {
+          "index": 2,
+          "col": 2,
+          "row": 0,
+          "file": "transitions/dirt-to-stone-02.png"
+        },
+        {
+          "index": 3,
+          "col": 3,
+          "row": 0,
+          "file": "transitions/dirt-to-stone-03.png"
+        },
+        {
+          "index": 4,
+          "col": 0,
+          "row": 1,
+          "file": "transitions/dirt-to-stone-04.png"
+        },
+        {
+          "index": 5,
+          "col": 1,
+          "row": 1,
+          "file": "transitions/dirt-to-stone-05.png"
+        },
+        {
+          "index": 6,
+          "col": 2,
+          "row": 1,
+          "file": "transitions/dirt-to-stone-06.png"
+        },
+        {
+          "index": 7,
+          "col": 3,
+          "row": 1,
+          "file": "transitions/dirt-to-stone-07.png"
+        },
+        {
+          "index": 8,
+          "col": 0,
+          "row": 2,
+          "file": "transitions/dirt-to-stone-08.png"
+        },
+        {
+          "index": 9,
+          "col": 1,
+          "row": 2,
+          "file": "transitions/dirt-to-stone-09.png"
+        },
+        {
+          "index": 10,
+          "col": 2,
+          "row": 2,
+          "file": "transitions/dirt-to-stone-10.png"
+        },
+        {
+          "index": 11,
+          "col": 3,
+          "row": 2,
+          "file": "transitions/dirt-to-stone-11.png"
+        },
+        {
+          "index": 12,
+          "col": 0,
+          "row": 3,
+          "file": "transitions/dirt-to-stone-12.png"
+        },
+        {
+          "index": 13,
+          "col": 1,
+          "row": 3,
+          "file": "transitions/dirt-to-stone-13.png"
+        },
+        {
+          "index": 14,
+          "col": 2,
+          "row": 3,
+          "file": "transitions/dirt-to-stone-14.png"
+        },
+        {
+          "index": 15,
+          "col": 3,
+          "row": 3,
+          "file": "transitions/dirt-to-stone-15.png"
+        }
+      ]
+    }
+  },
+  "ornament": {
+    "file": "ornaments/celtic-spiral-medallion.png",
+    "size": [
+      32,
+      32
+    ],
+    "grid": [
+      2,
+      2
+    ],
+    "quadrants": [
+      {
+        "id": "celtic-medallion-nw",
+        "file": "ornaments/celtic-medallion-nw.png",
+        "size": [
+          16,
+          16
+        ],
+        "col": 0,
+        "row": 0,
+        "edgeGroup": "flagstone",
+        "note": "Use all four quadrants together."
+      },
+      {
+        "id": "celtic-medallion-ne",
+        "file": "ornaments/celtic-medallion-ne.png",
+        "size": [
+          16,
+          16
+        ],
+        "col": 1,
+        "row": 0,
+        "edgeGroup": "flagstone",
+        "note": "Use all four quadrants together."
+      },
+      {
+        "id": "celtic-medallion-sw",
+        "file": "ornaments/celtic-medallion-sw.png",
+        "size": [
+          16,
+          16
+        ],
+        "col": 0,
+        "row": 1,
+        "edgeGroup": "flagstone",
+        "note": "Use all four quadrants together."
+      },
+      {
+        "id": "celtic-medallion-se",
+        "file": "ornaments/celtic-medallion-se.png",
+        "size": [
+          16,
+          16
+        ],
+        "col": 1,
+        "row": 1,
+        "edgeGroup": "flagstone",
+        "note": "Use all four quadrants together."
+      }
+    ],
+    "edgeGroup": "flagstone",
+    "blocks": false,
+    "walkable": true,
+    "note": "Fixed 2x2 arrangement, quadrant borders internal are not independently interchangeable."
+  },
+  "integration": {
+    "purpose": "Complete staged transition/base atlas assembled from final Batches 1–3. Not yet the live game atlas. Do not restore prior versions.",
+    "expectedLiveAtlasSize": [
+      256,
+      80
+    ],
+    "originalTerrainSha": "bc4a5727b95e07702f4ac1b4ee1b3e05384ea0dc",
+    "file": "integration/terrain.png",
+    "definition": "integration/terrain.json",
+    "copyOperations": [
+      {
+        "from": "../environmental-batch-1/tiles/lush-grass-a.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          0,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "../environmental-batch-1/tiles/lush-grass-b.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          1,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "../environmental-batch-1/tiles/lush-grass-c.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          2,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "../environmental-batch-1/tiles/lush-grass-d.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          3,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "../environmental-batch-2/tiles/country-dirt-a.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          4,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "../environmental-batch-2/tiles/country-dirt-b.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          5,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "../environmental-batch-2/tiles/country-dirt-c.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          10,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "../environmental-batch-2/tiles/country-dirt-d.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          11,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "../environmental-batch-2/tiles/worn-footpath-a.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          8,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "../environmental-batch-2/tiles/worn-footpath-b.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          9,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "../environmental-batch-2/tiles/worn-footpath-c.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          12,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "../environmental-batch-2/tiles/worn-footpath-d.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          13,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "../environmental-batch-2/grass-to-dirt.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          0,
+          1
+        ],
+        "extent": [
+          4,
+          4
+        ]
+      },
+      {
+        "from": "../environmental-batch-2/grass-to-path.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          8,
+          1
+        ],
+        "extent": [
+          4,
+          4
+        ]
+      },
+      {
+        "from": "tiles/cobble-street-a.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          6,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "tiles/cobble-street-b.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          7,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "tiles/cobble-street-c.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          14,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "tiles/cobble-street-d.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          15,
+          0
+        ],
+        "extent": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "grass-to-stone.png",
+        "src": [
+          0,
+          0
+        ],
+        "dest": [
+          4,
+          1
+        ],
+        "extent": [
+          4,
+          4
+        ]
+      }
+    ],
+    "base": {
+      "grass": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "dirt": [
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ]
+      ],
+      "stone": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ],
+      "path": [
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          13,
+          0
+        ]
+      ]
+    },
+    "transitions": {
+      "dirt": [
+        0,
+        1
+      ],
+      "stone": [
+        4,
+        1
+      ],
+      "path": [
+        8,
+        1
+      ]
+    },
+    "notes": [
+      "All existing grass/dirt/stone/path slots and three cardinal masks are replaced by final art; extra variants use previously empty columns 10–15.",
+      "The proposed manifest has no placeholder flag because all used terrain cells are covered; full game checker and playtest must pass before active replacement.",
+      "Dirt-to-stone manual masks, flagstone, mossy/broken cobble, and medallions are optional art placements, not automatically selected by the existing engine."
+    ]
+  }
+}

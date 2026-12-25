@@ -1,0 +1,69 @@
+{
+  "status": "batch-2-extension-of-staged-batch-1-palette",
+  "lighting": "upper-left",
+  "groups": {
+    "grass": {
+      "shade": "#416C43",
+      "low": "#527F48",
+      "base": "#609251",
+      "mid": "#6C9D59",
+      "light": "#7BAD68",
+      "tip": "#91BB78"
+    },
+    "woods": {
+      "shade": "#354C3B",
+      "low": "#415C41",
+      "base": "#4E6D49",
+      "mid": "#5B794F",
+      "light": "#6D8958",
+      "tip": "#819865"
+    },
+    "clover": {
+      "shade": "#427747",
+      "leaf": "#579256",
+      "light": "#7EB66B",
+      "tip": "#9AB878"
+    },
+    "soil": {
+      "shade": "#6F654A",
+      "base": "#867653",
+      "light": "#9C875D",
+      "pebble": "#B49B78"
+    },
+    "flower": {
+      "stem": "#527B44",
+      "cream": "#E6D6AC",
+      "white": "#F4E6C5",
+      "gold": "#E8BD54",
+      "pink": "#C58B9A",
+      "pinkShade": "#AA7185"
+    },
+    "future": {
+      "ink": "#29252B",
+      "woodShadow": "#563B29",
+      "pubWood": "#A34B24",
+      "stoneDark": "#565953",
+      "stone": "#76796F",
+      "stoneLight": "#A5A69A",
+      "plaster": "#DBCFB2",
+      "thatch": "#B69C62",
+      "amber": "#E8BD54",
+      "water": "#69928B",
+      "jackGreen": "#315C38",
+      "jackHighlight": "#66945B"
+    },
+    "earth": {
+      "dirtMid": "#A58E63",
+      "dirtDry": "#AF996C",
+      "footShade": "#A9916C",
+      "footLight": "#BFA785",
+      "mudShade": "#695A46",
+      "mudBase": "#7D6952",
+      "mudLight": "#918167"
+    }
+  },
+  "notes": [
+    "All Batch 1 colors preserved unchanged. Seven earth colors extend the provisional environmental palette for warm compacted paths and damp soil; the Batch 1 files remain unchanged.",
+    "No new terrain mechanics, stone, water, tree or dungeon art."
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "viewport": [
+    320,
+    180
+  ],
+  "filter": "nearest",
+  "alpha": "binary",
+  "frame": {
+    "file": "dialogue-frame.png",
+    "size": [
+      304,
+      64
+    ],
+    "position": [
+      8,
+      108
+    ],
+    "textRect": [
+      12,
+      12,
+      280,
+      40
+    ],
+    "textRectWithPortrait": [
+      56,
+      12,
+      236,
+      40
+    ],
+    "indicatorPosition": [
+      284,
+      51
+    ]
+  },
+  "nameplate": {
+    "file": "nameplate.png",
+    "size": [
+      120,
+      18
+    ],
+    "positionRelativeToFrame": [
+      10,
+      -12
+    ],
+    "textRect": [
+      8,
+      5,
+      104,
+      9
+    ]
+  },
+  "portraitFrame": {
+    "file": "portrait-frame.png",
+    "size": [
+      42,
+      42
+    ],
+    "positionRelativeToFrame": [
+      9,
+      11
+    ],
+    "portraitRect": [
+      5,
+      5,
+      32,
+      32
+    ]
+  },
+  "prompt": {
+    "file": "prompt-frame.png",
+    "size": [
+      88,
+      18
+    ],
+    "nineSlice": [
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "choiceFrame": {
+    "file": "choice-frame.png",
+    "size": [
+      144,
+      46
+    ],
+    "nineSlice": [
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "icons": {
+    "file": "dialogue-icons.png",
+    "cell": [
+      8,
+      8
+    ],
+    "continue": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "end": [
+      2,
+      0
+    ],
+    "choice": [
+      3,
+      0
+    ],
+    "continueFrameMs": 350
+  },
+  "colors": {
+    "text": "#fff1c7",
+    "speaker": "#f1d38a",
+    "panel": "#243d35"
+  },
+  "recommendedFont": {
+    "sizePx": 10,
+    "lineHeightPx": 13,
+    "maxVisibleLines": 3
+  },
+  "integrationNotes": [
+    "- Place the 304\u00d764 dialogue frame at (8,108), bottom 8px. Draw the nameplate over the upper border. Hide nameplate when the speaker is not named.",
+    "- Default: no portrait, so existing dialogue has maximum room. Add the optional portrait frame later (32\u00d732 transparent portrait art is a separate task). Center speaker names; size or wrap long names rather than clip.",
+    "- Cream text, 10px Nunito, 13px line-height, up to three lines in the text rectangle. The engine should measure and paginate longer text by rendered width; never truncate existing dialogue to fit. Text stays live DOM or canvas text, not part of PNG.",
+    "- Continue icon only when typing completes and more text remains; alternate atlas cells 0 and 1 every 350ms. End diamond on last page. Respect reduced motion by showing a static arrow. Choice cursor and choice frame are optional for later branching.",
+    "- Use nearest-neighbor scaling and align to stage coordinates. Prompt and choice panel can be resized with 7px nine-slice borders; do not stretch their corners.",
+    "- E/Space/Enter remain the existing keyboard controls. Mobile touch and sound integration are future work.",
+    "",
+    "All assets here are first-pass artwork; game integration belongs to the engine side."
+  ]
+}

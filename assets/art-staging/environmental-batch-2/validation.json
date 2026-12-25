@@ -1,0 +1,500 @@
+{
+  "status": "PASS",
+  "productionPngs": 60,
+  "terrainBaseTiles": 16,
+  "transitionMasks": 32,
+  "trackDecals": 8,
+  "paletteSwatches": 45,
+  "baseEdgeComparisons": 5120,
+  "transitionBorderComparisons": 2048,
+  "transitionPairComparisons": 1024,
+  "trackEdgeComparisons": 576,
+  "engineMaskChecks": 32,
+  "candidatePixels": 11264,
+  "preservedCandidatePixels": 9216,
+  "enginePreviewPixels": 82944,
+  "partialAlphaPixels": 0,
+  "offPalettePixels": 0,
+  "pngs": {
+    "dirt-paths.png": {
+      "width": 64,
+      "height": 64,
+      "opaque": 4096,
+      "transparent": 0,
+      "colors": 10,
+      "sha256": "0568ec2a00d0836f36b5842d14c1f0350fc2b4718682dbfb7a4b6ae8e1c5a31d"
+    },
+    "environment-palette.png": {
+      "width": 45,
+      "height": 1,
+      "opaque": 45,
+      "transparent": 0,
+      "colors": 44,
+      "sha256": "f72e43ea5978f780e26af7596b1a1b6911732b1f4c02f0214215bb1579708722"
+    },
+    "tiles/country-dirt-a.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 5,
+      "sha256": "32c2c3646b4a2aea1a8d482a23b447aa533e4453b09e3d016e9c99583e032872"
+    },
+    "tiles/country-dirt-b.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 5,
+      "sha256": "3c4e06f2d452f394da979f27299a116d32e04d3e71f4bb187875a615ad472cca"
+    },
+    "tiles/country-dirt-c.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 5,
+      "sha256": "caa7fe5249701a738bfd430382fb93e77d5e204a9183da4e9e94a36188b21305"
+    },
+    "tiles/country-dirt-d.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 5,
+      "sha256": "170b185a91bf1fd3e3bb5921fa5bca5515da11172ec51a43756fc12ee9c187dd"
+    },
+    "tiles/worn-footpath-a.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 3,
+      "sha256": "975cc5c24117c23aeba0734479d48c89f241af3d8bf484d0437bc71aecddee21"
+    },
+    "tiles/worn-footpath-b.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 3,
+      "sha256": "4e67689d05ef6e0eeade16ad9702b61ecb0625c9925b15c57b46cd8af50471d0"
+    },
+    "tiles/worn-footpath-c.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 3,
+      "sha256": "c18aee6f64e31020f7c927dd792896644740bbe248476f16c1ee76493cea4f3a"
+    },
+    "tiles/worn-footpath-d.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 3,
+      "sha256": "685ada50a046c424c421dc195479f035c574208298f702cd90e977513ce4ecaa"
+    },
+    "tiles/muddy-dirt-a.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "c7df82de22eb5435a15bd14eca0e7db97a9ece3f40b24bedeb676eed754a42ef"
+    },
+    "tiles/muddy-dirt-b.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "b2c3e1cf2dbfc5f77ba46e15ddb3a3bc7afed2d67126d9b09f6eb243509a67ec"
+    },
+    "tiles/muddy-dirt-c.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "6fd4952c2844acf145ca869f40289c38db2212b2c2b2bb6a7f6c0b89013d4e1a"
+    },
+    "tiles/muddy-dirt-d.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 7,
+      "sha256": "66c560b126225a376f49f2d79285abade1a1bf82018b71cb39a71a865d369c30"
+    },
+    "tiles/pebbly-dirt-a.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 5,
+      "sha256": "f591614e60ad76ca2362e5d0d5722c39a9bec7aac0fcfd7024878698624e3d5f"
+    },
+    "tiles/pebbly-dirt-b.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 5,
+      "sha256": "e4bf8d97cbaf4e988af4bbd1467770679e6713b8d475c98dd7b969181a9dd2da"
+    },
+    "tiles/pebbly-dirt-c.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 5,
+      "sha256": "de9fea5933c444b0285f175e3409a7beec06b24c51f83d76ecbd4f192c1464c2"
+    },
+    "tiles/pebbly-dirt-d.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 5,
+      "sha256": "371045b38e95271b12a5b8f96a20bd1954d1eaa1a6e378a61621bff4fd5cc24f"
+    },
+    "grass-to-dirt.png": {
+      "width": 64,
+      "height": 64,
+      "opaque": 4096,
+      "transparent": 0,
+      "colors": 10,
+      "sha256": "7c4973d121bcf98af8c35620896b2fb9699877b5545203c08e71c80acccefeef"
+    },
+    "transitions/grass-to-dirt-00.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 5,
+      "sha256": "e1b616d75139d96dfd3bbe709bd2abfa775b77ae8f2a7d8836067af7c9016098"
+    },
+    "transitions/grass-to-dirt-01.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "2687966e97e5cdda2b9bfecf4b2ee308275ff6dbf07811c87907727a03079be0"
+    },
+    "transitions/grass-to-dirt-02.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 9,
+      "sha256": "7d84f97bb82093d7f68d6bbc3730cf2489e1fdfe59fd0999bafff437c1540b5c"
+    },
+    "transitions/grass-to-dirt-03.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 9,
+      "sha256": "0e8211770e75834f36cc1d8525342bce5a1274d24250f7881ba76917edba7b1e"
+    },
+    "transitions/grass-to-dirt-04.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "4ab89e5f02080a751995d1b2c024a00594367aeccc72d0b4516f24a78e6c6c67"
+    },
+    "transitions/grass-to-dirt-05.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 10,
+      "sha256": "b8bb5ef04a8b3b0bff8a88b5d46e3132c7413ec37b784a5148fb48d7278a8a31"
+    },
+    "transitions/grass-to-dirt-06.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 9,
+      "sha256": "e12f417f7d3ae40e410bc3ce039f8349868f6688097727b8e07a487b8ccc7977"
+    },
+    "transitions/grass-to-dirt-07.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 10,
+      "sha256": "d5d6d732206923f9065c18f9c3a14b5879b1ed41f8d66b347aaf7f697e405bbf"
+    },
+    "transitions/grass-to-dirt-08.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "ffe93a4733f3ee5f6338e36b2872e3fdf23996478a96c41f866571829ff9e73b"
+    },
+    "transitions/grass-to-dirt-09.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 10,
+      "sha256": "24f3464ed740e6bf20cfda7f859ddee8e76f3665b452ad5a487c3eb065dd5275"
+    },
+    "transitions/grass-to-dirt-10.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 9,
+      "sha256": "60a481c99828e9afb597d190306ee32f8dd508d3899c9a5b65e2636b086f84b5"
+    },
+    "transitions/grass-to-dirt-11.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 10,
+      "sha256": "b86edc1476c2c7a9e23b2da7d1cc09d30f78ced8556235b008befa44ffb674c2"
+    },
+    "transitions/grass-to-dirt-12.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "44f81495229e6ca6d59d951b93d31594d6ee068312329b3db8ca7293a1b88e73"
+    },
+    "transitions/grass-to-dirt-13.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 10,
+      "sha256": "e0a4a1a45f73b0b3d52826d8a307860020065c9de3fadf5a21a87f9eff8f4bb1"
+    },
+    "transitions/grass-to-dirt-14.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 10,
+      "sha256": "4824595a11c63d27b07c64cf964696e70284ff43f4283b6f05be243e46139f88"
+    },
+    "transitions/grass-to-dirt-15.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 5,
+      "sha256": "32c2c3646b4a2aea1a8d482a23b447aa533e4453b09e3d016e9c99583e032872"
+    },
+    "grass-to-path.png": {
+      "width": 64,
+      "height": 64,
+      "opaque": 4096,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "a85e89df13179df2aa10e53db0a58199b61bf1d3b65529d99e8b503d911ffdff"
+    },
+    "transitions/grass-to-path-00.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 5,
+      "sha256": "e1b616d75139d96dfd3bbe709bd2abfa775b77ae8f2a7d8836067af7c9016098"
+    },
+    "transitions/grass-to-path-01.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "f2098e1b8b6b6c76501d7a899dab4e7ce699bb379a19198303248432ea9ba922"
+    },
+    "transitions/grass-to-path-02.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "ecc68290c163f312432c096b1d1400932df0692ae7e890e22ab29357c0056736"
+    },
+    "transitions/grass-to-path-03.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "54f6315d7a0f200e077ae1f564860e875ddc5d00b1eb3595ecdacdbe3fd7639d"
+    },
+    "transitions/grass-to-path-04.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "ec84d8ba186f7eab13ffdc91b212eb7907865380ff7f43ebf35d817e857dce03"
+    },
+    "transitions/grass-to-path-05.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "d0b8d6572f7ccb6d6d216ff7c7abc692cab4a9c4a987b69c6bfd0d3714fb90ce"
+    },
+    "transitions/grass-to-path-06.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "f2dc7907c7b5cf9e5b12a62604c265583db4fda1c0e66aff64b7b41238da8c15"
+    },
+    "transitions/grass-to-path-07.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "247f909b63330765d755639e914eb4d745b7d7b28532bbb8df527c3f50984480"
+    },
+    "transitions/grass-to-path-08.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "f88fef4e541e2266ee7467fa0e261ea1a277057ce6941c8ee8c02eac578b746d"
+    },
+    "transitions/grass-to-path-09.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "b7cda4d09c15bfd0ef7f7a90e4b802be3a170a3efae202932ce29c4aebac9c12"
+    },
+    "transitions/grass-to-path-10.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "d694bf111b173db27781dd9eb8aa0847199d05c52bb350b5f2ad9eb421d267fb"
+    },
+    "transitions/grass-to-path-11.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "95638977ffa41f739e06200f8b8a1dfd45905bcbe1205c6b17f71d7ec41b48ac"
+    },
+    "transitions/grass-to-path-12.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "0131019947285227cf4938743c844702b1fa4bae271cba367e5f57febbc9798d"
+    },
+    "transitions/grass-to-path-13.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "2753391fb9d84a51350b47bbf5bb0d49a31b366ae149486f0da77e84f216f6ab"
+    },
+    "transitions/grass-to-path-14.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 8,
+      "sha256": "226dce43a659c2aab8740bc0b8eb21ed62ed7adea7ab4e52b2022a53fbc9df42"
+    },
+    "transitions/grass-to-path-15.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 256,
+      "transparent": 0,
+      "colors": 3,
+      "sha256": "975cc5c24117c23aeba0734479d48c89f241af3d8bf484d0437bc71aecddee21"
+    },
+    "tracks/wagon-ruts-ns-a.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 68,
+      "transparent": 188,
+      "colors": 3,
+      "sha256": "dfd9f3179d6e0c490df46f189334e816a07aae560571a1408129b379f4536677"
+    },
+    "tracks/wagon-ruts-ns-b.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 68,
+      "transparent": 188,
+      "colors": 3,
+      "sha256": "9973d44f55bf3a6201de0a4c292e44fbed2cce77e8512578ef46d04bcfd3a2a3"
+    },
+    "tracks/wagon-ruts-ew-a.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 68,
+      "transparent": 188,
+      "colors": 3,
+      "sha256": "60f16191e1794f472c98076ada807873338f67fe989ae2cab13f449299d38e6e"
+    },
+    "tracks/wagon-ruts-ew-b.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 68,
+      "transparent": 188,
+      "colors": 3,
+      "sha256": "b3f0cc58f4d7b58701c3aa9f16a6a7571b5e05b87b53578ee39025c860368fc6"
+    },
+    "tracks/wagon-ruts-cap-north.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 34,
+      "transparent": 222,
+      "colors": 3,
+      "sha256": "9235be6edcc660fc507c74c2e4a2e4fdbe9c434d9668643136072b98811c0635"
+    },
+    "tracks/wagon-ruts-cap-east.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 33,
+      "transparent": 223,
+      "colors": 3,
+      "sha256": "8d409a0550cd8add8106aacbd5511f502cedf10297c0adbd25468172635a5c4c"
+    },
+    "tracks/wagon-ruts-cap-south.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 33,
+      "transparent": 223,
+      "colors": 3,
+      "sha256": "f50de1d4aefeebdb4ac1c17a9963081817267b8179b6d8ed1fc04d26e7684331"
+    },
+    "tracks/wagon-ruts-cap-west.png": {
+      "width": 16,
+      "height": 16,
+      "opaque": 34,
+      "transparent": 222,
+      "colors": 3,
+      "sha256": "c238f59592f958d672045274923e858ce3d63740a7f146f5ded86613e77e8bf6"
+    }
+  }
+}

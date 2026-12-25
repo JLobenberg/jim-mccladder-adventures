@@ -1,0 +1,11 @@
+# Forgotten Underworks — A / Overworld entrance collection
+14 native PNGs, seven families. Review draft for scoped integration, not yet installed or playtested.
+Reference: JLobenberg/jack-mcdurgan-adventures at 34a843f06ae25a39af826c49e7b2be0cb4ec4b5b.
+New compositions drawn on native RGBA canvases with integer pixel coordinates and a controlled slate/wood/iron/brass palette; no external art, labels, gradients or anti-aliasing. The hillside toe borrows a few pixels from the project's own lush-grass-a. Preview uses approved lush/village/woodland grasses, country dirt, oak/alder/bush, and Jim; these references remain in repo, not duplicated in png/.
+## Placement
+16 pixels = one world tile. Foot anchor = bottom center (pixel boundary). Place south approach at threshold; enter the independently mapped dungeon by transition immediately once authorized. Exterior dark recess is opaque scenery, not a floor tunnel. Manifest solid rectangles are recommended center-position/size in tile units relative to feet. Keep side volumes fixed and toggle center blocker only on authorized open state; never use sprite's entire bounding box as collision. Stairwell has only the open state. Monument activated remains closed until separately opened. Do not infer quest/gate progression from art.
+Use existing terrain transitions and shrub/rock props around entrances. Hillside 7 tiles wide; freight and monument 7 tiles wide; woodland and mine 6, cellar hatch 4, stairwell 3. Initial art is north-facing; south approach only. No side-facing variant included in this pass; never rotate these images to fake side perspective.
+Y-sort by feet. Overworld southern transition triggers before Jim would visibly overlap the opaque recess. If future gameplay permits walking through arches on the outdoor map, split roof/lintel and sides for foreground occlusion at that point.
+## Review files
+entrance-collection.png shows open variants alongside Jim on existing terrain at 2×; entrance-states.png includes all states; woodland-entrance-384x216.png is the actual gameplay-size mockup. These are static composites, not live renderer captures.
+manifest.json: dimensions, anchor, footprint recommendations, state families. verification.json documents actual PNG checks. No code changes.

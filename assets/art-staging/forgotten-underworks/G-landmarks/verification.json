@@ -1,0 +1,320 @@
+{
+  "assetCount": 26,
+  "checks": {
+    "pngModeDimensionsHashesAlphaNonempty": "pass",
+    "uniqueIDsCompleteManifest": "pass",
+    "sameCanvasAndAnchorAcrossStates": "pass",
+    "384x216ViewportCrops": "pass",
+    "tileMaskSet": "not applicable",
+    "openDoorApertureAndSplitReassembly": "not applicable",
+    "effectStripFramesAndAnchor": "not applicable",
+    "worldInventoryPairPixels": "not applicable",
+    "gameIntegration": "not performed; review mockups only"
+  },
+  "nativePngs": [
+    {
+      "id": "under-lift-frame-raised",
+      "size": [
+        112,
+        96
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "8efe1d5ef00d4b8899e95c69aef1f96291befe63673063a5730af0085baa6407"
+    },
+    {
+      "id": "under-lift-frame-lowered",
+      "size": [
+        112,
+        96
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "0b2ead2132be1ec32363ec57481b8256c24912ea6a85b7a152dd496475eb2e62"
+    },
+    {
+      "id": "under-freight-lift-platform",
+      "size": [
+        96,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "363d8e3e40dcd6e0a40f4790e90670f8f4cecabadac33b584a89c998afd74739"
+    },
+    {
+      "id": "under-lift-seal-pedestal-empty",
+      "size": [
+        32,
+        40
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "91d34b75bb747096d4032244d540d7aec14ef6971a43cc5956280ca5630d22c9"
+    },
+    {
+      "id": "under-lift-seal-pedestal-activated",
+      "size": [
+        32,
+        40
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "05561352278650a366866d304404004b954294c6e3792ca30870f2b255a82974"
+    },
+    {
+      "id": "under-reservoir-floor-deep",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "ad9ad134caef1c0744359432d96a510405267b2fb9040502d31fe03b8db19299"
+    },
+    {
+      "id": "under-reservoir-floor-shallow",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "7633acc2e0360be315bd0cd86b6c6d572c4c086926cb912e712386b664035dcd"
+    },
+    {
+      "id": "under-reservoir-floor-drained",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "d6614e438fa66cc67ac7d0fe2d9ad97c07e986dc8ce32c905c039b632a3c7dee"
+    },
+    {
+      "id": "under-reservoir-walkway-flooded",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "963a0f5503189b415e76f1466f055023a67bf6f0755e286ee798c50ee2ae91c4"
+    },
+    {
+      "id": "under-reservoir-walkway-exposed",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "a3ec555edc8b851ba0f06ef3e46f0471baf2bbab31cb1515dd4031205084915e"
+    },
+    {
+      "id": "under-reservoir-retaining-wall",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "b257baef367c66b31df15c66d0cb4008bb6181b3a6002a8a307998be22dce64a"
+    },
+    {
+      "id": "under-reservoir-drainage-channel",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "cbc603a33d0c43057ab2167373bd749978dab9269d6f5857230367afafe0c676"
+    },
+    {
+      "id": "under-reservoir-waterline-stain",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "ca0083f1b6942885e6c11bea6777c34d39f17c8d3fe805dc52603efa2527c162"
+    },
+    {
+      "id": "under-reservoir-maintenance-ladder",
+      "size": [
+        16,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "f079de824552c619fd11c5b0126a1d593f18f3a5d69a8e5f6a9824acba09c1c8"
+    },
+    {
+      "id": "under-reservoir-treasure-submerged",
+      "size": [
+        24,
+        20
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "af7b4e6eda9cc5265fb40548787b6e6fe8981426dd858e418215b21f1aafcfe1"
+    },
+    {
+      "id": "under-reservoir-treasure-exposed",
+      "size": [
+        24,
+        20
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "c87df27e34ba98c9f7d1219b43eab39a26704118d87e94978fb206f1e916bad1"
+    },
+    {
+      "id": "under-warden-guardian-statue",
+      "size": [
+        48,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "2306e8e1434d213cf7c85070e1cfddf4c8fbed1c5ebac3df8956fde2dc9aad2a"
+    },
+    {
+      "id": "under-warden-mechanical-bell",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "8df3f3fea9185e383ee0fe7ebdbb7379c734089505cce08ccd8c17c1805faa47"
+    },
+    {
+      "id": "under-warden-floor-centerpiece",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "8e92dddf18efe6a5c6c730611ceee904a56c91f16a0f71f611c1946568e09705"
+    },
+    {
+      "id": "under-warden-seal-plinth-empty",
+      "size": [
+        32,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "1e58ed2420e760d201209656db295e749e04f6ad184cbb038bab0410e9453cd0"
+    },
+    {
+      "id": "under-warden-seal-plinth-activated",
+      "size": [
+        32,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "f7b0a46155693b1b8f15d7e746c1387d3aa0765e92d76a868e8783f3b546b5c8"
+    },
+    {
+      "id": "under-warden-emergency-hoist",
+      "size": [
+        48,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "371a28cde2ab60c491c433a6c0346abcc9af80246d6e99c7b9ff88771b11a62d"
+    },
+    {
+      "id": "under-warden-damaged-masonry",
+      "size": [
+        32,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "f71a8a5a5d6f554668841d3771c97465f6b7789cd051559786a941b1699c0ab2"
+    },
+    {
+      "id": "under-reservoir-water-variation-1",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "72286b8fd4ebaffb7b21f3dca4fb7f517ebadc3f2226a9ffae375d6d89582040"
+    },
+    {
+      "id": "under-reservoir-water-variation-2",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "sha256": "9cb90ad08390547088c4ceaaad3adf20f55bf2f81a2e9a5e27bc389d73c06d7b"
+    },
+    {
+      "id": "under-freight-lift-platform-lowered",
+      "size": [
+        96,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "f465a0e10b888f2b96b57e07244b4739bc106afc093c006bfa354a7ef380d0c0"
+    }
+  ]
+}

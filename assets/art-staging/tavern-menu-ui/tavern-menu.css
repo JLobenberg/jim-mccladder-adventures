@@ -1,0 +1,273 @@
+/* Optional Irish tavern skin for the existing DOM. Load after game.html and tutorials.css.
+   Enable with class="tavern-ui" on #stage. Relative paths travel with this file.
+   No input, visibility, z-index, rendering, save or gameplay handlers are replaced. */
+#stage.tavern-ui {
+  --tu: calc(var(--s) * 1px);
+  --tav-ink: #1a160f;
+  --tav-text: #fff1ca;
+  --tav-brass: #f0ce86;
+  --tav-muted: #bfd1b5;
+  --tav-panel: url("./art/oak-panel.png");
+  --tav-ledger: url("./art/ledger-panel.png");
+  --tav-header: url("./art/oak-header.png");
+  --tav-button: url("./art/green-button.png");
+  --tav-active: url("./art/gold-button.png");
+  --tav-slot: url("./art/slot-well.png");
+  --tav-slot-cur: url("./art/slot-cursor.png");
+  --tav-slot-picked: url("./art/slot-picked.png");
+  --tav-slot-partner: url("./art/slot-partner.png");
+  --tav-clover: url("./art/clover-cursor.png");
+  --tav-divider: url("./art/brass-divider.png");
+}
+
+/* Large carved oak menu board: nine-slice corners stay full-size. */
+#stage.tavern-ui .menu-overlay,
+#stage.tavern-ui #inventory,
+#stage.tavern-ui #journal,
+#stage.tavern-ui #lesson {
+  color: var(--tav-text);
+  font-family: var(--game-font, sans-serif);
+}
+#stage.tavern-ui #pause { background: rgba(18, 17, 11, .65); }
+#stage.tavern-ui .menu-overlay .logo {
+  position: relative; isolation: isolate;
+  padding: calc(2 * var(--tu)) calc(13 * var(--tu)) calc(3 * var(--tu));
+  margin-bottom: calc(3 * var(--tu));
+  text-shadow: 0 var(--tu) 0 #1b130f;
+}
+#stage.tavern-ui .menu-overlay .logo::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-style: solid; border-width: calc(5 * var(--tu)) calc(8 * var(--tu));
+  border-image: var(--tav-header) 5 8 5 8 fill stretch;
+  image-rendering: pixelated;
+}
+#stage.tavern-ui .menu-overlay .big {
+  color: var(--tav-brass); font-size: calc(14 * var(--tu)); line-height: 1.12;
+}
+#stage.tavern-ui .menu-overlay .small { color: var(--tav-text); font-size: calc(7 * var(--tu)); }
+#stage.tavern-ui .menu-overlay .note { color: var(--tav-text); }
+#stage.tavern-ui #pause .note:not(.scroll) { max-width: calc(258 * var(--tu)); }
+#stage.tavern-ui .menu-overlay .menu {
+  box-sizing: border-box; background: none;
+  border: calc(10 * var(--tu)) solid transparent;
+  border-image: var(--tav-panel) 10 fill stretch;
+  image-rendering: pixelated; padding: 0;
+  min-width: calc(128 * var(--tu));
+  max-width: 96%;
+  box-shadow: none;
+}
+#stage.tavern-ui .menu-overlay .opt {
+  position: relative; isolation: isolate; box-sizing: border-box;
+  height: calc(12 * var(--tu)); min-height: calc(12 * var(--tu));
+  padding: 0 calc(8 * var(--tu)) 0 calc(5 * var(--tu));
+  margin: 0 0 calc(1 * var(--tu)); border: 0; box-shadow: none; background: none;
+  color: var(--tav-text); text-shadow: none;
+}
+#stage.tavern-ui .menu-overlay .opt:last-child { margin-bottom: 0; }
+#stage.tavern-ui .menu-overlay .opt::before,
+#stage.tavern-ui #journal button::before,
+#stage.tavern-ui #lesson button::before,
+#stage.tavern-ui #inventory .link::before,
+#stage.tavern-ui #inventory .choice button::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-style: solid; border-width: calc(4 * var(--tu)) calc(6 * var(--tu));
+  border-image: var(--tav-button) 4 6 4 6 fill stretch; image-rendering: pixelated;
+}
+#stage.tavern-ui .menu-overlay .opt.sel,
+#stage.tavern-ui #journal button[aria-pressed="true"],
+#stage.tavern-ui #inventory .choice button.cur {
+  color: #24190f; text-shadow: none;
+}
+#stage.tavern-ui .menu-overlay .opt.sel::before,
+#stage.tavern-ui #journal button[aria-pressed="true"]::before,
+#stage.tavern-ui #inventory .choice button.cur::before,
+#stage.tavern-ui #journal button:hover::before,
+#stage.tavern-ui #lesson button:is(:hover, .pad-selected)::before,
+#stage.tavern-ui #inventory .link:hover::before {
+  border-image-source: var(--tav-active);
+}
+#stage.tavern-ui .menu-overlay .opt i,
+#stage.tavern-ui .menu-overlay .opt.sel i {
+  width: calc(8 * var(--tu)); height: calc(8 * var(--tu));
+  margin-right: calc(3 * var(--tu)); background: none;
+}
+#stage.tavern-ui .menu-overlay .opt.sel i {
+  background: var(--tav-clover) center / 100% 100% no-repeat; image-rendering: pixelated;
+}
+#stage.tavern-ui .menu-overlay .opt.sel i::before { content: none; }
+#stage.tavern-ui .menu-overlay .opt span { white-space: nowrap; }
+
+/* Keep approved pre-game illustration & fixed positioning; only dress the buttons and labels. */
+#stage.tavern-ui #title.left .logo {
+  padding: 0; margin-bottom: calc(10 * var(--tu));
+}
+#stage.tavern-ui #title.left .logo::before { display: none; }
+#stage.tavern-ui #title.left .big { font-size: calc(19 * var(--tu)); white-space: pre; }
+#stage.tavern-ui #title.left .small { font-size: calc(9 * var(--tu)); }
+#stage.tavern-ui #title.left .menu { background: none; border: 0; border-image: none; padding: 0; min-width: 0; }
+#stage.tavern-ui #title.left .opt {
+  width: calc(110 * var(--tu)); height: calc(16 * var(--tu)); min-height: 0;
+  margin-bottom: calc(3 * var(--tu)); padding: 0 calc(8 * var(--tu)) 0 calc(14 * var(--tu));
+  justify-content: center;
+}
+#stage.tavern-ui #title.left .opt i { position: absolute; left: calc(5 * var(--tu)); margin: 0; }
+#stage.tavern-ui #title:not(.left) .menu { min-width: min(calc(128 * var(--tu)), 96%); }
+#stage.tavern-ui #title:not(.left) .big { color: var(--tav-brass); }
+#stage.tavern-ui #title .player-name {
+  color: var(--tav-text); background: #19332a; border: var(--tu) solid #c69a53;
+  box-shadow: inset 0 0 0 var(--tu) #261c13;
+}
+#stage.tavern-ui #pause .keys:not(:empty) {
+  background: #251b13; color: var(--tav-brass); border: var(--tu) solid #81582f;
+  box-shadow: 0 0 0 var(--tu) #1a160f;
+}
+#stage.tavern-ui .menu-overlay .note.scroll {
+  background: #19332a; border: var(--tu) solid #81582f;
+  scrollbar-color: #c69a53 #19332a;
+}
+#stage.tavern-ui .note .scroll-help { background: #19332a; color: var(--tav-muted); }
+#stage.tavern-ui .note .binding span { color: var(--tav-text); }
+#stage.tavern-ui .note h3 { color: var(--tav-brass); }
+
+/* Inventory uses the existing 2 × 5 grid and existing icon atlas.
+   Preserve the 176px width so beside-inventory tutorial cards still fit. */
+#stage.tavern-ui #inventory { background: rgba(18, 17, 11, .56); }
+#stage.tavern-ui #inventory .panel {
+  background: none; border: calc(10 * var(--tu)) solid transparent;
+  border-image: var(--tav-panel) 10 fill stretch; image-rendering: pixelated;
+  padding: 0; max-height: 96%; overflow: auto; scrollbar-width: thin;
+}
+#stage.tavern-ui #inventory h3 {
+  color: var(--tav-brass); font-size: calc(8 * var(--tu)); align-items: center;
+  gap: calc(2 * var(--tu)); white-space: nowrap;
+  padding-bottom: calc(5 * var(--tu)); margin-bottom: calc(2 * var(--tu));
+  background: var(--tav-divider) left bottom / calc(16 * var(--tu)) calc(4 * var(--tu)) repeat-x;
+}
+#stage.tavern-ui #inventory .x { color: var(--tav-brass); padding: 0 calc(1 * var(--tu)); }
+#stage.tavern-ui #inventory .eq { color: var(--tav-muted); line-height: 1.4; }
+#stage.tavern-ui #inventory .slot {
+  isolation: isolate; background: none; border: 0; box-shadow: none;
+}
+#stage.tavern-ui #inventory .slot::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: calc(5 * var(--tu)) solid transparent;
+  border-image: var(--tav-slot) 5 fill stretch;
+  image-rendering: pixelated;
+}
+#stage.tavern-ui #inventory .slot.partner::before { border-image-source: var(--tav-slot-partner); }
+#stage.tavern-ui #inventory .slot.picked::before { border-image-source: var(--tav-slot-picked); }
+/* Cursor is separate from picked/partner so both signals survive overlapping states. */
+#stage.tavern-ui #inventory .slot.cur::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border: var(--tu) solid #f0ce86; box-shadow: 0 0 0 var(--tu) #24190f;
+}
+#stage.tavern-ui #inventory .slot.cur:not(.picked):not(.partner)::before { border-image-source: var(--tav-slot-cur); }
+#stage.tavern-ui #inventory .slot.cur.picked::after,
+#stage.tavern-ui #inventory .slot.cur.partner::after { inset: calc(-1 * var(--tu)); }
+#stage.tavern-ui #inventory .slot b { color: var(--tav-text); }
+#stage.tavern-ui #inventory .keys { color: var(--tav-muted); }
+#stage.tavern-ui #inventory .keys em,
+#stage.tavern-ui #inventory .choice,
+#stage.tavern-ui #inventory .msg { color: var(--tav-brass); }
+#stage.tavern-ui #inventory .tip { color: var(--tav-text); }
+#stage.tavern-ui #inventory .hint,
+#stage.tavern-ui #inventory .none { color: var(--tav-muted); }
+
+/* Bound ledger and note cards. Existing nav, map, tutorial scroll and visibility remain. */
+#stage.tavern-ui #journal,
+#stage.tavern-ui #lesson {
+  background: none; border: calc(10 * var(--tu)) solid transparent;
+  border-image: var(--tav-ledger) 10 fill stretch;
+  image-rendering: pixelated; box-shadow: none; padding: 0;
+  color: var(--tav-text);
+}
+#stage.tavern-ui #journal nav {
+  padding-bottom: calc(5 * var(--tu)); margin-bottom: calc(4 * var(--tu));
+  background: var(--tav-divider) left bottom / calc(16 * var(--tu)) calc(4 * var(--tu)) repeat-x;
+}
+#stage.tavern-ui #journal article { border-color: #81582f; }
+#stage.tavern-ui #journal h3, #stage.tavern-ui #journal .group,
+#stage.tavern-ui #journal .meta, #stage.tavern-ui #lesson strong {
+  color: var(--tav-brass);
+}
+#stage.tavern-ui #journal .q b { color: var(--tav-text); }
+#stage.tavern-ui #journal .q span, #stage.tavern-ui #journal footer { color: var(--tav-muted); }
+#stage.tavern-ui #journal .q.done b, #stage.tavern-ui #journal .q.done span { color: #b1cb98; }
+#stage.tavern-ui #journal button,
+#stage.tavern-ui #lesson button,
+#stage.tavern-ui #inventory .link,
+#stage.tavern-ui #inventory .choice button {
+  position: relative; isolation: isolate; background: none; border: 0; box-shadow: none;
+  color: var(--tav-text); padding: calc(2 * var(--tu)) calc(5 * var(--tu));
+  min-height: calc(10 * var(--tu)); box-sizing: border-box;
+}
+#stage.tavern-ui #inventory .link { padding-left: calc(4 * var(--tu)); padding-right: calc(4 * var(--tu)); }
+#stage.tavern-ui #journal button:hover,
+#stage.tavern-ui #lesson button:is(:hover, .pad-selected),
+#stage.tavern-ui #inventory .link:hover { color: #24190f; }
+#stage.tavern-ui #journal button:focus-visible,
+#stage.tavern-ui #lesson button:focus-visible,
+#stage.tavern-ui #inventory button:focus-visible,
+#stage.tavern-ui #title .player-name:focus-visible {
+  outline: var(--tu) solid #fff1ca; outline-offset: var(--tu);
+}
+/* Keep the tutorial guidance outlines/glow and HUD action keys untouched. */
+@media (max-aspect-ratio: 4/3) {
+  #stage.tavern-ui #title:not(.left) .menu { max-width: 92%; }
+}
+
+/* Small tabs retain their full text area; the interlace on title plates is separate art. */
+#stage.tavern-ui {
+  --tav-compact: url("./art/compact-green-button.png");
+  --tav-compact-active: url("./art/compact-gold-button.png");
+  --tav-knot: url("./art/celtic-knot.png");
+}
+#stage.tavern-ui .menu-overlay:not(.left) .logo::after {
+  content: ""; position: absolute; inset: 0 calc(1 * var(--tu)); pointer-events: none;
+  background: var(--tav-knot) left center / calc(12 * var(--tu)) calc(12 * var(--tu)) no-repeat,
+              var(--tav-knot) right center / calc(12 * var(--tu)) calc(12 * var(--tu)) no-repeat;
+  image-rendering: pixelated;
+}
+#stage.tavern-ui #journal button::before,
+#stage.tavern-ui #lesson button::before,
+#stage.tavern-ui #inventory .link::before,
+#stage.tavern-ui #inventory .choice button::before {
+  border-width: calc(2 * var(--tu)) calc(3 * var(--tu));
+  border-image: var(--tav-compact) 2 3 2 3 fill stretch;
+}
+#stage.tavern-ui #journal button[aria-pressed="true"]::before,
+#stage.tavern-ui #inventory .choice button.cur::before,
+#stage.tavern-ui #journal button:hover::before,
+#stage.tavern-ui #lesson button:is(:hover, .pad-selected)::before,
+#stage.tavern-ui #inventory .link:hover::before {
+  border-image-source: var(--tav-compact-active);
+}
+/* Keep the tutorial text inside the note frame. */
+#stage.tavern-ui #lesson {
+  border-width: calc(6 * var(--tu));
+  border-image: url("./art/note-panel.png") 6 stretch;
+  background: rgb(10 26 19 / 25%) padding-box;
+  padding: 0;
+}
+#stage.tavern-ui #inventory .slot.guided {
+  outline: var(--tu) solid #ffd373;
+  outline-offset: var(--tu);
+  box-shadow: 0 0 calc(5 * var(--tu)) #f6b150;
+}
+
+/* A full 16-character save name can be wider than the artwork's left column.
+   Reserve room on landscape displays and wrap wider fallback glyphs. */
+#stage.tavern-ui #title:not(.left) .opt {
+  height: auto;
+  padding-block: calc(2 * var(--tu));
+}
+#stage.tavern-ui #title:not(.left) .opt span {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (aspect-ratio > 4/3) {
+  #stage.tavern-ui #title:not(.left):not(:has(.scroll)) {
+    padding-right: min(64vw, calc(100vw - 154 * var(--tu)));
+  }
+}

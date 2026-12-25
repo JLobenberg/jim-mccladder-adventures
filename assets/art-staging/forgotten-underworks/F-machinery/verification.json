@@ -1,0 +1,472 @@
+{
+  "assetCount": 38,
+  "checks": {
+    "pngModeDimensionsHashesAlphaNonempty": "pass",
+    "uniqueIDsCompleteManifest": "pass",
+    "sameCanvasAndAnchorAcrossStates": "pass",
+    "384x216ViewportCrops": "pass",
+    "tileMaskSet": "not applicable",
+    "openDoorApertureAndSplitReassembly": "not applicable",
+    "effectStripFramesAndAnchor": "not applicable",
+    "worldInventoryPairPixels": "not applicable",
+    "gameIntegration": "not performed; review mockups only"
+  },
+  "nativePngs": [
+    {
+      "id": "under-chain-horizontal",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "411fd8c066a0143562f9a575ec6979aac940f0d2bc497147520873a2bda5732c"
+    },
+    {
+      "id": "under-chain-vertical",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "8770379af93750c89a5f6815b4417d77684b32ce818974057cf41e36f27f35a2"
+    },
+    {
+      "id": "under-hanging-chain",
+      "size": [
+        16,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "f3fd3deb087d1a0df334bc9ae697d2c4d5735204f45e56d253283a376b3ecba5"
+    },
+    {
+      "id": "under-chain-corner-ne",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "0dfdd335b69a97a3b05770c47fa0aff41308fd370cad2b0188aa6cd12002c5e6"
+    },
+    {
+      "id": "under-chain-corner-se",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "86b095ca47db921879976d6a8d7e629c831aa3f641c3cb605a2299d58133b8c0"
+    },
+    {
+      "id": "under-chain-corner-sw",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "891c07e7a9ad16eaa6499f395d3c77e9cde995695d3b0c4f007563db038c36ca"
+    },
+    {
+      "id": "under-chain-corner-nw",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "64417a8f524c6288d6290e2d2702cbd0a1589e053c46a67598fa504f279c74eb"
+    },
+    {
+      "id": "under-pulley-wheel",
+      "size": [
+        32,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "33f7af3a252c6cb2609b1dcec8f1e8f46ea8ade9d4e26af3e6612563a2b98992"
+    },
+    {
+      "id": "under-suspended-counterweight",
+      "size": [
+        32,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "2a65c2da2a018829210f2dd35f894b804195a3d06d7d39fb56cb21bca460e067"
+    },
+    {
+      "id": "under-counterweight-channel",
+      "size": [
+        32,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "5646e7e4e6403587c77c0be51ff6cbbb19c99bed189b4e7cfee2e5f3a29c64d6"
+    },
+    {
+      "id": "under-drive-shaft",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "c3da9f006fc53fe1854590057e2cf1e155b130c4a33e0e4d4018b92058b8a553"
+    },
+    {
+      "id": "under-freight-rail-ns",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "8c0e64ba5da6091589695c2bdf601509a7477127561726c17bad71e3d3161f28"
+    },
+    {
+      "id": "under-freight-rail-ew",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "14eb9ad32be6eb269434e190c27732c8622d6c00a22ca99b243d3b70522ff198"
+    },
+    {
+      "id": "under-mechanical-track",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "fd51b025a738d0c0841cdd63cf710a696cb4ff24c2412f6b2f84ff67f8273c00"
+    },
+    {
+      "id": "under-pipe-ns",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "7eb20255322ed2644f9785afc57fbf858a0813d9bb4f9ec5f5bcce35d02c5b7b"
+    },
+    {
+      "id": "under-pipe-ew",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "fa0057e10d43294f1fa55f70d0ab055c20438e06e3c88191ac325cf34b893daa"
+    },
+    {
+      "id": "under-pipe-elbow-ne",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "2c312e0c00fdc31d56823aada5aa503a830463ed2afc0379e8ee8a9acb2027c3"
+    },
+    {
+      "id": "under-pipe-tee",
+      "size": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "bc3eaa677c47fc2ba8ea5e47539df1b8c45b98aedf42505d8d8a78e4b9ef416f"
+    },
+    {
+      "id": "under-gearbox-inactive",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "8af2667749addb2403eb5993e469b5d345867fe5482a003494972021517fa655"
+    },
+    {
+      "id": "under-gearbox-active",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "d08b87056c410f81cd5ec624e5eba58959297e9607eb998739e83e047e0a0fe6"
+    },
+    {
+      "id": "under-gearbox-damaged",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "7a19792e7708b73ff26623e4ade4106aa93d7342cc9dc0025af400d870aef808"
+    },
+    {
+      "id": "under-gearbox-obstructed",
+      "size": [
+        48,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "9412debbe42695b795f71619433605db7c797043162aeeb71b611351a3f3bd9f"
+    },
+    {
+      "id": "under-pressure-gauge-idle",
+      "size": [
+        16,
+        20
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "eb1db09e36587cc9b66db76b1c78b6aef7ea4f0ca130926d19f8376e1dc1f106"
+    },
+    {
+      "id": "under-pressure-gauge-pressure",
+      "size": [
+        16,
+        20
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "e38a894649ad8169e25996018b1105e85167a0fbb387e2efb069a6081c8f3503"
+    },
+    {
+      "id": "under-pressure-gauge-failed",
+      "size": [
+        16,
+        20
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "a352cad359aed70d928bf2254dff788b160f859e1e1e5b6b69ec5311498f31a8"
+    },
+    {
+      "id": "under-large-pipe-vertical",
+      "size": [
+        32,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "614243c54024d9c2c4827bcb9f4b77cd915d111f4f997a3f88eaa6351a4c2580"
+    },
+    {
+      "id": "under-pressure-outlet-closed",
+      "size": [
+        24,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "45d12f1a20aa3547d4ba5245b23c419eea51868652ee998c2dfe705e3e6bd1ff"
+    },
+    {
+      "id": "under-pressure-outlet-released",
+      "size": [
+        24,
+        24
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "cd37617215a067e7e5bdef8f0b2f9c7fcdeff5e54a3af53456e7d62f5314cb8d"
+    },
+    {
+      "id": "under-steam-fx",
+      "size": [
+        96,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "7c84c02286b523b8672dae56d9498e90528e6123c985e01c61e2a398ccd15bc1"
+    },
+    {
+      "id": "under-waterwheel-idle",
+      "size": [
+        64,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "d945759f98571b1f250367a97a4cf371b48c92afcd04fb41311efdfaaa08c74d"
+    },
+    {
+      "id": "under-waterwheel-loop",
+      "size": [
+        256,
+        64
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "643eb09216135d88815fc354002e6a68b1a5ec886731dd1b9692180636247aea"
+    },
+    {
+      "id": "under-service-bridge-extended",
+      "size": [
+        64,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "e6a83551b722540bb0552edd0808a8a7948356da95cf8a5f173e5653e3f14cb6"
+    },
+    {
+      "id": "under-service-bridge-retracted",
+      "size": [
+        64,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "a1ec49f144aaf9cedc1204110097e2c53e7490bb0857bf8e19a8d05e14dfb71f"
+    },
+    {
+      "id": "under-freight-cart-empty",
+      "size": [
+        48,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "d33c164fede648fe6a0eadde2452d075978a0dba9ccf9aa5e75e9767f585bf67"
+    },
+    {
+      "id": "under-freight-cart-loaded",
+      "size": [
+        48,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "40bf73d49c673ee7e85927de5f0188f88b6a47311031bac80b89f4ba9487e60a"
+    },
+    {
+      "id": "under-gear-wheel-loop",
+      "size": [
+        128,
+        32
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "28d99584a49b783b9e2fc89453fa442e5efcf37bb2d0d16abc2d3314bf516602"
+    },
+    {
+      "id": "under-interlocking-gears-idle",
+      "size": [
+        64,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "30d0444bf6b7cb8ec6ade9ddcaedc7cf51bcd24908eb45c6c52dd9d393ac9ee6"
+    },
+    {
+      "id": "under-interlocking-gears-loop",
+      "size": [
+        256,
+        48
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "9ac27bfe5ffb1d25a7bbfbc61cca37a0bb1b5092302a506696b2a0c1306b13bf"
+    }
+  ]
+}
