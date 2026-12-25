@@ -297,6 +297,48 @@ export const clips = [
   {
     "scene": "tragedy",
     "speaker": "John",
+    "text": "We weren't merely guarding roads, Jim. We were holding back an ancient order that once kept this valley in chains. And my own brothers traded that sacred duty for gold, power and empty promises of greatness.",
+    "path": "assets/audio/voices/tragedy/john-7807057c926c1077.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "Jim",
+    "text": "Then it isn't just your guild those bastards have put in danger, is it?",
+    "path": "assets/audio/voices/tragedy/jim-5ba5f3d95ccd98db.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "No. It's the whole valley. We must take back the guild and rid it of the corruption that's taken hold.",
+    "path": "assets/audio/voices/tragedy/john-f09e2609fa1797d7.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "Melvin",
+    "text": "You haven't abandoned your oath, John. They have.",
+    "path": "assets/audio/voices/tragedy/melvin-c3f1f520b59d8250.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "Jim",
+    "text": "Right, then. Let's go knock on their bloody door. I've a few questions of me own.",
+    "path": "assets/audio/voices/tragedy/jim-eaf9b6a93f59486f.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "You'd stand beside me? Both of you?",
+    "path": "assets/audio/voices/tragedy/john-43abeed20af02f8b.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "Melvin",
+    "text": "Well, someone has to keep him out of trouble.",
+    "path": "assets/audio/voices/tragedy/melvin-f1767f35c681eb7f.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
     "text": "OHOHOHOH!",
     "path": "assets/audio/voices/tragedy/john-d62026c941d937ba.mp3"
   },
