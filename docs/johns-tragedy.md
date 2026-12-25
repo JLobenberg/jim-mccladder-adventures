@@ -4,7 +4,9 @@
 
 ## Story commitments
 
-The Guild of the Flatus is a fellowship of wind mages and eccentric brewers. Their forebears broke the cult’s hold on the valley. The guild swore to keep the roads closed so the people would remain free.
+**Tentative name.** Guild of the Soaring Winds gives the wind mages a dignified name with a quiet double meaning. Mr. Farty Pants is John’s personal nickname. The guild’s sacred duty is to defend the valley. If the name sticks, record the revised introduction at beat 3 alongside the archived pickups.
+
+The Guild of the Soaring Winds is a fellowship of wind mages and eccentric brewers. Their forebears broke the cult’s hold on the valley. The guild swore to keep the roads closed so the people would remain free.
 
 John could bear losing his title. What breaks him is seeing his brothers trade that sacred duty for a bribe and empty promises of wealth and power. The people they swore to protect will pay the price. Hold on his bowed head and single tear. He returns to purge the corruption so the guild can defend the valley again.
 
@@ -34,7 +36,7 @@ The Order of the Hollow Crown is a candidate name only. The visitor’s allegian
 
 ### proud.webp
 
-**Mr. Farty Pants** Ah! The illustrious Guild of the Flatus! Finest brewers, defenders and windbreakers in all the valley. Though we did have some trouble with the windows.
+**Mr. Farty Pants** Ah! The illustrious Guild of the Soaring Winds! Finest brewers, defenders and windbreakers in all the valley. Though we did have some trouble with the windows.
 
 **Jim** You never told me you belonged to a guild.
 
