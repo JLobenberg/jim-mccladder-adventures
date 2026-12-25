@@ -8,23 +8,98 @@ const arc=(t,a,b,c,d)=>ease(t,a,b)-ease(t,c,d);
 const rotate=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
 
 export function drinkPose(t){
-  const lift=arc(t,.58,1.96,3.45,4.85), sip=arc(t,1.95,2.67,2.98,3.46);
-  const swallow=arc(t,2.56,2.74,2.78,3.04)+.65*arc(t,3.05,3.17,3.21,3.41);
-  const lean=arc(t,.3,1.45,1.73,2.52)+.7*arc(t,3.09,3.91,4.1,5.12);
-  const settle=arc(t,4.47,4.88,4.9,5.56);
-  const breath=Math.sin(2*Math.PI*t/duration);
-  const head=.08*lean-.18*sip-.026*swallow+.04*settle;
-  const angle=-.03-.23*lift-.48*sip-.035*swallow;
-  const [dx,dy]=rotate(165,-109,head);
+  const lift=arc(t,.54,1.94,3.46,4.85);
+  const sip=arc(t,1.79,2.72,2.92,3.62);
+  const swallow=arc(t,2.5,2.72,2.76,3.08)+.52*arc(t,3.11,3.29,3.34,3.71);
+  const glance=arc(t,.12,.26,1.36,1.77)+.48*arc(t,3.64,3.82,4.61,4.78);
+  const idle=Math.max(0,t-duration);
+  const blink=arc(t,.34,.41,.425,.54)+arc(t,1.82,2.14,3.21,3.65)+arc(t,4.56,4.64,4.7,4.86)
+    +arc(idle%5.9,2.68,2.765,2.79,2.94);
+  const breathe=Math.sin(t*2*Math.PI/duration);
+  const brace=arc(t,.18,.52,.54,.9);
+  const lean=arc(t,.49,1.31,1.46,2.43);
+  const recoil=arc(t,1.73,2.86,3.01,4.23);
+  const exhale=arc(t,3.46,3.98,4.11,4.77);
+  const settle=arc(t,4.19,4.87,4.88,5.55);
+  const shrug=arc(t,.39,1.57,3.22,4.55);
+  const shoulder=16*shrug+11*sip-6*brace-7*settle+3*breathe;
+  const brow=7*arc(t,.15,.49,.57,1.28)+4*sip+9*arc(t,3.36,3.88,4.03,5.37);
+  const cheek=arc(t,1.65,2.31,2.42,2.79)+.7*arc(t,2.78,3.12,3.14,3.48);
+  const lips=arc(t,1.36,1.86,3.43,3.82);
+  const nod=arc(t,.23,.79,.81,1.44);
+  const head=.013*Math.sin(idle*1.83)+.118*nod+.042*lean-.156*recoil-.029*swallow+.056*exhale-.038*settle;
+  const angle=-.03+.009*Math.sin(2.34*idle)+.052*brace-.28*arc(t,.87,2.16,3.22,4.54)-.43*sip-.026*swallow+.038*settle;
+  const [dx,dy]=rotate(165+4*lips,-109,head);
   const mouth=[380+dx,385+dy];
-  const rim=[mouth[0]*lift+797*(1-lift)+65*Math.sin(lift*Math.PI),
-    mouth[1]*lift+(510+14*settle)*(1-lift)];
+  // Out past the chin, then in towards the lips. Descend closer to the chest.
+  const arcHeight=lift*(1-lift);
+  const lowering=t>3;
+  const rim=[mouth[0]*lift+(797-10*brace-9*settle)*(1-lift)+(lowering?98:212)*arcHeight,
+    mouth[1]*lift+(510+17*brace+21*settle)*(1-lift)-(lowering?19:109)*arcHeight];
   const [wx,wy]=rotate(-133*.78,216*.78,angle);
   const wrist=[rim[0]+wx,rim[1]+wy];
-  const elbow=[194+32*lift-15*sip,941-50*lift-35*sip];
-  return {lift,sip,blink:arc(t,1.92,2.13,3.22,3.43)+arc(t,4.8,4.89,4.95,5.08),head,angle,mouth,rim,wrist,elbow,
-    x:14*lean-15*sip,y:6*settle-8*lift-4*breath-4*swallow,
-    torso:.035*lean-.052*sip+.01*breath,shoulder:lift*14+sip*12};
+  // Free elbow below the sleeve. Solve for the wrist instead of scaling the arm.
+  const ey=937-52*shrug-39*sip+9*brace+10*settle;
+  const elbow=[wrist[0]-Math.sqrt(545**2-(ey-wrist[1])**2),ey];
+  return {lift,sip,blink,glance,brow,cheek,lips,exhale,swallow,head,angle,mouth,rim,wrist,elbow,
+    x:23*lean-16*recoil-5*brace+10*settle,
+    y:9*settle-10*shrug-5*breathe+6*brace+6*exhale,
+    torso:.019*lean-.031*recoil+.004*breathe,shoulder};
+}
+
+// Use the painted iris and eyebrow, with small overlapping lids in the same palette.
+function face(ctx,art,p){
+  ctx.save();
+  if(p.brow){
+    ctx.save();
+    ctx.beginPath();ctx.moveTo(377,165);ctx.lineTo(398,135);ctx.lineTo(476,148);
+    ctx.lineTo(480,182);ctx.lineTo(459,183);ctx.quadraticCurveTo(433,167,396,179);
+    ctx.lineTo(377,185);ctx.clip();
+    ctx.drawImage(art,370,123,119,76,370,123-p.brow,119,76);
+    ctx.restore();
+  }
+  const eye=(x,y,width,height,far)=>{
+    ctx.save();
+    ctx.translate(x,y);ctx.scale(width/46,height/22);
+    const lid=ctx.createLinearGradient(0,-7,0,24);
+    lid.addColorStop(0,"#803111");lid.addColorStop(.67,"#ec8c49");lid.addColorStop(1,"#ffbe71");
+    ctx.fillStyle=lid;
+    ctx.beginPath();ctx.moveTo(-2,17);ctx.bezierCurveTo(11,-7,43,-10,48,19);
+    ctx.quadraticCurveTo(27,29,-2,17);ctx.fill();
+    const shut=p.blink;
+    const mid=-14+39*shut+4*p.glance*(1-shut);
+    ctx.beginPath();ctx.moveTo(0,16);ctx.quadraticCurveTo(32,mid,46,20);
+    ctx.save();ctx.quadraticCurveTo(28,23-4*shut,0,16);ctx.clip();
+    if(shut<.96){
+      const white=ctx.createLinearGradient(0,0,0,22);
+      white.addColorStop(0,"#8c522b");white.addColorStop(.64,"#fff3da");white.addColorStop(1,"#ffdfb7");
+      ctx.fillStyle=white;ctx.fillRect(0,0,46,24);
+      ctx.drawImage(art,439,185,16,20,far?17:26-4*p.glance,2+7*p.glance,16,20);
+    }
+    ctx.restore();
+    ctx.strokeStyle="#793311";ctx.lineWidth=1.6;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-2,16);ctx.quadraticCurveTo(32,mid,46,20);
+    ctx.lineWidth=3;ctx.strokeStyle="#361308";ctx.stroke();
+    ctx.restore();
+  };
+  eye(412,182,45,22,false);
+  eye(490,184,16,11,true);
+  // A small intake, cheek tension, then parted lips on the exhale.
+  ctx.save();
+  ctx.beginPath();ctx.ellipse(442,222,27,12,.1,0,2*Math.PI);ctx.clip();
+  ctx.drawImage(art,410,207,66,35,410,207-3*p.cheek,66,35);
+  ctx.restore();
+  const gap=8*p.exhale+2*p.lips;
+  ctx.save();
+  ctx.beginPath();ctx.ellipse(529,276,30,19,0,0,2*Math.PI);ctx.clip();
+  ctx.drawImage(art,498,250,62,51,498,250,62+4*p.lips,51+gap);
+  ctx.restore();
+  if(gap>.1){
+    ctx.fillStyle="#57150c";
+    ctx.beginPath();ctx.moveTo(504,275);ctx.quadraticCurveTo(519,267,535+4*p.lips,274);
+    ctx.quadraticCurveTo(520,268+gap*2,504,275);ctx.fill();
+  }
+  ctx.restore();
 }
 
 export function paintDrink(ctx,art,t){
@@ -40,30 +115,26 @@ export function paintDrink(ctx,art,t){
   const body=()=>ctx.drawImage(art,0,0,736,1024,0,0,736,1024);
   // Rotation runs into the collar. Keep the moving beard in front of the neck.
   ctx.save();
-  ctx.beginPath();ctx.rect(0,350,736,674);ctx.clip();body();ctx.restore();
+  ctx.beginPath();ctx.moveTo(0,430);ctx.lineTo(317,350);ctx.lineTo(500,357);ctx.lineTo(736,499);ctx.lineTo(736,1024);ctx.lineTo(160,1024);ctx.lineTo(164,563);ctx.lineTo(0,499);ctx.clip();body();ctx.restore();
   ctx.save();
   ctx.translate(380,385);ctx.rotate(p.head);ctx.translate(-380,-385);
   ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(736,0);ctx.lineTo(736,396);
   ctx.lineTo(430,396);ctx.lineTo(295,367);ctx.lineTo(0,440);ctx.clip();body();
-  if(p.blink){
-    ctx.beginPath();ctx.rect(396,173,70,p.blink*39);ctx.clip();
-    const lid=ctx.createLinearGradient(0,179,0,208);
-    lid.addColorStop(0,"#8d3814");lid.addColorStop(.65,"#e98038");lid.addColorStop(1,"#ffc16d");
-    ctx.fillStyle=lid;ctx.beginPath();ctx.moveTo(408,199);ctx.quadraticCurveTo(431,156,462,200);
-    ctx.quadraticCurveTo(442,214,408,199);ctx.fill();
-    ctx.strokeStyle="#53200d";ctx.lineWidth=4;
-    ctx.beginPath();ctx.moveTo(409,197);ctx.quadraticCurveTo(434,211,458,201);ctx.stroke();
-  }
+  face(ctx,art,p);
   ctx.restore();
   // Lift the rolled sleeve around the shoulder.
   ctx.save();
-  ctx.beginPath();ctx.moveTo(0,400);ctx.lineTo(253,450);ctx.lineTo(339,519);
-  ctx.lineTo(382,635);ctx.lineTo(311,762);ctx.lineTo(300,1010);ctx.lineTo(0,1010);ctx.clip();
-  ctx.translate(0,-p.shoulder);body();ctx.restore();
+  ctx.translate(239,507-p.shoulder);
+  ctx.rotate((217-p.elbow[0])*.0008);
+  ctx.translate(-239,-507);
+  ctx.beginPath();ctx.moveTo(0,455);ctx.lineTo(238,455);
+  ctx.bezierCurveTo(355,468,398,587,342,696);
+  ctx.lineTo(300,1010);ctx.lineTo(0,1010);ctx.clip();
+  body();ctx.restore();
   const [ex,ey]=p.elbow,[wx,wy]=p.wrist;
   ctx.save();
   ctx.translate(ex,ey);ctx.rotate(Math.atan2(wy-ey,wx-ex));
-  ctx.scale(Math.hypot(wx-ex,wy-ey)/467,.73);
+  ctx.scale(545/467,.73);
   ctx.drawImage(art,780,580,690,400,-145,-187,690,400);ctx.restore();
   // Grip and tankard are a single rigid layer, pivoted on the lip.
   ctx.translate(...p.rim);ctx.rotate(p.angle);ctx.scale(.78,.78);
@@ -102,7 +173,7 @@ export function openDrink(close){
       controls.style.top=w/h<1.55?"3%":"auto";
     }
     const t=(now-start)/1000;
-    paintDrink(ctx,art,t<duration?t:duration+.14*Math.sin((t-duration)*1.6));
+    paintDrink(ctx,art,t);
     frame=requestAnimationFrame(animate);
   }
   function exit(){
