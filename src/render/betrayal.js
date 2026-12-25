@@ -67,7 +67,7 @@ export function openBetrayal(close, music, speech) {
     <nav><button>Exit</button><button>Back</button><button>Next</button></nav></section>`;
   const [exit,back,next]=dialog.querySelectorAll("button");
   const image=dialog.querySelector("img");
-  const urls=art.map(id=>new URL("../../assets/plot/"+id+".webp",import.meta.url).href);
+  const urls=art.map(id=>new URL("../../assets/plot/"+id+".webp"+(id==="betrayal"?"?v=bowed":""),import.meta.url).href);
   let index=0;
   function show(i){
     if(i>=beats.length)return leave();
