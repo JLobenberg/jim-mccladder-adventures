@@ -48,6 +48,10 @@ export function createTitleMenu({ campaigns = [{ id: "test", label: "Test Campai
   const folders = DEV_GROUPS.map(({ launches, ...group }) => ({
     ...group, rows: launches.map(key => tools.get(key)).filter(Boolean)
   })).filter(folder => folder.rows.length);
+  const shortcut = slotCampaign === "adventure" && byId("adventure") && tools.has("test6");
+  if (shortcut) folders.find(f => f.id === "test-campaigns").rows.push({
+    id: "campaign", campaign: "adventure", label: "Original Adventure · Save Slots"
+  });
   const folderFor = id => folders.find(folder => folder.id === id);
   const resume = slotCampaign ? null : byId(lastId) && byId(lastId).hasSave ? byId(lastId) : campaigns.find((c) => c.hasSave) || null; // what Continue resumes
   const items = () => {
@@ -86,7 +90,7 @@ export function createTitleMenu({ campaigns = [{ id: "test", label: "Test Campai
       api.select(i);
       const item = items()[selected], id = item.id;
       if (id === "campaign") {
-        const c = byId(item.campaign);
+        const c = byId(shortcut && screen === "main" && item.campaign === "adventure" ? "test6" : item.campaign);
         if (c.id === slotCampaign) return "slots";
         if (!c.hasSave) return `new:${c.id}`;
         target = c.id;

@@ -127,7 +127,7 @@ test("every Development launch has one category and its original action", async 
   const { listSaves } = await import("../src/save/save.js");
   const menu = createTitleMenu({ campaigns: listSaves(CAMPAIGNS, null), slotCampaign: "adventure" });
   assert.deepEqual(menu.view().items, ["Start the Adventure", "Dungeon Smash", "Development", "Options", "How to Play"]);
-  assert.equal(menu.pick(0), "slots");
+  assert.equal(menu.pick(0), "new:test6");
   assert.equal(menu.pick(1), "new:smash");
   pickLabel(menu, "Development");
   assert.deepEqual(menu.view().items, [...Object.keys(groups), "Back"]);
@@ -139,6 +139,7 @@ test("every Development launch has one category and its original action", async 
     assert.ok(v.scrollItems);
     assert.equal(v.selected, 0);
     const labels = ids.map(id => id === "taste" ? "Tasting Vault · Practice" : CAMPAIGNS.find(c => c.id === id).label);
+    if (folder === "Test Campaigns") labels.push("Original Adventure · Save Slots");
     assert.deepEqual(v.items, [...labels, "Back"]);
     ids.forEach((id, row) => {
       let action = menu.pick(row);
@@ -150,6 +151,7 @@ test("every Development launch has one category and its original action", async 
       assert.equal(action, id === "taste" ? "taste" : "new:" + id);
       launches.push(action);
     });
+    if (folder === "Test Campaigns") assert.equal(pickLabel(menu,"Original Adventure · Save Slots"),"slots");
     menu.move(1);
     assert.equal(menu.view().items[menu.view().selected], "Back");
     menu.pick();
@@ -166,7 +168,9 @@ test("saved tests retain Continue, protected reset and focus while temporary lau
   const { listSaves } = await import("../src/save/save.js");
   const storage = { getItem: () => JSON.stringify({ v: 2, room: "wild_gate" }) };
   const menu = createTitleMenu({ campaigns: listSaves(CAMPAIGNS, storage), slotCampaign: "adventure", lastId: "test3" });
-  assert.equal(menu.pick(), "slots");
+  assert.equal(menu.pick(), null);
+  assert.equal(menu.pick(), "continue:test6");
+  menu.back();
   assert.equal(menu.pick(1), "new:smash");
   pickLabel(menu, "Development");
   for (const [folder, ids] of Object.entries(groups)) {
@@ -402,4 +406,19 @@ test("the main logo reads in title order with a two-line subtitle", () => {
   assert.equal(subtitle.split("\n").length, 2);
   assert.equal([big, subtitle].join(" ").replaceAll("\n", " "),
     "JIM McCLADDER and the Lost Roads of Schnitzelfritz Valley");
+});
+
+test("Start the Adventure shares the full Test 6 save and safe restart prompt", async () => {
+  const { CAMPAIGNS } = await import("../src/data/campaigns.js");
+  const menu = createTitleMenu({slotCampaign:"adventure",campaigns:CAMPAIGNS.map(c=>({...c,hasSave:true}))});
+  for (const route of [["Start the Adventure"],["Development","Test Campaigns","Test Campaign 6","Play Full Campaign"]]) {
+    for(const label of route)pickLabel(menu,label);
+    assert.equal(menu.view().big,"Test Campaign 6");
+    assert.equal(menu.pick(), "continue:test6");
+    pickLabel(menu,"New Game");
+    assert.equal(menu.view().selected,0);
+    assert.equal(menu.view().items[0],"Keep my progress");
+    assert.equal(menu.pick(1),"erase:test6");
+    menu.back();
+  }
 });
