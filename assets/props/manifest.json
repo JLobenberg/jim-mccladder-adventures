@@ -863,6 +863,106 @@
       "blocks": true,
       "overhead": false,
       "doors": []
+    },
+    {
+      "id": "office-coat-hook",
+      "file": "office-coat-hook.png",
+      "size": [
+        16,
+        32
+      ],
+      "anchor": [
+        8,
+        32
+      ],
+      "footprint": {
+        "w": 0.75,
+        "d": 0.4
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "placeholder": true
+    },
+    {
+      "id": "office-absence-book",
+      "file": "office-absence-book.png",
+      "size": [
+        16,
+        32
+      ],
+      "anchor": [
+        8,
+        32
+      ],
+      "footprint": {
+        "w": 0.75,
+        "d": 0.4
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "placeholder": true
+    },
+    {
+      "id": "office-stamp-box",
+      "file": "office-stamp-box.png",
+      "size": [
+        16,
+        32
+      ],
+      "anchor": [
+        8,
+        32
+      ],
+      "footprint": {
+        "w": 0.75,
+        "d": 0.4
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "placeholder": true
+    },
+    {
+      "id": "office-notice",
+      "file": "office-notice.png",
+      "size": [
+        16,
+        32
+      ],
+      "anchor": [
+        8,
+        32
+      ],
+      "footprint": {
+        "w": 0.75,
+        "d": 0.4
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "placeholder": true
+    },
+    {
+      "id": "office-register",
+      "file": "office-register.png",
+      "size": [
+        16,
+        32
+      ],
+      "anchor": [
+        8,
+        32
+      ],
+      "footprint": {
+        "w": 0.75,
+        "d": 0.4
+      },
+      "blocks": true,
+      "overhead": false,
+      "doors": [],
+      "placeholder": true
     }
   ]
 }

@@ -26,12 +26,25 @@ export function buildTrial(save,characters,portraits){
   const tap=w.dry_tap;
   tap.props.find(p=>p.art==="barrel-pair"&&p.x===20).y=13.5;
   station(tap,"gi_mail",19.5,4.3,"Sort the post");
+  const {dry_office:office}=w;
+  for(const [id,art,x,y,prompt] of [
+    ["gi_records","office-register",8,9,"Read the freight register"],
+    ["gi_hook","office-coat-hook",6,6,"Look at the coat"],
+    ["gi_absbook","office-absence-book",17.5,7,"Read the absence book"],
+    ["gi_stampbox","office-stamp-box",20,8.5,"Open the stamp box"],
+    ["gi_notice","office-notice",4,9,"Read the Commission notice"]
+  ]){
+    office.props.push({id:art,x,y});
+    station(office,id,x,y+.55,prompt);
+  }
   station(woods,"gi_tree",22,28,"Check the oak");
   station(w.dry_cottage_east,"gi_gravy",8,8.5,"Read the gravy recipe");
   station(hall,"gi_lids",18,53.5,"Inspect the lids");
   return w;
 }
 
+// Saves from before the notice had already read the finding as the fourth paper.
+const noticeSeen=g=>g("gi_finding")||g("t5_leaf")>=4;
 export function stationScene(t,story){
   const g=story.get,key=t.dialogue??t.id;
   if(t.door)return null;
@@ -40,6 +53,9 @@ export function stationScene(t,story){
   if(t.gi==="gi_gravy")return g("co_friends")&&!g("gi_env3")?"gi_gravy":"gi_recipe";
   if(t.gi==="gi_tree")return g("gi_oak")?"gi_bark":"gi_tree";
   if(t.gi==="gi_lids")return "gi_lids";
+  if(t.gi==="gi_records")return !g("co_recipe")?"early_office":!g("t5_search")?"mayor":"desk_menu";
+  const clue={gi_hook:"gi_coatCheck",gi_absbook:"gi_absences",gi_stampbox:"gi_docket",gi_notice:"gi_notice"}[t.gi];
+  if(clue)return clue;
   if(t.gi==="ledger"&&g("gi_odo")&&!g("gi_ledger"))return "gi_ledger";
   if(key==="desk"&&!g("gi_board"))return "gi_board";
   if(key==="round_guild"&&!g("co_publican"))return !g("gi_tap")?"publican":!g("gi_brief")?"gi_handwriting":"gi_parcels";
@@ -51,8 +67,10 @@ export function stationScene(t,story){
   if(key==="tc4_rts_hare_mark"&&g("tr_dermot")&&!g("gi_dermot")&&g("gi_slate")&&!g("co_supper"))return "gi_dermot";
   if(t.id==="mike-mcgurk"&&g("gi_slate")&&!g("gi_env1"))return "gi_toast";
   if(key==="nest"&&g("co_recipe")&&!g("gi_env4"))return "gi_hat";
-  if(["mayor","search","circular"].includes(key)&&!g("co_route")&&g("t5_leaf")===5)
-    return !g("gi_inspect")?"gi_clerk":!g("gi_clerk")?"gi_corner":"gi_compare";
+  // The counter (where the mayor is reachable) moves the case on once the two
+  // pages are read. The register on its stand always opens the records.
+  if(!g("co_route")&&g("co_recipe")&&g("t5_search")&&(key==="search"||key==="mayor"))
+    return g("t5_leaf")<2?"desk_menu":!noticeSeen(g)?"gi_pointNotice":!g("gi_inspect")?"gi_clerk":"gi_compare";
   if(!g("t5_empty_run")){
     if(t.run==="stool"&&g("co_seal")&&!g("t5_brass"))return g("gi_truth")?"take_brass":"gi_stool";
     if(t.run==="nessa")return !g("gi_people")?"gi_early":!g("t5_carter")?"carter":!g("gi_truth")?"gi_visit":
@@ -64,12 +82,14 @@ export function stationScene(t,story){
 }
 
 const prompts={gi_handwriting:"Ask about the stranger",gi_parcels:"Sort the post",gi_weigh:"Ask about empties",
-  gi_clerk:"Ask about the clerk",gi_corner:"Inspect the clerk’s desk",gi_compare:"Compare dates",gi_truth:"Show Peg the letter",
+  gi_clerk:"Ask about the clerk",gi_compare:"Show the evidence",desk_menu:"Read the freight register",gi_pointNotice:"Ask about the lift",
+  gi_coatCheck:"Look at the coat",gi_absences:"Read the absence book",gi_docket:"Open the stamp box",gi_notice:"Read the Commission notice",gi_truth:"Show Peg the letter",
   gi_dial:"Weigh the casks",gi_road:"Bring Nessa the tally",gi_frame:"Fit the stamps",gi_ledger:"Check Odo’s book",
   gi_toast:"Raise a toast",gi_hat:"Inspect the paper hat",gi_pipe:"Ask about the washer",gi_board:"Check the board"};
 export function talkPrompt(t,s){
   const id=stationScene(t,s);
   if(id==="ride"&&t.run==="nessa")return "Ride to Odo";
+  if(id==="desk_menu"&&t.gi!=="gi_records")return base.talkPrompt(t,s);
   return prompts[id]??(id?.startsWith("gi_")?t.prompt||("Talk to "+t.name):base.talkPrompt(t,s));
 }
 // Keep a plus for optional evidence and follow-ups, distinct from a new offer.
@@ -80,7 +100,7 @@ export function sideOffer(t,s){
 }
 export function questMarker(t,s,state){
   const id=stationScene(t,s);
-  if(["gi_handwriting","gi_parcels","gi_clerk","gi_corner","gi_compare","gi_truth","gi_weigh","gi_dial","gi_road","carter","stamp"].includes(id))return "main";
+  if(["gi_handwriting","gi_parcels","gi_clerk","gi_pointNotice","gi_compare","gi_truth","gi_weigh","gi_dial","gi_road","carter","stamp"].includes(id))return "main";
   // The toast can occupy Mike's conversation. Mark still offers the dispute.
   if(t.id==="mark-mcflurp" && id==="dispute" && s.get("gi_slate")&&!s.get("gi_env1"))return "side";
   if(id==="laundry" || id==="hare")return "side";
@@ -123,9 +143,16 @@ export function roundGoal(story,room,pad){
   if(g("gi_tap")&&!g("co_publican"))return g("gi_brief")?
     lead("gi_post","The last post","Check the right-hand shelf at the Dry Tap. Match the stamp to the postcard.","A parcel for anyone who knows how to post one.","dry_tap","gi_mail","Shelf"):
     lead("gi_brief","The ledger","Ask the Dry Tap publican who took your name.","The man with the ledger knew Jim’s spelling mattered.","dry_tap","round_guild","Publican");
-  if(!g("co_route")&&g("t5_leaf")===5)return lead("gi_clerk","Gone to Ireland",
-    !g("gi_inspect")?"Ask the mayor about the missing clerk.":!g("gi_clerk")?"Check the absences and stamp box at the clerk’s desk.":"Compare the dates with the mayor.",
-    "The inspection date looks wrong. Who checked the other dates?","dry_office",g("gi_inspect")&&!g("gi_clerk")?"circular":"search","Clerk’s desk");
+  if(!g("co_route")&&g("co_recipe")&&g("t5_search")){
+    const at=(id,text,target,label,heading="Gone to Ireland")=>lead(id,heading,text,
+      "Granny’s jug is in the register. The office clerk isn’t anywhere.","dry_office",target,label);
+    if(g("t5_leaf")<2)return at("gi_register",g("t5_leaf")?"Check the outward book at the register desk.":"Match Granny’s number at the register desk.","search","Register","The missing jug");
+    if(!noticeSeen(g))return at("gi_notice","Read the Commission’s notice on the office wall.","gi_notice","Notice","The missing jug");
+    if(!g("gi_inspect"))return at("gi_clerk","Ask the mayor about the missing clerk.","search","Mayor");
+    if(!g("gi_names")&&!g("gi_clerk"))return at("gi_clerk","Look through what the clerk left behind.","gi_absbook","Absence book");
+    if(!g("gi_date")&&!g("gi_clerk"))return at("gi_clerk","Find out where the mayor’s stamp came from.","gi_stampbox","Stamp box");
+    return at("gi_clerk","Show the mayor two things that can’t both make sense.","search","Mayor");
+  }
   if(g("co_route")&&!g("t5_empty_run")){
     const woods="dry_forest", meadow="dry_arrival";
     if(!g("gi_trudi"))return lead("gi_weigh","Return empty",g("gi_odo")?"Weigh four different casks at Odo’s scales.":"Ask Odo about empties at the southern fork in the Rotten Woods.",
@@ -148,7 +175,7 @@ export function puzzleHelp(room,g,p){
   if(room.id==="dry_tap"&&g("gi_brief")&&!g("gi_post"))return ["Post","Check the sister’s postcard.","The stamp belongs at the top right."];
   if(room.id==="dry_forest"&&g("gi_ride")&&!g("t5_empty_run"))return ["Odo’s stamp","Think of how an empty gets in.","Slide it in notch down."];
   if(room.id==="dry_forest"&&g("gi_trudi")&&!g("gi_oak"))return ["Dry oak","Look north of the logging camp.","Try the bare roots, away from the mushrooms."];
-  if(room.id==="dry_office"&&g("gi_inspect")&&!g("co_route"))return ["Missing clerk","Compare the first absence and the docket.","The stamp arrived a week early."];
+  if(room.id==="dry_office"&&g("gi_inspect")&&!g("co_route"))return ["Missing clerk","Two things the clerk left have dates on them.","Put the absence book beside the stamp docket and see which came first."];
   if(room.id==="dry_forest"&&g("gi_odo")&&!g("gi_trudi"))return ["Weighing","Change banks for three more casks.","Try four different numbers."];
   return base.puzzleHelp(room,g,p);
 }

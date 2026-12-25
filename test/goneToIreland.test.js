@@ -80,13 +80,42 @@ test("Melvin and Peg unlock the north road, pub post is retryable",()=>{
   const after=run("investigation");after.enter("dry_tap");after.talk("mike-mcgurk",0,1);assert.ok(after.g("gi_env1"));
   b.enter("dry_workshop_ne");b.talk("villager-tradesman");assert.ok(b.g("gi_env2"));
 });
-test("clerk evidence in either order, wrong dates and chapter resume",()=>{
-  for(const first of [1,2]){
+const scene=(a,id)=>game.stationScene([...a.room.npcs,...a.room.interactables].find(t=>t.id===id),a.story);
+test("shortcut plays the investigation: two pages, the notice, then evidence in either order",()=>{
+  for(const flip of [false,true]){
     const a=run("investigation");
-    a.goal("gi_clerk");a.talk("search");a.talk("circular",0,first);
-    assert.ok(!a.g("gi_clerk"));a.talk("mayor",3-first);
-    a.begin("search");a.enter("dry_office");a.finish(0,1);assert.ok(a.g("co_route"));
+    assert.equal(a.g("t5_leaf"),0);a.goal("gi_register");
+    a.talk("search",0,0,2); // inward, outward, close
+    assert.equal(a.g("t5_leaf"),2);a.goal("gi_notice");
+    assert.equal(scene(a,"search"),"gi_pointNotice");
+    a.talk("gi_notice");a.goal("gi_clerk");a.talk("search");assert.ok(a.g("gi_inspect"));
+    a.talk("search");assert.ok(!a.g("co_route"),"nothing to show yet");
+    for(const id of flip?["gi_stampbox","gi_absbook"]:["gi_absbook","gi_stampbox"])a.talk(id);
+    a.talk("gi_hook");
+    a.talk("search",3); // back out
+    a.talk("search",2,0,3); // coat is the wrong evidence, then back out
+    assert.ok(!a.g("co_route"));
+    assert.equal(scene(a,"gi_records"),"desk_menu");assert.equal(scene(a,"circular"),"circular");
+    a.talk("gi_records",1,1,0,2); // review the inward page again, back, close
+    a.talk("search",flip?1:0,0);
+    assert.ok(a.g("co_route")&&a.g("gi_absences"));
+    assert.equal(scene(a,"gi_absbook"),"gi_absences","evidence stays readable");
   }
+});
+test("standing at the counter reaches the case, not only the records",()=>{
+  const w=game.buildTrial(chapters.investigation.save);
+  const s=createState(w.dry_office,defs);
+  Object.assign(s.player,{x:12,y:8.4,facing:{x:0,y:-1}});
+  const t=findInteractable(s).target;
+  assert.equal(t.id,"search");
+  assert.equal(game.stationScene(t,createStory({co_recipe:true,t5_search:true,t5_leaf:2,gi_finding:true,gi_inspect:true})),"gi_compare");
+});
+test("full start reaches the register through the mayor, and old saves keep their place",()=>{
+  const a=run("investigation");a.story.apply({t5_search:false});
+  assert.equal(scene(a,"mayor"),"mayor");assert.equal(scene(a,"search"),"mayor");
+  a.talk("mayor",0,0,2);assert.equal(a.g("t5_leaf"),2);
+  const old=run("investigation");old.story.apply({t5_leaf:5,gi_inspect:true,gi_names:true,gi_date:true,gi_clerk:true});
+  old.goal("gi_clerk");old.talk("mayor",0,0);assert.ok(old.g("co_route"));
 });
 test("a load is counted once, the oak in either order, Peg, tally and wrong stamp",()=>{
   for(const early of [true,false]){
@@ -146,7 +175,7 @@ test("the live collision and compass can reach each new valley stop",()=>{
   const save=chapters.woods.save, w=game.buildTrial(save),story=createStory(save.story.flags);
   for(const [id,x,y,targets] of [
     ["dry_tap",12,14,["round_guild","tc4_rts_shelf","mike-mcgurk"]],
-    ["dry_office",12,12,["search","circular"]],
+    ["dry_office",12,12,["search","circular","gi_records","gi_hook","gi_absbook","gi_stampbox","gi_notice"]],
     ["dry_meadow_cottage",12,14,["villager-elder-woman"]],
     ["dry_cottage_east",12,14,["gi_gravy"]],
     ["dry_workshop_ne",12,14,["villager-tradesman"]],
