@@ -336,7 +336,7 @@ export function restoreTownLayout(room, story) {
 // The main job in a line, for the journal outside the town.
 export function townJob(story) { const { title, task, summary } = questLog(story.snapshot()).find(q => q.main); return { title, task, summary }; }
 export const hour = story => HOURS[Number(story.get("nn_phase")) || 0];
-export const marker = (npc, story) => npc.person && markFor(npc.person, story);
+export const marker = (npc, story, showOffers=false) => npc.person && markFor(npc.person, story, showOffers);
 
 export function where(target, flags, world) {
   if (!target) return null;

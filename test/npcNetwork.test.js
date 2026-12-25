@@ -291,8 +291,14 @@ test("the town is quiet on arrival: one marker, one quest, then it opens up", ()
   assert.deepEqual(marks(), ["lotte"]);
   assert.deepEqual(questLog(me.flags).filter(q => q.active).map(q => q.id), ["so"]);
   me.go({ room: "trade_pub" });
-  for (let n = 0; n < 3; n++) me.talk("nn_lotte", o => 0);
+  me.talk("nn_lotte", o => 0);
+  assert.equal(town.marker({person:"lotte"},me.story,true),"offer");
+  assert.deepEqual(questLog(me.flags).filter(q=>q.active&&!q.main),[]);
+  for (let n = 1; n < 3; n++) me.talk("nn_lotte", o => 0);
   const now = marks();
+  const offers=now.filter(person=>town.marker({person},me.story,true)==="offer");
+  assert.ok(offers.length && !offers.includes("lotte"));
+  assert.deepEqual(questLog(me.flags).filter(q=>q.active&&!q.main).map(q=>q.id),["mo"]);
   assert.ok(now.length > 1 && now.length < 7, now.join());
   assert.ok(now.map(id => town.marker({ person: id }, me.story)).includes("main"));
 });

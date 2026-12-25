@@ -72,9 +72,18 @@ export function talkPrompt(t,s){
   if(id==="ride"&&t.run==="nessa")return "Ride to Odo";
   return prompts[id]??(id?.startsWith("gi_")?t.prompt||("Talk to "+t.name):base.talkPrompt(t,s));
 }
+// Keep a plus for optional evidence and follow-ups, distinct from a new offer.
+export function sideOffer(t,s){
+  const id=stationScene(t,s);
+  return ["dispute","laundry","hare"].includes(id) ||
+    (id==="bar"&&!s.get("round_tasting")&&!s.get("round_exposed"));
+}
 export function questMarker(t,s,state){
   const id=stationScene(t,s);
   if(["gi_handwriting","gi_parcels","gi_clerk","gi_corner","gi_compare","gi_truth","gi_weigh","gi_dial","gi_road","carter","stamp"].includes(id))return "main";
+  // The toast can occupy Mike's conversation. Mark still offers the dispute.
+  if(t.id==="mark-mcflurp" && id==="dispute" && s.get("gi_slate")&&!s.get("gi_env1"))return "side";
+  if(id==="laundry" || id==="hare")return "side";
   if(["gi_toast","gi_pipe"].includes(id))return "side";
   return id?.startsWith("gi_")?null:base.questMarker(t,s,state);
 }
@@ -91,6 +100,16 @@ export function syncReturnToSenderStations(state,story){
 
 export function roundGoal(story,room,pad){
   const goal=base.roundGoal(story,room,pad),g=story.get;
+  // Older editions publish leads at story milestones. Only a real start
+  // belongs in Six's log, before the picker, archive and town read it.
+  if(goal.sides)goal.sides=goal.sides.filter(q=>{
+    if(q.done)return true;
+    if(q.id==="linen")return g("round_missing")||g("round_linen");
+    if(q.id==="taste")return g("tc3_bitter_accepted")||g("tc3_bitter_book");
+    if(q.id==="cask")return g("round_tasting")||g("round_exposed");
+    return true;
+  });
+  if(!g("tc4_rts_started") && goal.local?.startsWith("Optional · Inspect the Hare mark"))delete goal.local;
   function lead(id,heading,text,summary,where,target,label){
     return {...goal,roundStep:id,runHeading:heading,runContext:summary,text,task:text,
       navigation:{id,room:where,target,label,emptyRun:true}};

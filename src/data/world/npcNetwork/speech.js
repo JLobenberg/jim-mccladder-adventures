@@ -68,12 +68,14 @@ export const conversation = (id, storyNow) => ({ choiceScope: "nn_" + id, get va
 // A side quest hangs its first mark on one person, two of them only once Jim has
 // something to go on; after that, on whoever has more to say about it.
 const LEAD = /_seal$/, OPENS = { sw: "agnes", np: "niamh", ko: "roisin", td: "greta", lh: "edda" }, LATER = ["td", "lh"];
-export function marker(id, story) {
+export function marker(id, story, showOffers=false) {
   const get = f => story.get("nn_" + f);
   if (!CAST[id]) return null;
   if (!get("so_start")) return id === "lotte" ? "main" : null;
   const items = [...scenesFor(id).filter(s => waiting(story, s)), ...person(id).beats.filter(b => waiting(story, b)), ...person(id).topics.filter(t => !t.quiet && openTopic(story, t))].filter(i => i.q);
   if (items.some(i => i.q === "so" && (!LEAD.test(i.id) || (get("ld_" + id) && !get("so_four"))))) return "main";
+  if (showOffers && items.some(i => i.q !== "so" && i.set?.[i.q+"_start"] &&
+      !get(i.q+"_start") && !get(i.q+"_done"))) return "offer";
   return items.some(i => i.q !== "so" && (get(i.q + "_start") ? !get(i.q + "_done") : OPENS[i.q] === id && (!LATER.includes(i.q) || get("so_n")))) ? "side" : null;
 }
 

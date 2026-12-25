@@ -147,6 +147,11 @@ export function createNetworkJournal({ stage, story, device, world, room, player
   };
   return {
     get open() { return shown; },
+    scrollStick(y=0,dt){
+      if(Math.abs(y)<=.22)return;
+      const article=body.querySelector("article");
+      if(article)article.scrollTop+=Math.sign(y)*(Math.abs(y)-.22)/.78*dt*Math.max(300,article.clientHeight*1.8);
+    },
     toggle(next) { shown && !next ? close() : show(next); },
     help() { show("quests"); },
     input(code) {

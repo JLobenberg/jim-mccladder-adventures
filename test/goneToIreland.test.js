@@ -227,3 +227,57 @@ test("Return to Sender stays a side bearing up to the actual office and shelf in
     assert.ok(guide(s.player).search);
   }
 });
+
+test("Six hides village leads through refusal and retains accepted quests on reload",()=>{
+  const a=run("investigation");
+  a.enter("dry_tap");
+  const goal=(story=a.story)=>questSelection(game.roundGoal(story,a.room,false),story);
+  const ids=()=>goal().sides.map(q=>q.id);
+  const marker=id=>game.questMarker([...a.room.npcs,...a.room.interactables].find(t=>t.id===id),a.story,{room:a.room});
+  assert.deepEqual(ids(),[]);
+  assert.equal(marker("publican"),"side");
+  assert.equal(marker("mark-mcflurp"),"side");
+  a.talk("publican",1,0);
+  a.talk("mark-mcflurp",0);
+  assert.deepEqual(ids(),[]);
+  assert.equal(marker("publican"),"side");
+  a.talk("publican",1,1);
+  assert.deepEqual(ids(),["cask"]);
+  assert.equal(marker("publican"),null);
+  a.talk("mark-mcflurp",2);
+  assert.equal(marker("mark-mcflurp"),null);
+  a.enter("dry_village");
+  assert.equal(marker("laundry"),"side");
+  a.talk("laundry");
+  assert.equal(marker("laundry"),null);
+  assert.deepEqual(ids(),["taste","linen","cask"]);
+  for(const tracked_side of [2,3,4]){
+    const resumed=createStory({...a.story.snapshot(),tracked_side});
+    assert.equal(goal(resumed).questPicker.active,tracked_side);
+  }
+  a.story.apply({round_cask_member:true,tc3_bitter_paid:true,round_mended:true});
+  assert.equal(goal().sides.filter(q=>q.done).length,3);
+  assert.ok(!goal().questPicker.choices.some(q=>q.trackingId));
+});
+test("Six preserves gold priority and requires opting into the supper table quest",()=>{
+  const a=run("tap");a.enter("dry_tap");
+  assert.equal(game.questMarker(a.room.npcs[0],a.story,{room:a.room}),"main");
+  const b=run("town");b.enter("dry_tap");
+  const log=()=>game.roundGoal(b.story,b.room,false);
+  assert.ok(!log().local?.includes("Hare mark"));
+  b.talk("tc4_rts_hare_mark",0);
+  assert.deepEqual(log().sides,[]);
+  b.talk("tc4_rts_hare_mark",1);
+  assert.deepEqual(log().sides.map(q=>q.id),["return_to_sender"]);
+});
+test("Melvin's thread can start in the woods, then move from tracked to completed",()=>{
+  const a=run("woods");
+  const goal=()=>questSelection(game.roundGoal(a.story,a.room,false),a.story);
+  a.story.apply({tracked_side:4});
+  assert.equal(goal().questPicker.active,0);
+  a.enter("dry_forest");a.talk("round_linen");
+  assert.equal(goal().questPicker.active,4);
+  a.enter("dry_village");a.talk("laundry");
+  assert.ok(goal().sides.find(q=>q.id==="linen").done);
+  assert.equal(goal().questPicker.active,0);
+});

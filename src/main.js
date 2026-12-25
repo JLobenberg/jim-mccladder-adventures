@@ -1729,7 +1729,7 @@ function padPress(b) {
   const code = { up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight", a: "Enter", b: "Escape", start: "KeyM", back:"Tab" }[b];
   if (market) { market.input(b === "pack" ? "Escape" : code); return; }
   if (journal.open) {
-    if (["up","down","left","right","a"].includes(b)) return journal.navigate(b);
+    if (journal.navigate && ["up","down","left","right","a"].includes(b)) return journal.navigate(b);
     const shortcut = notes && b === "y" ? "KeyQ" : fifth && b === "x" ? "KeyH" : null;
     journal.input(shortcut || (b === "lb" ? "PageUp" : b === "rb" ? "PageDown" : code));
     return;
@@ -2174,7 +2174,9 @@ function createSigns(signs) {
     }
   };
 }
-const questMarkers = roads || network || fifth ? [...state.npcs, ...(room.cast || []).filter(npc => npc.homeRoom === room.id)]
+// In Six the laundry and the supper table start conversations with Melvin.
+const sideStations = campaign.id==="test6" ? state.interactables.filter(t=>["laundry","tc4_rts_hare_mark"].includes(t.id)) : [];
+const questMarkers = roads || network || fifth ? [...state.npcs, ...sideStations, ...(room.cast || []).filter(npc => npc.homeRoom === room.id)]
   .filter(npc => npc.dialogue)
   .map(npc => {
     const icon = document.createElement("span");
@@ -2189,10 +2191,13 @@ function drawQuestMarkers() {
   if (story.version !== questMarkerVersion) {
     questMarkerVersion = story.version;
     for (const marker of questMarkers) {
-      marker.kind = roads || network ? (roads ?? network).marker(marker.npc,story) : rivals.questMarker(marker.npc, story, state);
+      const kind = network ? network.marker(marker.npc,story,campaign.id==="test6") :
+        roads ? roads.marker(marker.npc,story) : rivals.questMarker(marker.npc,story,state);
+      marker.kind = kind==="offer" ? "side" : kind;
       if (marker.kind) {
         marker.icon.dataset.kind = marker.kind;
-        marker.icon.textContent = marker.kind === "main" ? "!" : "+";
+        const offer = kind==="offer" || (kind==="side" && !network && rivals?.sideOffer?.(marker.npc,story));
+        marker.icon.textContent = marker.kind === "main" || offer ? "!" : "+";
         marker.icon.setAttribute("role", "img");
         marker.icon.setAttribute("aria-label", marker.kind === "main" ? "Main quest available" : "Side quest available");
       }
