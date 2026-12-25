@@ -340,6 +340,7 @@ window.addEventListener("pointerdown", unlockAudio);
 // Dialogue: E / Space / Enter talks to the NPC you are facing, then skips / advances.
 const stageEl = document.getElementById("stage");
 if (fifth) stageEl.classList.add("t5");
+if (room.ireland) stageEl.classList.add("ireland");
 const collisionLegend = document.getElementById("combat-collision-legend");
 if (canShowCombatOutlines) collisionLegend.dataset.mode = shootTest ? "shoot" : "hit";
 // Dialogue UI art (assets/ui/dialogue-ui.json, drawn by the art side). Without it the plain built-in box is used.
@@ -476,9 +477,10 @@ const objective = (routed || pilot) && storyGoal ? mode => questSelection(guided
 if (storyRun && started) recordVisit(story, room.id);
 // Test 4 shares the expanded world. Only named Adventure slots opt into this UI.
 const quietAdventure = fifth || adventure && route === EXPANDED_ROUND;
-const openingPractice=fifth && (!chapterRun || chapterRun.id==="labyrinth");
+const openingPractice=fifth && (!chapterRun || chapterRun.id==="labyrinth" || chapterRun.id==="ireland");
 const firstFight=createFirstFight(state,story,openingPractice,loaded?.enemies?.wl_first);
-const allowed=firstFight.allowed;
+// The village has nothing to fight: only the journal is on offer there.
+const allowed=room.ireland ? action=>action==="Journal" : firstFight.allowed;
 if (openingPractice && isAwakening(room.id) && (firstFight.enabled() || !story.get("co_pint"))) stageEl.classList.add("first-lessons");
 const fieldGuide = createFieldGuide(state, story, { quietAdventure });
 const touchScreen = matchMedia("(pointer:coarse)");
@@ -2103,6 +2105,7 @@ function frame(now) {
     snap.company = {actors:partyCast.map(n=>state.party.find(c=>c.id===n.id) ?? {id:n.id,hidden:true})};
     for(const n of room.npcs) if(n.leaveWhen && story.get(n.leaveWhen)) snap.company.actors.push({id:n.id,hidden:true});
   }
+  if (room.ireland && story.get("ie_bus")) snap.company = {...snap.company,actors:[...(snap.company?.actors??[]),{id:"ie_stranger",hidden:true}]};
   if (townShot?.active) snap.company = {...snap.company,focus:townShot.focus};
   if (roaming) roaming(snap,playSeconds,pausedForUI() || wasPaused || company.active ||
     lessons.visible || !!near || !!freeze || !!rumbleTime);

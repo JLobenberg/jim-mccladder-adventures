@@ -14,7 +14,7 @@ import { stationScene } from "./index.js";
 
 // Only the open-air Valley maps use a destination bearing. Interiors
 // and dungeon floors still guide Jim around walls.
-const outdoors = new Set(["dry_arrival","dry_crossing","dry_village","dry_fields","dry_forest"]);
+const outdoors = new Set(["dry_arrival","dry_crossing","dry_village","dry_fields","dry_forest","ie_village"]);
 
 const indoorStations = {
   dry_tap: {

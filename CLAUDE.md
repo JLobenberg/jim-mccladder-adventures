@@ -112,3 +112,5 @@ movement (diagonals normalised), circle-vs-AABB collision with sliding, smooth f
 - Swing art (`docs/SPRITE_SPEC.md`, art side) and the tankard's feel (timing numbers in `src/sim/attacks.js`, director's call)
 - Deferred from the pilot: Jameson shot, Farty's Fart Attack cues; art for mugs, drinks, drops and VFX (art side); expand past the pilot
 - Real title artwork (art side; hook it into `#title` in `game.html`), manual save slots / cloud sync if ever wanted
+
+**Kilnabrack prologue (Test Campaign 6 only, words are a first draft):** a new Test 6 game starts in Jim's cottage, then a village day (`src/data/goneToIreland/prologue.js`: rooms `ie_home`, `ie_village`, flags `ie_*`, scenes, journal goals) ending at the pub door, which leads into the unchanged opening in `prison_block`. Art is borrowed from Kilderkin, the cottages and Trade Town. Checkpoints: `ireland` (the morning) and `labyrinth` (straight to the pub). Tests: `test/irelandPrologue.test.js`.

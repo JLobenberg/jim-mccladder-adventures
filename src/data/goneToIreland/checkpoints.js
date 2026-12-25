@@ -29,6 +29,12 @@ function locations() {
     return save;
   }
 
+  // A fresh start in Kilnabrack, ahead of the pub shortcut.
+  const morning = structuredClone(base.labyrinth.save);
+  morning.room = "ie_home";
+  Object.assign(morning.player, world.ie_home.playerStart);
+  result.ireland = {label:"Ireland Village · The Morning Before", verified:true, save:morning};
+
   for (const [id, fixture] of Object.entries(base)) {
     result[id] = {...fixture, label:labels[id] ?? fixture.label};
     if (id === "labyrinth") {

@@ -2,7 +2,7 @@
 import { chapters as previous } from "../test5/chapters.js";
 
 export const chapters = structuredClone(previous);
-const labels = {meadow:"The Stool · From the Arch",tap:"The Last Post",investigation:"Village Investigation",woods:"Return Empty",receiving:"Goods Inward · Receiving Halls"};
+const labels = {labyrinth:"The Pub · A Stranger’s Pint",meadow:"The Stool · From the Arch",tap:"The Last Post",investigation:"Village Investigation",woods:"Return Empty",receiving:"Goods Inward · Receiving Halls"};
 for (const [id, {save}] of Object.entries(chapters)) {
   const f=save.story.flags;
   if (labels[id]) chapters[id].label=labels[id];

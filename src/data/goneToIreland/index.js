@@ -2,6 +2,7 @@
 export * from "../test5/index.js";
 import * as base from "../test5/index.js";
 import * as edition from "./scenes.js";
+import { addPrologue, prologueGoal, prologueMarker } from "./prologue.js";
 
 export const createPerformance=options=>base.createPerformance({...options,edition});
 
@@ -29,12 +30,13 @@ export function buildTrial(save,characters,portraits){
   station(woods,"gi_tree",22,28,"Check the oak");
   station(w.dry_cottage_east,"gi_gravy",8,8.5,"Read the gravy recipe");
   station(hall,"gi_lids",18,53.5,"Inspect the lids");
-  return w;
+  return addPrologue(w,characters);
 }
 
 export function stationScene(t,story){
   const g=story.get,key=t.dialogue??t.id;
   if(t.door)return null;
+  if(key.startsWith("ie_"))return key;
   if(t.gi==="peg")return !g("gi_peg")?"gi_visitor":g("gi_truth")?"gi_kettle":g("t5_carter")?"gi_truth":"gi_kitchen";
   if(t.gi==="pipe"&&g("gi_slate")&&!g("gi_env2"))return "gi_pipe";
   if(t.gi==="gi_gravy")return g("co_friends")&&!g("gi_env3")?"gi_gravy":"gi_recipe";
@@ -70,16 +72,19 @@ const prompts={gi_handwriting:"Ask about the stranger",gi_parcels:"Sort the post
 export function talkPrompt(t,s){
   const id=stationScene(t,s);
   if(id==="ride"&&t.run==="nessa")return "Ride to Odo";
+  if(id?.startsWith("ie_"))return t.prompt||("Talk to "+t.name);
   return prompts[id]??(id?.startsWith("gi_")?t.prompt||("Talk to "+t.name):base.talkPrompt(t,s));
 }
 // Keep a plus for optional evidence and follow-ups, distinct from a new offer.
 export function sideOffer(t,s){
   const id=stationScene(t,s);
+  if(id?.startsWith("ie_"))return false;
   return ["dispute","laundry","hare"].includes(id) ||
     (id==="bar"&&!s.get("round_tasting")&&!s.get("round_exposed"));
 }
 export function questMarker(t,s,state){
   const id=stationScene(t,s);
+  if(id?.startsWith("ie_"))return prologueMarker(id,s);
   if(["gi_handwriting","gi_parcels","gi_clerk","gi_corner","gi_compare","gi_truth","gi_weigh","gi_dial","gi_road","carter","stamp"].includes(id))return "main";
   // The toast can occupy Mike's conversation. Mark still offers the dispute.
   if(t.id==="mark-mcflurp" && id==="dispute" && s.get("gi_slate")&&!s.get("gi_env1"))return "side";
@@ -89,6 +94,10 @@ export function questMarker(t,s,state){
 }
 export function syncReturnToSenderStations(state,story){
   base.syncReturnToSenderStations(state,story);
+  if(state.room.ireland&&story.get("ie_bus")){
+    state.npcs=state.npcs.filter(n=>n.id!=="ie_stranger");
+    state.colliders=state.colliders.filter(c=>c.id!=="npc:ie_stranger");
+  }
   if(state.room.id==="dry_tap"){
     state.interactables=state.interactables.filter(t=>t.id!=="gi_mail");
     const mail=state.room.interactables.find(t=>t.id==="gi_mail");
@@ -100,6 +109,7 @@ export function syncReturnToSenderStations(state,story){
 
 export function roundGoal(story,room,pad){
   const goal=base.roundGoal(story,room,pad),g=story.get;
+  if(room.ireland)return prologueGoal(goal,story,room);
   // Older editions publish leads at story milestones. Only a real start
   // belongs in Six's log, before the picker, archive and town read it.
   if(goal.sides)goal.sides=goal.sides.filter(q=>{

@@ -17,6 +17,7 @@
     #stage .player-name:focus { outline: calc(var(--s) * 1px) solid #fff2cb; }
     #stage { position: relative; --s: 1; width: 384px; height: 216px; flex: none; }
     .opening { object-fit:contain; background:black; position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; pointer-events:none; z-index:4; }
+    #stage.ireland > :is(#abilities, #mug, #hearts, #shortcuts, #shoot-controls) { visibility: hidden; }
     #stage.c01-active > :is(#game, #upper-hud, #abilities, #mug, #hearts, #say, #chapter, #hint, #ledger-compass, #shortcuts) { visibility: hidden; }
     #stage.c01-fall > #dialogue { visibility: hidden; }
     #stage.t5-cut > :is(#upper-hud, #abilities, #mug, #hearts, #chapter, #hint, #ledger-compass) { visibility: hidden; }
@@ -622,10 +623,10 @@
         "./src/ui/networkJournal.js": "./src/ui/networkJournal.js?v=lost-roads-drink",
         "./src/sim/nightCart.js": "./src/sim/nightCart.js?v=lost-roads-drink",
         "./src/data/test4ChapterRouting.js": "./src/data/test4ChapterRouting.js?v=lost-roads-drink",
-        "./src/data/goneToIreland/index.js": "./src/data/goneToIreland/index.js?v=lost-roads-drink",
-        "./src/data/goneToIreland/scenes.js": "./src/data/goneToIreland/scenes.js?v=lost-roads-drink",
+        "./src/data/goneToIreland/index.js": "./src/data/goneToIreland/index.js?v=kilnabrack",
+        "./src/data/goneToIreland/scenes.js": "./src/data/goneToIreland/scenes.js?v=kilnabrack",
         "./src/data/goneToIreland/lines.js": "./src/data/goneToIreland/lines.js?v=lost-roads-drink",
-        "./src/data/goneToIreland/chapters.js": "./src/data/goneToIreland/chapters.js?v=lost-roads-drink",
+        "./src/data/goneToIreland/chapters.js": "./src/data/goneToIreland/chapters.js?v=kilnabrack",
         "./src/render/betrayal.js": "./src/render/betrayal.js?v=lost-roads-shrine1",
         "./src/render/drink.js": "./src/render/drink.js?v=pixelmotion",
         "./src/render/stranger.js": "./src/render/stranger.js?v=walk2",

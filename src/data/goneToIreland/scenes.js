@@ -1,5 +1,6 @@
 // Selected beats from the four public scripts. Effects commit only at a
 // scene boundary, so retrying a puzzle or resuming a page never skips a lead.
+import { prologueScenes, prologueNext } from "./prologue.js";
 import * as L from "./lines.js";
 import { option as ask, leave, safe, nextScene } from "../test5/scenes.js";
 
@@ -122,11 +123,13 @@ export function script(id,base,g) {
     ["gi_names",farty("Jim McCladder, Melvin, Mr. Pants… Put ‘cook’.")],["gi_tear",jim("They’ll have to go straight to Friday.")]].entries())
     add(key,[line,jim("I’ve been delivered once. I’ll not be delivered twice.")],{gi_thursday:i+1,gi_book:true});
   add("gi_song",L.pipeSong,{gi_moved:true});
+  prologueScenes(add,g);
   return book[id];
 }
 
 export function next(state,story) {
   if(!safe(state))return;
+  if(state.room.ireland)return prologueNext(state,story);
   const {room,player:p}=state,g=story.get;
   const auto=nextScene(state,story);
   if(room.id==="dry_arrival" && g("co_seal")&&!g("gi_peg")&&p.y<8)return "gi_kindness";
