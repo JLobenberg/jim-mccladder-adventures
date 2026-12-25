@@ -18,18 +18,30 @@ const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 // Leaving the dungeon releases it, including any fading tracks.
 export function createDungeonPlayer(factory = createMusic) {
   let id = null, music = null;
-  return (destination, tracks, continuingRun = true) => {
-    if (continuingRun && destination && destination === id) return { music, continuing: true };
+  // Regional returns remember one track ID per mix, never a second player.
+  const last = new Map();
+  let region = null;
+  return (destination, tracks, continuingRun = true, playlist = null) => {
+    if (!continuingRun) last.clear();
+    else {
+      if (region?.includes(music?.currentId)) last.set(id, music.currentId);
+      // A title, pub intro or temporary scene cue must not follow a door.
+      if (destination && destination === id && (!playlist || playlist.includes(music.currentId)))
+        return { music, continuing: true };
+    }
+    region = playlist ? [...playlist] : null;
     music?.setHidden(true);
     id = destination;
     music = id ? factory({ tracks: structuredClone(tracks) }) : null;
-    return { music, continuing: false };
+    return { music, continuing: false, previous: last.get(id) };
   };
 }
 
-export function startRegionMusic(music, room, { intro = null, offset = 0 } = {}) {
+export function startRegionMusic(music, room, { intro = null, offset = 0 } = {}, previous) {
   if (room.musicPlaylist?.length) {
-    music.playlist(room.musicPlaylist, {
+    const ids = room.musicPlaylist;
+    const first = (ids.indexOf(previous) + 1) % ids.length;
+    music.playlist(first ? [...ids.slice(first), ...ids.slice(0, first)] : ids, {
       intro, offset, fadeOutSeconds: room.musicFadeOut,
       gapSeconds: room.musicGap, fadeInSeconds: room.musicFadeIn
     });

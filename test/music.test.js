@@ -515,3 +515,44 @@ test("steady music skips identical volume writes while fades, ducking and resume
   assert.equal(track.paused,true);
   assert.equal(made[1].volume,1);
 });
+
+test("Test 6 carries the Valley mix through doors, rotates on returns and drops scene cues", async () => {
+  const { buildTrial } = await import("../src/data/goneToIreland/index.js");
+  const w=buildTrial(), audio=[];
+  const tracks=[...new Set([TITLE_MUSIC,...Object.values(w).flatMap(r=>r.musicPlaylist||[])])].map(id=>({id,file:id}));
+  const shell=createDungeonPlayer(options=>createMusic({...options,storage:null,audioFactory:url=>{
+    const a={url,paused:true,play(){this.paused=false;},pause(){this.paused=true;}};
+    audio.push(a);return a;
+  }}));
+  function visit(room,carry=true){
+    const ids=w[room].musicPlaylist;
+    const entry=shell("test6:"+ids.join(","),tracks,carry,ids);
+    if(!entry.continuing)startRegionMusic(entry.music,w[room],{},entry.previous);
+    assert.equal(audio.filter(a=>!a.paused).length,1);
+    return entry.music;
+  }
+  const prison=visit("prison_block",false);
+  prison.play(PUB_MUSIC);
+  const house=visit("tr_house");
+  assert.equal(house.currentId,exploration);
+  assert.equal(visit("tr_goods"),house);
+  assert.equal(visit("last_threshold"),house);
+  const valley=visit("dry_arrival");
+  audio.at(-1).currentTime=33;
+  for(const id of ["dry_crossing","dry_village","dry_office","dry_cottage_east"])assert.equal(visit(id),valley);
+  assert.equal(audio.at(-1).currentTime,33);
+  assert.equal(visit("dry_tap").currentId,PUB_MUSIC);
+  const back=visit("dry_village");
+  assert.equal(back.currentId,w.dry_village.musicPlaylist[1]);
+  back.setMuted(true);
+  assert.ok(audio.every(a=>a.paused));
+  back.setMuted(false);
+  assert.equal(visit("dry_forest").currentId,w.dry_forest.musicPlaylist[0]);
+  assert.equal(visit("uw_1"),visit("uw_2"));
+  assert.equal(visit("dry_forest").currentId,w.dry_forest.musicPlaylist[1]);
+  const trade=visit("trade_square");
+  assert.equal(trade.currentId,w.trade_square.musicPlaylist[0]);
+  assert.equal(visit("trade_pub").currentId,PUB_MUSIC);
+  assert.equal(visit("trade_square").currentId,w.trade_square.musicPlaylist[1]);
+  assert.equal(visit("dry_arrival",false).currentId,w.dry_arrival.musicPlaylist[0]);
+});

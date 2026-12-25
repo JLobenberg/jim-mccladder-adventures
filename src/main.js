@@ -267,11 +267,12 @@ const shell = (() => { try { return window.parent.dungeonPlayer; } catch { retur
 // Continue can start in this very frame. Let the shell own its player from
 // the title onward, but only carry a playhead between rooms of an active run.
 // Town rooms reload the iframe too. Reuse the player only when the mix matches.
-const townMusicKey = layout && room.musicPlaylist?.length
+const regionalMix = campaign.id === "test6" && room.musicPlaylist?.length ? room.musicPlaylist : null;
+const mixKey = (layout || regionalMix) && room.musicPlaylist?.length
   ? campaign.id + ":" + room.musicPlaylist.join(",")
   : null;
-const dungeonAudio = shell?.(musicTracks.length ? townMusicKey ?? room.dungeon?.id : null,
-  musicTracks, started && params.has("playing"));
+const dungeonAudio = shell?.(musicTracks.length ? mixKey ?? room.dungeon?.id : null,
+  musicTracks, started && params.has("playing"), regionalMix);
 const music = dungeonAudio?.music ?? createMusic({ tracks: musicTracks });
 music.setHidden(document.hidden);
 const zones = createZoneTracker({ defaultTrack: room.music || null, zones: room.musicZones || [] });
@@ -300,7 +301,7 @@ const playlistMode = musicOn && Array.isArray(room.musicPlaylist) && room.musicP
 if (!started) installTitleArt();
 function startGameMusic() {
   if (dungeonAudio?.continuing) music.unlock();
-  else if (musicOn) startRegionMusic(music, room, openingMusic(room, loaded?.story.flags ?? campaign.initial, resume));
+  else if (musicOn) startRegionMusic(music, room, openingMusic(room, loaded?.story.flags ?? campaign.initial, resume), dungeonAudio?.previous);
 }
 // The title screen has its own looping track (TITLE_MUSIC); the room's music takes over, with a crossfade, once play begins.
 if (musicOn && !started) {
