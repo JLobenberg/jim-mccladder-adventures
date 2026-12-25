@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import {art, beats} from "../src/render/betrayal.js";
 
 test("John’s Tragedy advances through distinct, contiguous illustrations",()=>{
-  assert.equal(beats.length,40);
+  assert.equal(beats.length,42);
   const changes = beats.filter(([id],i)=>id!==beats[i-1]?.[0]);
   assert.deepEqual(changes.map(([id])=>id),art.map((_,i)=>i));
   const files = art.map(id=>readFileSync("assets/plot/"+id+".webp"));
