@@ -479,8 +479,10 @@ if (storyRun && started) recordVisit(story, room.id);
 const quietAdventure = fifth || adventure && route === EXPANDED_ROUND;
 const openingPractice=fifth && (!chapterRun || chapterRun.id==="labyrinth" || chapterRun.id==="ireland");
 const firstFight=createFirstFight(state,story,openingPractice,loaded?.enemies?.wl_first);
-// The village has nothing to fight: only the journal is on offer there.
-const allowed=room.ireland ? action=>action==="Journal" : firstFight.allowed;
+// The village has nothing to fight or carry. Everything else, including the
+// touch Use and menu buttons, stays available.
+const unarmed=["attack","ranged","splash","dodge","block","Brew","Backpack","Drink","Check"];
+const allowed=room.ireland ? action=>!unarmed.includes(action) && firstFight.allowed(action) : firstFight.allowed;
 if (openingPractice && isAwakening(room.id) && (firstFight.enabled() || !story.get("co_pint"))) stageEl.classList.add("first-lessons");
 const fieldGuide = createFieldGuide(state, story, { quietAdventure });
 const touchScreen = matchMedia("(pointer:coarse)");
@@ -1586,7 +1588,7 @@ function checkSmashTips(){
 const menuOpen = () => smashIntro?.open || !started || pauseOpen || journal.open || invOpen || lessons.hasButtons;
 const pausedForUI = () => townShot?.active || firstFight.paused() || (fifth && company.active) || !!daybreak || company?.revealing || document.hidden || dialogue.isOpen || leaving || menuOpen();
 const touchControls=createTouch({stick:shootMove,cluster:shootControls,intent:touchMove,
-  allowed:id=>id==="Drink"?DRINKS.some(d=>d.id!=="lager"&&drinkUnlocked(d.id)):allowed(id),
+  allowed:id=>id==="Drink"&&!room.ireland?DRINKS.some(d=>d.id!=="lager"&&drinkUnlocked(d.id)):allowed(id),
   blocked:pausedForUI,command:padPress,skill:fighter?.skill,cancel:clearTouch,
   press(action){
     if(action==="dodge"&&!dialogueInput.allowWorldPress(true))return;
