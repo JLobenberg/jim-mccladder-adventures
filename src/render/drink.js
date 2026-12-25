@@ -1,10 +1,10 @@
 // Development-only. Coordinates are in the original 1536 x 1024 parts sheet.
 export const duration=5.6;
-function ease(t,a,b){
+export function ease(t,a,b){
   const u=Math.max(0,Math.min(1,(t-a)/(b-a)));
   return u*u*(3-2*u);
 }
-const arc=(t,a,b,c,d)=>ease(t,a,b)-ease(t,c,d);
+export const arc=(t,a,b,c,d)=>ease(t,a,b)-ease(t,c,d);
 const rotate=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
 
 export function drinkPose(t){
@@ -87,9 +87,14 @@ function face(ctx,art,p){
   // A small intake, cheek tension, then parted lips on the exhale.
   ctx.save();
   ctx.beginPath();ctx.ellipse(442,222,27,12,.1,0,2*Math.PI);ctx.clip();
-  ctx.drawImage(art,410,207,66,35,410,207-3*p.cheek,66,35);
+  ctx.drawImage(art,410,207,66,35,410,207-4*p.cheek,66,35);
   ctx.restore();
-  const gap=8*p.exhale+2*p.lips;
+  const gap=10*p.exhale+p.lips*(5+5*p.cheek-4*p.swallow);
+  // Ease the lower lip and beard down together, tapering to zero at the jaw.
+  for(let i=0;gap>.1 && i<60;i+=2){
+    const dy=gap*Math.sin(Math.PI*(i+1)/60)*.7;
+    ctx.drawImage(art,462,265+i,84,2,462,265+i+dy,84,3);
+  }
   ctx.save();
   ctx.beginPath();ctx.ellipse(529,276,30,19,0,0,2*Math.PI);ctx.clip();
   ctx.drawImage(art,498,250,62,51,498,250,62+4*p.lips,51+gap);
@@ -109,6 +114,33 @@ export function paintDrink(ctx,art,t){
   const scale=Math.min(h/875,w/890);
   ctx.translate(w/2-563*scale,h-796*scale);
   ctx.scale(scale,scale);
+  paintBody(ctx,art,p);
+  paintForearm(ctx,art,p);
+  ctx.save();
+  paintGrip(ctx,art,p);
+  ctx.restore();
+  spill(ctx,t);
+  ctx.restore();
+}
+
+// Little beads break free below the foam. Gravity stays vertical as the mug tips.
+function spill(ctx,t){
+  for(const [start,size,v] of [[2.28,10,65],[2.36,6,110],[2.85,9,60],[2.91,5,94]]){
+    const age=t-start;
+    if(age<0||age>.49)continue;
+    const drop=drinkPose(start);
+    const [dx,dy]=rotate(-10,21,drop.angle);
+    const x=drop.rim[0]+dx-v*age,y=drop.rim[1]+dy+1260*age*age;
+    ctx.save();ctx.translate(x,y);ctx.rotate(.19);
+    ctx.globalAlpha=(1-ease(age,.34,.49))*ease(age,0,.035);
+    ctx.fillStyle="#ffbe27";ctx.strokeStyle="#733204";ctx.lineWidth=2;
+    ctx.beginPath();ctx.ellipse(0,0,size,size*(1+age*3),0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle="#fff7c7";ctx.beginPath();ctx.arc(-size*.3,-size*.6,size*.52,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  }
+}
+
+export function paintBody(ctx,art,p){
   ctx.translate(380+p.x,950+p.y);
   ctx.rotate(p.torso);
   ctx.translate(-380,-950);
@@ -131,11 +163,17 @@ export function paintDrink(ctx,art,t){
   ctx.bezierCurveTo(355,468,398,587,342,696);
   ctx.lineTo(300,1010);ctx.lineTo(0,1010);ctx.clip();
   body();ctx.restore();
+}
+
+export function paintForearm(ctx,art,p){
   const [ex,ey]=p.elbow,[wx,wy]=p.wrist;
   ctx.save();
   ctx.translate(ex,ey);ctx.rotate(Math.atan2(wy-ey,wx-ex));
   ctx.scale(545/467,.73);
   ctx.drawImage(art,780,580,690,400,-145,-187,690,400);ctx.restore();
+}
+
+function paintGrip(ctx,art,p){
   // Grip and tankard are a single rigid layer, pivoted on the lip.
   ctx.translate(...p.rim);ctx.rotate(p.angle);ctx.scale(.78,.78);
   // Round the inside of the wrist so it can flex over the forearm.
@@ -144,12 +182,11 @@ export function paintDrink(ctx,art,t){
   ctx.lineTo(-112,395);ctx.lineTo(414,395);ctx.lineTo(414,-164);
   ctx.clip();
   ctx.drawImage(art,880,0,656,565,-242,-164,656,565);
-  ctx.restore();
 }
 
-export function openDrink(close){
+export function openDrink(close,scene){
   const dialog=document.createElement("dialog");
-  dialog.setAttribute("aria-label","Jim drinks a beer");
+  dialog.setAttribute("aria-label",scene?.label??"Jim drinks a beer");
   dialog.style.cssText="border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;background:#241508";
   dialog.innerHTML=`<canvas style="width:100%;height:100%;display:block"></canvas>
     <div style="position:absolute;bottom:4%;right:3%;display:flex;gap:10px">
@@ -162,6 +199,8 @@ export function openDrink(close){
   const art=new Image(),pub=new Image();
   art.src=new URL("../../assets/animation/jim.png",import.meta.url);
   pub.src=new URL("../../assets/animation/pub.png",import.meta.url);
+  const extra=new Image();
+  if(scene)extra.src=new URL("../../assets/animation/stranger.png",import.meta.url);
   function play(){start=performance.now();}
   function animate(now){
     if(!dialog.open)return;
@@ -173,7 +212,8 @@ export function openDrink(close){
       controls.style.top=w/h<1.55?"3%":"auto";
     }
     const t=(now-start)/1000;
-    paintDrink(ctx,art,t);
+    if(scene)scene.paint(ctx,art,extra,pub,t);
+    else paintDrink(ctx,art,t);
     frame=requestAnimationFrame(animate);
   }
   function exit(){
@@ -182,7 +222,7 @@ export function openDrink(close){
   dialog.oncancel=e=>{e.preventDefault();exit();};
   replay.onclick=play;back.onclick=exit;
   document.body.append(dialog);dialog.showModal();
-  Promise.all([art.decode(),pub.decode()]).then(()=>{
+  Promise.all([art.decode(),pub.decode(),scene&&extra.decode()]).then(()=>{
     if(!dialog.open)return;
     dialog.style.background=`center / cover url("${pub.src}")`;
     ready=true;play();frame=requestAnimationFrame(animate);

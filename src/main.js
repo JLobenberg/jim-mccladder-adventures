@@ -68,6 +68,7 @@ import { createBossBar } from "./ui/bossBar.js";
 import { loadDialoguePortraits } from "./ui/portraits.js";
 import { createDialogueView } from "./ui/dialogueView.js";
 import { openDrink } from "./render/drink.js";
+import { strangerScene } from "./render/stranger.js";
 import { createTitleMenu } from "./ui/titleMenu.js";
 import { createTitleView } from "./ui/titleView.js";
 import { skinVars, isSkinned, textBox } from "./ui/skin.js";
@@ -1170,8 +1171,8 @@ if (blockedContinue && params.has("skiptitle")) {
 let preview = null;
 function titleAction(action) {
   if (leaving) return;
-  if(action==="drink"){
-    preview = openDrink(()=>{preview=null;});
+  if(action==="drink"||action==="stranger"){
+    preview = openDrink(()=>{preview=null;},action==="stranger"?strangerScene:undefined);
     return;
   }
   if (action?.startsWith("chapter:")) {

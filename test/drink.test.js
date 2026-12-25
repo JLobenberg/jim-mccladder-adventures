@@ -38,3 +38,34 @@ test("gaze and shoulder lead a fixed-length forearm, with a different return arc
     assert.ok(blink>=0&&blink<=1);
   }
 });
+
+import { visitorPose } from "../src/render/stranger.js";
+
+test("alternating boots plant through the approach and settle before the offer",()=>{
+  const start=visitorPose(0);
+  assert.ok(start.x>2200);
+  for(let step=0;step<7;step++){
+    const a=visitorPose(.32+step*.5), b=visitorPose(.57+step*.5);
+    const support=1-step%2;
+    assert.equal(b.feet[support].x,a.feet[support].x);
+    assert.ok(b.feet[step%2].lift>.99);
+    assert.ok(b.x<a.x);
+  }
+  assert.deepEqual(visitorPose(4).feet,visitorPose(10).feet);
+  assert.deepEqual(visitorPose(0),start);
+});
+
+test("the stranger releases a stationary pint before Jim reaches and lifts",()=>{
+  for(let i=0;i<1000;i++){
+    const t=i/100,p=visitorPose(t),[x,y]=p.glass;
+    if(t<4.92)assert.deepEqual([x,y],[p.handX,p.handY-22]);
+    else if(t<=7.15)assert.deepEqual([x,y],[710,833]);
+    if(t>7.15){
+      assert.equal(p.release,1);
+      assert.equal(p.reach,1);
+      assert.ok(Math.abs(x-p.wrist[0]-204)<1e-6 && Math.abs(y-p.wrist[1]-73)<1e-6);
+    }
+    assert.ok(Math.hypot(x-visitorPose(t+.01).glass[0],y-visitorPose(t+.01).glass[1])<5);
+  }
+  assert.ok(visitorPose(8.3).glass[1]<620);
+});

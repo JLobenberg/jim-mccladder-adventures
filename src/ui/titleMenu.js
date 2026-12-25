@@ -15,7 +15,7 @@ const DEV_GROUPS = [
   { id: "combat", label: "Combat", tip: "Test combat systems.", launches: ["combat", "ranged-aim-test", "brewhand-pilot", "brewhand-fork", "malt-trials"] },
   { id: "boss-design", label: "Boss Design", tip: "Fight experimental bosses.", launches: ["claude-boss-1"] },
   { id: "town-design", label: "Town Design", tip: "Walk around experimental towns and hubs.", launches: ["claude-town-1"] },
-  { id: "animation", label: "Animation", tip: "Preview illustrated cutscenes.", launches: ["drink"] },
+  { id: "animation", label: "Animation", tip: "Preview illustrated cutscenes.", launches: ["drink","stranger"] },
   { id: "systems", label: "Quest & Systems", tip: "Test various game systems.", launches: ["taste", "trade-town", "roads-remember"] }
 ];
 const REVISION_NOTES = {
@@ -46,6 +46,7 @@ export function createTitleMenu({ campaigns = [{ id: "test", label: "Test Campai
     tools.set(key, { ...tools.get(key), id:key+"-chapters" });
   const chapterRows = key => chapters[key].filter(c => /^[a-z0-9][a-z0-9_-]*$/.test(c.id) && typeof c.label === "string" && c.label.trim()).map(c => ({id:"chapter", campaign:key, chapter:c.id,label:c.label}));
   if (tools.has("test6")) tools.set("drink",{id:"drink",label:"Jim drinks a beer"});
+  if (tools.has("test6")) tools.set("stranger",{id:"stranger",label:"The hooded stranger"});
   if (tools.has("test3")) tools.set("taste", { id: "taste", label: "Tasting Vault · Practice" });
   const folders = DEV_GROUPS.map(({ launches, ...group }) => ({
     ...group, rows: launches.map(key => tools.get(key)).filter(Boolean)
