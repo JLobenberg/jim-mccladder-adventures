@@ -15,6 +15,8 @@ for (const [id, {save}] of Object.entries(chapters)) {
   if (f.co_publican) Object.assign(f,{gi_tap:true,gi_brief:true,gi_post:true,gi_slate:true});
   if (id==="investigation") {
     delete f.t5_scene_route;
+    // Start at the register so the shortcut plays the whole investigation.
+    f.t5_leaf=0;
     f.gi_clerk=false;
   }
   if (f.co_route) Object.assign(f,{gi_clerk:true,gi_absences:true});

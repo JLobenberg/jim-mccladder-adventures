@@ -2,6 +2,7 @@
 // scene boundary, so retrying a puzzle or resuming a page never skips a lead.
 import { prologueScenes, prologueNext } from "./prologue.js";
 import * as L from "./lines.js";
+import { wayScenes } from "./countryRoad.js";
 import { option as ask, leave, safe, nextScene } from "../test5/scenes.js";
 
 const jim=text=>["Jim",text], mel=text=>["Melvin",text], read=text=>["",text];
@@ -45,22 +46,37 @@ export function script(id,base,g) {
   add("gi_frame",[read("Six stamps fit the six windows. THEY WRITE IT DOWN BEFORE HAND."),mel("She always said the round only made sense if you did it in order."),
     read("Under the last stamp, in tiny writing. FRIDAY — NEXT WEEK’S LOADS. CHECK THE BOOK BETWEEN THE CHAINS.")],{gi_frame:true});
   add("gi_dermot",[["Dermot","Course I’m home. Same way I went. By barrel."],jim("I’ll have whatever he’s having.")],{gi_dermot:true});
+  wayScenes(add,g);
+  // Village investigation: two register pages, a wall notice, three clerk's things.
   add("gi_clerk",L.clerk,{gi_inspect:true});
   if(!g("co_route")){
-    const menu=base.desk_menu;
-    if(g("t5_leaf")===5) book.desk_menu={...menu,choices:[ask("Ask about the missing clerk","gi_clerk"),...menu.choices.slice(1)]};
+    const leaf=Number(g("t5_leaf")), menu=base.desk_menu;
+    const review=leaf?[ask("Review records","review_leaves")]:[];
+    book.desk_menu={...menu,choices:[
+      leaf===0?ask("Match Granny’s number","inward"):leaf===1?ask("Turn to the house’s outward book","outward"):ask("Read the warrant","gi_warrant"),
+      ...review,ask("Close",null)]};
   }
-  const pieces=["coat","absences","docket"];
-  add("gi_corner",[read("The clerk’s corner. Compare the first absence with the delivery docket.")],null,null,
-    [...pieces.map((part,i)=>ask(["Search coat","Read absences","Lift stamp-box lid"][i],"gi_"+part)),leave],true);
-  add("gi_coatCheck",[read("His scarf’s still in the sleeve."),jim("Nobody who’s ever been to Ireland would go without a coat.")],null,"gi_corner");
-  book.gi_corner.choices[0].next="gi_coatCheck";
-  add("gi_absences",[read("GONE TO IRELAND. D. Pell, 14 May. Then the clerk, C. Halloran, Bishop (dog), B. Tansey, post."),
-    ...when("tr_read",mel("C. Tully. Back for supper. No stamp. At least his letter got through."))],{gi_names:true,gi_clerk:!!g("gi_date")});
-  add("gi_docket",[read("One rubber stamp, GONE TO IRELAND. With the compliments of the Commission. Delivered 7 May.")],{gi_date:true,gi_clerk:!!g("gi_names")});
-  add("gi_compare",[["Mayor McWuzzle","What’s wrong with the stamp?"]],null,null,[ask("It arrived a week too late.","gi_dates"),ask("It was here a week early.","gi_answer"),leave],true);
-  retry("gi_dates",mel("Docket, seventh. First name, fourteenth."),"gi_compare");
-  add("gi_answer",[...L.mayor,jim("I’ve seen the beds they put people in.")],{gi_absences:true},"route");
+  if(base.warrant)add("gi_warrant",base.warrant.rows,null,"desk_menu");
+  add("gi_notice",[read("Pinned by the Commission. Great Freight Lift • permanently inoperable. Final inspection • tomorrow."),
+    jim("He’s found out tomorrow that it didn’t work today."),["Mayor McWuzzle","No, that’s just as bad."]],{gi_finding:true});
+  add("gi_pointNotice",[["Mayor McWuzzle","If it’s the lift you want, read what Coddington’s pinned on my wall first."]]);
+  add("gi_coatCheck",[read("A coat on its hook. His scarf’s still in the sleeve."),jim("Nobody who’s ever been to Ireland would go without a coat.")],{gi_hook:true});
+  add("gi_absences",[read("ABSENCES. GONE TO IRELAND. D. Pell, 14 May. Then the clerk, C. Halloran, Bishop (dog), B. Tansey, post."),
+    ...when("tr_read",mel("C. Tully. Back for supper. No stamp. At least his letter got through."))],{gi_names:true});
+  add("gi_docket",[read("One rubber stamp, GONE TO IRELAND. A docket in the lid. With the compliments of the Commission. Delivered 7 May.")],{gi_date:true});
+  const seen={book:g("gi_names")||g("gi_clerk"),docket:g("gi_date")||g("gi_clerk"),coat:g("gi_hook")};
+  const things={book:"The absence book",docket:"The stamp docket",coat:"The clerk’s coat"};
+  const held=Object.keys(things).filter(k=>seen[k]);
+  if(held.length<2)add("gi_compare",[["Mayor McWuzzle",seen.book?"A book of names. Very sad. What else is there on his desk side of the room?":
+    seen.docket?"That came with my stamp. What have you got to set beside it?":"Have a look at what he left. The book, the stamp box, anything."]]);
+  else add("gi_compare",[["Mayor McWuzzle","Show me, then. What’s the first thing?"]],null,null,
+    [...held.map(k=>ask(things[k],"gi_first_"+k)),leave],true);
+  for(const first of held){
+    add("gi_first_"+first,[["Mayor McWuzzle","And what goes beside it?"]],null,null,
+      [...held.filter(k=>k!==first).map(k=>ask(things[k],[first,k].includes("coat")?"gi_wrong":"gi_answer")),leave],true);
+  }
+  retry("gi_wrong",["Mayor McWuzzle","It’s a sad coat. It doesn’t tell me when anything happened."],"gi_compare");
+  add("gi_answer",[read("Jim lays the docket beside the first name in the book."),...L.mayor,jim("I’ve seen the beds they put people in.")],{gi_absences:true},"route");
   add("route",[...base.route.rows,["Mayor McWuzzle","Empty loads pass free. Try Odo at the southern fork in the Rotten Woods."],
     mel("The card said M. The oak, dry side. I should like to see that.")],{co_route:true});
   add("gi_weigh",L.weigh,{gi_odo:true,t5_dray:true});
@@ -132,7 +148,7 @@ export function next(state,story) {
   if(state.room.ireland)return prologueNext(state,story);
   const {room,player:p}=state,g=story.get;
   const auto=nextScene(state,story);
-  if(room.id==="dry_arrival" && g("co_seal")&&!g("gi_peg")&&p.y<8)return "gi_kindness";
+  if(room.id==="dry_arrival" && g("co_seal")&&!g("gi_peg")&&p.y<8&&p.x<32)return "gi_kindness";
   if(auto==="publican"&&g("gi_tap"))return;
   if(room.id==="dry_forest"&&g("gi_trudi")&&g("gi_oak")&&!g("gi_people"))return "gi_sums";
   if(room.id==="uw_1"&&!g("gi_moved")){

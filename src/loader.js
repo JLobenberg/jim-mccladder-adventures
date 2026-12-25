@@ -11,7 +11,7 @@ export async function loadAssetDefs(base = "./assets") {
   const actionRoot = `${base}/art-staging/character-animation-batch-7`;
   const portraitRoot = `${base}/art-staging/dialogue-portraits`;
   const [props, buildings, terrain, art, replacements, woodland, cellar, floor, loops, actions, supplement, portraits, dialogue, sprites, music, ui, quests] = await Promise.all([
-    getJson(`${base}/props/manifest.json`),
+    getJson(`${base}/props/manifest.json?v=office-evidence`),
     getJson(`${base}/buildings/manifest.json`),
     getJson(`${batch(3)}/integration/terrain.json`),
     getJson(`${valley}/manifest.json`),
