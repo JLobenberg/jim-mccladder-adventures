@@ -177,12 +177,6 @@ export const clips = [
   {
     "scene": "tragedy",
     "speaker": "John",
-    "text": "Well, Jim… there was a time when that crest meant something. We guarded the old roads. We kept watch through the winters, sometimes for months on end.",
-    "path": "assets/audio/voices/tragedy/john-740766bf96c5c511.mp3"
-  },
-  {
-    "scene": "tragedy",
-    "speaker": "John",
     "text": "I'd brew a little something for the brothers to keep their spirits up.",
     "path": "assets/audio/voices/tragedy/john-aa8f6135d085b148.mp3"
   },
@@ -197,12 +191,6 @@ export const clips = [
     "speaker": "Jim",
     "text": "What happened?",
     "path": "assets/audio/voices/tragedy/jim-ef3fa148c8a3c7c5.mp3"
-  },
-  {
-    "scene": "tragedy",
-    "speaker": "John",
-    "text": "One day, a man came to the lodge with an offer. Told us there was a fortune to be made if we reopened one of the roads we'd sworn to keep closed. I told him to take his fortune and shove it.",
-    "path": "assets/audio/voices/tragedy/john-f9d60949f7969e3a.mp3"
   },
   {
     "scene": "tragedy",
@@ -249,12 +237,6 @@ export const clips = [
   {
     "scene": "tragedy",
     "speaker": "John",
-    "text": "We paid dearly for the peace those lads had grown accustomed to. And now they were selling it for a handful of gold.",
-    "path": "assets/audio/voices/tragedy/john-32821a13979ac6ed.mp3"
-  },
-  {
-    "scene": "tragedy",
-    "speaker": "John",
     "text": "I called a meeting. Thought we could settle it amongst ourselves, as brothers ought to. Instead, they barred the doors behind me.",
     "path": "assets/audio/voices/tragedy/john-f2cb03656671c564.mp3"
   },
@@ -287,24 +269,6 @@ export const clips = [
     "speaker": "Melvin",
     "text": "Nor, evidently, your wind.",
     "path": "assets/audio/voices/tragedy/melvin-0f09cbab5eda7955.mp3"
-  },
-  {
-    "scene": "tragedy",
-    "speaker": "Jim",
-    "text": "John, those bastards have got your guild. And from the sound of it, they've got no business running it.",
-    "path": "assets/audio/voices/tragedy/jim-2108fec5b9fd82a6.mp3"
-  },
-  {
-    "scene": "tragedy",
-    "speaker": "John",
-    "text": "You don't honestly mean to go back there?",
-    "path": "assets/audio/voices/tragedy/john-e96a4ba0c96c1ac0.mp3"
-  },
-  {
-    "scene": "tragedy",
-    "speaker": "Jim",
-    "text": "Ah, sure. What are friends for?",
-    "path": "assets/audio/voices/tragedy/jim-915528517eacc001.mp3"
   },
   {
     "scene": "tragedy",

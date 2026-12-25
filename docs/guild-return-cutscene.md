@@ -30,7 +30,15 @@ Development → Plot Devices. Standalone draft for review. Campaign placement an
 
 ### watch.webp
 
-**John** Well, Jim… there was a time when that crest meant something. We guarded the old roads. We kept watch through the winters, sometimes for months on end.
+**John** Well, Jim… that crest was a promise. We kept watch on the old roads all winter, in case the cult came back.
+
+### gale.webp
+
+**John** The whole valley once bent its knee to the Order of the Hollow Crown. Our forebears fought to break their hold. I took my oath because I never wanted another generation to live in chains.
+
+### ward.webp
+
+**John** We swore to keep the roads shut. One wind mage could turn a cart on its side. A dozen of us, with our staffs planted, could turn an army.
 
 ### brothers.webp
 
@@ -42,7 +50,9 @@ Development → Plot Devices. Standalone draft for review. Campaign placement an
 
 ### offer.webp
 
-**John** One day, a man came to the lodge with an offer. Told us there was a fortune to be made if we reopened one of the roads we'd sworn to keep closed. I told him to take his fortune and shove it.
+**John** One day, a man came to the lodge. Open just one road, he said, and we'd have enough gold to buy half the valley. And the power to rule the rest.
+
+**John** I reckoned I knew whose business he was about. I couldn't prove it. I told him to take his fortune and shove it.
 
 **John** But the promise of riches had already gotten into the heads of some of my brothers. They told me I was holding the guild back. That the old vows were nothing more than superstition.
 
@@ -70,7 +80,7 @@ Development → Plot Devices. Standalone draft for review. Campaign placement an
 
 ### bargain.webp
 
-**John** We paid dearly for the peace those lads had grown accustomed to. And now they were selling it for a handful of gold.
+**John** The men I called brothers… they were willing to sell that freedom for gold and power.
 
 ### barred.webp
 
@@ -100,11 +110,17 @@ Development → Plot Devices. Standalone draft for review. Campaign placement an
 
 ### friends.webp
 
-**Jim** John, those bastards have got your guild. And from the sound of it, they've got no business running it.
+**Jim** John, if they open that road, how many more poor devils might end up like me?
 
-**John** You don't honestly mean to go back there?
+**John** One would be too many. If we're to stop the cult gaining ground, I've got to take the guild back. But how do I face the lads I left behind?
 
-**Jim** Ah, sure. What are friends for?
+**Melvin** John. They drove you out. You never abandoned them.
+
+**Jim** Right, then. Let's go knock on their bloody door. I've a few questions of me own.
+
+**John** You'd stand beside me? Both of you?
+
+**Melvin** That's what he just said.
 
 *John looks at Jim, then Melvin. For once, he has absolutely nothing to say.*
 

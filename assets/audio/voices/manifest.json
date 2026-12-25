@@ -235,13 +235,29 @@
     "scene": "tragedy",
     "beat": 9,
     "speaker": "John",
-    "text": "Well, Jim… there was a time when that crest meant something. We guarded the old roads. We kept watch through the winters, sometimes for months on end.",
+    "text": "Well, Jim… that crest was a promise. We kept watch on the old roads all winter, in case the cult came back.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
-    "path": "assets/audio/voices/tragedy/john-740766bf96c5c511.mp3"
+    "path": "assets/audio/voices/tragedy/john-bceb1bdec519819f.mp3"
   },
   {
     "scene": "tragedy",
     "beat": 10,
+    "speaker": "John",
+    "text": "The whole valley once bent its knee to the Order of the Hollow Crown. Our forebears fought to break their hold. I took my oath because I never wanted another generation to live in chains.",
+    "voiceId": "1cXc44EXBUpeoGH82sY3",
+    "path": "assets/audio/voices/tragedy/john-578af40b5da76be5.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 11,
+    "speaker": "John",
+    "text": "We swore to keep the roads shut. One wind mage could turn a cart on its side. A dozen of us, with our staffs planted, could turn an army.",
+    "voiceId": "1cXc44EXBUpeoGH82sY3",
+    "path": "assets/audio/voices/tragedy/john-1463ee8b77a0e737.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 12,
     "speaker": "John",
     "text": "I'd brew a little something for the brothers to keep their spirits up.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -249,7 +265,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 11,
+    "beat": 13,
     "speaker": "John",
     "text": "Some of those men I'd known since I was a boy. We'd fought beside one another, buried friends together. I trusted them with my life.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -257,7 +273,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 12,
+    "beat": 14,
     "speaker": "Jim",
     "text": "What happened?",
     "voiceId": "wg01jRdtEcKaG8ROhVeN",
@@ -265,15 +281,23 @@
   },
   {
     "scene": "tragedy",
-    "beat": 13,
+    "beat": 15,
     "speaker": "John",
-    "text": "One day, a man came to the lodge with an offer. Told us there was a fortune to be made if we reopened one of the roads we'd sworn to keep closed. I told him to take his fortune and shove it.",
+    "text": "One day, a man came to the lodge. Open just one road, he said, and we'd have enough gold to buy half the valley. And the power to rule the rest.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
-    "path": "assets/audio/voices/tragedy/john-f9d60949f7969e3a.mp3"
+    "path": "assets/audio/voices/tragedy/john-34c57b483dc75cb7.mp3"
   },
   {
     "scene": "tragedy",
-    "beat": 14,
+    "beat": 16,
+    "speaker": "John",
+    "text": "I reckoned I knew whose business he was about. I couldn't prove it. I told him to take his fortune and shove it.",
+    "voiceId": "1cXc44EXBUpeoGH82sY3",
+    "path": "assets/audio/voices/tragedy/john-8f0a1c9614be14be.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 17,
     "speaker": "John",
     "text": "But the promise of riches had already gotten into the heads of some of my brothers. They told me I was holding the guild back. That the old vows were nothing more than superstition.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -281,7 +305,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 15,
+    "beat": 18,
     "speaker": "John",
     "text": "It happened slowly. A brother who spoke against them would find himself relieved of his duties. Another would be accused of breaking some rule nobody had bothered with in a hundred years.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -289,7 +313,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 16,
+    "beat": 19,
     "speaker": "John",
     "text": "One by one, the men I trusted were driven from the lodge.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -297,7 +321,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 17,
+    "beat": 20,
     "speaker": "John",
     "text": "Their places were filled by men who cared more for a heavy purse than their oath. Even my own council began meeting without me.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -305,7 +329,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 18,
+    "beat": 21,
     "speaker": "Jim",
     "text": "They were taking the bloody place from under your nose.",
     "voiceId": "wg01jRdtEcKaG8ROhVeN",
@@ -313,7 +337,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 19,
+    "beat": 22,
     "speaker": "John",
     "text": "Aye. And by the time I understood what was happening, there were precious few brothers left who could do anything about it.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -321,7 +345,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 21,
+    "beat": 24,
     "speaker": "John",
     "text": "I'd spent half me life keeping that road shut. There were brothers who never came home from those watches, Jim.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -329,15 +353,15 @@
   },
   {
     "scene": "tragedy",
-    "beat": 22,
+    "beat": 25,
     "speaker": "John",
-    "text": "We paid dearly for the peace those lads had grown accustomed to. And now they were selling it for a handful of gold.",
+    "text": "The men I called brothers… they were willing to sell that freedom for gold and power.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
-    "path": "assets/audio/voices/tragedy/john-32821a13979ac6ed.mp3"
+    "path": "assets/audio/voices/tragedy/john-e0dc88a0def530f0.mp3"
   },
   {
     "scene": "tragedy",
-    "beat": 23,
+    "beat": 26,
     "speaker": "John",
     "text": "I called a meeting. Thought we could settle it amongst ourselves, as brothers ought to. Instead, they barred the doors behind me.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -345,7 +369,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 24,
+    "beat": 27,
     "speaker": "John",
     "text": "The very man I'd appointed to stand at my right hand stood before the guild and demanded my removal.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -353,7 +377,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 25,
+    "beat": 28,
     "speaker": "John",
     "text": "I looked around that chamber, waiting for someone to speak up. Not one of them did.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -361,7 +385,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 27,
+    "beat": 30,
     "speaker": "John",
     "text": "By morning, I had no guild, no home, and scarcely anything to my name. Took me a good long while to find my feet again.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -369,7 +393,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 28,
+    "beat": 31,
     "speaker": "John",
     "text": "Still. They couldn't take my brewing recipe.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -377,7 +401,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 29,
+    "beat": 32,
     "speaker": "Melvin",
     "text": "Nor, evidently, your wind.",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
@@ -385,31 +409,55 @@
   },
   {
     "scene": "tragedy",
-    "beat": 31,
+    "beat": 34,
     "speaker": "Jim",
-    "text": "John, those bastards have got your guild. And from the sound of it, they've got no business running it.",
+    "text": "John, if they open that road, how many more poor devils might end up like me?",
     "voiceId": "wg01jRdtEcKaG8ROhVeN",
-    "path": "assets/audio/voices/tragedy/jim-2108fec5b9fd82a6.mp3"
+    "path": "assets/audio/voices/tragedy/jim-c21e13f7cdcfd69b.mp3"
   },
   {
     "scene": "tragedy",
-    "beat": 32,
+    "beat": 35,
     "speaker": "John",
-    "text": "You don't honestly mean to go back there?",
+    "text": "One would be too many. If we're to stop the cult gaining ground, I've got to take the guild back. But how do I face the lads I left behind?",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
-    "path": "assets/audio/voices/tragedy/john-e96a4ba0c96c1ac0.mp3"
-  },
-  {
-    "scene": "tragedy",
-    "beat": 33,
-    "speaker": "Jim",
-    "text": "Ah, sure. What are friends for?",
-    "voiceId": "wg01jRdtEcKaG8ROhVeN",
-    "path": "assets/audio/voices/tragedy/jim-915528517eacc001.mp3"
+    "path": "assets/audio/voices/tragedy/john-e5ee63ce9ed55b63.mp3"
   },
   {
     "scene": "tragedy",
     "beat": 36,
+    "speaker": "Melvin",
+    "text": "John. They drove you out. You never abandoned them.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/tragedy/melvin-61a044b71e8e62fb.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 37,
+    "speaker": "Jim",
+    "text": "Right, then. Let's go knock on their bloody door. I've a few questions of me own.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/tragedy/jim-eaf9b6a93f59486f.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 38,
+    "speaker": "John",
+    "text": "You'd stand beside me? Both of you?",
+    "voiceId": "1cXc44EXBUpeoGH82sY3",
+    "path": "assets/audio/voices/tragedy/john-43abeed20af02f8b.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 39,
+    "speaker": "Melvin",
+    "text": "That's what he just said.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/tragedy/melvin-265c4168216b9841.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 42,
     "speaker": "John",
     "text": "OHOHOHOH!",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -417,7 +465,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 37,
+    "beat": 43,
     "speaker": "Melvin",
     "text": "I'm dead, and I swear I could smell that one.",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
