@@ -23,7 +23,7 @@ export const fighters = [
       goat:"I paid the death duties in Limerick. Surely that covers the stairs?"
     }},
   {id:"farty",name:"Mr. Farty Pants",sprite:"mr-farty-pants",role:"Crowd control",skill:"Poot",speed:1.08,guard:0,hearts:5,
-    detail:"Poot scatters the crowd. Swing or dodge while the gas follows you.",
+    detail:"Swing your staff or fire a Wind Blast. Poot follows you as you fight.",
     quote:"They’ve issued a yellow wind warning for the whole of Clare.",
     replies:{
       pickle:"It was the cabbage. That’s the last time I have it before Mass.",

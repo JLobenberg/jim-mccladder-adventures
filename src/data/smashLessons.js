@@ -1,5 +1,6 @@
 import { tankardTip } from "./tutorials.js";
 // Each pair is a short lesson. The journal reads the same text and bindings.
+const blastName = fighter => fighter.id === "farty" ? "Wind Blast" : "Beer Blast";
 export function smashLessons(fighter, job, device) {
   const touch=device==="touch";
   const pad = device === "pad";
@@ -31,8 +32,9 @@ export function smashLessons(fighter, job, device) {
     "If you fall, choose Return to go back one room with full hearts. Your job, dungeon layout and discoveries stay the same.",
     "Press " + key("M", "Start") + " for the menu. New Dungeon starts a fresh run. Review any of these lessons under Tutorials in your Journal.");
   add("attack", "combat", "Smack and Blast", "oak_stave",
-    (touch?"Tap Smack to swing your Tankard.":tankardTip(pad)) + " Let the swing finish before attacking again.",
-    "Press " + key("X", "RB") + " to fire a Beer Blast from a distance. Hold to aim, pick a target with the " + key("arrows","D-pad") + " and release. Shots cost no beer. Watch the Blast bar for your next shot.");
+    (fighter.id==="farty" ? (touch?"Tap Smack":"Press "+key("Z","X"))+" to swing your staff." :
+      touch?"Tap Smack to swing your Tankard.":tankardTip(pad)) + " Let the swing finish before attacking again.",
+    "Press " + key("X", "RB") + " to fire a " + blastName(fighter) + " from a distance. Hold to aim, pick a target with the " + key("arrows","D-pad") + " and release. Shots cost no beer. Watch the Blast bar for your next shot.");
   add("defense", "combat", "Block and dodge", "iron_band",
     "Face the attacker and hold " + key("Shift", "LB") + " to block. Release it between blows to recover guard before it breaks.",
     "Press " + key("Space", "B") + " to dodge. When the Warden marks the floor, move off the seal before the impact.");
@@ -47,7 +49,7 @@ export function smashLessons(fighter, job, device) {
     "For a quick top-up, press " + key("R", "LT") + " with Hops and Water. It costs one of each and restores two charges directly.");
   add("upgrade", "craft", "Canteen upgrades", "brass_tap",
     "Clear all five guards in the lower Stores to claim eight coins. The railway puzzle and the fairy ring also pay four coins each.",
-    "Spend eight coins at a Canteen. Hop Oil adds one damage to Beer Blast. Bog Oak adds two guard. Earn enough and you can fit both.");
+    "Spend eight coins at a Canteen. Hop Oil adds one damage to " + blastName(fighter) + ". Bog Oak adds two guard. Earn enough and you can fit both.");
   add("modes", "drinks", "Switching drinks", "stout_charge_flask",
     "Press " + key("Q", "Y") + " to cycle drinks. Check the mug display for the active brew. Lager knocks enemies back harder.",
     "Stout leaves puddles that slow enemies. IPA deals double damage to cursed and gassy foes.");
@@ -73,7 +75,7 @@ export function landingLines(ids,fighter,pad,touch=false){
   const key=(keys,button)=>pad?button:keys;
   const lines={
     move:key("Arrows","Left stick or D-pad")+" to move. Face someone and press "+key("E","A")+" to talk.",
-    attack:key("Z","X")+" swings your Tankard. Tap "+key("X","RB")+" for a free Beer Blast or hold to aim, choose with "+key("arrows","the D-pad")+" and release.",
+    attack:key("Z","X")+" swings your "+(fighter.id==="farty"?"staff":"Tankard")+". Tap "+key("X","RB")+" for a free "+blastName(fighter)+" or hold to aim, choose with "+key("arrows","the D-pad")+" and release.",
     defense:"Face danger and hold "+key("Shift","LB")+" to block. "+key("Space","B")+" dodges.",
     modes:key("Q","Y")+" cycles drinks. Your toast bonus lasts all run.",
     pack:"Backpack ("+key("I","RS")+") · Go up to Weapons to equip a vessel. "+key("V","RB")+" swaps Stein and Decanter.\n"+key("Enter","A")+" twice uses an item. Pick an ingredient and a blue partner to craft.",
