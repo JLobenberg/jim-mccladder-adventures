@@ -97,7 +97,7 @@ export function openBetrayal(close, music, speech) {
   dialog.oncancel=e=>{e.preventDefault();leave();};
   document.body.append(dialog);show(0);dialog.showModal();next.focus();
   // Keep the title player running. Only lower its mix while this preview is open.
-  return {mix:0.9,input(code){
+  return {mix:0.75,input(code){
     if(["Escape","b","back"].includes(code))leave();
     else if(["ArrowLeft","left","Backspace"].includes(code))back.click();
     else if(["Enter","Space","KeyE","ArrowRight","right","a"].includes(code))next.click();

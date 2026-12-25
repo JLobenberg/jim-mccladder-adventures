@@ -11,3 +11,7 @@ test("John’s Tragedy advances through distinct, contiguous illustrations",()=>
   assert.equal(new Set(files.map(file=>file.toString("base64"))).size,art.length);
   assert.deepEqual(beats.slice(-3).map(([id])=>art[id]),["laughter","laughter","aftermath"]);
 });
+
+test("the preview keeps three quarters of the title mix",()=>{
+  assert.match(readFileSync("src/render/betrayal.js","utf8"),/mix:\s*0\.75\b/);
+});

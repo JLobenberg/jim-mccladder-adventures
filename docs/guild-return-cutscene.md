@@ -1,6 +1,6 @@
 # John’s Tragedy
 
-Development → Plot Devices. Standalone draft for review. Campaign placement and lore are provisional. Hold each still for player advance. Keep the main-menu theme playing at 90% of the title volume.
+Development → Plot Devices. Standalone draft for review. Campaign placement and lore are provisional. Hold each still for player advance. Keep the main-menu theme playing at 75% of the title volume.
 
 ### shrine.webp
 
