@@ -140,10 +140,13 @@ export function gripLayers(order, row) {
 // Dungeon Smash staff sheet. The first five columns match the walking sheet.
 // The swing follows the attack's locked octant, even while Poot is still active.
 export function staffFrame(attack, stride, row) {
-  if (!attack) return { col: stride, row };
+  if (!attack || attack.kind === "splash") return { col: stride, row };
   const { facing, phase, progress } = attack;
   const direction = jackDiagonalRow(facing) ?? facingToRow(facing);
-  const start = phase === "windup" ? 5 : phase === "active" ? 7 : 10;
-  const count = start === 5 ? 2 : 3;
+  // Cast 13–15 charges, 16 launches on the projectile tick, 17–19 recoils.
+  const cast = attack.kind === "spill";
+  const [start, count] = phase === "windup" ? (cast ? [13,3] : [5,2])
+    : phase === "active" ? (cast ? [16,1] : [7,3])
+    : (cast ? [17,3] : [10,3]);
   return { col: start + Math.min(count - 1, Math.floor(progress * count)), row: direction };
 }

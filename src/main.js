@@ -285,9 +285,8 @@ const combatSounds = room.guild ? {...COMBAT_SFX,
   toot:{file:"farty-pants/fart-regular-1.wav",gain:1.6,group:"poot"},
   sizzle:{file:"farty-pants/fart-regular-2.wav",gain:1.6,group:"poot"},
   blast:{file:"farty-pants/fart-heavy.wav",gain:1.8,group:"poot"}
-} : fighter?.id==="farty" ? {...COMBAT_SFX,splash:{file:"farty-pants/fart-heavy.wav",gain:1.9,group:"poot"},
-  poot:{file:"farty-pants/fart-regular-1.wav",gain:2,group:"poot"}} : COMBAT_SFX;
-let lastPoot=false;
+} : fighter?.id==="farty" ? {...COMBAT_SFX,
+  splash:{file:"farty-pants/smash-raspberry.wav",gain:1.6,group:"poot"}} : COMBAT_SFX;
 const combatSfx = createSfx({ sounds: combatSounds, volume: 0.5, isMuted: () => music.muted, isHidden: () => document.hidden });
 const wardenSfx = room.blackthorn || room.plan?.trial || room.brawl || room.porter || (smash || fifth) && room.enemies.some(e=>e.boss==="warden")
   ? createSfx({sounds:WARDEN_SFX, volume:combatSfx.volume, isMuted:()=>music.muted, isHidden:()=>document.hidden})
@@ -884,12 +883,7 @@ function syncMug() {
     const cue = wardenCue(events);
     if (cue) wardenSfx.play(cue);
   }
-  if (events.length) for (const cue of combatCues(events)) {
-    if(fighter?.id==="farty" && cue==="splash"){
-      lastPoot=!lastPoot && Math.random()<.65;
-      combatSfx.play(lastPoot?"poot":"splash");
-    }else combatSfx.play(cue);
-  }
+  if (events.length) for (const cue of combatCues(events)) combatSfx.play(cue);
   for (const ev of events) {
     if (ev.type==="earned") { trialHud?.earned(ev); continue; }
     if (ev.type === "guildSound") {
@@ -2140,7 +2134,7 @@ function frame(now) {
     { key: padMode ? (lessons.visible && !lessons.field && !practice ? "–" : "B") : "Space", name: "Dodge", frac: snap.player.cooldowns.dodge },
     { key: padMode ? "LB" : "Shift", name: "Block", frac: 1 - snap.player.guard.value / snap.player.guard.max, note: snap.player.guard.broken > 0 ? "BROKEN" : "" }
   ].filter((_,i)=>firstFight.visible(i)).map(a=>device==="touch"?{...a,key:""}:a));
-  hud.renderLoadout({ showBlast:allowed("ranged"),showPack:allowed("Backpack"),name: mugDef(loadout.mug).name, fill: loadout.fill, capacity: capacity(loadout) }, resources(),
+  hud.renderLoadout({ showBlast:allowed("ranged"),showPack:allowed("Backpack"),name: fighter?.id === "farty" ? "Wind Staff" : mugDef(loadout.mug).name, fill: loadout.fill, capacity: capacity(loadout) }, resources(),
     DRINKS.map((d, i) => ({ key: device==="touch"||padMode ? "" : i + 1, name: d.name, unlocked: drinkUnlocked(d.id), selected: loadout.drink === d.id })));
   renderer.draw(snap, alpha, menuOpen() || (paused && !company?.active) ? 0 : frameSeconds);
   if (!aimMark.hidden) {

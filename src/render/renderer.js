@@ -157,7 +157,7 @@ export function createRenderer(canvas, room, opts = {}) {
   const fart = room.cast?.some(c => c.id === "pants") && art["mr-farty-pants-fart"];
   // The extra transparent margin accommodates the staff, centred on the same 24x32 body.
   const staff = tilted && room.dungeon?.id === "smash" && room.fighter?.id === "farty"
-    ? buildSpriteSheetMesh("./assets/sprites/smash/farty-staff.png", 64, 64, 13, 8) : null;
+    ? buildSpriteSheetMesh("./assets/sprites/smash/farty-staff.png?v=wind1", 64, 64, 20, 8) : null;
   if (staff) scene.add(staff.mesh);
   const pootArt = tilted && room.fighter?.id==="farty" && art["mr-farty-pants-fart"];
   const poot = pootArt && buildSpriteSheetMesh(pootArt.url,...pootArt.frameSize,pootArt.frameCount,ROWS);
@@ -365,12 +365,16 @@ export function createRenderer(canvas, room, opts = {}) {
   });
   // Particles and the beer blast projectile (placeholders; the flying-beer sprite is being supplied separately).
   const pool = (n, make) => Array.from({ length: n }, () => { const m = make(); m.visible = false; scene.add(m); return m; });
-  const foamBits = pool(60, () => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.13, 0.13), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthTest: false })); m.renderOrder = 100003; return m; });
-  const dropBits = pool(40, () => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 0.09), new THREE.MeshBasicMaterial({ color: 0xe8b630, transparent: true, depthTest: false })); m.renderOrder = 100003; return m; });
+  const foamBits = pool(60, () => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.13, 0.13), new THREE.MeshBasicMaterial({ color: staff ? 0x9bffad : 0xffffff, transparent: true, depthTest: false })); m.renderOrder = 100003; return m; });
+  const dropBits = pool(40, () => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 0.09), new THREE.MeshBasicMaterial({ color: staff ? 0xffe777 : 0xe8b630, transparent: true, depthTest: false })); m.renderOrder = 100003; return m; });
   // Beer spill effect sprites (assets/sprites/combat): the flying glob (4 frames, looped) and the splash where it ends (5 frames, once).
-  const shotStrip = createEffectStrip("./assets/sprites/combat/beer-spill-projectile-1x.png", 4, 1, spriteWorldHeight(16));
+  const shotStrip = staff
+    ? createEffectStrip("./assets/sprites/smash/wind-gust.png", 4, 1.5, spriteWorldHeight(24), {key:false})
+    : createEffectStrip("./assets/sprites/combat/beer-spill-projectile-1x.png", 4, 1, spriteWorldHeight(16));
   const shots = pool(6, () => { const q = shotStrip.make(); q.mesh.userData.q = q; q.mesh.renderOrder = 100004; return q.mesh; });
-  const splashStrip = createEffectStrip("./assets/sprites/combat/beer-spill-impact-1x.png", 5, 2, spriteWorldHeight(32));
+  const splashStrip = staff
+    ? createEffectStrip("./assets/sprites/smash/wind-break.png", 5, 2.25, spriteWorldHeight(36), {key:false})
+    : createEffectStrip("./assets/sprites/combat/beer-spill-impact-1x.png", 5, 2, spriteWorldHeight(32));
   const splashDiscs = pool(8, () => { const q = splashStrip.make(); q.mesh.userData.q = q; q.mesh.renderOrder = 100002; return q.mesh; });
   const tintColor = new THREE.Color();
   // Enemy health bar (placeholder): a dark backing and a red fill, floating over the enemy.
@@ -503,7 +507,7 @@ export function createRenderer(canvas, room, opts = {}) {
   // Preload each texture once. Swap only the held mesh, keeping the same
   // wrist, fist, silhouette ordering and animation throughout a weapon change.
   const weapons = new Map();
-  for (const {id} of vessels) {
+  for (const {id} of staff ? [] : vessels) {
     const {file, width, height, pivot, cell, smooth} = heldWeaponArt(id);
     const w = width / PIXELS_PER_UNIT, h = spriteWorldHeight(height);
     const map = cell ? iconAtlas : new THREE.TextureLoader().load(file);
@@ -924,7 +928,7 @@ export function createRenderer(canvas, room, opts = {}) {
       });
 
       { // combat effects, straight from the sim's fx list (age/life are sim ticks)
-        const impacts = snap.fx.filter((f) => f.type === "impact"), decals = snap.fx.filter((f) => f.type === "decal");
+        const impacts = snap.fx.filter((f) => f.type === "impact"), decals = staff ? [] : snap.fx.filter((f) => f.type === "decal");
         impactMeshes.forEach((m, i) => {
           const f = impacts[i]; m.visible = !!f;
           if (f) { m.position.set(f.x, 0.35, f.y); m.scale.setScalar(0.4 + 1.1 * f.t); m.material.opacity = 0.9 * (1 - f.t); }
@@ -939,10 +943,10 @@ export function createRenderer(canvas, room, opts = {}) {
         const place = (list, items, fn) => list.forEach((m, i) => { const f = items[i]; m.visible = !!f; if (f) fn(m, f); });
         place(foamBits, of("foam"), (m, f) => { m.position.set(f.x, 0.35 + 0.5 * f.t, f.y); m.scale.setScalar(1 - 0.5 * f.t); m.material.opacity = 1 - f.t; });
         place(dropBits, of("droplet"), (m, f) => { m.position.set(f.x, 0.3 + 0.6 * Math.sin(Math.PI * f.t), f.y); m.material.opacity = 1 - 0.6 * f.t; });
-        place(splashDiscs, of("splash"), (m, f) => { m.position.set(f.x, 0.5, f.y); m.renderOrder = sortOrder(f.y, true) + 3; m.userData.q.setFrame(f.t * 5); });
+        place(splashDiscs, of("splash"), (m, f) => { m.position.set(f.x, staff ? spriteWorldHeight(12) : 0.5, f.y); m.renderOrder = sortOrder(f.y, true) + 3; m.userData.q.setFrame(f.t * 5); });
         place(shots, snap.projectiles, (m, q) => {
           const qx = q.prevX + (q.x - q.prevX) * alpha, qy = q.prevY + (q.y - q.prevY) * alpha;
-          m.position.set(qx, 0.45, qy); m.renderOrder = sortOrder(qy, true) + 3;
+          m.position.set(qx, staff ? spriteWorldHeight(15) : 0.45, qy); m.renderOrder = sortOrder(qy, true) + 3;
           m.userData.q.setFrame(Math.floor(q.t * 8) % 4); // about 12 frames a second over its flight
           m.rotation.z = Math.atan2(-q.dy * 0.71, q.dx); // art faces right; turn it to the way it flies (screen space)
         });
@@ -953,7 +957,7 @@ export function createRenderer(canvas, room, opts = {}) {
       const stride = playerStride(x, y, walking);
       const carried = !p.defeated;
       const equipped = weapons.get(p.loadout.mug) || weapons.get("wooden_tankard");
-      if (held !== equipped) {
+      if (!staff && held !== equipped) {
         if (held) held.visible = false;
         held = equipped;
         held.visible = true;
@@ -968,9 +972,10 @@ export function createRenderer(canvas, room, opts = {}) {
       const visibleRow = useDiagonal ? diag : row;
       // The cast can unlock movement before its damage and cloud end.
       const area=p.attack?.kind==="splash" ? p.attack : p.cloud;
-      const releasing=poot?.loaded && area && area.t<24 && !p.defeated && atk?.kind !== "tankard";
-      const usingStaff = staff?.loaded && carried && !releasing && (!atk || atk.kind === "tankard");
-      tankard.visible = !usingStaff && !releasing && carried && tilted && sprite.loaded && !!held.material.map.image;
+      const releasing=poot?.loaded && area && area.t<24 && !p.defeated && (!atk || atk.kind === "splash");
+      // Never fall back to Jim's prop, even during loading, drinking or a cast over a live cloud.
+      const usingStaff = staff?.loaded && carried && !releasing;
+      tankard.visible = !staff && !releasing && carried && tilted && sprite.loaded && !!held.material.map.image;
       swingArm.visible = tankard.visible && atk?.kind === "tankard";
       arm.visible = tankard.visible && !swingArm.visible;
       fist.scale.setScalar(swingArm.visible ? 5 / 6 : 1);
@@ -989,7 +994,7 @@ export function createRenderer(canvas, room, opts = {}) {
       // pivots at the feet, with the same transform on Jim's hand.
       const side = pose.trip && pose.actors.find(c => c.id === "melvin")?.x < x ? -1 : 1;
       const trip = side * (pose.trip || 0) * (walking ? .75 : 1.38);
-      if (carried) {
+      if (carried && !staff) {
         const grip = gripPose(atk === p.attack ? p : {...p,attack:atk}, stride, visibleRow);
         tankard.position.set(x + grip.x, grip.height + (pose.mug || 0), y + grip.y);
         tankard.rotation.z = grip.angle + (pose.mug || 0) * 0.5;

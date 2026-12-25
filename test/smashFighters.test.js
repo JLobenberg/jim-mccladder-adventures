@@ -1,4 +1,5 @@
 import test from "node:test";
+import {combatCues} from "../src/audio/sfx.js";
 import {staffFrame} from "../src/render/anim.js";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -133,7 +134,7 @@ test("Heavy melee delays contact, Foam catches swarmers and Hop oil buffs Blast"
 
 test("Farty's staff follows the locked Smack octant and only contacts on the six live ticks",()=>{
   const png=readFileSync("assets/sprites/smash/farty-staff.png");
-  assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[13*64,8*64]);
+  assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[20*64,8*64]);
   const directions=[[0,1],[0,-1],[-1,0],[1,0],[1,1],[-1,1],[1,-1],[-1,-1]];
   directions.forEach(([x,y],row)=>{
     const s=run("farty"),p=s.player;
@@ -157,4 +158,50 @@ test("Farty's staff follows the locked Smack octant and only contacts on the six
     assert.equal(front.hp,8.4);
   });
   assert.deepEqual(staffFrame(null,4,2),{col:4,row:2});
+});
+
+test("Wind Blast charges, releases on the projectile tick and lands in each aimed direction",()=>{
+  for(const [file,w,h] of [["wind-gust",96,24],["wind-break",180,36]]){
+    const png=readFileSync("assets/sprites/smash/"+file+".png");
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[w,h]);
+  }
+  const directions=[[0,1],[0,-1],[-1,0],[1,0],[1,1],[-1,1],[1,-1],[-1,-1]];
+  directions.forEach(([x,y],row)=>{
+    const s=run("farty"),p=s.player,fill=p.loadout.fill;
+    const len=Math.hypot(x,y),shotDirection={x:x/len,y:y/len};
+    const target={id:"probe",x:p.x+2*x/len,y:p.y+2*y/len,radius:.15,hp:10};
+    s.targets=[target];
+    const poses=new Set();
+    for(let t=0;t<25;t++){
+      advance(s,{press:t===0?{action:"ranged",shotDirection}:null});
+      const {attack}=snapshot(s).player;
+      if(attack){
+        const frame=staffFrame(attack,0,0);
+        assert.equal(frame.row,row);
+        poses.add(frame.col);
+        if(t<8)assert.equal(s.projectiles.length,0);
+        if(t===8){
+          assert.equal(frame.col,16);
+          assert.equal(s.projectiles.length,1);
+          assert.equal(s.projectiles[0].dx,shotDirection.x);
+          assert.equal(s.projectiles[0].dy,shotDirection.y);
+        }
+      }
+    }
+    assert.deepEqual([...poses],[13,14,15,16,17,18,19]);
+    assert.equal(p.loadout.fill,fill);
+    assert.ok(p.cooldowns.spill>0);
+    assert.equal(target.hp,8.3);
+    assert.ok(s.fx.some(f=>f.type==="splash"));
+  });
+});
+
+test("One Poot release sound per cast, including a follow-up attack during the cloud",()=>{
+  const s=run("farty"),cues=[];
+  for(let i=0;i<70;i++){
+    advance(s,{splash:i===0,attack:i===25});
+    cues.push(...combatCues(s.events.splice(0)));
+  }
+  assert.equal(cues.filter(c=>c==="splash").length,1);
+  assert.equal(readFileSync("assets/audio/sfx/farty-pants/smash-raspberry.wav").toString("ascii",0,4),"RIFF");
 });
