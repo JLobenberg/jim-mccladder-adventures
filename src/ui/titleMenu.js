@@ -113,7 +113,7 @@ export function createTitleMenu({ campaigns = [{ id: "test", label: "Test Campai
     view() {
       const label = (byId(target) || {}).label || "";
       const folder = folderFor(screen);
-      const base = screen === "main" ? { layout: "left", small: "", subtitle: "and the Lost Roads of\nSchnitzelfritz Valley", big: "Jim\nMcCladder", heading: "", lines: [], footer: FOOTER }
+      const base = screen === "main" ? { layout: "left", small: "", subtitle: "and the Lost Roads of\nSchnitzelfritz Valley", big: "JIM\nMcCLADDER", heading: "", lines: [], footer: FOOTER }
         : screen === "controls" ? { layout: "center", small: "", big: "How to Play", heading: controlsHeading(), lines: controlRows(), scroll: true }
         : screen === "development" ? { layout: "center", small: SMALL, big: "Development", heading: "", lines: [], scrollItems: true }
         : screen.endsWith("-chapters") ? { layout:"center",small:"Test Campaigns",big:byId(screen.split("-")[0]).label,heading:"",lines:[],scrollItems:true }

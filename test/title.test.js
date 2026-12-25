@@ -401,5 +401,5 @@ test("the main logo reads in title order with a two-line subtitle", () => {
   const { big, subtitle } = createTitleMenu(WITHOUT).view();
   assert.equal(subtitle.split("\n").length, 2);
   assert.equal([big, subtitle].join(" ").replaceAll("\n", " "),
-    "Jim McCladder and the Lost Roads of Schnitzelfritz Valley");
+    "JIM McCLADDER and the Lost Roads of Schnitzelfritz Valley");
 });
