@@ -89,3 +89,33 @@ test("the pelvis carries both fixed-length legs and each planted sole stays put"
     previous=pose;
   }
 });
+
+import { originalPose,originalScene } from "../src/render/originalMotion.js";
+
+test("original motion uses only C01 artwork and alternates planted steps",()=>{
+  for(const path of Object.values(originalScene.sources))assert.match(path,/test5-opening\/c01\/c01-/);
+  let last=originalPose(0);
+  for(let i=1;i<264;i++){
+    const p=originalPose(i/100);
+    const support=1-Math.floor(p.step)%2;
+    if(Math.floor(last.step)===Math.floor(p.step)){
+      assert.equal(p.feet[support].x,last.feet[support].x);
+      assert.equal(p.feet[support].y,last.feet[support].y);
+    }
+    for(const f of p.feet)assert.ok(Math.abs(p.x-f.x)<26);
+    last=p;
+  }
+  assert.deepEqual(originalPose(0).feet.map(f=>f.x),[365,348]);
+});
+
+test("C01 sample lands, travels along the counter and lifts with Jim's grip",()=>{
+  let last=originalPose(0);
+  for(let i=1;i<=660;i++){
+    const t=i/100,p=originalPose(t);
+    assert.ok(Math.hypot(p.glass[0]-last.glass[0],p.glass[1]-last.glass[1])<1);
+    if(t>=3.38&&t<4.93)assert.equal(p.glass[1],84);
+    if(t>=4.74)assert.deepEqual(p.glass,p.grip);
+    last=p;
+  }
+  assert.ok(last.glass[1]<74);
+});

@@ -196,15 +196,22 @@ export function openDrink(close,scene){
   const controls=replay.parentElement;
   for(const b of [replay,back]) b.style.cssText="background:#211106dd;color:#ffe7b0;font:bold clamp(16px,2.1vh,24px) Georgia;padding:10px 20px;border:1px solid #dfa453;border-radius:7px;cursor:pointer";
   let frame,start,ready=false;
-  const art=new Image(),pub=new Image();
-  art.src=new URL("../../assets/animation/jim.png",import.meta.url);
-  pub.src=new URL("../../assets/animation/pub.png",import.meta.url);
-  const extra=new Image();
-  if(scene)extra.src=new URL("../../assets/animation/stranger.png",import.meta.url);
+  const images={};
+  const sources=scene?.sources??{
+    art:"../../assets/animation/jim.png",pub:"../../assets/animation/pub.png",
+    ...(scene?{extra:"../../assets/animation/stranger.png"}:{})
+  };
+  for(const [key,path] of Object.entries(sources)){
+    images[key]=new Image();
+    images[key].src=new URL(path,import.meta.url);
+  }
+  const {art,pub,extra}=images;
   function play(){start=performance.now();}
   function animate(now){
     if(!dialog.open)return;
-    const ratio=Math.min(2,devicePixelRatio,1920/dialog.clientWidth);
+    const ratio=scene?.sources
+      ? Math.min(2560/Math.max(dialog.clientWidth,dialog.clientHeight),Math.max(1920/dialog.clientWidth,devicePixelRatio))
+      : Math.min(2,devicePixelRatio,1920/dialog.clientWidth);
     const w=Math.round(dialog.clientWidth*ratio),h=Math.round(dialog.clientHeight*ratio);
     if(canvas.width!==w||canvas.height!==h){
       canvas.width=w;canvas.height=h;
@@ -212,7 +219,8 @@ export function openDrink(close,scene){
       controls.style.top=w/h<1.55?"3%":"auto";
     }
     const t=(now-start)/1000;
-    if(scene)scene.paint(ctx,art,extra,pub,t);
+    if(scene?.sources)scene.render(ctx,images,t);
+    else if(scene)scene.paint(ctx,art,extra,pub,t);
     else paintDrink(ctx,art,t);
     frame=requestAnimationFrame(animate);
   }
@@ -222,9 +230,9 @@ export function openDrink(close,scene){
   dialog.oncancel=e=>{e.preventDefault();exit();};
   replay.onclick=play;back.onclick=exit;
   document.body.append(dialog);dialog.showModal();
-  Promise.all([art.decode(),pub.decode(),scene&&extra.decode()]).then(()=>{
+  Promise.all(Object.values(images).map(image=>image.decode())).then(()=>{
     if(!dialog.open)return;
-    dialog.style.background=`center / cover url("${pub.src}")`;
+    if(pub)dialog.style.background=`center / cover url("${pub.src}")`;
     ready=true;play();frame=requestAnimationFrame(animate);
   }).catch(()=>{replay.textContent="Art unavailable";replay.disabled=true;back.focus();});
   return {input(code){
