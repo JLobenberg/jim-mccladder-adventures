@@ -68,6 +68,7 @@ import { createBossBar } from "./ui/bossBar.js";
 import { loadDialoguePortraits } from "./ui/portraits.js";
 import { createDialogueView } from "./ui/dialogueView.js";
 import { createSpeech } from "./audio/speech.js";
+import { introductionStarts, introductionView } from "./render/introductions.js";
 import { openBetrayal } from "./render/betrayal.js";
 import { openDrink } from "./render/drink.js";
 import { strangerScene } from "./render/stranger.js";
@@ -118,10 +119,11 @@ const shortcut = params.has("chapter") || params.has("chapterRun");
 const loadChapters = async () => (await import("./data/test4Chapters.js")).chapters;
 // Only the explicit Development campaign may resolve chapter fixtures.
 const loadSixth = async () => (await import("./data/goneToIreland/checkpoints.js")).chapters;
+const introId=id=>id==="intro_melvin"||id==="intro_farty";
 const testFiveShortcut = params.get("campaign") === "test5";
 const loadFifth = async () => (await import("./data/test5/chapters.js")).chapters;
 const chapterRun = !shortcut ? null :
-  params.get("campaign")==="test6" ? resolveChapter(params,await loadSixth(),"test6") :
+  params.get("campaign")==="test6" ? resolveChapter(params,introId(params.get("chapter"))?introductionStarts(await loadSixth()):await loadSixth(),"test6") :
   testFiveShortcut ? resolveChapter(params, await loadFifth(), "test5") :
   params.get("campaign") === "test4" ? resolveChapter(params, await loadChapters()) : null;
 if (shortcut && !chapterRun?.sessionOnly) await rejectLaunch();
@@ -1172,8 +1174,10 @@ if (blockedContinue && params.has("skiptitle")) {
   warnUnreadable();
 }
 let preview = null;
+const introView=introId(chapterRun?.id)?introductionView(()=>interact(),exitToTitle):null;
 function titleAction(action) {
   if (leaving) return;
+  if(introId(action)) action="chapter:test6:"+action;
   if(action==="betrayal"){
     preview=openBetrayal(()=>{preview=null;},music,speech);
     return;
@@ -1185,7 +1189,7 @@ function titleAction(action) {
   if (action?.startsWith("chapter:")) {
     const [,target,id] = action.split(":");
     const run = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
-    const url = chapterLaunchUrl(location.pathname, target === "test6" ? sixthFixtures : target === "test5" ? fifthFixtures : chapterFixtures, id, run, target);
+    const url = chapterLaunchUrl(location.pathname, introId(id) ? introductionStarts(sixthFixtures) : target === "test6" ? sixthFixtures : target === "test5" ? fifthFixtures : chapterFixtures, id, run, target);
     if (url) { sfx.play("campaignstart"); leave(url, true); }
     return;
   }
@@ -2075,6 +2079,7 @@ function frame(now) {
   const near = townShot?.active || daybreak || journal.open || invOpen || company?.active || dialogue.isOpen || pauseOpen ? null : findInteractable(state);
   const page = stage?.visual.memory?.page ?? dialogue.view();
   dialogueView.render(page, promptFor(near));
+  introView?.(company,page,pauseOpen||leaving);
   dialogueInput.rendered(page.choices);
   if (writingCue(page, now) && !pauseOpen) sfx.play("write");
   { const s = dialogueSound(dialogueWasOpen, dialogue.isOpen); dialogueWasOpen = dialogue.isOpen; if (s) sfx.play(s); }

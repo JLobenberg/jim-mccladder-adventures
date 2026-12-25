@@ -1,0 +1,65 @@
+// Disposable Test 6 sessions. Start just inside the real proximity triggers.
+export function introductionStarts(chapters) {
+  function start(source,label,x,y,flags) {
+    const save=structuredClone(chapters[source].save);
+    Object.assign(save.player,{x,y});
+    Object.assign(save.story.flags,flags);
+    return {label,save,verified:true};
+  }
+  return {
+    intro_melvin:start("meadow","Meeting Melvin",18,12,{
+      wild_reveal:true,arch_arrival:true,arch_sealed:true,co_chicken:true,co_first:true,co_gravy:true
+    }),
+    intro_farty:start("village","Meeting Mr. Farty Pants",38,27,{
+      co_tap:true,gi_tap:true,gi_brief:true,gi_post:true,gi_slate:true,co_publican:true
+    })
+  };
+}
+
+// Zero-based beats, including timed cues. The campaign director still owns
+// dialogue, input, both blasts and the transition to the family recipe.
+const shots={
+  meeting:[[0,"hedge"],[2,"bow"],[16,"hand"],[21,"seal"]],
+  entrance:[[0,"welcome"],[2,"reaction"]],
+  pies:[[0,"table"]]
+};
+export function shot(scene,beat) {
+  return shots[scene]?.findLast(([start])=>beat>=start)?.[1];
+}
+export function introductionView(advance,exit) {
+  const el=document.createElement("div");
+  el.id="intro-preview";
+  el.hidden=true;
+  el.innerHTML=`<style>
+    #intro-preview:not([hidden]){position:fixed;inset:0;z-index:200;display:grid;grid-template-columns:57% 1fr;gap:4vmin;padding:4vmin;
+      background:radial-gradient(ellipse at left,#41332a,#191610 64%,#0f110e);color:#fff0cb;text-align:left}
+    #intro-preview img{width:100%;height:100%;min-height:0;object-fit:contain;cursor:pointer}
+    #intro-preview section{display:grid;grid-template-rows:auto 1fr auto;min-height:0}
+    #intro-preview header{font:bold clamp(13px,2vmin,22px) Georgia;color:#dca95e;border-bottom:1px solid #856236;padding-bottom:1em}
+    #intro-preview article{align-self:center;overflow:auto;max-height:100%;font:clamp(17px,min(2vw,3.6vh),36px)/1.45 Georgia}
+    #intro-preview strong{display:block;color:#ffc769;font-size:1.3em;margin-bottom:.4em}
+    #intro-preview nav{display:flex;justify-content:space-between}
+    #intro-preview button{padding:.55em 1em;border:1px solid #856236;border-radius:6px;font:bold clamp(16px,2.4vmin,26px) Georgia;background:#30241a;color:#ffe3ae}
+    #intro-preview button:last-child{background:#f4c779;color:#28190b}
+    @media(max-aspect-ratio:1/1){#intro-preview:not([hidden]){grid-template-columns:1fr;grid-template-rows:46% 1fr}}
+  </style><img alt=""><section><header></header><article><strong></strong><span></span></article>
+    <nav><button>Exit</button><button>Next</button></nav></section>`;
+  document.body.append(el);
+  const [quit,next]=el.querySelectorAll("button"),image=el.querySelector("img");
+  quit.onclick=exit;
+  image.onclick=next.onclick=()=>{if(!next.disabled)advance();};
+  let last;
+  return (director,page,paused)=>{
+    const id=shot(director.scene,director.beat);
+    el.hidden=!id||paused||!!page.choices;
+    if(el.hidden)return;
+    if(id!==last){
+      last=id;
+      image.src=new URL("../../assets/plot/introductions/"+id+".webp",import.meta.url).href;
+      el.querySelector("header").textContent=director.scene==="meeting"?"Barstool Meadow":"Eastern Lane";
+    }
+    next.disabled=!page.open;
+    el.querySelector("strong").textContent=page.speaker||"";
+    el.querySelector("span").textContent=(page.text||"").replaceAll("\n"," ");
+  };
+}

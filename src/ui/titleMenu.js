@@ -16,7 +16,7 @@ const DEV_GROUPS = [
   { id: "boss-design", label: "Boss Design", tip: "Fight experimental bosses.", launches: ["claude-boss-1"] },
   { id: "town-design", label: "Town Design", tip: "Walk around experimental towns and hubs.", launches: ["claude-town-1"] },
   { id: "animation", label: "Animation", tip: "Preview illustrated cutscenes.", launches: ["drink","stranger","originalMotion"] },
-  { id: "plot-devices", label: "Plot Devices", tip: "Review draft story scenes.", launches: ["betrayal"] },
+  { id: "plot-devices", label: "Plot Devices", tip: "Review draft story scenes.", launches: ["betrayal","intro_melvin","intro_farty"] },
   { id: "systems", label: "Quest & Systems", tip: "Test various game systems.", launches: ["taste", "trade-town", "roads-remember"] }
 ];
 const REVISION_NOTES = {
@@ -50,6 +50,10 @@ export function createTitleMenu({ campaigns = [{ id: "test", label: "Test Campai
   if (tools.has("test6")) tools.set("stranger",{id:"stranger",label:"The hooded stranger"});
   if (tools.has("test6")) tools.set("originalMotion",{id:"originalMotion",label:"Original Art · High-Res Motion"});
   if (tools.has("test6")) tools.set("betrayal",{id:"betrayal",label:"John’s Tragedy"});
+  if (tools.has("test6")) {
+    tools.set("intro_melvin",{id:"intro_melvin",label:"Meeting Melvin"});
+    tools.set("intro_farty",{id:"intro_farty",label:"Meeting Mr. Farty Pants"});
+  }
   if (tools.has("test3")) tools.set("taste", { id: "taste", label: "Tasting Vault · Practice" });
   const folders = DEV_GROUPS.map(({ launches, ...group }) => ({
     ...group, rows: launches.map(key => tools.get(key)).filter(Boolean)

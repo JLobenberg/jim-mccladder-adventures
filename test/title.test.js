@@ -105,7 +105,7 @@ const groups = {
   "Boss Design": ["claude-boss-1"],
   "Town Design": ["claude-town-1"],
   Animation: ["drink","stranger","originalMotion"],
-  "Plot Devices": ["betrayal"],
+  "Plot Devices": ["betrayal","intro_melvin","intro_farty"],
   "Quest & Systems": ["taste", "trade-town", "roads-remember"]
 };
 
@@ -140,7 +140,7 @@ test("every Development launch has one category and its original action", async 
     assert.equal(v.big, folder);
     assert.ok(v.scrollItems);
     assert.equal(v.selected, 0);
-    const labels = ids.map(id => id === "betrayal" ? "John’s Tragedy" : id === "originalMotion" ? "Original Art · High-Res Motion" : id === "stranger" ? "The hooded stranger" : id === "drink" ? "Jim drinks a beer" : id === "taste" ? "Tasting Vault · Practice" : CAMPAIGNS.find(c => c.id === id).label);
+    const labels = ids.map(id => id === "intro_melvin" ? "Meeting Melvin" : id === "intro_farty" ? "Meeting Mr. Farty Pants" : id === "betrayal" ? "John’s Tragedy" : id === "originalMotion" ? "Original Art · High-Res Motion" : id === "stranger" ? "The hooded stranger" : id === "drink" ? "Jim drinks a beer" : id === "taste" ? "Tasting Vault · Practice" : CAMPAIGNS.find(c => c.id === id).label);
     if (folder === "Test Campaigns") labels.push("Original Adventure · Save Slots");
     assert.deepEqual(v.items, [...labels, "Back"]);
     ids.forEach((id, row) => {
@@ -150,7 +150,7 @@ test("every Development launch has one category and its original action", async 
         action = pickLabel(menu,"Play Full Campaign");
         menu.back();
       }
-      assert.equal(action, ["drink","stranger","originalMotion","betrayal","taste"].includes(id) ? id : "new:" + id);
+      assert.equal(action, ["drink","stranger","originalMotion","betrayal","intro_melvin","intro_farty","taste"].includes(id) ? id : "new:" + id);
       launches.push(action);
     });
     if (folder === "Test Campaigns") assert.equal(pickLabel(menu,"Original Adventure · Save Slots"),"slots");
@@ -160,7 +160,7 @@ test("every Development launch has one category and its original action", async 
     assert.equal(menu.view().items[menu.view().selected], folder);
   }
   const expected = CAMPAIGNS.filter(c => c.development).map(c => "new:" + c.id);
-  assert.deepEqual(launches.sort(), [...expected, "taste","drink","stranger","originalMotion","betrayal"].sort());
+  assert.deepEqual(launches.sort(), [...expected, "taste","drink","stranger","originalMotion","betrayal","intro_melvin","intro_farty"].sort());
   menu.back();
   assert.equal(menu.view().items[menu.view().selected], "Development");
 });
@@ -178,7 +178,7 @@ test("saved tests retain Continue, protected reset and focus while temporary lau
   for (const [folder, ids] of Object.entries(groups)) {
     pickLabel(menu, folder);
     ids.forEach((id, row) => {
-      if (["drink","stranger","originalMotion","betrayal","taste"].includes(id)) return assert.equal(menu.pick(row), id);
+      if (["drink","stranger","originalMotion","betrayal","intro_melvin","intro_farty","taste"].includes(id)) return assert.equal(menu.pick(row), id);
       if (CAMPAIGNS.find(c => c.id === id).sessionOnly) return assert.equal(menu.pick(row), "new:" + id);
       menu.pick(row);
       if (id === "test4" || id === "test5" || id === "test6") pickLabel(menu,"Play Full Campaign");
