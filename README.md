@@ -1,4 +1,4 @@
-# The Adventures of Jim McCladder
+# Jim McCladder and the Lost Roads of Schnitzelfritz Valley
 
 A comedic-fantasy, top-down action-adventure RPG that runs in the browser.
 

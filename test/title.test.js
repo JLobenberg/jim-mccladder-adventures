@@ -396,3 +396,10 @@ test("controller typing replaces the selected name, corrects one character and h
     assert.equal(field.value,"É");
   }
 });
+
+test("the main logo reads in title order with a two-line subtitle", () => {
+  const { big, subtitle } = createTitleMenu(WITHOUT).view();
+  assert.equal(subtitle.split("\n").length, 2);
+  assert.equal([big, subtitle].join(" ").replaceAll("\n", " "),
+    "Jim McCladder and the Lost Roads of Schnitzelfritz Valley");
+});

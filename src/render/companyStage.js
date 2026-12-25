@@ -244,7 +244,7 @@ export function createCompanyStage(root, state, story, music, renderer, art = {}
         root.classList.add("remembering");
         title = document.createElement("div");
         title.className = "valley-reveal";
-        title.innerHTML = "<small>THE ADVENTURES OF</small>JIM McCLADDER<span>SCHNITZELFRITZ VALLEY</span>";
+        title.innerHTML = "Jim McCladder<span>and the Lost Roads of Schnitzelfritz Valley</span>";
         skip = document.createElement("button");
         skip.className = "skip-reveal";
         skip.textContent = "Skip · E / A";

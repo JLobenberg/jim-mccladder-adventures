@@ -8,7 +8,7 @@ export function createTitleView(stage, { id = "title", onScroll, onPick = () => 
   const el = document.createElement("div");
   el.id = id;
   el.className = "menu-overlay";
-  el.innerHTML = '<div class="logo"><div class="small"></div><div class="big"></div></div>' +
+  el.innerHTML = '<div class="logo"><div class="small"></div><div class="big"></div><div class="subtitle"></div></div>' +
     '<div class="note"></div><div class="menu"></div><div class="keys"></div>';
   stage.append(el);
   const menu = el.querySelector(".menu");
@@ -37,6 +37,7 @@ export function createTitleView(stage, { id = "title", onScroll, onPick = () => 
   });
   const small = el.querySelector(".small");
   const big = el.querySelector(".big");
+  const subtitle = el.querySelector(".subtitle");
   const keys = el.querySelector(".keys");
   const input = document.createElement("input");
   input.className = "player-name";
@@ -82,6 +83,7 @@ export function createTitleView(stage, { id = "title", onScroll, onPick = () => 
       small.textContent = view.small || "";
       small.style.display = view.small ? "block" : "none";
       big.textContent = view.big || "";
+      subtitle.textContent = view.subtitle || "";
       el.classList.toggle("left", view.layout === "left"); // the title layout: logo and buttons on the left, art on the right
       keys.textContent = view.footer || "";
       const scroll = view.scroll && note.classList.contains("scroll") ? note.scrollTop : 0;

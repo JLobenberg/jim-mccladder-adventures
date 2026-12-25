@@ -25,7 +25,7 @@ const REVISION_NOTES = {
   test4: "Reworked story · Chapter select"
 };
 const BACK = { id: "back", label: "Back" };
-const SMALL = "The Adventures of";
+const SMALL = "Jim McCladder";
 const FOOTER = "Up / Down  Navigate   \u2022   Enter  Select";
 
 // campaigns: [{ id, label, hasSave }] (each campaign has its own save file); lastId: the campaign played last, which
@@ -113,14 +113,14 @@ export function createTitleMenu({ campaigns = [{ id: "test", label: "Test Campai
     view() {
       const label = (byId(target) || {}).label || "";
       const folder = folderFor(screen);
-      const base = screen === "main" ? { layout: "left", small: SMALL, big: "Jim\nMcCladder", heading: "", lines: [], footer: FOOTER }
+      const base = screen === "main" ? { layout: "left", small: "", subtitle: "and the Lost Roads of\nSchnitzelfritz Valley", big: "Jim\nMcCladder", heading: "", lines: [], footer: FOOTER }
         : screen === "controls" ? { layout: "center", small: "", big: "How to Play", heading: controlsHeading(), lines: controlRows(), scroll: true }
         : screen === "development" ? { layout: "center", small: SMALL, big: "Development", heading: "", lines: [], scrollItems: true }
         : screen.endsWith("-chapters") ? { layout:"center",small:"Test Campaigns",big:byId(screen.split("-")[0]).label,heading:"",lines:[],scrollItems:true }
         : folder ? { layout: "center", small: "Development", big: folder.label, heading: "", lines: [], scrollItems: true }
         : screen === "options" ? { layout: "center", small: "", big: "Options", heading: "", lines: [] }
         : screen === "campaign" ? { layout: "center", small: SMALL, big: label, heading: "", lines: [] }
-        : { layout: "center", small: SMALL, big: "Jim McCladder", heading: `Start over? Your saved progress in ${label} will be erased.`, lines: [] };
+        : { layout: "center", small: "", big: "Jim McCladder", heading: `Start over? Your saved progress in ${label} will be erased.`, lines: [] };
       const rows=items(), current=rows[selected];
       if (screen === "test-campaigns") base.summaries = rows.map(row => REVISION_NOTES[row.campaign] || "");
       const tip = screen !== "main" ? current.tip :

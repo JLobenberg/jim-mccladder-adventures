@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Adventures of Jim McCladder</title>
+  <title>Jim McCladder and the Lost Roads of Schnitzelfritz Valley</title>
   <!-- Thin shell around the game (game.html). Why: the game reloads its page to change room or exit to the
        main menu, and a reload always leaves browser fullscreen. Fullscreen is requested on THIS page instead,
        so it survives the game frame reloading. Query strings (?newgame=1, ?room=..., ?debug=1) pass through. -->
@@ -17,7 +17,7 @@
   </style>
 </head>
 <body>
-  <iframe id="game-frame" title="The Adventures of Jim McCladder" allow="fullscreen; gamepad; autoplay" tabindex="-1"></iframe>
+  <iframe id="game-frame" title="Jim McCladder and the Lost Roads of Schnitzelfritz Valley" allow="fullscreen; gamepad; autoplay" tabindex="-1"></iframe>
   <div id="page-status" role="status" hidden>Loading…</div>
   <button id="page-retry" hidden>Area unavailable · Try again</button>
   <script type="module">
@@ -42,7 +42,7 @@
       // Pages caches each iframe URL independently. Keep the HTML and
       // dialogue module revisions together, including on room changes.
       const room = new URL(url, location.href);
-      room.searchParams.set("_ui", "plain-words-1");
+      room.searchParams.set("_ui", "lost-roads-1");
       destination = room.href;
       loading = setTimeout(() => { message.hidden = false; }, 1000);
       slow = setTimeout(offerRetry, 18000);
@@ -57,7 +57,7 @@
       else offerRetry();
     });
     // A failure to start shared music must not prevent the frame from loading.
-    import("./src/audio/music.js?v=plain-words-1").then(({createDungeonPlayer}) => {
+    import("./src/audio/music.js?v=lost-roads-1").then(({createDungeonPlayer}) => {
       window.dungeonPlayer = createDungeonPlayer();
     }).catch(error => console.warn("Shared music unavailable", error));
     window.prepareRoom("./game.html" + location.search);
