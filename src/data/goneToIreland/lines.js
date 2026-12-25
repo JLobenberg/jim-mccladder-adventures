@@ -19,9 +19,9 @@ export const hedge = [
 export const hand = [
   ["Melvin", "You’re warm. The books all say damp."],
   ["Jim", "That’ll be Galway you’re thinking of."],
-  ["Jim", "I walked out through that stone gate down there."],
+  ["Jim", "I walked out through that stone arch down there. It sealed itself up behind me."],
   ["Melvin", "Through it? Those old gates only work in nursery rhymes. Did you bump your head?"],
-  ["Jim", "Only on the way out."],
+  ["Jim", "Only on the way out. I had to shift the bloody walls first. There was an old road running right through the house."],
   ["Melvin", "Hold still. That lead seal under your tankard handle. The Returning Hare!"],
   ["Melvin", "We checked the brewer’s mark against the freight book. How on earth do I know that?"],
   ["Jim", "I kept it off a sample a stranger gave me in Ireland. Who’d know the brew?"],
@@ -51,14 +51,17 @@ export const county = [
   ["Publican", "We don’t say that one in here after dark."],
   ["Jim", "It’s the middle of the day."],
   ["Publican", "We’re not mad about it then, either."],
+  ["Publican", "Ah yes. I know many people who came from Ireland. They’re all in the asylum."],
   ["Gentleman", "Which county?"]
 ];
 export const handwriting = [
   ["Publican", "Do you know who you’ve just given your address to?"],
   ["Jim", "A fella with lovely handwriting."],
   ["Publican", "Commissioner Sir Reginald B. Coddington."],
-  ["Jim", "Of the COMMISSION? They’d me under lock and key till this morning!"],
-  ["Melvin", "He asked you how to spell it."],
+  ["Jim", "I saw two fellas sneaking a barrel round the back of me local. I talked about it. Then a stranger gave me a sample and I woke up in Cell 9."],
+  ["Jim", "I followed the old road out of the Temporary House. Came out through the stone arch in Barstool Meadow."],
+  ["Publican", "My gran used to send us through that arch to Ireland. All we ever got was nettled."],
+  ["Publican", "But that’s real lead. Here, turn it over."],
   ["Publican", "The Returning Hare! That’s their brewery seal. They shut before I took this place."],
   ["Jim", "If that pint brought me here, maybe another could get me home. Who’d know the recipe?"],
   ["Publican", "Mr. Farty Pants. His family brewed it. Eastern Lane, cottage by the washing."],
@@ -112,7 +115,9 @@ export const hat = [
 ];
 export const clerk = [
   ["Melvin", "A clerk would have caught that date."],
-  ["Mayor McWuzzle", "Mine would. That’s his desk. He went out for a sandwich, and Ireland took him."]
+  ["Mayor McWuzzle", "Mine would. That’s his desk. He went out for a sandwich, and Ireland took him."],
+  ["Jim", "Ireland’s where I live. Have ye tried looking along the old roads?"],
+  ["Mayor McWuzzle", "My mother told me those stories too. But his coat’s still here. And I’ve a book full of names."]
 ];
 export const mayor = [
   ["Mayor McWuzzle", "Very considerate of them. It saves me writing it out each time."],
