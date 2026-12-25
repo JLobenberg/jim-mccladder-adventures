@@ -3,7 +3,7 @@ import {createHash} from "node:crypto";
 import {existsSync,writeFileSync} from "node:fs";
 import {pubLines} from "../src/data/test5/c01.js";
 import {beats} from "../src/render/betrayal.js";
-const voices={Jim:"wg01jRdtEcKaG8ROhVeN",Publican:"HGsYp9sNVLQiUcYSTfBy",Stranger:"6EU3dLLLYzGeNKDAlCCs",John:null,Melvin:null};
+const voices={Jim:"wg01jRdtEcKaG8ROhVeN",Publican:"HGsYp9sNVLQiUcYSTfBy",Stranger:"6EU3dLLLYzGeNKDAlCCs",John:"1cXc44EXBUpeoGH82sY3",Melvin:"ADdNBCZBXFGCRHv3v3UM"};
 const rows=[];
 for(const [scene,lines] of [["c01",pubLines],["tragedy",beats.map(b=>b.slice(1))]]){
   lines.forEach(([speaker,text],i)=>{

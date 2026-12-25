@@ -137,5 +137,185 @@ export const clips = [
     "speaker": "Jim",
     "text": "The journey? OHOHO! There's not a man alive could drink Jim McCladder under the—",
     "path": "assets/audio/voices/c01/jim-fa028b8e93383ab1.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "Jim",
+    "text": "That's your emblem there, isn't it?",
+    "path": "assets/audio/voices/tragedy/jim-e98b6f48b1f3e871.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "Ah! The illustrious Guild of the Flatus! Finest brewers, defenders and windbreakers in all the valley. Though we did have some trouble with the windows.",
+    "path": "assets/audio/voices/tragedy/john-ec41d512a52e6ea9.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "Jim",
+    "text": "You never told me you belonged to a guild.",
+    "path": "assets/audio/voices/tragedy/jim-98966c6050841d46.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "Belonged? My dear fellow, I was their Grandmaster!",
+    "path": "assets/audio/voices/tragedy/john-bf77e9139f3f781d.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "Melvin",
+    "text": "That would explain the hat.",
+    "path": "assets/audio/voices/tragedy/melvin-530beae9e4c3a670.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "Jim",
+    "text": "And what are ye doing out here brewing beer in the middle of a bloody meadow, then?",
+    "path": "assets/audio/voices/tragedy/jim-39b58b4adb3894a0.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "Well, Jim… there was a time when that crest meant something. We guarded the old roads. We kept watch through the winters, sometimes for months on end.",
+    "path": "assets/audio/voices/tragedy/john-740766bf96c5c511.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "I'd brew a little something for the brothers to keep their spirits up.",
+    "path": "assets/audio/voices/tragedy/john-aa8f6135d085b148.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "Some of those men I'd known since I was a boy. We'd fought beside one another, buried friends together. I trusted them with my life.",
+    "path": "assets/audio/voices/tragedy/john-c3fe501ef9fccbee.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "Jim",
+    "text": "What happened?",
+    "path": "assets/audio/voices/tragedy/jim-ef3fa148c8a3c7c5.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "One day, a man came to the lodge with an offer. Told us there was a fortune to be made if we reopened one of the roads we'd sworn to keep closed. I told him to take his fortune and shove it.",
+    "path": "assets/audio/voices/tragedy/john-f9d60949f7969e3a.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "But the promise of riches had already gotten into the heads of some of my brothers. They told me I was holding the guild back. That the old vows were nothing more than superstition.",
+    "path": "assets/audio/voices/tragedy/john-63d1dcfbd25d0583.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "It happened slowly. A brother who spoke against them would find himself relieved of his duties. Another would be accused of breaking some rule nobody had bothered with in a hundred years.",
+    "path": "assets/audio/voices/tragedy/john-d5a04f43197d9807.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "One by one, the men I trusted were driven from the lodge.",
+    "path": "assets/audio/voices/tragedy/john-7d0e934ec2ffebc3.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "Their places were filled by men who cared more for a heavy purse than their oath. Even my own council began meeting without me.",
+    "path": "assets/audio/voices/tragedy/john-bebbaba148bb3206.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "Jim",
+    "text": "They were taking the bloody place from under your nose.",
+    "path": "assets/audio/voices/tragedy/jim-e692b9cdb7c9a787.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "Aye. And by the time I understood what was happening, there were precious few brothers left who could do anything about it.",
+    "path": "assets/audio/voices/tragedy/john-59a69c1ccb7c9d5f.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "I'd spent half me life keeping that road shut. There were brothers who never came home from those watches, Jim.",
+    "path": "assets/audio/voices/tragedy/john-84d6e6a7238d26da.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "We paid dearly for the peace those lads had grown accustomed to. And now they were selling it for a handful of gold.",
+    "path": "assets/audio/voices/tragedy/john-32821a13979ac6ed.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "I called a meeting. Thought we could settle it amongst ourselves, as brothers ought to. Instead, they barred the doors behind me.",
+    "path": "assets/audio/voices/tragedy/john-f2cb03656671c564.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "The very man I'd appointed to stand at my right hand stood before the guild and demanded my removal.",
+    "path": "assets/audio/voices/tragedy/john-030fda2c53b435e6.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "I looked around that chamber, waiting for someone to speak up. Not one of them did.",
+    "path": "assets/audio/voices/tragedy/john-5640ef4b01d874df.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "By morning, I had no guild, no home, and scarcely anything to my name. Took me a good long while to find my feet again.",
+    "path": "assets/audio/voices/tragedy/john-de470bcfb3884442.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "Still. They couldn't take my brewing recipe.",
+    "path": "assets/audio/voices/tragedy/john-d047a1fa4ea34d4a.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "Melvin",
+    "text": "Nor, evidently, your wind.",
+    "path": "assets/audio/voices/tragedy/melvin-0f09cbab5eda7955.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "Jim",
+    "text": "John, those bastards have got your guild. And from the sound of it, they've got no business running it.",
+    "path": "assets/audio/voices/tragedy/jim-2108fec5b9fd82a6.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "You don't honestly mean to go back there?",
+    "path": "assets/audio/voices/tragedy/john-e96a4ba0c96c1ac0.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "Jim",
+    "text": "Ah, sure. What are friends for?",
+    "path": "assets/audio/voices/tragedy/jim-915528517eacc001.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "OHOHOHOH!",
+    "path": "assets/audio/voices/tragedy/john-d62026c941d937ba.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "Melvin",
+    "text": "I'm dead, and I swear I could smell that one.",
+    "path": "assets/audio/voices/tragedy/melvin-8442ee0e120d10ca.mp3"
   }
 ];
