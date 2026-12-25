@@ -32,7 +32,7 @@ import { buildObstacle, buildPlayer, buildSpriteSheetMesh, buildShadow, buildPro
 import { createAmbient } from "./ambient.js";
 import { isCellar, hedgeArt } from "./environment.js";
 import { createGround } from "./ground.js";
-import { COLS, ROWS, ROW, facingToRow, jackDiagonalRow, createStride, gripPose, gripLayers } from "./anim.js";
+import { COLS, ROWS, ROW, facingToRow, staffFrame, jackDiagonalRow, createStride, gripPose, gripLayers } from "./anim.js";
 import { boltPose, sealHand, vesselBolt, actionSheets, directionalAction, enemyPose, kegFlight, kegBurst, kegPose, kegTarget, kegSpill, kegSpray, kegLayers, pickupArt } from "./enemyArt.js";
 import { LAYER, sortOrder } from "./layers.js";
 import { ICON_ATLAS, ICON_FOR, iconCell } from "../data/inventory_icons.js";
@@ -155,6 +155,10 @@ export function createRenderer(canvas, room, opts = {}) {
   // with props and Jim by feet y, and get a contact shadow like Jim.
   const art = opts.companyArt || {};
   const fart = room.cast?.some(c => c.id === "pants") && art["mr-farty-pants-fart"];
+  // The extra transparent margin accommodates the staff, centred on the same 24x32 body.
+  const staff = tilted && room.dungeon?.id === "smash" && room.fighter?.id === "farty"
+    ? buildSpriteSheetMesh("./assets/sprites/smash/farty-staff.png", 64, 64, 13, 8) : null;
+  if (staff) scene.add(staff.mesh);
   const pootArt = tilted && room.fighter?.id==="farty" && art["mr-farty-pants-fart"];
   const poot = pootArt && buildSpriteSheetMesh(pootArt.url,...pootArt.frameSize,pootArt.frameCount,ROWS);
   if(poot)scene.add(poot.mesh);
@@ -964,8 +968,9 @@ export function createRenderer(canvas, room, opts = {}) {
       const visibleRow = useDiagonal ? diag : row;
       // The cast can unlock movement before its damage and cloud end.
       const area=p.attack?.kind==="splash" ? p.attack : p.cloud;
-      const releasing=poot?.loaded && area && area.t<24 && !p.defeated;
-      tankard.visible = !releasing && carried && tilted && sprite.loaded && !!held.material.map.image;
+      const releasing=poot?.loaded && area && area.t<24 && !p.defeated && atk?.kind !== "tankard";
+      const usingStaff = staff?.loaded && carried && !releasing && (!atk || atk.kind === "tankard");
+      tankard.visible = !usingStaff && !releasing && carried && tilted && sprite.loaded && !!held.material.map.image;
       swingArm.visible = tankard.visible && atk?.kind === "tankard";
       arm.visible = tankard.visible && !swingArm.visible;
       fist.scale.setScalar(swingArm.visible ? 5 / 6 : 1);
@@ -1198,8 +1203,20 @@ export function createRenderer(canvas, room, opts = {}) {
             poot.mesh.material.color.copy(sprite.mesh.material.color);
           }
         }
-        sprite.mesh.visible = sprite.loaded && !useDiagonal && !releasing;
-        player.group.visible = !sprite.loaded && !useDiagonal; // box only until the art has loaded
+        if (staff) {
+          staff.mesh.visible = usingStaff;
+          if (usingStaff) {
+            const frame = staffFrame(atk, p.dodge ? 1 : stride, row);
+            staff.setFrame(frame.col, frame.row);
+            staff.mesh.position.copy(sprite.mesh.position);
+            staff.mesh.rotation.copy(sprite.mesh.rotation);
+            staff.mesh.scale.copy(sprite.mesh.scale);
+            staff.mesh.renderOrder = order;
+            staff.mesh.material.color.copy(sprite.mesh.material.color);
+          }
+        }
+        sprite.mesh.visible = sprite.loaded && !useDiagonal && !releasing && !usingStaff;
+        player.group.visible = !sprite.loaded && !useDiagonal && !usingStaff; // box only until the art has loaded
       }
 
       for (const { spr, actions } of npcSprites.values()) {

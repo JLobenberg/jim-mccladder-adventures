@@ -1,4 +1,5 @@
 import test from "node:test";
+import {staffFrame} from "../src/render/anim.js";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {fighterById,fighters,portrait} from "../src/data/smashFighters.js";
@@ -128,4 +129,32 @@ test("Heavy melee delays contact, Foam catches swarmers and Hop oil buffs Blast"
   oil.player.hopOil=true;
   for(const s of [plain,oil])advance(s,{ranged:true});
   assert.equal(oil.player.attack.damage,plain.player.attack.damage+1);
+});
+
+test("Farty's staff follows the locked Smack octant and only contacts on the six live ticks",()=>{
+  const png=readFileSync("assets/sprites/smash/farty-staff.png");
+  assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[13*64,8*64]);
+  const directions=[[0,1],[0,-1],[-1,0],[1,0],[1,1],[-1,1],[1,-1],[-1,-1]];
+  directions.forEach(([x,y],row)=>{
+    const s=run("farty"),p=s.player;
+    const len=Math.hypot(x,y);
+    const target=(sign)=>({id:"probe"+sign,x:p.x+sign*x/len,y:p.y+sign*y/len,radius:.1,hp:10});
+    const front=target(1),back=target(-1);
+    s.targets=[front,back];
+    const seen=[];
+    for(let tick=0;tick<26;tick++){
+      advance(s,{attack:tick===0,moveX:tick?-x:x,moveY:tick?-y:y});
+      const a=snapshot(s).player.attack;
+      if(!a)break;
+      const frame=staffFrame(a,0,(row+1)%4);
+      assert.equal(frame.row,row);
+      assert.equal(frame.col>=7 && frame.col<=9,!!a.hitbox);
+      if(a.hitbox)seen.push(frame.col);
+      assert.equal(back.hp,10);
+      if(tick<6)assert.equal(front.hp,10);
+    }
+    assert.deepEqual(seen,[7,7,8,8,9,9]);
+    assert.equal(front.hp,8.4);
+  });
+  assert.deepEqual(staffFrame(null,4,2),{col:4,row:2});
 });
