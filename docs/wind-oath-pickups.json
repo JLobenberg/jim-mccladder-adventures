@@ -9,6 +9,14 @@
   },
   {
     "scene": "tragedy",
+    "beat": 6,
+    "speaker": "Melvin",
+    "text": "Grandmaster? Well, that puts the brewing operation into perspective.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/tragedy/melvin-c218011a50cab1e8.mp3"
+  },
+  {
+    "scene": "tragedy",
     "beat": 9,
     "speaker": "John",
     "text": "Well, Jim… that crest was a promise. We kept watch on the old roads all winter, in case the cult came back.",

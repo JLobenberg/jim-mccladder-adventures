@@ -20,7 +20,7 @@ The Order of the Hollow Crown is a candidate name only. The visitor’s allegian
 
 ### deadpan.webp
 
-**Melvin** That would explain the hat.
+**Melvin** Grandmaster? Well, that puts the brewing operation into perspective.
 
 ### curious.webp
 

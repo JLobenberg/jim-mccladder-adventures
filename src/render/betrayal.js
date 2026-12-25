@@ -8,7 +8,7 @@ export const beats = [
   [1,"John","Ah! The illustrious Guild of the Flatus! Finest brewers, defenders and windbreakers in all the valley. Though we did have some trouble with the windows."],
   [1,"Jim","You never told me you belonged to a guild."],
   [1,"John","Belonged? My dear fellow, I was their Grandmaster! John McGuffin, at your service."],
-  [2,"Melvin","That would explain the hat."],
+  [2,"Melvin","Grandmaster? Well, that puts the brewing operation into perspective."],
   [3,"Jim","And what are ye doing out here brewing beer in the middle of a bloody meadow, then?"],
   [4,"","John sets down his flask. His expression changes."],
   [5,"John","Well, Jim… that crest was a promise. We kept watch on the old roads all winter, in case the cult came back."],

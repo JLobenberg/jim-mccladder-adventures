@@ -158,12 +158,6 @@ export const clips = [
   },
   {
     "scene": "tragedy",
-    "speaker": "Melvin",
-    "text": "That would explain the hat.",
-    "path": "assets/audio/voices/tragedy/melvin-530beae9e4c3a670.mp3"
-  },
-  {
-    "scene": "tragedy",
     "speaker": "Jim",
     "text": "And what are ye doing out here brewing beer in the middle of a bloody meadow, then?",
     "path": "assets/audio/voices/tragedy/jim-39b58b4adb3894a0.mp3"
