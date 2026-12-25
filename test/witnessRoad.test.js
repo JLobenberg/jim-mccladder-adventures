@@ -69,13 +69,13 @@ test("prison to Meadow: real first fight, three receipts and Tully, reversible s
     step(state,guide.prepare({moveX:0,moveY:0,...input}),1/60);
     show.update(.016,false);
     if(show.scene==="cell_pub"){
-      assert.ok(story.get("cell_unlocked") && state.player.y<=23 && !story.get("wild_broken"));
+      assert.ok(story.get("cell_unlocked") && state.player.y<=20.5 && !story.get("wild_broken"));
       assert.ok(state.enemies[0].disabled);
       assert.deepEqual(sceneBook(story).cell_pub.rows,[["Jim","Ah, sure, I don't suppose there's a pub in this bloody prison, is there?"]]);
       read("cell_pub");pub++;
       assert.equal(story.get("cell_pub_pending"),false);
     }else if(show.active){
-      assert.ok(story.get("wild_broken") && state.enemies[0].engaged);
+      assert.ok(story.get("cell_unlocked") && state.enemies[0].engaged);
       read("c01_tankard");
     }
     show.firstVictory(state.events);
@@ -138,29 +138,14 @@ test("prison to Meadow: real first fight, three receipts and Tully, reversible s
   assert.doesNotMatch(JSON.stringify(sceneBook(createStory()).meeting.rows),/nursery rhymes/);
 });
 
-test("every prison barrel can be pried by itself before Smack, with a path to the watch",()=>{
-  const room=roomForCombatProfile(registry.prison_block);
-  for(const id of ["wl_cask1","wild_broken","wl_cask2"]){
-    const state=createState(room),story=createStory({co_pint:true,co_wake:true,t5_lessons:true,t5_c01_first_pending:true});
-    installMechanisms(state,story);
-    const guide=createFirstFight(state,story,true);
-    guide.prepare({});
-    assert.ok(state.enemies[0].disabled && !guide.allowed("attack"));
-    assert.ok(!route({state},16.5,18));
-    for(const key of ["cell_key","cell_nine"])useDevice(state,story,state.interactables.find(t=>t.id===key));
-    tickMechanisms(state,story);
-    for(const gate of state.gates)gate.open=!!story.get(gate.openWhen);
-    const barrel=state.interactables.find(t=>t.id===id);
-    Object.assign(state.player,{x:barrel.x,y:22.7,facing:{x:0,y:-1}});
-    assert.equal(findInteractable(state)?.target.id,id);
-    useDevice(state,story,barrel);
-    for(const gate of state.gates)gate.open=!!story.get(gate.openWhen);
-    guide.prepare({});
-    assert.ok(!state.enemies[0].disabled && !guide.allowed("attack"));
-    assert.ok(route({state},16.5,18));
-    assert.ok(!route({state},16.5,8));
-  }
+test("the clear three-tile doorway lines up with both other grilles",()=>{
+  const room=registry.prison_block;
+  const gate=room.gates.find(t=>t.openWhen==="cell_unlocked");
+  assert.deepEqual([gate.x,gate.y,gate.w],[16.5,20.5,3]);
+  assert.ok(room.gates.filter(t=>t.openWhen==="sealed_cell"&&t.y>15).every(t=>t.y===gate.y));
+  assert.ok(!room.interactables.some(t=>["wl_cask1","wl_cask2","wild_broken"].includes(t.id)));
 });
+
 
 test("reload during the arch reaction cannot repeat the crossing or seal the original Meadow",()=>{
   const flags={co_pint:true,co_wake:true,wild_crossed:true,wild_reveal:true,in_threshold:true};
@@ -181,7 +166,7 @@ test("reload during the arch reaction cannot repeat the crossing or seal the ori
   assert.ok(!buildTrial({story:{flags:{wild_crossed:true}}}).dry_arrival.valleyArch);
 });
 
-test("Cell 9 locks before the barrels, keeps the spare through reload and spares old escapes",()=>{
+test("Cell 9 locks at the northern threshold, keeps the spare through reload and spares old escapes",()=>{
   const room=roomForCombatProfile(registry.prison_block);
   const story=createStory({...campaign.initial,co_pint:true,co_wake:true,t5_lessons:true});
   function start(flags){
@@ -194,9 +179,9 @@ test("Cell 9 locks before the barrels, keeps the spare through reload and spares
   const s=start(story),p=s.player;
   const gate=s.interactables.find(t=>t.id==="cell_nine");
   assert.match(roundGoal(story,room).text,/bedding/);
-  assert.ok(!route({state:s},16.5,22.5));
-  for(let i=0;i<60;i++)step(s,{moveY:-1,moveX:0},1/60);
-  assert.ok(p.y>23.8);
+  assert.ok(!route({state:s},16.5,19.5));
+  for(let i=0;i<100;i++)step(s,{moveY:-1,moveX:0},1/60);
+  assert.ok(p.y>21.3);
   assert.equal(findInteractable(s).target,gate);
   assert.match(useDevice(s,story,gate),/blanket/);
   assert.ok(!story.get("cell_unlocked"));
@@ -207,14 +192,15 @@ test("Cell 9 locks before the barrels, keeps the spare through reload and spares
   assert.match(roundGoal(story,room).text,/Unlock/);
   const saved=makeSave(s,story);
   const restore=raw=>createStory(sanitizeSave(raw,room,5).story.flags);
+  assert.ok(!restore({...saved,player:{...saved.player,y:22}}).get("cell_unlocked"));
   const next=restore(saved),again=start(next);
   assert.ok(!again.interactables.some(t=>t.id==="cell_key"));
   assert.ok(next.get("cell_key")&&!next.get("cell_unlocked"));
   useDevice(again,next,again.interactables.find(t=>t.id==="cell_nine"));
   const opened=restore(makeSave(again,next));
-  assert.ok(route({state:start(opened)},16.5,22.5));
-  assert.match(roundGoal(opened,room).text,/pry/);
-  for(const [y,flags] of [[23,{}],[16,{}],[25,{wl_cask1:true}],[25,{cell_watch:true}],[25,{t5_c01_first_spoken:true}]]){
+  assert.ok(route({state:start(opened)},16.5,19.5));
+  assert.match(roundGoal(opened,room).text,/watchman/);
+  for(const [y,flags] of [[20.5,{}],[16,{}],[25,{wl_cask1:true}],[25,{cell_watch:true}],[25,{t5_c01_first_spoken:true}]]){
     const old=restore({...saved,story:{flags},player:{...saved.player,y}});
     assert.ok(old.get("cell_unlocked") && old.get("cell_key"));
     assert.ok(!start(old).interactables.some(t=>["cell_nine","cell_key"].includes(t.id)));

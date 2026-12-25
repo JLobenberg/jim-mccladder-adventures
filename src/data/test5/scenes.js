@@ -115,7 +115,7 @@ export function nextScene(state,story) {
       if(!g("co_pint"))return "wild_pint";
       if(!g("co_wake"))return "wild_wake";
       // Only an actual unlock arms this beat. Old saves can already be outside.
-      if(g("cell_pub_pending") && p.y<=23 && !g("t5_c01_first_spoken"))return "cell_pub";
+      if(g("cell_pub_pending") && p.y<=20.5 && !g("t5_c01_first_spoken"))return "cell_pub";
       if(g("cell_open")&&!g("cell_free"))return "cell_free";
       break;
     case "tr_house":if(room.witnessRoad&&g("tr_house_seen_nine")&&!g("house_entry"))return "house_entry";break;

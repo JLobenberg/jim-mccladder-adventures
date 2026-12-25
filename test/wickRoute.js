@@ -46,8 +46,7 @@ export function* wickRoute(s, story, guide) {
     yield {moveX:1};
     yield {interact:"cell_key"};
     yield* go(16.5,25);
-    yield* use(16.5,23,"cell_nine");
-    yield* use(16.5,21.5,"wild_broken");
+    yield* use(16.5,20.5,"cell_nine");
   }
   else yield* use(40.5,71.5,"wild_broken");
   for(let n=0;!story.get("t5_c01_first_spoken");n++){

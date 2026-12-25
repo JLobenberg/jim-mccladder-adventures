@@ -12,7 +12,7 @@ export function createFirstFight(state, story, current, savedHp) {
   const g=story.get;
   const opted=()=>current && g("t5_lessons");
   const enabled=()=>opted() && isAwakening(state.room.id);
-  const breached=()=>g("wild_broken") || g("wl_cask1") || g("wl_cask2");
+  const breached=()=>state.room.plan?.prison ? g("cell_unlocked") && !g("cell_pub_pending") : g("wild_broken") || g("wl_cask1") || g("wl_cask2");
   const cursor=()=>Number(g("t5_moves"));
   // Keep demonstrated moves on mid-fight upgrades. Persist the old prefix
   // once, so a subsequent reload never reinterprets new progress as old.

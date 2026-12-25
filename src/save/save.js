@@ -93,7 +93,7 @@ export function sanitizeSave(raw, room, maxHp) {
     // back at the bed after prying a barrel. Preserve their return path.
     if (room.id==="prison_block" && (flags.cell_unlocked || flags.cell_watch || flags.cell_open ||
         flags.wild_broken || flags.wl_cask1 || flags.wl_cask2 || flags.t5_c01_first_spoken ||
-        (isNum(pl.y) && pl.y<23.8))) flags.cell_key=flags.cell_unlocked=true;
+        (isNum(pl.y) && pl.y<21.3))) flags.cell_key=flags.cell_unlocked=true;
     // Validate against the old 76 × 60 footprint before placing Jim on
     // the new landing. A valid old position can be outside today's bounds.
     if (room.id === "wild_depths" && !flags.wl_revision &&
