@@ -469,6 +469,7 @@
     #stage.skinned .menu-overlay .opt.sel i::before { content: none; }
     /* Keep the full painting visible, with the menu clear of Melvin at 33.5%. */
     #stage #title { position: fixed; box-sizing: border-box;
+      width: 100vw; height: 100vh; height: 100dvh; isolation: isolate;
       background: linear-gradient(90deg, #0f1c15a8, #0f1c158c 27%, transparent 33%),
         url("./assets/ui/lost-roads-cover.png") right center / contain no-repeat, #0f1c15; }
     #stage #title.left {
@@ -481,7 +482,7 @@
     #stage.tavern-ui #title.left .opt:not(.sel) { text-shadow: 0 1px 3px #07110c; }
     /* Outside widescreen, feather the full painting into a soft backdrop.
        Only the backdrop crops. The sharp layer keeps its native proportions. */
-    @media (aspect-ratio < 1672/941), (aspect-ratio > 16/9) {
+    @media (max-aspect-ratio: 1672/941), (min-aspect-ratio: 1778/1000) {
       #stage #title.left { background: #0f1c15; overflow: hidden; }
       #stage #title.left::before, #stage #title.left::after {
         content: ""; position: absolute; pointer-events: none;
@@ -493,14 +494,14 @@
       }
       #stage #title.left::after {
         z-index: -1; inset: 50% 0 auto auto; transform: translateY(-50%); margin: auto 0;
-        height: auto; width: min(100%, calc(100vh * 1672 / 941)); aspect-ratio: 1672 / 941;
+        height: var(--painting-height); width: var(--painting-width);
         background: linear-gradient(90deg, #0f1c15a8, #0f1c158c 27%, transparent 33%),
           url("./assets/ui/lost-roads-cover.png") center / contain no-repeat;
         --fade: linear-gradient(transparent, black 5%, black 94%, transparent);
         -webkit-mask-image: var(--fade); mask-image: var(--fade);
       }
     }
-    @media (aspect-ratio > 16/9) {
+    @media (min-aspect-ratio: 1778/1000) {
       #stage #title.left::before { background-position: left center; filter: blur(2vmin) brightness(.44); }
       #stage #title.left::after { --fade: linear-gradient(90deg, transparent, black 14%); }
     }
@@ -643,126 +644,126 @@
   <script type="importmap">
     {
       "imports": {
-        "./src/ui/networkJournal.js": "./src/ui/networkJournal.js?v=lost-roads-2",
-        "./src/sim/nightCart.js": "./src/sim/nightCart.js?v=lost-roads-2",
-        "./src/render/npcNetwork.js": "./src/render/npcNetwork.js?v=lost-roads-2",
-        "./src/data/world/npcNetwork/town.js": "./src/data/world/npcNetwork/town.js?v=lost-roads-2",
-        "./src/data/world/npcNetwork/talk.js": "./src/data/world/npcNetwork/talk.js?v=lost-roads-2",
-        "./src/data/world/npcNetwork/speech.js": "./src/data/world/npcNetwork/speech.js?v=lost-roads-2",
-        "./src/data/world/npcNetwork/quests.js": "./src/data/world/npcNetwork/quests.js?v=lost-roads-2",
-        "./src/data/world/npcNetwork/flags.js": "./src/data/world/npcNetwork/flags.js?v=lost-roads-2",
-        "./src/data/world/npcNetwork/cast.js": "./src/data/world/npcNetwork/cast.js?v=lost-roads-2",
-        "./src/save/save.js": "./src/save/save.js?v=lost-roads-2",
-        "./src/render/witnessRoad.js": "./src/render/witnessRoad.js?v=lost-roads-2",
-        "./src/data/test5/witnessRoad.js": "./src/data/test5/witnessRoad.js?v=lost-roads-2",
-        "./src/data/test5/chapters.js": "./src/data/test5/chapters.js?v=lost-roads-2",
-        "./src/data/test5/emptyRun.js": "./src/data/test5/emptyRun.js?v=lost-roads-2",
-        "./src/sim/maltMoves.js": "./src/sim/maltMoves.js?v=lost-roads-2",
-        "./src/sim/state.js": "./src/sim/state.js?v=lost-roads-2",
-        "./src/ui/trialHud.js": "./src/ui/trialHud.js?v=lost-roads-2",
-        "./src/sim/progression.js": "./src/sim/progression.js?v=lost-roads-2",
-        "./src/sim/malt.js": "./src/sim/malt.js?v=lost-roads-2",
-        "./src/render/malt.js": "./src/render/malt.js?v=lost-roads-2",
-        "./src/data/world/maltTrials.js": "./src/data/world/maltTrials.js?v=lost-roads-2",
-        "./src/data/world/dungeonSmash.js": "./src/data/world/dungeonSmash.js?v=lost-roads-2",
-        "./src/data/world/smashRun.js": "./src/data/world/smashRun.js?v=lost-roads-2",
-        "./src/render/guild.js": "./src/render/guild.js?v=lost-roads-2",
-        "./src/sim/house.js": "./src/sim/house.js?v=lost-roads-2",
-        "./src/ui/smashMap.js": "./src/ui/smashMap.js?v=lost-roads-2",
-        "./src/data/world/smashRooms.js": "./src/data/world/smashRooms.js?v=lost-roads-2",
-        "./src/render/underworksArt.js": "./src/render/underworksArt.js?v=lost-roads-2",
-        "./src/sim/wild.js": "./src/sim/wild.js?v=lost-roads-2",
-        "./src/main.js": "./src/main.js?v=lost-roads-2",
-        "./src/data/world/wildHalls.js": "./src/data/world/wildHalls.js?v=lost-roads-2",
-        "./src/data/music.js": "./src/data/music.js?v=lost-roads-2",
-        "./src/data/world/awakening.js": "./src/data/world/awakening.js?v=lost-roads-2",
-        "./src/data/test5/wickHalls.js": "./src/data/test5/wickHalls.js?v=lost-roads-2",
-        "./src/story/journalGuidance.js": "./src/story/journalGuidance.js?v=lost-roads-2",
-        "./src/render/blackthorn.js": "./src/render/blackthorn.js?v=lost-roads-2",
-        "./src/ui/bossBar.js": "./src/ui/bossBar.js?v=lost-roads-2",
-        "./src/data/world/keepStory.js": "./src/data/world/keepStory.js?v=lost-roads-2",
-        "./src/data/world/blackthorn.js": "./src/data/world/blackthorn.js?v=lost-roads-2",
-        "./src/sim/blackthorn.js": "./src/sim/blackthorn.js?v=lost-roads-2",
-        "./src/sim/mechanisms.js": "./src/sim/mechanisms.js?v=lost-roads-2",
-        "./src/sim/snapshot.js": "./src/sim/snapshot.js?v=lost-roads-2",
-        "./src/render/pipeEffects.js": "./src/render/pipeEffects.js?v=lost-roads-2",
-        "./src/render/gateArt.js": "./src/render/gateArt.js?v=lost-roads-2",
-        "./src/render/freight.js": "./src/render/freight.js?v=lost-roads-2",
-        "./src/sim/freight.js": "./src/sim/freight.js?v=lost-roads-2",
-        "./src/data/world/dungeon20.js": "./src/data/world/dungeon20.js?v=lost-roads-2",
-        "./src/data/world/claudeBoss1.js": "./src/data/world/claudeBoss1.js?v=lost-roads-2",
-        "./src/data/world/dungeonTemplates.js": "./src/data/world/dungeonTemplates.js?v=lost-roads-2",
+        "./src/ui/networkJournal.js": "./src/ui/networkJournal.js?v=lost-roads-3",
+        "./src/sim/nightCart.js": "./src/sim/nightCart.js?v=lost-roads-3",
+        "./src/render/npcNetwork.js": "./src/render/npcNetwork.js?v=lost-roads-3",
+        "./src/data/world/npcNetwork/town.js": "./src/data/world/npcNetwork/town.js?v=lost-roads-3",
+        "./src/data/world/npcNetwork/talk.js": "./src/data/world/npcNetwork/talk.js?v=lost-roads-3",
+        "./src/data/world/npcNetwork/speech.js": "./src/data/world/npcNetwork/speech.js?v=lost-roads-3",
+        "./src/data/world/npcNetwork/quests.js": "./src/data/world/npcNetwork/quests.js?v=lost-roads-3",
+        "./src/data/world/npcNetwork/flags.js": "./src/data/world/npcNetwork/flags.js?v=lost-roads-3",
+        "./src/data/world/npcNetwork/cast.js": "./src/data/world/npcNetwork/cast.js?v=lost-roads-3",
+        "./src/save/save.js": "./src/save/save.js?v=lost-roads-3",
+        "./src/render/witnessRoad.js": "./src/render/witnessRoad.js?v=lost-roads-3",
+        "./src/data/test5/witnessRoad.js": "./src/data/test5/witnessRoad.js?v=lost-roads-3",
+        "./src/data/test5/chapters.js": "./src/data/test5/chapters.js?v=lost-roads-3",
+        "./src/data/test5/emptyRun.js": "./src/data/test5/emptyRun.js?v=lost-roads-3",
+        "./src/sim/maltMoves.js": "./src/sim/maltMoves.js?v=lost-roads-3",
+        "./src/sim/state.js": "./src/sim/state.js?v=lost-roads-3",
+        "./src/ui/trialHud.js": "./src/ui/trialHud.js?v=lost-roads-3",
+        "./src/sim/progression.js": "./src/sim/progression.js?v=lost-roads-3",
+        "./src/sim/malt.js": "./src/sim/malt.js?v=lost-roads-3",
+        "./src/render/malt.js": "./src/render/malt.js?v=lost-roads-3",
+        "./src/data/world/maltTrials.js": "./src/data/world/maltTrials.js?v=lost-roads-3",
+        "./src/data/world/dungeonSmash.js": "./src/data/world/dungeonSmash.js?v=lost-roads-3",
+        "./src/data/world/smashRun.js": "./src/data/world/smashRun.js?v=lost-roads-3",
+        "./src/render/guild.js": "./src/render/guild.js?v=lost-roads-3",
+        "./src/sim/house.js": "./src/sim/house.js?v=lost-roads-3",
+        "./src/ui/smashMap.js": "./src/ui/smashMap.js?v=lost-roads-3",
+        "./src/data/world/smashRooms.js": "./src/data/world/smashRooms.js?v=lost-roads-3",
+        "./src/render/underworksArt.js": "./src/render/underworksArt.js?v=lost-roads-3",
+        "./src/sim/wild.js": "./src/sim/wild.js?v=lost-roads-3",
+        "./src/main.js": "./src/main.js?v=lost-roads-3",
+        "./src/data/world/wildHalls.js": "./src/data/world/wildHalls.js?v=lost-roads-3",
+        "./src/data/music.js": "./src/data/music.js?v=lost-roads-3",
+        "./src/data/world/awakening.js": "./src/data/world/awakening.js?v=lost-roads-3",
+        "./src/data/test5/wickHalls.js": "./src/data/test5/wickHalls.js?v=lost-roads-3",
+        "./src/story/journalGuidance.js": "./src/story/journalGuidance.js?v=lost-roads-3",
+        "./src/render/blackthorn.js": "./src/render/blackthorn.js?v=lost-roads-3",
+        "./src/ui/bossBar.js": "./src/ui/bossBar.js?v=lost-roads-3",
+        "./src/data/world/keepStory.js": "./src/data/world/keepStory.js?v=lost-roads-3",
+        "./src/data/world/blackthorn.js": "./src/data/world/blackthorn.js?v=lost-roads-3",
+        "./src/sim/blackthorn.js": "./src/sim/blackthorn.js?v=lost-roads-3",
+        "./src/sim/mechanisms.js": "./src/sim/mechanisms.js?v=lost-roads-3",
+        "./src/sim/snapshot.js": "./src/sim/snapshot.js?v=lost-roads-3",
+        "./src/render/pipeEffects.js": "./src/render/pipeEffects.js?v=lost-roads-3",
+        "./src/render/gateArt.js": "./src/render/gateArt.js?v=lost-roads-3",
+        "./src/render/freight.js": "./src/render/freight.js?v=lost-roads-3",
+        "./src/sim/freight.js": "./src/sim/freight.js?v=lost-roads-3",
+        "./src/data/world/dungeon20.js": "./src/data/world/dungeon20.js?v=lost-roads-3",
+        "./src/data/world/claudeBoss1.js": "./src/data/world/claudeBoss1.js?v=lost-roads-3",
+        "./src/data/world/dungeonTemplates.js": "./src/data/world/dungeonTemplates.js?v=lost-roads-3",
         "three": "./vendor/three.module.js",
-        "./src/data/tutorials.js": "./src/data/tutorials.js?v=lost-roads-2",
-        "./src/data/adventureHints.js": "./src/data/adventureHints.js?v=lost-roads-2",
-        "./src/data/smashLessons.js": "./src/data/smashLessons.js?v=lost-roads-2",
-        "./src/ui/smashIntro.js": "./src/ui/smashIntro.js?v=lost-roads-2",
-        "./src/input/touch.js": "./src/input/touch.js?v=lost-roads-2",
-        "./src/audio/music.js": "./src/audio/music.js?v=lost-roads-2",
-        "./src/render/c01Art.js": "./src/render/c01Art.js?v=lost-roads-2",
-        "./src/render/cutsceneTime.js": "./src/render/cutsceneTime.js?v=lost-roads-2",
-        "./src/render/descent.js": "./src/render/descent.js?v=lost-roads-2",
-        "./src/render/c01.js": "./src/render/c01.js?v=lost-roads-2",
-        "./src/data/test5/c01.js": "./src/data/test5/c01.js?v=lost-roads-2",
-        "./src/render/companyStage.js": "./src/render/companyStage.js?v=lost-roads-2",
-        "./src/render/test5.js": "./src/render/test5.js?v=lost-roads-2",
-        "./src/render/hareSeal.js": "./src/render/hareSeal.js?v=lost-roads-2",
-        "./src/render/table.js": "./src/render/table.js?v=lost-roads-2",
-        "./src/render/enemyArt.js": "./src/render/enemyArt.js?v=lost-roads-2",
-        "./src/render/renderer.js": "./src/render/renderer.js?v=lost-roads-2",
-        "./src/data/world/tradeTown.js": "./src/data/world/tradeTown.js?v=lost-roads-2",
-        "./src/render/camera.js": "./src/render/camera.js?v=lost-roads-2",
-        "./src/render/ground.js": "./src/render/ground.js?v=lost-roads-2",
-        "./src/render/environment.js": "./src/render/environment.js?v=lost-roads-2",
-        "./src/ui/maps.js": "./src/ui/maps.js?v=lost-roads-2",
-        "./src/data/test5/cottages.js": "./src/data/test5/cottages.js?v=lost-roads-2",
-        "./src/render/meshes.js": "./src/render/meshes.js?v=lost-roads-2",
-        "./src/ui/titleView.js": "./src/ui/titleView.js?v=lost-roads-2",
-        "./src/ui/smashPicker.js": "./src/ui/smashPicker.js?v=lost-roads-2",
-        "./src/ui/nameKeyboard.js": "./src/ui/nameKeyboard.js?v=lost-roads-2",
-        "./src/ui/pauseMenu.js": "./src/ui/pauseMenu.js?v=lost-roads-2",
-        "./src/ui/journal.js": "./src/ui/journal.js?v=lost-roads-2",
-        "./src/ui/controls.js": "./src/ui/controls.js?v=lost-roads-2",
-        "./src/ui/objectiveCompass.js": "./src/ui/objectiveCompass.js?v=lost-roads-2",
-        "./src/story/adventureCompass.js": "./src/story/adventureCompass.js?v=lost-roads-2",
-        "./src/story/ledgerCompass.js": "./src/story/ledgerCompass.js?v=lost-roads-2",
-        "./src/story/questWaypoint.js": "./src/story/questWaypoint.js?v=lost-roads-2",
-        "./src/data/test5/route.js": "./src/data/test5/route.js?v=lost-roads-2",
-        "./src/story/firstFight.js": "./src/story/firstFight.js?v=lost-roads-2",
-        "./src/ui/hud.js": "./src/ui/hud.js?v=lost-roads-2",
-        "./src/ui/tutorialView.js": "./src/ui/tutorialView.js?v=lost-roads-2",
-        "./src/sim/step.js": "./src/sim/step.js?v=lost-roads-2",
-        "./src/sim/attacks.js": "./src/sim/attacks.js?v=lost-roads-2",
-        "./src/sim/actions.js": "./src/sim/actions.js?v=lost-roads-2",
-        "./src/sim/projectiles.js": "./src/sim/projectiles.js?v=lost-roads-2",
-        "./src/story/tutorials.js": "./src/story/tutorials.js?v=lost-roads-2",
-        "./src/story/questSelection.js": "./src/story/questSelection.js?v=lost-roads-2",
-        "./src/sim/market.js": "./src/sim/market.js?v=lost-roads-2",
-        "./src/sim/enemies.js": "./src/sim/enemies.js?v=lost-roads-2",
-        "./src/sim/damage.js": "./src/sim/damage.js?v=lost-roads-2",
-        "./src/ui/titleArt.js": "./src/ui/titleArt.js?v=lost-roads-2",
-        "./src/ui/titleMenu.js": "./src/ui/titleMenu.js?v=lost-roads-2",
-        "./src/data/campaigns.js": "./src/data/campaigns.js?v=lost-roads-2",
-        "./src/ui/market.js": "./src/ui/market.js?v=lost-roads-2",
-        "./src/ui/inventoryMenu.js": "./src/ui/inventoryMenu.js?v=lost-roads-2",
-        "./src/ui/inventoryView.js": "./src/ui/inventoryView.js?v=lost-roads-2",
-        "./src/ui/skin.js": "./src/ui/skin.js?v=lost-roads-2",
-        "./src/ui/dialogueView.js": "./src/ui/dialogueView.js?v=lost-roads-2",
-        "./src/ui/portraits.js": "./src/ui/portraits.js?v=lost-roads-2",
-        "./src/dialogue/dialogue.js": "./src/dialogue/dialogue.js?v=lost-roads-2",
-        "./src/data/bitterRivals.js": "./src/data/bitterRivals.js?v=lost-roads-2",
-        "./src/data/test5/index.js": "./src/data/test5/index.js?v=lost-roads-2",
-        "./src/data/test5/journal.js": "./src/data/test5/journal.js?v=lost-roads-2",
-        "./src/data/test5/fieldNotes.js": "./src/data/test5/fieldNotes.js?v=lost-roads-2",
-        "./src/data/test5/lines.js": "./src/data/test5/lines.js?v=lost-roads-2",
-        "./src/data/test5/scenes.js": "./src/data/test5/scenes.js?v=lost-roads-2",
-        "./src/data/test5/performance.js": "./src/data/test5/performance.js?v=lost-roads-2",
-        "./src/render/melvinMemory.js": "./src/render/melvinMemory.js?v=lost-roads-2"
+        "./src/data/tutorials.js": "./src/data/tutorials.js?v=lost-roads-3",
+        "./src/data/adventureHints.js": "./src/data/adventureHints.js?v=lost-roads-3",
+        "./src/data/smashLessons.js": "./src/data/smashLessons.js?v=lost-roads-3",
+        "./src/ui/smashIntro.js": "./src/ui/smashIntro.js?v=lost-roads-3",
+        "./src/input/touch.js": "./src/input/touch.js?v=lost-roads-3",
+        "./src/audio/music.js": "./src/audio/music.js?v=lost-roads-3",
+        "./src/render/c01Art.js": "./src/render/c01Art.js?v=lost-roads-3",
+        "./src/render/cutsceneTime.js": "./src/render/cutsceneTime.js?v=lost-roads-3",
+        "./src/render/descent.js": "./src/render/descent.js?v=lost-roads-3",
+        "./src/render/c01.js": "./src/render/c01.js?v=lost-roads-3",
+        "./src/data/test5/c01.js": "./src/data/test5/c01.js?v=lost-roads-3",
+        "./src/render/companyStage.js": "./src/render/companyStage.js?v=lost-roads-3",
+        "./src/render/test5.js": "./src/render/test5.js?v=lost-roads-3",
+        "./src/render/hareSeal.js": "./src/render/hareSeal.js?v=lost-roads-3",
+        "./src/render/table.js": "./src/render/table.js?v=lost-roads-3",
+        "./src/render/enemyArt.js": "./src/render/enemyArt.js?v=lost-roads-3",
+        "./src/render/renderer.js": "./src/render/renderer.js?v=lost-roads-3",
+        "./src/data/world/tradeTown.js": "./src/data/world/tradeTown.js?v=lost-roads-3",
+        "./src/render/camera.js": "./src/render/camera.js?v=lost-roads-3",
+        "./src/render/ground.js": "./src/render/ground.js?v=lost-roads-3",
+        "./src/render/environment.js": "./src/render/environment.js?v=lost-roads-3",
+        "./src/ui/maps.js": "./src/ui/maps.js?v=lost-roads-3",
+        "./src/data/test5/cottages.js": "./src/data/test5/cottages.js?v=lost-roads-3",
+        "./src/render/meshes.js": "./src/render/meshes.js?v=lost-roads-3",
+        "./src/ui/titleView.js": "./src/ui/titleView.js?v=lost-roads-3",
+        "./src/ui/smashPicker.js": "./src/ui/smashPicker.js?v=lost-roads-3",
+        "./src/ui/nameKeyboard.js": "./src/ui/nameKeyboard.js?v=lost-roads-3",
+        "./src/ui/pauseMenu.js": "./src/ui/pauseMenu.js?v=lost-roads-3",
+        "./src/ui/journal.js": "./src/ui/journal.js?v=lost-roads-3",
+        "./src/ui/controls.js": "./src/ui/controls.js?v=lost-roads-3",
+        "./src/ui/objectiveCompass.js": "./src/ui/objectiveCompass.js?v=lost-roads-3",
+        "./src/story/adventureCompass.js": "./src/story/adventureCompass.js?v=lost-roads-3",
+        "./src/story/ledgerCompass.js": "./src/story/ledgerCompass.js?v=lost-roads-3",
+        "./src/story/questWaypoint.js": "./src/story/questWaypoint.js?v=lost-roads-3",
+        "./src/data/test5/route.js": "./src/data/test5/route.js?v=lost-roads-3",
+        "./src/story/firstFight.js": "./src/story/firstFight.js?v=lost-roads-3",
+        "./src/ui/hud.js": "./src/ui/hud.js?v=lost-roads-3",
+        "./src/ui/tutorialView.js": "./src/ui/tutorialView.js?v=lost-roads-3",
+        "./src/sim/step.js": "./src/sim/step.js?v=lost-roads-3",
+        "./src/sim/attacks.js": "./src/sim/attacks.js?v=lost-roads-3",
+        "./src/sim/actions.js": "./src/sim/actions.js?v=lost-roads-3",
+        "./src/sim/projectiles.js": "./src/sim/projectiles.js?v=lost-roads-3",
+        "./src/story/tutorials.js": "./src/story/tutorials.js?v=lost-roads-3",
+        "./src/story/questSelection.js": "./src/story/questSelection.js?v=lost-roads-3",
+        "./src/sim/market.js": "./src/sim/market.js?v=lost-roads-3",
+        "./src/sim/enemies.js": "./src/sim/enemies.js?v=lost-roads-3",
+        "./src/sim/damage.js": "./src/sim/damage.js?v=lost-roads-3",
+        "./src/ui/titleArt.js": "./src/ui/titleArt.js?v=lost-roads-3",
+        "./src/ui/titleMenu.js": "./src/ui/titleMenu.js?v=lost-roads-3",
+        "./src/data/campaigns.js": "./src/data/campaigns.js?v=lost-roads-3",
+        "./src/ui/market.js": "./src/ui/market.js?v=lost-roads-3",
+        "./src/ui/inventoryMenu.js": "./src/ui/inventoryMenu.js?v=lost-roads-3",
+        "./src/ui/inventoryView.js": "./src/ui/inventoryView.js?v=lost-roads-3",
+        "./src/ui/skin.js": "./src/ui/skin.js?v=lost-roads-3",
+        "./src/ui/dialogueView.js": "./src/ui/dialogueView.js?v=lost-roads-3",
+        "./src/ui/portraits.js": "./src/ui/portraits.js?v=lost-roads-3",
+        "./src/dialogue/dialogue.js": "./src/dialogue/dialogue.js?v=lost-roads-3",
+        "./src/data/bitterRivals.js": "./src/data/bitterRivals.js?v=lost-roads-3",
+        "./src/data/test5/index.js": "./src/data/test5/index.js?v=lost-roads-3",
+        "./src/data/test5/journal.js": "./src/data/test5/journal.js?v=lost-roads-3",
+        "./src/data/test5/fieldNotes.js": "./src/data/test5/fieldNotes.js?v=lost-roads-3",
+        "./src/data/test5/lines.js": "./src/data/test5/lines.js?v=lost-roads-3",
+        "./src/data/test5/scenes.js": "./src/data/test5/scenes.js?v=lost-roads-3",
+        "./src/data/test5/performance.js": "./src/data/test5/performance.js?v=lost-roads-3",
+        "./src/render/melvinMemory.js": "./src/render/melvinMemory.js?v=lost-roads-3"
       }
     }
   </script>
-  <link rel="stylesheet" href="./src/ui/nameKeyboard.css?v=lost-roads-2">
-  <link rel="stylesheet" href="./src/ui/tutorials.css?v=lost-roads-2">
+  <link rel="stylesheet" href="./src/ui/nameKeyboard.css?v=lost-roads-3">
+  <link rel="stylesheet" href="./src/ui/tutorials.css?v=lost-roads-3">
   <link rel="stylesheet" href="./assets/art-staging/tavern-menu-ui/tavern-menu.css?v=popup-only">
 </head>
 <body>
@@ -840,7 +841,7 @@
           loading=setTimeout(()=>{panel.hidden=false;},550);
           slow=setTimeout(()=>offerRetry("Loading is taking longer than usual."),18000);
         }
-        await import("./src/main.js?v=lost-roads-2");
+        await import("./src/main.js?v=lost-roads-3");
         panel.remove();
       } catch (error) {
         console.error("Room startup failed", error);
