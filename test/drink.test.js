@@ -51,7 +51,7 @@ test("alternating boots plant through the approach and settle before the offer",
     assert.ok(b.feet[step%2].lift>.99);
     assert.ok(b.x<a.x);
   }
-  assert.deepEqual(visitorPose(4).feet,visitorPose(10).feet);
+  for(const side of [0,1])assert.deepEqual(visitorPose(4).feet[side].ankle,visitorPose(10).feet[side].ankle);
   assert.deepEqual(visitorPose(0),start);
 });
 
@@ -68,4 +68,24 @@ test("the stranger releases a stationary pint before Jim reaches and lifts",()=>
     assert.ok(Math.hypot(x-visitorPose(t+.01).glass[0],y-visitorPose(t+.01).glass[1])<5);
   }
   assert.ok(visitorPose(8.3).glass[1]<620);
+});
+
+test("the pelvis carries both fixed-length legs and each planted sole stays put",()=>{
+  const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v);
+  let previous=visitorPose(0);
+  for(let i=1;i<=1080;i++){
+    const pose=visitorPose(i/120);
+    for(const [side,f] of pose.feet.entries()){
+      const old=previous.feet[side];
+      assert.ok(Math.abs(distance(f.hip,f.knee)-244)<1e-6);
+      assert.ok(Math.abs(distance(f.knee,f.ankle)-240)<1e-6);
+      assert.equal(f.hip[0],pose.pelvis.x+(side?12:-12));
+      assert.ok(distance(old.knee,f.knee)<14);
+      if(f.lift<1e-9){
+        assert.equal(f.ankle[1],f.sole-83);
+        if(old.lift<1e-9)assert.deepEqual(old.ankle,f.ankle);
+      }
+    }
+    previous=pose;
+  }
 });
