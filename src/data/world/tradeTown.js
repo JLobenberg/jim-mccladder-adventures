@@ -105,7 +105,7 @@ house("toll","Quay Office",92,67,"loom-house","Ida · Toll keeper",elder,
   [[books,6,5],[bench,18,9],[chest,6,10],[chair,18,10.5]],
   "Bridge book · Before sunrise, one bell for a laden wagon, two for a loose horse.");
 
-export function buildTown(characters) {
+export function buildTown(characters, { commerce = false } = {}) {
   const rows = Array.from({length:88},()=>Array(112).fill("g"));
   function pave(x,y,w,h,tile="s") {
     for (let i=y;i<y+h;i++) rows[i].fill(tile,x,x+w);
@@ -183,6 +183,14 @@ export function buildTown(characters) {
     if(note) record(room,"ledger",12,6,note);
     if(shop) room.interactables.push({id:"counter",x:8,y:10,w:3.75,d:1.5,prompt:"trade · "+name,device:{market:key}});
   }
+  if (commerce) {
+    const addTradeLine = (key, text) => {
+      const room = world["trade_" + key];
+      room.conversations[room.npcs[0].dialogue].lines.push(text);
+    };
+    addTradeLine("malt", "I keep hops and yeast at my stall on the southeast side of the square. Finn fires the kiln up on Brewers’ Row if you need peat.");
+    addTradeLine("bakery", "Máire takes the morning bake to the square. She sends me back an empty tray and calls that a stock report.");
+  }
   const kit="trade-town/props/trade-";
   function board(x,y,name,text) {
     place(kit+"market-board",x,y,[16,24],.8,.5);
@@ -197,6 +205,12 @@ export function buildTown(characters) {
     square.props.push({id:"bush-flowering-a",x,y});
   square.conversations.trade_arrival={lines:[jack("Wooooow... would ye look at the size of this place!")]};
   board(53,49,"Market Square","North · Public scales. Northwest · Brewers’ Row. Northeast · Guild Walk. West · Weavers. East · Freight. South · Coopers and bridge.");
+  if (commerce) {
+    square.conversations.trade_square_notice_53_49.lines.push(
+      "Market counters · Kiln malt and provisions at the north stalls. Fittings and baked goods in the middle. Canvas and brew supplies at the south stalls.",
+      "Open a counter to buy supplies or sell items from your pack. The Taproom and Bridge Cellar have their own counters."
+    );
+  }
   board(27,30,"Brewers’ Row","North for the Beer Guild. East past the barm house for coaches. West for kiln malt.");
   board(80,30,"Guild Walk","North for spirits. West for the archive. East for the carters.");
   board(21,47,"Weavers’ Quarter","Canvas and looms to the north. Repairs, dyes and hot bread to the south.");
@@ -204,7 +218,7 @@ export function buildTown(characters) {
   board(48,69,"Coopers’ Court","Casks to the west. Bridge Cellar to the east. Take the quay for tolls.");
   board(52,76,"River Quay","Cross south for the approach road. This town trial ends at the far bank.");
   // Open-air counters use the same stock, prices and sell rules as their shops.
-  for(const [y,left,right] of [[41,"kiln","provisions"],[46,"fittings","bakery"],[51,"cloth","pub"]]) {
+  for(const [y,left,right] of [[41,"kiln","provisions"],[46,"fittings","bakery"],[51,"cloth",commerce ? "malt" : "pub"]]) {
     const west=y===46?49:50, east=y===46?63:62;
     place(kit+"market-stall-green",west,y,[64,48],3.75,1.5);
     if(y===46) place("cottages/shop-rejected-fittings",west,y-.8,[32,16]);
@@ -226,9 +240,18 @@ export function buildTown(characters) {
     place(kit+"crate-stack",x,y,[32,32],1.75,1);
     place(kit+"cargo-crate",x+1.7,y,[24,24],1.3,.9);
   }
-  person(square,"Lorenz · Carter",trader,51,43,["I take the west lane with a full cart. Fewer cobbles. Fewer bruises on the pears."]);
-  person(square,"Máire · Bread seller",seller,61,47,["The first loaf goes to the carter. If he gets here at noon, we call it lunch."]);
-  person(square,"Ute · Spinner",elder,60,42,["Hear the loom? When it stops for tea the whole lane comes round."]);
+  person(square,"Lorenz · Carter",trader,51,43,[
+    "I take the west lane with a full cart. Fewer cobbles. Fewer bruises on the pears.",
+    ...(commerce ? ["Nora weighs the sacks just north of here. Once she’s called the weight, I drop Seán’s hops at the southeast stall and pick up bread from Máire."] : [])
+  ]);
+  person(square,"Máire · Bread seller",seller,61,47,[
+    "The first loaf goes to the carter. If he gets here at noon, we call it lunch.",
+    ...(commerce ? ["Agnes baked these at the Bakehouse west of here. You can buy pretzels at the stall beside me. Lotte keeps foam refills at the Taproom counter."] : [])
+  ]);
+  person(square,"Ute · Spinner",elder,60,42,[
+    "Hear the loom? When it stops for tea the whole lane comes round.",
+    ...(commerce ? ["We take finished aprons to the southwest stall. For a stronger pack, ask at the Fittings counter across the square."] : [])
+  ]);
   person(square,"Ernst · Boatman",trader,61,75,["The stone bridge cost me half my fares. Now I row folk out to see it."]);
   for(const x of [4,10,17,26,35,44,50,63,72,79,88,96,107]) {
     for(const y of [6,86]) square.props.push({id:"tree-oak-a",x,y});

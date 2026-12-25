@@ -391,3 +391,18 @@ test("Established town visits skip arrival and retain safe street positions",()=
   assert.equal(loaded.player.y,46);
   assert.equal(loaded.ground[0].y,58);
 });
+
+test("the Trade Town prototype adds trading connections without changing the shared town", () => {
+  const prototype = buildTown({}, { commerce: true });
+  const standard = buildTown({});
+  assert.deepEqual(Object.keys(prototype), Object.keys(standard));
+  const square = prototype.trade_square;
+  assert.equal(square.interactables.find(t => t.id === "stall_malt").device.market, "malt");
+  assert.ok(!square.interactables.some(t => t.id === "stall_pub"));
+  assert.ok(standard.trade_square.interactables.some(t => t.id === "stall_pub"));
+  assert.equal(prototype.trade_pub.interactables.find(t => t.id === "counter").device.market, "pub");
+  assert.match(square.conversations.trade_square_notice_53_49.lines.join(" "), /Brew supplies/i);
+  assert.doesNotMatch(standard.trade_square.conversations.trade_square_notice_53_49.lines.join(" "), /Market counters/);
+  const carter = square.npcs.find(n => n.name.startsWith("Lorenz"));
+  assert.match(square.conversations[carter.dialogue].lines.join(" "), /Nora.*Seán.*Máire/);
+});

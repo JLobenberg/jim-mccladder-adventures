@@ -143,7 +143,7 @@ const devStory = ["test2", "test3", "test4", "test5"].includes(campaign.id);
 const roads = campaign.id==="roads-remember" ? await import("./data/world/roadsRemember.js") : null;
 const townModule = roads || campaign.id === "trade-town" ? await import("./data/world/tradeTown.js") :
   campaign.id === "claude-town-1" ? await import("./data/world/kilderkin.js") : null;
-const town = townModule?.buildTown(characters);
+const town = townModule?.buildTown(characters, { commerce: campaign.id === "trade-town" });
 const routed = adventure || devStory;
 const storyRun = routed || cellarTest || (!!campaign.sessionOnly && !combatPilot && !dungeonTemplate && !shootTest);
 const newGame = !chapterRun && !adventure && params.get("newgame") === "1";
