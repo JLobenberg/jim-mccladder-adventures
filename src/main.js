@@ -67,6 +67,7 @@ import { createHud, createPartyHud } from "./ui/hud.js";
 import { createBossBar } from "./ui/bossBar.js";
 import { loadDialoguePortraits } from "./ui/portraits.js";
 import { createDialogueView } from "./ui/dialogueView.js";
+import { openDrink } from "./render/drink.js";
 import { createTitleMenu } from "./ui/titleMenu.js";
 import { createTitleView } from "./ui/titleView.js";
 import { skinVars, isSkinned, textBox } from "./ui/skin.js";
@@ -1166,8 +1167,13 @@ if (blockedContinue && params.has("skiptitle")) {
   syncShell("");
   warnUnreadable();
 }
+let preview = null;
 function titleAction(action) {
   if (leaving) return;
+  if(action==="drink"){
+    preview = openDrink(()=>{preview=null;});
+    return;
+  }
   if (action?.startsWith("chapter:")) {
     const [,target,id] = action.split(":");
     const run = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
@@ -1444,6 +1450,7 @@ function menuKey(code, menu, act, escape) {
 }
 // Title or pause menu input by key code (keyboard and gamepad share it). True if it was a menu key.
 function menuInput(code) {
+  if(preview){preview.input(code);return true;}
   if (leaving) return true;
   // A long text screen (Controls): Up / Down scroll it, so the Back button never hides lines.
   const dir = code === "ArrowUp" ? -1 : code === "ArrowDown" ? 1 : 0;
@@ -1721,6 +1728,7 @@ function checkTankard() {
   if (!company?.active && !dialogue.isOpen && !state.player.defeated && conversations["tankard-check"]) dialogue.open("tankard-check");
 }
 function padPress(b) {
+  if(preview){preview.input(b);return;}
   if (leaving || townShot?.moving) return;
   if (company?.revealing) {
     if (b === "a" || b === "b") company.skipReveal();

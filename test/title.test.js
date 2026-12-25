@@ -104,6 +104,7 @@ const groups = {
   Combat: ["combat", "ranged-aim-test", "brewhand-pilot", "brewhand-fork", "malt-trials"],
   "Boss Design": ["claude-boss-1"],
   "Town Design": ["claude-town-1"],
+  Animation: ["drink"],
   "Quest & Systems": ["taste", "trade-town", "roads-remember"]
 };
 
@@ -138,7 +139,7 @@ test("every Development launch has one category and its original action", async 
     assert.equal(v.big, folder);
     assert.ok(v.scrollItems);
     assert.equal(v.selected, 0);
-    const labels = ids.map(id => id === "taste" ? "Tasting Vault · Practice" : CAMPAIGNS.find(c => c.id === id).label);
+    const labels = ids.map(id => id === "drink" ? "Jim drinks a beer" : id === "taste" ? "Tasting Vault · Practice" : CAMPAIGNS.find(c => c.id === id).label);
     if (folder === "Test Campaigns") labels.push("Original Adventure · Save Slots");
     assert.deepEqual(v.items, [...labels, "Back"]);
     ids.forEach((id, row) => {
@@ -148,7 +149,7 @@ test("every Development launch has one category and its original action", async 
         action = pickLabel(menu,"Play Full Campaign");
         menu.back();
       }
-      assert.equal(action, id === "taste" ? "taste" : "new:" + id);
+      assert.equal(action, ["drink","taste"].includes(id) ? id : "new:" + id);
       launches.push(action);
     });
     if (folder === "Test Campaigns") assert.equal(pickLabel(menu,"Original Adventure · Save Slots"),"slots");
@@ -158,7 +159,7 @@ test("every Development launch has one category and its original action", async 
     assert.equal(menu.view().items[menu.view().selected], folder);
   }
   const expected = CAMPAIGNS.filter(c => c.development).map(c => "new:" + c.id);
-  assert.deepEqual(launches.sort(), [...expected, "taste"].sort());
+  assert.deepEqual(launches.sort(), [...expected, "taste","drink"].sort());
   menu.back();
   assert.equal(menu.view().items[menu.view().selected], "Development");
 });
@@ -176,7 +177,7 @@ test("saved tests retain Continue, protected reset and focus while temporary lau
   for (const [folder, ids] of Object.entries(groups)) {
     pickLabel(menu, folder);
     ids.forEach((id, row) => {
-      if (id === "taste") return assert.equal(menu.pick(row), "taste");
+      if (["drink","taste"].includes(id)) return assert.equal(menu.pick(row), id);
       if (CAMPAIGNS.find(c => c.id === id).sessionOnly) return assert.equal(menu.pick(row), "new:" + id);
       menu.pick(row);
       if (id === "test4" || id === "test5" || id === "test6") pickLabel(menu,"Play Full Campaign");
@@ -321,6 +322,7 @@ test("Development popups follow the selected category and clear on Back and insi
     Combat: "Test combat systems.",
     "Boss Design": "Fight experimental bosses.",
     "Town Design": "Walk around experimental towns and hubs.",
+    Animation: "Preview illustrated cutscenes.",
     "Quest & Systems": "Test various game systems."
   };
   for (const label of menu.view().items) {
