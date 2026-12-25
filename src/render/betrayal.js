@@ -48,7 +48,7 @@ export const beats = [
 ];
 
 export function openBetrayal(close, music, speech) {
-  const fx = createSfx({sounds:{blast:{file:"farty-pants/fart-heavy.wav",gain:1.8}},
+  const fx = createSfx({sounds:{blast:{file:"farty-pants/smash-raspberry.wav",gain:1.8}},
     volume:0.5,isMuted:()=>music.muted,isHidden:()=>document.hidden});
   const dialog=document.createElement("dialog");
   dialog.id="betrayal";
@@ -78,7 +78,7 @@ export function openBetrayal(close, music, speech) {
     if(i>=beats.length)return leave();
     const [panel,speaker,line]=beats[i];
     speech?.say("tragedy",speaker,line);
-    if(art[panel]==="laughter" && beats[index][0]!==panel)fx.play("blast");
+    if(i>index && art[panel]==="laughter" && beats[index][0]!==panel)fx.play("blast");
     index=i;
     image.src=urls[panel];
     image.alt=art[panel];
