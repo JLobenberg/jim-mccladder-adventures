@@ -1,6 +1,6 @@
 # John’s Tragedy
 
-Development → Plot Devices. Standalone draft for review. Campaign placement and lore are provisional. Hold each still for player advance. Play the C01 pub opening quietly.
+Development → Plot Devices. Standalone draft for review. Campaign placement and lore are provisional. Hold each still for player advance. Keep the main-menu theme playing quietly.
 
 ### shrine.webp
 

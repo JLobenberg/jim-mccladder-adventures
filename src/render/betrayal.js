@@ -1,5 +1,4 @@
 import { createSfx } from "../audio/sfx.js";
-import { TITLE_MUSIC, PUB_MUSIC } from "../data/music.js";
 
 // Review copy only. Empty speaker = a player-held stage direction.
 export const art = ["shrine","brothers","offer","expulsion","council","departure","flask","tear","friends","laughter"];
@@ -43,7 +42,7 @@ export const beats = [
   [9,"Melvin","I'm dead, and I swear I could smell that one."]
 ];
 
-export function openBetrayal(close, music, musicOn) {
+export function openBetrayal(close, music) {
   const fx = createSfx({sounds:{blast:{file:"farty-pants/fart-heavy.wav",gain:1.8}},
     volume:0.5,isMuted:()=>music.muted,isHidden:()=>document.hidden});
   const dialog=document.createElement("dialog");
@@ -88,7 +87,6 @@ export function openBetrayal(close, music, musicOn) {
   function leave(){
     if(!dialog.open)return;
     fx.stop();
-    if(musicOn)music.play(TITLE_MUSIC);
     dialog.close();dialog.remove();close();
   }
   exit.onclick=leave;
@@ -96,7 +94,7 @@ export function openBetrayal(close, music, musicOn) {
   image.onclick=next.onclick=()=>show(index+1);
   dialog.oncancel=e=>{e.preventDefault();leave();};
   document.body.append(dialog);show(0);dialog.showModal();next.focus();
-  if(musicOn)music.play(PUB_MUSIC);
+  // Keep the title player running. Only lower its mix while this preview is open.
   return {mix:0.28,input(code){
     if(["Escape","b","back"].includes(code))leave();
     else if(["ArrowLeft","left","Backspace"].includes(code))back.click();

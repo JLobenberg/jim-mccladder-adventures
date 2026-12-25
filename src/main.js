@@ -1168,7 +1168,7 @@ let preview = null;
 function titleAction(action) {
   if (leaving) return;
   if(action==="betrayal"){
-    preview=openBetrayal(()=>{preview=null;},music,musicOn);
+    preview=openBetrayal(()=>{preview=null;},music);
     return;
   }
   if(action==="drink"||action==="stranger"||action==="originalMotion"){
