@@ -1,16 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pickTitleArt, TITLE_ART } from "../src/ui/titleArt.js";
+import { readFileSync } from "node:fs";
+import { titleLayout } from "../src/ui/titleArt.js";
 
-test("picks the smallest title picture that is tall enough, else the biggest", () => {
-  assert.equal(pickTitleArt(600).height, 720);
-  assert.equal(pickTitleArt(1000).height, 1080);
-  assert.equal(pickTitleArt(1500).height, 2160);
-  assert.equal(pickTitleArt(1210).height, 1440);
-  assert.equal(pickTitleArt(9999).height, 2160);
+test("the title contains the entire widescreen cover at its native aspect", () => {
+  const art = readFileSync("assets/ui/lost-roads-cover.png");
+  assert.deepEqual([art.readUInt32BE(16), art.readUInt32BE(20)], [1672, 941]);
+  const html = readFileSync("game.html", "utf8");
+  assert.match(html, /lost-roads-cover\.png"\) right center \/ contain/);
+  assert.doesNotMatch(html, /--title-art-size/);
 });
 
-test("only versions that exist are considered (just the original today)", () => {
-  assert.equal(pickTitleArt(2000, [TITLE_ART[0]]).file, "title-background.png");
-  assert.equal(pickTitleArt(1000, [TITLE_ART[0], TITLE_ART[2]]).height, 1440);
+test("the six-row menu fits beside Melvin or below the painting", () => {
+  for (const [w,h] of [[1366,768],[1920,1080],[2560,1440],[1024,768],[844,390],[390,844],[2560,1080],[320,320]]) {
+    const {scale, top, left} = titleLayout(w,h);
+    const right = left + 110 * scale;
+    assert.ok(top + 220 * scale <= h && left >= 0 && right <= w);
+    if (w > h) assert.ok(right <= w * .32);
+    else assert.ok(top >= w * 941 / 1672);
+  }
 });
