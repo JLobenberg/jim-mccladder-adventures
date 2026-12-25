@@ -1,0 +1,426 @@
+[
+  {
+    "scene": "c01",
+    "beat": 1,
+    "speaker": "Publican",
+    "text": "Ah, Jim. Back again, are ye? Did ye even leave yesterday? I can't rightly remember.",
+    "voiceId": "HGsYp9sNVLQiUcYSTfBy",
+    "path": "assets/audio/voices/c01/publican-c04e255b5a20a9cd.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 2,
+    "speaker": "Jim",
+    "text": "And abandon your fine establishment? Sure, what would ye do without me?",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/c01/jim-32cc2e10f42fb748.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 3,
+    "speaker": "Publican",
+    "text": "Ah, fewer dishes to wash and a good deal less money to me name, I'd say!",
+    "voiceId": "HGsYp9sNVLQiUcYSTfBy",
+    "path": "assets/audio/voices/c01/publican-d1b76ea63fdd0068.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 4,
+    "speaker": "Publican",
+    "text": "By the way, did ye hear about the two lads missing over by the old road? Haven't been seen in days.",
+    "voiceId": "HGsYp9sNVLQiUcYSTfBy",
+    "path": "assets/audio/voices/c01/publican-75e98aa8c3c1098b.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 5,
+    "speaker": "Jim",
+    "text": "Ah, sure, don't tell me the fairies are at it again.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/c01/jim-c3980e2adf482a84.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 6,
+    "speaker": "Publican",
+    "text": "That's what some of the old folk are saying.",
+    "voiceId": "HGsYp9sNVLQiUcYSTfBy",
+    "path": "assets/audio/voices/c01/publican-34febe31e8bab83d.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 7,
+    "speaker": "Jim",
+    "text": "If I went missing for three days, I'd wager you'd find me in another pub.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/c01/jim-7700de8622a036c2.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 8,
+    "speaker": "Publican",
+    "text": "Only till they asked ye to pay your tab.",
+    "voiceId": "HGsYp9sNVLQiUcYSTfBy",
+    "path": "assets/audio/voices/c01/publican-5365ddf5f6781eb0.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 9,
+    "speaker": "Jim",
+    "text": "Speaking of pubs, when I get a place of me own, the fire'll be opposite the door. You'll see it from the road.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/c01/jim-f67758bd87cfe76b.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 10,
+    "speaker": "Publican",
+    "text": "Jim, there's a fair difference between running a pub and keeping one in business. You've a rare talent for the latter.",
+    "voiceId": "HGsYp9sNVLQiUcYSTfBy",
+    "path": "assets/audio/voices/c01/publican-e00801a8bc4d3bc4.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 11,
+    "speaker": "Jim",
+    "text": "OHOHOHO! And sure, who better to learn the trade from?",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/c01/jim-1fd204b937517d75.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 12,
+    "speaker": "Publican",
+    "text": "The other side of the counter, for a start.",
+    "voiceId": "HGsYp9sNVLQiUcYSTfBy",
+    "path": "assets/audio/voices/c01/publican-df9e2b7515cd8d12.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 13,
+    "speaker": "Publican",
+    "text": "And that barrel you saw two fellas sneaking round the back the other night? I'd rather you didn't tell the whole town.",
+    "voiceId": "HGsYp9sNVLQiUcYSTfBy",
+    "path": "assets/audio/voices/c01/publican-d4a61f200e9ebb4a.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 14,
+    "speaker": "Jim",
+    "text": "Ah, only the snug. And a fella waiting for the bus. You should've seen the knot on it. One pull and the whole load came free!",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/c01/jim-e4fdc0b4771a5003.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 15,
+    "speaker": "Stranger",
+    "text": "Jim McCladder, is it? I'm told there's no finer judge of a pint in the county.",
+    "voiceId": "6EU3dLLLYzGeNKDAlCCs",
+    "path": "assets/audio/voices/c01/stranger-343decfcfd47685f.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 16,
+    "speaker": "Publican",
+    "text": "He's certainly run up the finest tab.",
+    "voiceId": "HGsYp9sNVLQiUcYSTfBy",
+    "path": "assets/audio/voices/c01/publican-5ce59fd65d1f70b2.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 17,
+    "speaker": "Jim",
+    "text": "OHOHOHO! Years of dedicated research, my good man.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/c01/jim-d9ba04552a41c60b.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 18,
+    "speaker": "Publican",
+    "text": "Hold on. That didn't come out of my tap.",
+    "voiceId": "HGsYp9sNVLQiUcYSTfBy",
+    "path": "assets/audio/voices/c01/publican-fe0003c965dc4824.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 19,
+    "speaker": "Stranger",
+    "text": "A sample from a private cask. Just the thing for a man opening his own pub. Though perhaps even you might find it a little strong.",
+    "voiceId": "6EU3dLLLYzGeNKDAlCCs",
+    "path": "assets/audio/voices/c01/stranger-44c33e4106f3009f.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 20,
+    "speaker": "Jim",
+    "text": "Ah, go ’way outta that! Don’t be daft. Too strong? For Jim McCladder? Give it here, will ye?",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/c01/jim-c954a2714c208f4a.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 21,
+    "speaker": "Jim",
+    "text": "I’ll keep that. If it’s any good, I’ll want the name for me own pub.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/c01/jim-77331651b8bf3f8e.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 22,
+    "speaker": "Stranger",
+    "text": "I trust you'll enjoy the journey.",
+    "voiceId": "6EU3dLLLYzGeNKDAlCCs",
+    "path": "assets/audio/voices/c01/stranger-8f81536fbb61eabe.mp3"
+  },
+  {
+    "scene": "c01",
+    "beat": 23,
+    "speaker": "Jim",
+    "text": "The journey? OHOHO! There's not a man alive could drink Jim McCladder under the—",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/c01/jim-fa028b8e93383ab1.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 2,
+    "speaker": "Jim",
+    "text": "That's your emblem there, isn't it?",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/tragedy/jim-e98b6f48b1f3e871.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 3,
+    "speaker": "John",
+    "text": "Ah! The illustrious Guild of the Flatus! Finest brewers, defenders and windbreakers in all the valley. Though we did have some trouble with the windows.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-ec41d512a52e6ea9.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 4,
+    "speaker": "Jim",
+    "text": "You never told me you belonged to a guild.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/tragedy/jim-98966c6050841d46.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 5,
+    "speaker": "John",
+    "text": "Belonged? My dear fellow, I was their Grandmaster!",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-bf77e9139f3f781d.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 6,
+    "speaker": "Melvin",
+    "text": "That would explain the hat.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/melvin-530beae9e4c3a670.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 7,
+    "speaker": "Jim",
+    "text": "And what are ye doing out here brewing beer in the middle of a bloody meadow, then?",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/tragedy/jim-39b58b4adb3894a0.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 9,
+    "speaker": "John",
+    "text": "Well, Jim… there was a time when that crest meant something. We guarded the old roads. We kept watch through the winters, sometimes for months on end.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-740766bf96c5c511.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 10,
+    "speaker": "John",
+    "text": "I'd brew a little something for the brothers to keep their spirits up.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-aa8f6135d085b148.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 11,
+    "speaker": "John",
+    "text": "Some of those men I'd known since I was a boy. We'd fought beside one another, buried friends together. I trusted them with my life.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-c3fe501ef9fccbee.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 12,
+    "speaker": "Jim",
+    "text": "What happened?",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/tragedy/jim-ef3fa148c8a3c7c5.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 13,
+    "speaker": "John",
+    "text": "One day, a man came to the lodge with an offer. Told us there was a fortune to be made if we reopened one of the roads we'd sworn to keep closed. I told him to take his fortune and shove it.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-f9d60949f7969e3a.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 14,
+    "speaker": "John",
+    "text": "But the promise of riches had already gotten into the heads of some of my brothers. They told me I was holding the guild back. That the old vows were nothing more than superstition.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-63d1dcfbd25d0583.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 15,
+    "speaker": "John",
+    "text": "It happened slowly. A brother who spoke against them would find himself relieved of his duties. Another would be accused of breaking some rule nobody had bothered with in a hundred years.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-d5a04f43197d9807.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 16,
+    "speaker": "John",
+    "text": "One by one, the men I trusted were driven from the lodge.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-7d0e934ec2ffebc3.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 17,
+    "speaker": "John",
+    "text": "Their places were filled by men who cared more for a heavy purse than their oath. Even my own council began meeting without me.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-bebbaba148bb3206.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 18,
+    "speaker": "Jim",
+    "text": "They were taking the bloody place from under your nose.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/tragedy/jim-e692b9cdb7c9a787.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 19,
+    "speaker": "John",
+    "text": "Aye. And by the time I understood what was happening, there were precious few brothers left who could do anything about it.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-59a69c1ccb7c9d5f.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 21,
+    "speaker": "John",
+    "text": "I'd spent half me life keeping that road shut. There were brothers who never came home from those watches, Jim.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-84d6e6a7238d26da.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 22,
+    "speaker": "John",
+    "text": "We paid dearly for the peace those lads had grown accustomed to. And now they were selling it for a handful of gold.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-32821a13979ac6ed.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 23,
+    "speaker": "John",
+    "text": "I called a meeting. Thought we could settle it amongst ourselves, as brothers ought to. Instead, they barred the doors behind me.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-f2cb03656671c564.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 24,
+    "speaker": "John",
+    "text": "The very man I'd appointed to stand at my right hand stood before the guild and demanded my removal.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-030fda2c53b435e6.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 25,
+    "speaker": "John",
+    "text": "I looked around that chamber, waiting for someone to speak up. Not one of them did.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-5640ef4b01d874df.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 27,
+    "speaker": "John",
+    "text": "By morning, I had no guild, no home, and scarcely anything to my name. Took me a good long while to find my feet again.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-de470bcfb3884442.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 28,
+    "speaker": "John",
+    "text": "Still. They couldn't take my brewing recipe.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-d047a1fa4ea34d4a.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 29,
+    "speaker": "Melvin",
+    "text": "Nor, evidently, your wind.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/melvin-0f09cbab5eda7955.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 31,
+    "speaker": "Jim",
+    "text": "John, those bastards have got your guild. And from the sound of it, they've got no business running it.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/tragedy/jim-2108fec5b9fd82a6.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 32,
+    "speaker": "John",
+    "text": "You don't honestly mean to go back there?",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-e96a4ba0c96c1ac0.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 33,
+    "speaker": "Jim",
+    "text": "Ah, sure. What are friends for?",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/tragedy/jim-915528517eacc001.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 36,
+    "speaker": "John",
+    "text": "OHOHOHOH!",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/john-d62026c941d937ba.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 37,
+    "speaker": "Melvin",
+    "text": "I'm dead, and I swear I could smell that one.",
+    "voiceId": null,
+    "path": "assets/audio/voices/tragedy/melvin-8442ee0e120d10ca.mp3"
+  }
+]

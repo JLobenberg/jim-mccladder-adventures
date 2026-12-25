@@ -42,7 +42,7 @@ export const beats = [
   [9,"Melvin","I'm dead, and I swear I could smell that one."]
 ];
 
-export function openBetrayal(close, music) {
+export function openBetrayal(close, music, speech) {
   const fx = createSfx({sounds:{blast:{file:"farty-pants/fart-heavy.wav",gain:1.8}},
     volume:0.5,isMuted:()=>music.muted,isHidden:()=>document.hidden});
   const dialog=document.createElement("dialog");
@@ -72,6 +72,7 @@ export function openBetrayal(close, music) {
   function show(i){
     if(i>=beats.length)return leave();
     const [panel,speaker,line]=beats[i];
+    speech?.say("tragedy",speaker,line);
     if(panel===9 && beats[index][0]!==9)fx.play("blast");
     index=i;
     image.src=urls[panel];
@@ -87,6 +88,7 @@ export function openBetrayal(close, music) {
   function leave(){
     if(!dialog.open)return;
     fx.stop();
+    speech?.stop();
     dialog.close();dialog.remove();close();
   }
   exit.onclick=leave;
