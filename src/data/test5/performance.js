@@ -44,7 +44,7 @@ function pose(key,i,row,gateStory){
 
 // One node at a time through the normal page layout and choice UI. Story
 // mutations and the next unfinished node share one serialized snapshot.
-export function createPerformance({state,story,conversations,dialogue,stage,music,commit,notify,draw=()=>{},openingView,pubPrelude=false,openingThud,notes,openingLessons=false,deferOpening=false}){
+export function createPerformance({state,story,conversations,dialogue,stage,music,commit,notify,draw=()=>{},openingView,pubPrelude=false,openingThud,notes,openingLessons=false,deferOpening=false,edition}){
   const g=story.get, room=state.room;
   const c01=openingView && createC01({
     view:openingView, sound:id=>id==="thud" ? openingThud() : stage.sound(id),
@@ -76,7 +76,10 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
     if(halls && id==="c01_tankard")return {rows:[
       ["Jim","Ah, shite. Not a sword to me name. Well, me trusty tankard will have to do!"]
     ]};
-    const entry=sceneBook(story)[id];
+    const book=sceneBook(story);
+    const custom=edition?.script(id,book,g);
+    if(custom)return custom;
+    const entry=book[id];
     if(room.emptyRun && id==="route")return {...entry,rows:[...entry.rows,
       ["Mayor McWuzzle","Mind, the freight gate’s barred. I’ve seen the empties go in, though."],
       ["Jim","Let’s investigate. We’ll ask the locals how to get through that gate. I’ll start with the Traveler up in the square."]
@@ -260,7 +263,7 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
         return;
       }
       if(!key&&!dialogue.isOpen){
-        const auto=firstThreat()??nextScene(state,story);
+        const auto=firstThreat()??(edition ? edition.next(state,story) : nextScene(state,story));
         if(auto)move(auto);
       }
       if(!key){stage.pose(null,0,0);draw(null);return;}

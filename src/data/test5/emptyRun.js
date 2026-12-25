@@ -13,7 +13,7 @@ function passedGate(g) {
     "visited_underworks","uw_complete","round_vessel","co_manifest","co_brew","co_supper"].some(k=>g(k));
 }
 
-export function installRun(world,save,characters) {
+export function installRun(world,save,characters,options) {
   const {dry_arrival:meadow,dry_village:village,dry_forest:woods}=world;
   const flags=save?.story?.flags ?? {};
   // The cart comes back after the office search. Keep the opening meadow clear.
@@ -29,7 +29,7 @@ export function installRun(world,save,characters) {
   // Trade Town, dressed from this save: its people, hours and quests live in
   // world/npcNetwork. The party splits up once they're over the bridge (Farty
   // and Melvin become townsfolk there) and falls in again on the way out.
-  const streets=buildTown(characters);
+  const streets=buildTown(characters,options);
   const interior=save?.room!=="trade_square" && Object.hasOwn(streets,save?.room);
   const townFlags=interior && !flags.nn_arrived ? {...flags,nn_arrived:true} : flags;
   const town=dressTown(streets,townFlags);

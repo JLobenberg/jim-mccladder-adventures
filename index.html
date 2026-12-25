@@ -42,7 +42,7 @@
       // Pages caches each iframe URL independently. Keep the HTML and
       // dialogue module revisions together, including on room changes.
       const room = new URL(url, location.href);
-      room.searchParams.set("_ui", "lost-roads-cell");
+      room.searchParams.set("_ui", "lost-roads-6");
       destination = room.href;
       loading = setTimeout(() => { message.hidden = false; }, 1000);
       slow = setTimeout(offerRetry, 18000);
@@ -57,7 +57,7 @@
       else offerRetry();
     });
     // A failure to start shared music must not prevent the frame from loading.
-    import("./src/audio/music.js?v=lost-roads-cell").then(({createDungeonPlayer}) => {
+    import("./src/audio/music.js?v=lost-roads-6").then(({createDungeonPlayer}) => {
       window.dungeonPlayer = createDungeonPlayer();
     }).catch(error => console.warn("Shared music unavailable", error));
     window.prepareRoom("./game.html" + location.search);

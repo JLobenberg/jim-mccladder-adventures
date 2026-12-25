@@ -112,9 +112,11 @@ if (params.has("slot") && !params.has("campaign")) params.set("campaign", "adven
 const shortcut = params.has("chapter") || params.has("chapterRun");
 const loadChapters = async () => (await import("./data/test4Chapters.js")).chapters;
 // Only the explicit Development campaign may resolve chapter fixtures.
+const loadSixth = async () => (await import("./data/goneToIreland/chapters.js")).chapters;
 const testFiveShortcut = params.get("campaign") === "test5";
 const loadFifth = async () => (await import("./data/test5/chapters.js")).chapters;
 const chapterRun = !shortcut ? null :
+  params.get("campaign")==="test6" ? resolveChapter(params,await loadSixth(),"test6") :
   testFiveShortcut ? resolveChapter(params, await loadFifth(), "test5") :
   params.get("campaign") === "test4" ? resolveChapter(params, await loadChapters()) : null;
 if (shortcut && !chapterRun?.sessionOnly) await rejectLaunch();
@@ -139,7 +141,8 @@ const canShowCombatOutlines = shootTest || campaign.id === BREWHAND_PILOT;
 let showCombatOutlines = false;
 // Temporary development runs share Company rooms and objectives, never its slot store.
 const cellarTest = campaign.id==="root-cellar-v2";
-const devStory = ["test2", "test3", "test4", "test5"].includes(campaign.id);
+const trial = (campaign.base ?? campaign.id) === "test5";
+const devStory = trial || ["test2", "test3", "test4", "test5"].includes(campaign.id);
 const roads = campaign.id==="roads-remember" ? await import("./data/world/roadsRemember.js") : null;
 const townModule = roads || campaign.id === "trade-town" ? await import("./data/world/tradeTown.js") :
   campaign.id === "claude-town-1" ? await import("./data/world/kilderkin.js") : null;
@@ -164,13 +167,13 @@ const session = chapterRun ? createSession(chapterRun.sessionId, chapterRun.run)
   createSession(tasting ? "test3.taste" : campaign.id + "." + (saves?.id || 0), smash ? smashSeed : permanent?.runId);
 const playback = (!smash || params.has('seed')) && !newGame && params.has("playing") && params.get("skiptitle") === "1" ? session.inspect() : null;
 const route = adventure ? saves.route :
-  campaign.id === "test5" ? CURRENT_ROUND :
+  trial ? CURRENT_ROUND :
   campaign.id === "test4" ? EXPANDED_ROUND :
   campaign.id === "test3" ? LAST_ROUND : ORIGINAL;
 // Script, presentation, combat and hints follow the story edition.
 // Only explicit Development IDs select testing tools or durable autosave.
 const fifth = route === CURRENT_ROUND;
-const rivals = fifth ? await import("./data/test5/index.js") : route === EXPANDED_ROUND ? await import("./data/test4.js") :
+const rivals = campaign.id==="test6" ? await import("./data/goneToIreland/index.js") : fifth ? await import("./data/test5/index.js") : route === EXPANDED_ROUND ? await import("./data/test4.js") :
   campaign.id === "test3" ? await import("./data/bitterRivals.js") : null;
 // A mismatched tab cannot change the named run's story.
 const checkpoint = playback?.checkpoint;
@@ -181,7 +184,7 @@ const originalStory = routed && !round;
 function prepareRun(rawSave) {
   const seed = tasting && !rawSave ? {story:{flags:rivals.practiceStart}} : rawSave;
   const world = adventure ? storyRooms(route, rawSave, characters, portraits) :
-    campaign.id === "test5" ? rivals.buildTrial(seed,characters,portraits) :
+    trial ? rivals.buildTrial(seed,characters,portraits) :
     rivals ? rivals.buildWorld(seed,characters,portraits) :
     routed ? storyRooms(route, rawSave) : cellarTest ? cellarPreview : companyRooms;
   const registry = trials ?? town ?? (smash ? smashRegistry(smashSeed,fighter,rawSave) : routed || cellarTest ? world : shootTest ? rangedAimRooms : dungeonTemplate ? templateRegistry(campaign.id) : forkPilot ? brewhandForkRooms : combatPilot ? brewhandPilotRooms : sandbox ? sandboxRooms : campaign.sessionOnly ? companyRooms : ROOMS);
@@ -224,7 +227,7 @@ const blockedContinue = adventure
   : (devStory || keepsItself) && saves && !newGame && !loaded &&
   (playback?.replaced || rawSave != null || saves.readRaw() != null);
 let started = newGame || (!blockedContinue && params.get("skiptitle") === "1" && (!adventure || (SLOT_IDS.includes(slotId) && !!loaded)));
-const room = roomForCombatProfile(loaded || debugRoom ? candidate : registry[tasting ? "dry_tap" : round && campaign.id !== "test5" ? PROLOGUE_START : campaign.start]);
+const room = roomForCombatProfile(loaded || debugRoom ? candidate : registry[tasting ? "dry_tap" : round && !trial ? PROLOGUE_START : campaign.start]);
 const network = room.network ? await import("./data/world/npcNetwork/town.js") : null; // Trade Town’s people and quests, inside Test 5
 const layout = townModule ?? network;
 const state = createState(room, propDefs);
@@ -672,7 +675,7 @@ if (showPub) stageEl.classList.add("c01-active");
 const openingView = showPub ? await (await import("./render/c01.js")).loadC01(stageEl) : null;
 const stage = roads ? null : room.cast && createCompanyStage(stageEl,state,story,music,renderer,companyArt,c01Pending);
 const company = fifth ? rivals.createPerformance({
-  openingLessons:true, pubPrelude:campaign.id==="test5", notes,
+  openingLessons:true, pubPrelude:trial, notes,
   deferOpening:c01Pending && !started,
   openingThud:()=>machinerySfx?.play("clunk"),
   openingView,
@@ -1146,10 +1149,11 @@ function toggleOption(action) {
   else if (action === "vibration" && rumble.toggle()) rumble.play("hurt");
 }
 const chapterFixtures = started ? {} : await loadChapters();
+const sixthFixtures = started ? {} : await loadSixth();
 const fifthFixtures = started ? {} : await loadFifth();
 const mainMenu = createTitleMenu({
   campaigns: chapterRun ? [] : listSaves(CAMPAIGNS), slotCampaign: "adventure", getOptions,
-  test4Chapters: verifiedChapterList(chapterFixtures), test5Chapters: verifiedChapterList(fifthFixtures)
+  test4Chapters: verifiedChapterList(chapterFixtures), test5Chapters: verifiedChapterList(fifthFixtures), test6Chapters: verifiedChapterList(sixthFixtures)
 });
 let titleMenu = mainMenu;
 const titleView = createTitleView(stageEl, { onScroll: () => sfx.play("move"), id: "title", onPick: (i) => { sfx.play("menuselect"); titleAction(titleMenu.pick(i)); }, onHover: (i) => { if (titleMenu.view().selected !== i) { titleMenu.select(i); sfx.play("menumove"); } } });
@@ -1166,7 +1170,7 @@ function titleAction(action) {
   if (action?.startsWith("chapter:")) {
     const [,target,id] = action.split(":");
     const run = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
-    const url = chapterLaunchUrl(location.pathname, target === "test5" ? fifthFixtures : chapterFixtures, id, run, target);
+    const url = chapterLaunchUrl(location.pathname, target === "test6" ? sixthFixtures : target === "test5" ? fifthFixtures : chapterFixtures, id, run, target);
     if (url) { sfx.play("campaignstart"); leave(url, true); }
     return;
   }

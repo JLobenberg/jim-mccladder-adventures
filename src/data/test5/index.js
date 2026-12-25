@@ -20,11 +20,11 @@ const station=(room,id,x,y,prompt,w=1.5,d=.85)=>{
 };
 // Test 5 alone opts into the trial. Adventure and old chapter snapshots
 // still resolve the original two floors by ID.
-export function buildTrial(save,characters={},portraits=new Map()){
+export function buildTrial(save,characters={},portraits=new Map(),options){
   const world=buildWorld(save,characters,portraits);
   world[WICKS]=wickHalls(world.dry_arrival);
   world[WICKS].test5=true;
-  installRun(world,save,characters);
+  installRun(world,save,characters,options);
   installWitnessRoad(world,save);
   return world;
 }

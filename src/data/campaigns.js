@@ -53,6 +53,7 @@ export const CAMPAIGNS = [
   { id:"test4", label:"Test Campaign 4", development:true, start:PROLOGUE_START,
     initial:{...LAST_ROUND_START} },
   { id:"test5", label:"Test Campaign 5", development:true, start:PRISON, initial:{...LAST_ROUND_START} },
+  { id:"test6", base:"test5", label:"Test Campaign 6", development:true, start:PRISON, initial:{...LAST_ROUND_START} },
   { id: BREWHAND_FORK, development:true, dungeon:true, sessionOnly:true, label:"Combat Test · Labyrinth Fork",
     start:"wild_fork", initial:{ mug_tier:2 } },
   ...DUNGEON_TEMPLATES.map(({id,label,start,initial,kit,autosave})=>({id,label,start,development:true,dungeon:true,

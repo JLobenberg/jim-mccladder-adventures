@@ -1,11 +1,11 @@
 # Gone to Ireland
 
-> **Status: a proposal, second version, waiting on the director. Nothing here is in the game.**
->
-> - Read it, and say so if it clashes with something you're building.
-> - Don't build it, and don't copy its lines or lore into Test Campaign 5, the Adventure or anything else, until the director approves it.
-> - All of its lore is provisional. The canon questions are [below](#new-canon-for-your-yes-or-no), and none has been answered yet.
-> - If it's approved, Astra builds it from the [build plan](build-plan.md) and Audit checks it against the [audit sheet](audit-sheet.md).
+**Playable adaptation in Development → Test Campaigns → Test Campaign 6.** The script below is the source proposal. Its story details remain provisional. The full run has a separate save. Chapter starts are disposable.
+
+- Start at **The Stool · From the Arch** for the whole Valley arc, **Village Investigation** for the missing clerk, **Return Empty** for the Woods or **Goods Inward · Receiving Halls** for the Twin Gate.
+- The shelf, the clerk’s desk, Odo’s six casks and the oak use existing interaction and choice controls. Odo weighs a different set of three when you switch banks. Speak to Nessa again to ride. The optional six letters provide a warning about the hanging book. Jim’s slate is in Field Notes.
+- The two catches reveal different evidence. The book records Jim’s decision, then the pipe at the stairs leads into the existing Pressure Works route. The choice doesn’t replace the later campaign. After supper the north road leads to Trade Town with its scheduled cast, market board and brewers’ stall.
+- This pass uses the existing maps and actors. Some encounters are told through dialogue. The proposed hedge passage, timed companion hints, bespoke puzzle animations and additional side quests are still design ideas.
 
 This chapter runs from the stone arch to the stairs beyond the Twin Gate, inside the Receiving Halls. It’s built on Test Campaign 5 as it stood on December 24.
 

@@ -7,7 +7,7 @@ import { controlsHeading, controlRows } from "./controls.js";
 // Explicit launch IDs keep menu placement independent of gameplay flags like
 // dungeon and sessionOnly. Register each Development launch here once.
 const DEV_GROUPS = [
-  { id: "test-campaigns", label: "Test Campaigns", tip: "Try different campaign revisions from oldest to newest.", launches: ["test", "test2", "test3", "test4", "test5"] },
+  { id: "test-campaigns", label: "Test Campaigns", tip: "Try different campaign revisions from oldest to newest.", launches: ["test", "test2", "test3", "test4", "test5", "test6"] },
   { id: "dungeons", label: "Dungeons", tip: "Test various dungeon concepts and layouts.", launches: [
     "labyrinth", "labyrinth-legacy", "sandbox", "cellar", "root-cellar-v2", "dock",
     "dungeon-crawl", "dungeon-crawl-v2", "dungeon-type-1", "dungeon-type-2", "dungeon-type-3", "claude-dungeon", "claude-dungeon-2", "claude-dungeon-3", "dungeon-2-0", "guild-of-the-flatus-dungeon", "blackthorn-keep"
@@ -22,6 +22,7 @@ const REVISION_NOTES = {
   test2: "Wild Labyrinth · Companions",
   test3: "The Last Round · Tasting Vault",
   test5: "The Last Round · Freight and supper",
+  test6: "Gone to Ireland · The missing post",
   test4: "Reworked story · Chapter select"
 };
 const BACK = { id: "back", label: "Back" };
@@ -31,7 +32,7 @@ const FOOTER = "Up / Down  Navigate   \u2022   Enter  Select";
 // campaigns: [{ id, label, hasSave }] (each campaign has its own save file); lastId: the campaign played last, which
 // the top "Continue" resumes. pick() returns "continue:<id>" | "new:<id>" (no save to lose) | "erase:<id>" (start over, save wiped)
 // | "music" / "fullscreen" | null.
-export function createTitleMenu({ campaigns = [{ id: "test", label: "Test Campaign", hasSave: false }], lastId = null, slotCampaign = null, test4Chapters = [], test5Chapters = [], getOptions = () => ({ music: true, fullscreen: false }) } = {}) {
+export function createTitleMenu({ campaigns = [{ id: "test", label: "Test Campaign", hasSave: false }], lastId = null, slotCampaign = null, test4Chapters = [], test5Chapters = [], test6Chapters = [], getOptions = () => ({ music: true, fullscreen: false }) } = {}) {
   let screen = "main";
   let selected = 0;
   let target = null; // the campaign a confirm / campaign screen is about
@@ -39,7 +40,7 @@ export function createTitleMenu({ campaigns = [{ id: "test", label: "Test Campai
   const byId = (id) => campaigns.find((c) => c.id === id);
   const campaignItem = c => ({ id: "campaign", label: c.label, campaign: c.id });
   const tools = new Map(campaigns.filter(c => c.development).map(c => [c.id, campaignItem(c)]));
-  const chapters = { test4:test4Chapters, test5:test5Chapters };
+  const chapters = { test4:test4Chapters, test5:test5Chapters, test6:test6Chapters };
   for (const key of Object.keys(chapters)) if (tools.has(key))
     tools.set(key, { ...tools.get(key), id:key+"-chapters" });
   const chapterRows = key => chapters[key].filter(c => /^[a-z0-9][a-z0-9_-]*$/.test(c.id) && typeof c.label === "string" && c.label.trim()).map(c => ({id:"chapter", campaign:key, chapter:c.id,label:c.label}));

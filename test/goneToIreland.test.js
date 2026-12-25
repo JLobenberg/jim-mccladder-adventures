@@ -1,0 +1,173 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import * as game from "../src/data/goneToIreland/index.js";
+import {chapters} from "../src/data/goneToIreland/chapters.js";
+import {chapters as five} from "../src/data/test5/chapters.js";
+import {buildTrial as old} from "../src/data/test5/index.js";
+import {createStory} from "../src/story/story.js";
+import {createDialogue} from "../src/dialogue/dialogue.js";
+import {createState,indexDefs} from "../src/sim/index.js";
+import {passageOpen,objectiveCue} from "../src/story/ledgerCompass.js";
+import {chapterLaunchUrl,resolveChapter} from "../src/data/test4ChapterRouting.js";
+import {saveKey} from "../src/save/save.js";
+import {walkable} from "./walkable.js";
+import {next} from "../src/data/goneToIreland/scenes.js";
+
+const defs=Object.assign({},...["props","buildings"].map(k=>indexDefs(JSON.parse(readFileSync("assets/"+k+"/manifest.json")),k)));
+function run(id){
+  const save=chapters[id].save, story=createStory(save.story.flags),g=story.get;
+  let w=game.buildTrial(save),s,c,d;
+  function enter(room){
+    if(room==="dry_arrival"&&g("co_route")&&!w.dry_arrival.npcs.some(n=>n.id==="nessa"))w=game.buildTrial({story:{flags:story.snapshot()}});
+    s=createState(w[room],defs);
+    const conversations={...s.room.conversations};
+    d=createDialogue({story,conversations});
+    c=game.createPerformance({state:s,story,conversations,dialogue:d,commit:()=>true,notify(){},
+      stage:{visual:{},cue(){},pose(){},end(){},sound(){},memory:()=>true,reveal(){}}});
+    c.skipReveal();
+  }
+  enter(save.room);
+  function finish(...choices){
+    for(let i=0;i<180&&c.active;i++){
+      c.update(5,false);
+      if(!d.isOpen)continue;
+      d.update(60);
+      if(d.choosing){
+        const index=choices.shift();
+        assert.ok(d.view().choices.options[index],c.scene+" "+index);
+        c.advance(index);
+      }else c.advance();
+    }
+    assert.ok(!c.active,c.scene);
+    assert.deepEqual(choices,[]);
+  }
+  function begin(id){
+    const t=[...s.room.npcs,...s.room.interactables].find(t=>t.id===id);
+    assert.ok(t,id);
+    const key=game.stationScene(t,story);assert.ok(key,id);assert.ok(c.begin(key),key);
+  }
+  function talk(id,...choices){begin(id);finish(...choices);}
+  function auto(key,x,y,...choices){
+    Object.assign(s.player,{x,y});
+    assert.equal(next(s,story),key);assert.ok(c.begin(key));finish(...choices);
+  }
+  function goal(id){
+    const a=game.roundGoal(story,s.room,false);assert.equal(a.roundStep,id);
+    assert.ok(objectiveCue(w,s.room,story,a),id);
+  }
+  return {g,story,enter,begin,finish,talk,auto,goal,get room(){return s.room;}};
+}
+test("sixth edition and chapter saves never replace Test 5",()=>{
+  assert.notEqual(saveKey("test5"),saveKey("test6"));
+  for(const [id,{save}] of Object.entries(chapters)){
+    const p=new URL(chapterLaunchUrl("/game.html",chapters,id,"abcdef","test6"),"https://example.org").searchParams;
+    assert.equal(resolveChapter(p,chapters,"test6").seed.room,save.room);
+    assert.equal(resolveChapter(p,five,"test5"),null);
+    assert.equal(five[id].save.story.flags.gi_peg,undefined);
+  }
+  assert.equal(old(five.receiving.save).uw_1.exits.find(t=>t.id==="Down").when.gi_moved,undefined);
+});
+test("Melvin and Peg unlock the north road, pub post is retryable",()=>{
+  const a=run("meadow");
+  a.story.apply({arch_arrival:true,co_first:true,co_chicken:true,co_gravy:true});
+  a.auto("meeting",19,11);assert.ok(a.g("co_seal"));
+  assert.ok(!passageOpen(a.room.exits[0],a.story));
+  a.auto("gi_kindness",16,6);assert.ok(passageOpen(a.room.exits[0],a.story));
+  const b=run("tap");
+  b.talk("publican",2);b.goal("gi_brief");b.talk("publican");b.goal("gi_post");
+  b.talk("tc4_rts_shelf",0,1,2,3);assert.ok(b.g("co_publican"));
+  const after=run("investigation");after.enter("dry_tap");after.talk("mike-mcgurk",0,1);assert.ok(after.g("gi_env1"));
+  b.enter("dry_workshop_ne");b.talk("villager-tradesman");assert.ok(b.g("gi_env2"));
+});
+test("clerk evidence in either order, wrong dates and chapter resume",()=>{
+  for(const first of [1,2]){
+    const a=run("investigation");
+    a.goal("gi_clerk");a.talk("search");a.talk("circular",0,first);
+    assert.ok(!a.g("gi_clerk"));a.talk("mayor",3-first);
+    a.begin("search");a.enter("dry_office");a.finish(0,1);assert.ok(a.g("co_route"));
+  }
+});
+test("a load is counted once, the oak in either order, Peg, tally and wrong stamp",()=>{
+  for(const early of [true,false]){
+    const a=run("woods");a.goal("gi_weigh");
+    function oak(){a.talk("gi_tree",0,1,early?0:1);}
+    if(early)oak();
+    a.talk("odo");a.talk("odo",0,0,1,2,3,0);assert.equal(a.g("gi_knocks"),3);
+    if(!early){a.goal("gi_oak");oak();}
+    a.auto("gi_sums",40,55,0,1,2);
+    a.story.apply({forest_camp:true});a.talk("forest-load");a.talk("forest-shrine");
+    a.enter("dry_arrival");a.goal("carter");a.talk("nessa",1);a.goal("gi_truth");
+    a.talk("dry-stool");assert.ok(!a.g("t5_brass"));
+    a.enter("dry_meadow_cottage");a.talk("villager-elder-woman",+early);
+    a.enter("dry_arrival");a.talk("dry-stool");a.talk("nessa");
+    assert.equal(game.stationScene(a.room.npcs.find(n=>n.run==="nessa"),a.story),"ride");
+    a.enter("dry_forest");a.talk("odo",0,1);
+    assert.ok(a.g("t5_empty_run"));a.auto("offer",78,18);assert.ok(passageOpen(a.room.exits.find(e=>e.id==="east"),a.story));
+  }
+});
+test("both counterweights, all three Thursday choices and onward passage",()=>{
+  for(const choice of [0,1,2]){
+    const a=run("receiving"),down=a.room.exits.find(e=>e.id==="Down");
+    a.auto("gi_mouth",48,75);
+    for(const [flag,scene] of choice===1?[["uw_hook","gi_caps"],["uw_wheel","gi_casks"]]:[["uw_wheel","gi_casks"],["uw_hook","gi_caps"]]){
+      a.story.apply({[flag]:true});a.auto(scene,48,48);
+    }
+    a.story.apply({uw_twin:true});assert.ok(!passageOpen(down,a.story));
+    a.auto("gi_book",48,16,choice);assert.equal(a.g("gi_thursday"),choice+1);
+    a.auto("gi_song",76,8);assert.ok(passageOpen(down,a.story));
+  }
+});
+test("woods oak and cart landing are on the traversable side of the forest",()=>{
+  const s=createState(game.buildTrial(chapters.woods.save).dry_forest,defs);
+  Object.assign(s.player,{x:40,y:61});const reachable=walkable(s);
+  assert.ok(reachable(22,28)||reachable(22,29));
+});
+test("the chapter town keeps schedules and the brewers’ stall without changing Five",()=>{
+  const w=game.buildTrial(chapters.town.save),town=w.trade_square;
+  assert.ok(town.tradeVisit&&town.network);
+  assert.equal(town.interactables.find(t=>t.id==="stall_malt").device.market,"malt");
+  assert.match(town.conversations.trade_square_notice_53_49.lines.join(" "),/Brew supplies/);
+  assert.ok(old(five.town.save).trade_square.interactables.some(t=>t.id==="stall_pub"));
+});
+test("slate, optional evidence and commission records follow actual discoveries",()=>{
+  const a=run("woods"),w=game.buildTrial(chapters.woods.save);
+  const pages=game.createNotes(w,a.story,{chapter:"woods"}).pages;
+  assert.match(pages()[0].text,/Letters left/);
+  assert.doesNotMatch(pages()[0].text,/Halloran/);
+  a.story.apply({gi_truth:true,gi_oak:true,gi_env1:true,gi_env2:true,gi_env3:true,gi_env4:true});
+  assert.match(pages()[0].text,/Six stamps/);
+  a.enter("dry_tap");a.talk("tc4_rts_shelf");assert.match(pages()[0].text,/BEFORE HAND/);
+});
+
+import {findInteractable} from "../src/sim/interact.js";
+import {createTest5Route} from "../src/data/test5/route.js";
+test("the live collision and compass can reach each new valley stop",()=>{
+  const save=chapters.woods.save, w=game.buildTrial(save),story=createStory(save.story.flags);
+  for(const [id,x,y,targets] of [
+    ["dry_tap",12,14,["round_guild","tc4_rts_shelf","mike-mcgurk"]],
+    ["dry_office",12,12,["search","circular"]],
+    ["dry_meadow_cottage",12,14,["villager-elder-woman"]],
+    ["dry_cottage_east",12,14,["gi_gravy"]],
+    ["dry_workshop_ne",12,14,["villager-tradesman"]],
+    ["dry_arrival",16,2,["nessa","dry-stool"]],
+    ["dry_forest",40,61,["odo","gi_tree","forest-load","forest-shrine"]]
+  ]){
+    const room=w[id],s=createState(room,defs);
+    Object.assign(s.player,{x,y});
+    const can=walkable(s);
+    for(const target of targets){
+      const t=[...s.interactables,...s.npcs].find(i=>i.id===target);
+      let found=false;
+      for(let i=Math.floor(t.x)-3;i<t.x+3;i+=.5)for(let j=Math.floor(t.y)-3;j<t.y+3;j+=.5){
+        if(!can(i,j))continue;
+        const angle=Math.atan2(t.y-j,t.x-i);
+        const player={...s.player,x:i,y:j,facing:{x:Math.cos(angle),y:Math.sin(angle)}};
+        if(findInteractable({...s,player})?.target.id===target)found=true;
+      }
+      assert.ok(found,target);
+      const objective=()=>({navigation:{id:target,room:id,target,label:target}});
+      assert.ok(createTest5Route(w,s,story,objective,defs)(s.player),target+" compass");
+    }
+  }
+});

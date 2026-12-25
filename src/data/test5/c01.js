@@ -2,7 +2,7 @@ import { isAwakening } from "../world/awakening.js";
 // Only the current Adventure bank and its Development counterpart use
 // these rooms. Earlier editions can also have a room named wild_halls.
 export function needsC01(campaign, room, story) {
-  return (campaign === "test5" || campaign === "adventure") && room.test5 === true &&
+  return (campaign === "test5" || campaign === "test6" || campaign === "adventure") && room.test5 === true &&
     isAwakening(room.id) && !story.get("co_pint");
 }
 

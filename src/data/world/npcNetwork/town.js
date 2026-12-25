@@ -39,8 +39,8 @@ Object.assign(COUNTER_ITEMS, { nn_give_pebble: "painted_pebble", nn_give_sock: "
 let live = null; // this page's story, once main.js has one
 const storyNow = () => live;
 
-export function buildTown(characters) {
-  const world = buildTradeTown(characters);
+export function buildTown(characters, options) {
+  const world = buildTradeTown(characters, options);
   for (const { sheet } of Object.values(CAST)) if (sheet?.startsWith("net-")) characters["villager-" + sheet] = ART + "villager-" + sheet.slice(4) + ".png";
   for (const id of ["melvin", "mr-farty-pants"]) characters[id] ??= "./assets/sprites/" + id + ".png";
   return world;
@@ -90,6 +90,12 @@ export function dressTown(world, flags = {}) {
     J("And who’s moving Granny’s beer?"), S("Mr. Farty Pants", "Ask Lotte in the Taproom, west side of the square. We’ll meet you there."), J("Right. The pub it is.")] });
   const board = (x, y, text) => say(town, "trade_square_notice_" + x + "_" + y, [text]);
   board(53, 49, "Market Square. Scales, straight ahead. Taproom, west. Bakehouse, east. ");
+  if (town.interactables.some(i=>i.id==="stall_malt")) {
+    town.conversations.trade_square_notice_53_49.lines.push(
+      "Brew supplies at the southeast stall by day. Hops and yeast there, peat at the kiln. For refills, try the Taproom.",
+      "Ask at the counters to buy or sell. Fittings across the square for a stronger pack."
+    );
+  }
   board(27, 30, "Brewers’ Row. Beer Guild to the north. Barm House past it, for yeast. Old Coach House past that.");
   board(80, 30, "Guild Walk. Spirits to the north. Archive to the west: “Open. Please.” Carters to the east.");
   board(92, 47, has("np_done") ? "Freight Exchange. Running. Mind your back." : "Freight Exchange. Not running. Ask Niamh, or Maeve.");
