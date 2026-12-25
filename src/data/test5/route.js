@@ -16,6 +16,20 @@ import { stationScene } from "./index.js";
 // and dungeon floors still guide Jim around walls.
 const outdoors = new Set(["dry_arrival","dry_crossing","dry_village","dry_fields","dry_forest"]);
 
+const indoorStations = {
+  dry_tap: {
+    co_publican:["round_guild","Show the seal"],
+    co_supper:["round_guild","Bring the jug"],
+    delivery_followup:["round_guild","Publican"],
+    tc4_rts_shelf:["tc4_rts_shelf","Collection shelf"]
+  },
+  dry_office: {
+    co_route:["search","Ask the mayor"],
+    tc4_rts_mayor:["tc4_rts_mayor","Ask the mayor"],
+    tc4_rts_records:["tc4_rts_records","Check the records"]
+  }
+};
+
 function connections(room, story) {
   const list = passages(room, story);
   // Test 5 replaces the walk-in freight exit with an explicit ride option.
@@ -134,7 +148,8 @@ function field(state,point,via) {
       if (!clear(p,q)) break;
       bend=q;
     }
-    if (distance(p,bend)<.01) return null;
+    // On an approach tile facing away, keep pointing at the fitting until E works.
+    if (distance(p,bend)<.01) return box ? {x:box.x,y:box.y} : null;
     return bend;
   }
   const costAt = i => i==null ? Infinity : cost[i]/2;
@@ -142,7 +157,7 @@ function field(state,point,via) {
 }
 
 function localDevice(room,nav,point) {
-  const id = ({jug:"uw_complete",lift:"uw_complete",altar:"wl_bound"})[point.stage] ||
+  const id = indoorStations[room.id]?.[nav.id]?.[0] || ({jug:"uw_complete",lift:"uw_complete",altar:"wl_bound"})[point.stage] ||
     ({round_water:"forest-shrine",round_offering:"forest-shrine",round_hops:"forest-load"})[nav.id] || nav.target;
   // A room-level search (for instance, surveying a vault) must never
   // pin the hidden quest object inside it.
@@ -163,6 +178,14 @@ export function createTest5Route(rooms,state,story,objective,defs,stats={}) {
     const goal=objective(false), nav=goal?.navigation;
     const current=objectiveCue(rooms,room,story,goal);
     base=destination(room,story,goal,current,here);
+    // Older journal entries name a room or a point behind a solid counter.
+    // On arrival use the actual interaction footprint, retaining the quest key.
+    const fitting=base && nav?.room===room.id && indoorStations[room.id]?.[nav.id];
+    if(fitting){
+      const [id,label]=fitting;
+      const station=state.interactables.find(t=>t.id===id);
+      if(station)base={stage:current.key,label,x:station.x,y:station.y};
+    }
     // Before the offer the exit is locked. Aim just inside the meeting
     // trigger on the road, then let normal passage selection take over.
     if (room.id==="dry_forest" && nav?.id==="t5_freight_road" && base?.search) {

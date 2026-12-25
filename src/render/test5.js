@@ -251,6 +251,8 @@ export function createWorldDetails({THREE,scene,sortOrder,room,document}){
     place(42.5,25.2,({frame,rect})=>{frame(11,12,16,14,cream);rect(13,18,12,2,"#2775ad");},f=>f.round_mended);
     place(30,15.5,({frame})=>frame(14,17,11,10,water),f=>f.round_exposed);
   }else if(room.id==="dry_tap"){
+    const mail=room.interactables.find(i=>i.id==="gi_mail");
+    if(mail)place(mail.x,mail.y-1,note,f=>f.gi_brief&&!f.gi_post);
     place(6.8,11.7,({seat})=>seat(18,29),f=>f.round_offering);
     place(5,10,({jug})=>jug(20,29),f=>f.t5_received);
     for(let n=1;n<=3;n++)place([0,20,18,19][n],10,({frame})=>{frame(13,22,15,3,gold);frame(12,18,5,10,oak);},f=>f.tc3_bitter_verdict===n);

@@ -22,6 +22,10 @@ export function buildTrial(save,characters,portraits){
   function station(room,id,x,y,prompt){
     room.interactables.push({id,x,y,w:2,d:.85,prompt,gi:id,dialogue:id});
   }
+  // Free the east shelving. Keep the old bar pickup and its later letter quest intact.
+  const tap=w.dry_tap;
+  tap.props.find(p=>p.art==="barrel-pair"&&p.x===20).y=13.5;
+  station(tap,"gi_mail",19.5,4.3,"Sort the post");
   station(woods,"gi_tree",22,28,"Check the oak");
   station(w.dry_cottage_east,"gi_gravy",8,8.5,"Read the gravy recipe");
   station(hall,"gi_lids",18,53.5,"Inspect the lids");
@@ -39,6 +43,7 @@ export function stationScene(t,story){
   if(t.gi==="ledger"&&g("gi_odo")&&!g("gi_ledger"))return "gi_ledger";
   if(key==="desk"&&!g("gi_board"))return "gi_board";
   if(key==="round_guild"&&!g("co_publican"))return !g("gi_tap")?"publican":!g("gi_brief")?"gi_handwriting":"gi_parcels";
+  if(key==="gi_mail")return g("gi_brief")&&!g("gi_post")?"gi_parcels":null;
   if(key==="tc4_rts_shelf"){
     if(g("gi_brief")&&!g("gi_post"))return "gi_parcels";
     if(!g("gi_frame")&&edition.letters.every(g))return "gi_frame";
@@ -75,6 +80,11 @@ export function questMarker(t,s,state){
 }
 export function syncReturnToSenderStations(state,story){
   base.syncReturnToSenderStations(state,story);
+  if(state.room.id==="dry_tap"){
+    state.interactables=state.interactables.filter(t=>t.id!=="gi_mail");
+    const mail=state.room.interactables.find(t=>t.id==="gi_mail");
+    if(mail&&stationScene(mail,story))state.interactables.push(mail);
+  }
   if(state.room.id==="dry_forest"&&!story.get("t5_empty_run"))
     state.room.exits.find(e=>e.id==="east").lockedMessage="Empty runs only. Check the slate for Odo’s terms.";
 }
@@ -92,7 +102,7 @@ export function roundGoal(story,room,pad){
   }
   if(g("co_seal")&&!g("gi_peg"))return lead("gi_peg","The saucers","Follow the north road in Barstool Meadow.","Melvin thinks Ireland takes people.","dry_arrival","dry-north-sign","North road");
   if(g("gi_tap")&&!g("co_publican"))return g("gi_brief")?
-    lead("gi_post","The last post","Check the shelf at the Dry Tap. Match the stamp to the postcard.","A parcel for anyone who knows how to post one.","dry_tap","tc4_rts_shelf","Shelf"):
+    lead("gi_post","The last post","Check the right-hand shelf at the Dry Tap. Match the stamp to the postcard.","A parcel for anyone who knows how to post one.","dry_tap","gi_mail","Shelf"):
     lead("gi_brief","The ledger","Ask the Dry Tap publican who took your name.","The man with the ledger knew Jim’s spelling mattered.","dry_tap","round_guild","Publican");
   if(!g("co_route")&&g("t5_leaf")===5)return lead("gi_clerk","Gone to Ireland",
     !g("gi_inspect")?"Ask the mayor about the missing clerk.":!g("gi_clerk")?"Check the absences and stamp box at the clerk’s desk.":"Compare the dates with the mayor.",

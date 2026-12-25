@@ -171,3 +171,59 @@ test("the live collision and compass can reach each new valley stop",()=>{
     }
   }
 });
+
+import {questSelection} from "../src/story/questSelection.js";
+import {activeColliders} from "../src/sim/gates.js";
+import {resolveCircleAabb} from "../src/sim/collision.js";
+import {inZone} from "../src/sim/interact.js";
+test("Dry Tap directions follow the counter, right shelf, side cask and village door",()=>{
+  const save=chapters.tap.save,w=game.buildTrial(save),story=createStory(save.story.flags);
+  const s=createState(w.dry_tap,defs),p=s.player;
+  const guide=createTest5Route(w,s,story,()=>questSelection(game.roundGoal(story,s.room,false),story),defs);
+  function follow(id,prefix="main:"){
+    game.syncReturnToSenderStations(s,story);
+    for(let n=0;n<300;n++){
+      const c=guide(p);
+      assert.ok(c?.stage.startsWith(prefix),JSON.stringify({id,x:p.x,y:p.y,c}));
+      if(c.search){
+        assert.equal(s.room.exits.find(e=>inZone(p,e))?.id||findInteractable(s)?.target.id,id);
+        return;
+      }
+      const dx=c.x-p.x,dy=c.y-p.y,d=Math.hypot(dx,dy);
+      p.facing={x:dx/d,y:dy/d};
+      p.x+=p.facing.x*Math.min(.15,d);p.y+=p.facing.y*Math.min(.15,d);
+      assert.ok(!activeColliders(s).some(b=>resolveCircleAabb({...p},p.radius-1e-6,b)),id);
+    }
+    assert.fail("stuck heading to "+id);
+  }
+  assert.ok(walkable(s)(20,4.5));
+  assert.equal(old(five.tap.save).dry_tap.props.find(t=>t.x===20).y,5);
+  follow("round_guild");
+  story.apply({gi_tap:true,gi_brief:true});
+  follow("gi_mail");
+  assert.equal(game.stationScene(findInteractable(s).target,story),"gi_parcels");
+  story.apply({gi_post:true,gi_slate:true,co_publican:true,round_tasting:true,tracked_side:3});
+  follow("round_barrel","side:3:");
+  assert.ok(!s.interactables.some(t=>t.id==="gi_mail"));
+  story.apply({tracked_side:0});
+  follow("door");
+});
+
+test("Return to Sender stays a side bearing up to the actual office and shelf interactions",()=>{
+  const save=chapters.tap.save,w=game.buildTrial(save);
+  const story=createStory({...save.story.flags,co_supper:true,co_publican:true,tc4_rts_started:true,tracked_side:1});
+  for(const [room,id,flags] of [["dry_office","tc4_rts_mayor",{}],["dry_office","tc4_rts_records",{tc4_rts_requested:true}],
+    ["dry_tap","tc4_rts_shelf",{tc4_rts_sorted:true}]]){
+    story.apply(flags);
+    const s=createState(w[room],defs);
+    game.syncReturnToSenderStations(s,story);
+    const guide=createTest5Route(w,s,story,()=>questSelection(game.roundGoal(story,s.room,false),story),defs);
+    const cue=guide(s.player);
+    assert.match(cue.stage,/^side:1:/);
+    assert.ok(!cue.search);
+    const t=s.interactables.find(t=>t.id===id);
+    Object.assign(s.player,{x:t.x,y:t.y+.5,facing:{x:0,y:-1}});
+    assert.equal(findInteractable(s).target.id,id);
+    assert.ok(guide(s.player).search);
+  }
+});
