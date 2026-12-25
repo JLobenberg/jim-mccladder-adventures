@@ -479,8 +479,37 @@
     #stage #title.left .keys { left: var(--title-left); }
     #stage.tavern-ui #title.left .opt:not(.sel)::before { opacity: .74; }
     #stage.tavern-ui #title.left .opt:not(.sel) { text-shadow: 0 1px 3px #07110c; }
+    /* Outside widescreen, feather the full painting into a soft backdrop.
+       Only the backdrop crops. The sharp layer keeps its native proportions. */
+    @media (aspect-ratio < 1672/941), (aspect-ratio > 16/9) {
+      #stage #title.left { background: #0f1c15; overflow: hidden; }
+      #stage #title.left::before, #stage #title.left::after {
+        content: ""; position: absolute; pointer-events: none;
+      }
+      #stage #title.left::before {
+        z-index: -2; inset: -5%;
+        background: url("./assets/ui/lost-roads-cover.png") center / cover no-repeat;
+        filter: blur(2vmin) brightness(.64);
+      }
+      #stage #title.left::after {
+        z-index: -1; inset: 50% 0 auto auto; transform: translateY(-50%); margin: auto 0;
+        height: auto; width: min(100%, calc(100vh * 1672 / 941)); aspect-ratio: 1672 / 941;
+        background: linear-gradient(90deg, #0f1c15a8, #0f1c158c 27%, transparent 33%),
+          url("./assets/ui/lost-roads-cover.png") center / contain no-repeat;
+        --fade: linear-gradient(transparent, black 5%, black 94%, transparent);
+        -webkit-mask-image: var(--fade); mask-image: var(--fade);
+      }
+    }
+    @media (aspect-ratio > 16/9) {
+      #stage #title.left::before { background-position: left center; filter: blur(2vmin) brightness(.44); }
+      #stage #title.left::after { --fade: linear-gradient(90deg, transparent, black 14%); }
+    }
     @media (max-aspect-ratio: 1/1) {
-      #stage #title.left { background: url("./assets/ui/lost-roads-cover.png") center top / contain no-repeat, #0f1c15; }
+      #stage #title.left::before { background-position: left bottom; filter: blur(3vmin) brightness(.3); }
+      #stage #title.left::after {
+        top: 0; transform: none; background: url("./assets/ui/lost-roads-cover.png") center / contain no-repeat;
+        --fade: linear-gradient(black 94%, transparent);
+      }
     }
     #stage #title:not(.left) { padding-right: 64vw; text-shadow: 0 2px 3px #07110c; }
     #stage #title:not(.left) .big { font-size: calc(var(--s) * 15px); }
