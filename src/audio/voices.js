@@ -297,18 +297,6 @@ export const clips = [
   {
     "scene": "tragedy",
     "speaker": "John",
-    "text": "You don't honestly mean to go back there?",
-    "path": "assets/audio/voices/tragedy/john-e96a4ba0c96c1ac0.mp3"
-  },
-  {
-    "scene": "tragedy",
-    "speaker": "Jim",
-    "text": "Ah, sure. What are friends for?",
-    "path": "assets/audio/voices/tragedy/jim-915528517eacc001.mp3"
-  },
-  {
-    "scene": "tragedy",
-    "speaker": "John",
     "text": "OHOHOHOH!",
     "path": "assets/audio/voices/tragedy/john-d62026c941d937ba.mp3"
   },
