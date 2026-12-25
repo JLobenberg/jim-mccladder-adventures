@@ -270,3 +270,18 @@ test("How to Play and pause controls switch together while open", () => {
     setControlsMode("keys");
   }
 });
+
+test("journal separates continuous analog scroll from repeatable D-pad presses",()=>{
+  const {g,set}=rig();
+  const poll=()=>g.poll(.1,false,false,true);
+  set(mk([], [.7,.8]));
+  assert.equal(poll().scrollY,.8);
+  assert.deepEqual(poll().presses,[]);
+  set(mk([BUTTONS.down],[0,.8]));
+  assert.deepEqual(poll().presses,["down"]);
+  set(mk([BUTTONS.right]));
+  assert.deepEqual(poll().presses,["right"]);
+  set(mk([], [0,-1]));
+  assert.deepEqual(poll().presses,[]);
+  assert.deepEqual(g.poll().presses,["up"]);
+});

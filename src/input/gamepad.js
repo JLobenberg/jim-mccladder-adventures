@@ -65,7 +65,7 @@ export function createGamepad({ filterSnapback = false, getPads = () => (typeof 
   const none = { intent: { moveX: 0, moveY: 0, attack: false, ranged: false, splash: false, dodge: false, block: false }, presses: [] };
 
   return {
-    poll(dt = 1 / 60, tuned = false, aiming = false) {
+    poll(dt = 1 / 60, tuned = false, aiming = false, journal = false) {
       clock += dt;
       let pads;
       try { pads = getPads(); } catch { pads = []; } // permissions policy may deny access
@@ -97,6 +97,9 @@ export function createGamepad({ filterSnapback = false, getPads = () => (typeof 
         sector = null;
         lastStick = null;
       }
+      if (journal && s.stickActive) {
+        for (const n of directions) s.held.delete(n);
+      }
       stickActive = s.stickActive;
       const presses = [];
       for (const n of ACTION_BUTTONS) if (s.held.has(n) && !prev.has(n)) presses.push(n);
@@ -110,7 +113,7 @@ export function createGamepad({ filterSnapback = false, getPads = () => (typeof 
       const dpadVerticalStep = Number(s.dpadDown && !prevDpadDown)-Number(s.dpadUp && !prevDpadUp);
       prevDpadLeft = s.dpadLeft; prevDpadRight = s.dpadRight;
       prevDpadUp = s.dpadUp; prevDpadDown = s.dpadDown;
-      return { intent: { moveX: s.moveX, moveY: s.moveY, attack: s.held.has("x"), ranged: s.held.has("rb"), splash: s.held.has("rt"), dodge: s.held.has("b"), block: s.held.has("lb") }, presses, dpadStep, dpadVerticalStep };
+      return { intent: { moveX: s.moveX, moveY: s.moveY, attack: s.held.has("x"), ranged: s.held.has("rb"), splash: s.held.has("rt"), dodge: s.held.has("b"), block: s.held.has("lb") }, presses, dpadStep, dpadVerticalStep, ...(journal && {scrollY:pad.axes?.[1] || 0}) };
     },
     get confirmHeld() { return prev.has("a"); },
     get connected() { return connected; }

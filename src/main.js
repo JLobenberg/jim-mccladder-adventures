@@ -1729,6 +1729,7 @@ function padPress(b) {
   const code = { up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight", a: "Enter", b: "Escape", start: "KeyM", back:"Tab" }[b];
   if (market) { market.input(b === "pack" ? "Escape" : code); return; }
   if (journal.open) {
+    if (["up","down","left","right","a"].includes(b)) return journal.navigate(b);
     const shortcut = notes && b === "y" ? "KeyQ" : fifth && b === "x" ? "KeyH" : null;
     journal.input(shortcut || (b === "lb" ? "PageUp" : b === "rb" ? "PageDown" : code));
     return;
@@ -1912,8 +1913,9 @@ function frame(now) {
       }
     }
   }
-  const pad = gamepad.poll(frameSeconds, !pausedForUI(), shoot.active);
-  if (pad.presses.length || Object.values(pad.intent).some(Boolean)) setInputMode(true);
+  const pad = gamepad.poll(frameSeconds, !pausedForUI(), shoot.active, journal.open);
+  if (pad.presses.length || Object.values(pad.intent).some(Boolean) || Math.abs(pad.scrollY)>.22) setInputMode(true);
+  if (journal.open) journal.scrollStick(pad.scrollY,frameSeconds);
   if (pad.presses.length) {
     document.activeElement?.closest("#party button")?.blur();
     music.unlock();
@@ -1934,8 +1936,6 @@ function frame(now) {
     if (!started && pad.presses.length && titleMenu.view().nameInput !== undefined)
       padPress(pad.presses.includes("b") ? "b" : pad.presses[0]);
     else for (const b of pad.presses) {
-      // Diagonal stick samples must not switch tabs mid-scroll.
-      if (journal.open && pad.intent.moveY && (b === "left" || b === "right")) continue;
       padPress(b);
     }
   }
