@@ -140,7 +140,7 @@ test("every Development launch has one category and its original action", async 
     assert.equal(v.big, folder);
     assert.ok(v.scrollItems);
     assert.equal(v.selected, 0);
-    const labels = ids.map(id => id === "betrayal" ? "John’s Tragedy" : id === "originalMotion" ? "Original Art · High-Res Motion" : id === "stranger" ? "The hooded stranger" : id === "drink" ? "Jim drinks a beer" : id === "taste" ? "Tasting Vault · Practice" : CAMPAIGNS.find(c => c.id === id).label);
+    const labels = ids.map(id => id === "betrayal" ? "The Guild’s Betrayal" : id === "originalMotion" ? "Original Art · High-Res Motion" : id === "stranger" ? "The hooded stranger" : id === "drink" ? "Jim drinks a beer" : id === "taste" ? "Tasting Vault · Practice" : CAMPAIGNS.find(c => c.id === id).label);
     if (folder === "Test Campaigns") labels.push("Original Adventure · Save Slots");
     assert.deepEqual(v.items, [...labels, "Back"]);
     ids.forEach((id, row) => {

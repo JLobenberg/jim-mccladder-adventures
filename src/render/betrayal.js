@@ -3,11 +3,11 @@ import { createSfx } from "../audio/sfx.js";
 // Review copy only. Empty speaker = a player-held stage direction.
 export const art = ["shrine","proud","deadpan","curious","attentive","watch","gale","ward","brothers","offer","expulsion","replacements","disbelief","flask","bargain","barred","council","betrayal","departure","sheepish","friends","laughter","aftermath"];
 export const beats = [
-  [0,"","The three rest beside an old roadside shrine. John is rummaging through his brewing supplies when Jim notices a familiar crest carved into the stone."],
+  [0,"","The three rest beside an old roadside shrine. Mr. Farty Pants is rummaging through his brewing supplies when Jim notices a familiar crest carved into the stone."],
   [0,"Jim","That's your emblem there, isn't it?"],
   [1,"John","Ah! The illustrious Guild of the Flatus! Finest brewers, defenders and windbreakers in all the valley. Though we did have some trouble with the windows."],
   [1,"Jim","You never told me you belonged to a guild."],
-  [1,"John","Belonged? My dear fellow, I was their Grandmaster!"],
+  [1,"John","Belonged? My dear fellow, I was their Grandmaster! John McGuffin, at your service."],
   [2,"Melvin","That would explain the hat."],
   [3,"Jim","And what are ye doing out here brewing beer in the middle of a bloody meadow, then?"],
   [4,"","John sets down his flask. His expression changes."],
@@ -27,17 +27,18 @@ export const beats = [
   [12,"John","Aye. And by the time I understood what was happening, there were precious few brothers left who could do anything about it."],
   [13,"","John looks down at his hands."],
   [13,"John","I'd spent half me life keeping that road shut. There were brothers who never came home from those watches, Jim."],
-  [14,"John","The men I called brothers… they were willing to sell that freedom for gold and power."],
+  [14,"John","We paid dearly for the peace those lads had grown accustomed to. And now they were selling it for a handful of gold."],
   [15,"John","I called a meeting. Thought we could settle it amongst ourselves, as brothers ought to. Instead, they barred the doors behind me."],
   [16,"John","The very man I'd appointed to stand at my right hand stood before the guild and demanded my removal."],
   [17,"John","I looked around that chamber, waiting for someone to speak up. Not one of them did."],
+  [17,"John","I could have borne losing my title, Jim. But the men I trusted traded their oath for a purse of gold and promises of power. They'd forgotten what our brothers died to protect. And it was the people of this valley who'd pay for it."],
   [17,"","Silence."],
   [18,"John","By morning, I had no guild, no home, and scarcely anything to my name. Took me a good long while to find my feet again."],
   [19,"John","Still. They couldn't take my brewing recipe."],
   [19,"Melvin","Nor, evidently, your wind."],
   [19,"","John manages a small chuckle."],
   [20,"Jim","John, if they open that road, how many more poor devils might end up like me?"],
-  [20,"John","One would be too many. If we're to stop the cult gaining ground, I've got to take the guild back. But how do I face the lads I left behind?"],
+  [20,"John","One would be too many. I've got to take the guild back and root out the rot before the cult gains another inch. But how do I face the lads I left behind?"],
   [20,"Melvin","John. They drove you out. You never abandoned them."],
   [20,"Jim","Right, then. Let's go knock on their bloody door. I've a few questions of me own."],
   [20,"John","You'd stand beside me? Both of you?"],
@@ -48,12 +49,15 @@ export const beats = [
   [22,"Melvin","I'm dead, and I swear I could smell that one."]
 ];
 
+// Keep the recording key independent of the visible name.
+export const captionSpeaker = (i,speaker) => i<=4 && speaker==="John" ? "Mr. Farty Pants" : speaker;
+
 export function openBetrayal(close, music, speech) {
   const fx = createSfx({sounds:{blast:{file:"farty-pants/fart-heavy.wav",gain:1.8}},
     volume:0.5,isMuted:()=>music.muted,isHidden:()=>document.hidden});
   const dialog=document.createElement("dialog");
   dialog.id="betrayal";
-  dialog.setAttribute("aria-label","John’s Tragedy");
+  dialog.setAttribute("aria-label","The Guild’s Betrayal");
   dialog.innerHTML=`<style>
     #betrayal{box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;border:none;
       padding:4vmin;display:grid;grid-template-columns:57% 1fr;gap:4vmin;color:#fff0cb;
@@ -83,8 +87,8 @@ export function openBetrayal(close, music, speech) {
     index=i;
     image.src=urls[panel];
     image.alt=art[panel];
-    dialog.querySelector("header").textContent="John’s Tragedy  ·  "+(i+1)+" / "+beats.length;
-    dialog.querySelector("strong").textContent=speaker;
+    dialog.querySelector("header").textContent= (i<=4?"The Guild’s Betrayal":"John’s Tragedy")+"  ·  "+(i+1)+" / "+beats.length;
+    dialog.querySelector("strong").textContent=captionSpeaker(i,speaker);
     dialog.querySelector("span").textContent=line;
     dialog.querySelector("span").style.fontStyle=speaker?"normal":"italic";
     dialog.querySelector("article").scrollTop=0;

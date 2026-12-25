@@ -2,19 +2,21 @@
 
 Development → Plot Devices. Standalone draft for review. Campaign placement and lore are provisional. Hold each still for player advance. Keep the main-menu theme playing at 75% of the title volume.
 
+The Order of the Hollow Crown is a candidate name only. The visitor’s allegiance remains unconfirmed.
+
 ### shrine.webp
 
-*The three rest beside an old roadside shrine. John is rummaging through his brewing supplies when Jim notices a familiar crest carved into the stone.*
+*The three rest beside an old roadside shrine. Mr. Farty Pants is rummaging through his brewing supplies when Jim notices a familiar crest carved into the stone.*
 
 **Jim** That's your emblem there, isn't it?
 
 ### proud.webp
 
-**John** Ah! The illustrious Guild of the Flatus! Finest brewers, defenders and windbreakers in all the valley. Though we did have some trouble with the windows.
+**Mr. Farty Pants** Ah! The illustrious Guild of the Flatus! Finest brewers, defenders and windbreakers in all the valley. Though we did have some trouble with the windows.
 
 **Jim** You never told me you belonged to a guild.
 
-**John** Belonged? My dear fellow, I was their Grandmaster!
+**Mr. Farty Pants** Belonged? My dear fellow, I was their Grandmaster! John McGuffin, at your service.
 
 ### deadpan.webp
 
@@ -80,7 +82,7 @@ Development → Plot Devices. Standalone draft for review. Campaign placement an
 
 ### bargain.webp
 
-**John** The men I called brothers… they were willing to sell that freedom for gold and power.
+**John** We paid dearly for the peace those lads had grown accustomed to. And now they were selling it for a handful of gold.
 
 ### barred.webp
 
@@ -93,6 +95,8 @@ Development → Plot Devices. Standalone draft for review. Campaign placement an
 ### betrayal.webp
 
 **John** I looked around that chamber, waiting for someone to speak up. Not one of them did.
+
+**John** I could have borne losing my title, Jim. But the men I trusted traded their oath for a purse of gold and promises of power. They'd forgotten what our brothers died to protect. And it was the people of this valley who'd pay for it.
 
 *Silence.*
 
@@ -112,7 +116,7 @@ Development → Plot Devices. Standalone draft for review. Campaign placement an
 
 **Jim** John, if they open that road, how many more poor devils might end up like me?
 
-**John** One would be too many. If we're to stop the cult gaining ground, I've got to take the guild back. But how do I face the lads I left behind?
+**John** One would be too many. I've got to take the guild back and root out the rot before the cult gains another inch. But how do I face the lads I left behind?
 
 **Melvin** John. They drove you out. You never abandoned them.
 

@@ -158,12 +158,6 @@ export const clips = [
   },
   {
     "scene": "tragedy",
-    "speaker": "John",
-    "text": "Belonged? My dear fellow, I was their Grandmaster!",
-    "path": "assets/audio/voices/tragedy/john-bf77e9139f3f781d.mp3"
-  },
-  {
-    "scene": "tragedy",
     "speaker": "Melvin",
     "text": "That would explain the hat.",
     "path": "assets/audio/voices/tragedy/melvin-530beae9e4c3a670.mp3"
@@ -233,6 +227,12 @@ export const clips = [
     "speaker": "John",
     "text": "I'd spent half me life keeping that road shut. There were brothers who never came home from those watches, Jim.",
     "path": "assets/audio/voices/tragedy/john-84d6e6a7238d26da.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "speaker": "John",
+    "text": "We paid dearly for the peace those lads had grown accustomed to. And now they were selling it for a handful of gold.",
+    "path": "assets/audio/voices/tragedy/john-32821a13979ac6ed.mp3"
   },
   {
     "scene": "tragedy",

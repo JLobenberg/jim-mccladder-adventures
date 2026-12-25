@@ -211,9 +211,9 @@
     "scene": "tragedy",
     "beat": 5,
     "speaker": "John",
-    "text": "Belonged? My dear fellow, I was their Grandmaster!",
+    "text": "Belonged? My dear fellow, I was their Grandmaster! John McGuffin, at your service.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
-    "path": "assets/audio/voices/tragedy/john-bf77e9139f3f781d.mp3"
+    "path": "assets/audio/voices/tragedy/john-4408c8f13796074e.mp3"
   },
   {
     "scene": "tragedy",
@@ -355,9 +355,9 @@
     "scene": "tragedy",
     "beat": 25,
     "speaker": "John",
-    "text": "The men I called brothers… they were willing to sell that freedom for gold and power.",
+    "text": "We paid dearly for the peace those lads had grown accustomed to. And now they were selling it for a handful of gold.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
-    "path": "assets/audio/voices/tragedy/john-e0dc88a0def530f0.mp3"
+    "path": "assets/audio/voices/tragedy/john-32821a13979ac6ed.mp3"
   },
   {
     "scene": "tragedy",
@@ -385,7 +385,15 @@
   },
   {
     "scene": "tragedy",
-    "beat": 30,
+    "beat": 29,
+    "speaker": "John",
+    "text": "I could have borne losing my title, Jim. But the men I trusted traded their oath for a purse of gold and promises of power. They'd forgotten what our brothers died to protect. And it was the people of this valley who'd pay for it.",
+    "voiceId": "1cXc44EXBUpeoGH82sY3",
+    "path": "assets/audio/voices/tragedy/john-237976a7a54fcc17.mp3"
+  },
+  {
+    "scene": "tragedy",
+    "beat": 31,
     "speaker": "John",
     "text": "By morning, I had no guild, no home, and scarcely anything to my name. Took me a good long while to find my feet again.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -393,7 +401,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 31,
+    "beat": 32,
     "speaker": "John",
     "text": "Still. They couldn't take my brewing recipe.",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -401,7 +409,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 32,
+    "beat": 33,
     "speaker": "Melvin",
     "text": "Nor, evidently, your wind.",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
@@ -409,7 +417,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 34,
+    "beat": 35,
     "speaker": "Jim",
     "text": "John, if they open that road, how many more poor devils might end up like me?",
     "voiceId": "wg01jRdtEcKaG8ROhVeN",
@@ -417,15 +425,15 @@
   },
   {
     "scene": "tragedy",
-    "beat": 35,
+    "beat": 36,
     "speaker": "John",
-    "text": "One would be too many. If we're to stop the cult gaining ground, I've got to take the guild back. But how do I face the lads I left behind?",
+    "text": "One would be too many. I've got to take the guild back and root out the rot before the cult gains another inch. But how do I face the lads I left behind?",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
-    "path": "assets/audio/voices/tragedy/john-e5ee63ce9ed55b63.mp3"
+    "path": "assets/audio/voices/tragedy/john-6d6d2a70485a165d.mp3"
   },
   {
     "scene": "tragedy",
-    "beat": 36,
+    "beat": 37,
     "speaker": "Melvin",
     "text": "John. They drove you out. You never abandoned them.",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
@@ -433,7 +441,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 37,
+    "beat": 38,
     "speaker": "Jim",
     "text": "Right, then. Let's go knock on their bloody door. I've a few questions of me own.",
     "voiceId": "wg01jRdtEcKaG8ROhVeN",
@@ -441,7 +449,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 38,
+    "beat": 39,
     "speaker": "John",
     "text": "You'd stand beside me? Both of you?",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -449,7 +457,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 39,
+    "beat": 40,
     "speaker": "Melvin",
     "text": "That's what he just said.",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
@@ -457,7 +465,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 42,
+    "beat": 43,
     "speaker": "John",
     "text": "OHOHOHOH!",
     "voiceId": "1cXc44EXBUpeoGH82sY3",
@@ -465,7 +473,7 @@
   },
   {
     "scene": "tragedy",
-    "beat": 43,
+    "beat": 44,
     "speaker": "Melvin",
     "text": "I'm dead, and I swear I could smell that one.",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
