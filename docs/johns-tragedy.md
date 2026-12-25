@@ -16,9 +16,12 @@ Use **Mr. Farty Pants** in dialogue, captions, menus, journals and NPC labels un
 
 ## Future campaign arc (planning only)
 
-1. **Before the confession.** The cult uses the corrupted Guild of the Soaring Winds as its instrument. Wind mages terrorize traders in a couple of towns, siphoning money from local commerce through unfair tolls and forced payments. The party helps residents free one or two towns through quests and combat. Leave the locations open. Mr. Farty Pants recognizes the mages but gives little away. “Aye, now they show themselves.”
+**Placement remains open.** The preferred sequence below makes the shrine confession a debrief after the towns are free. Alternatively, John could confide in his friends before they help the towns.
+
+1. **The towns.** The cult uses the corrupted Guild of the Soaring Winds as its instrument. Wind mages terrorize traders in a couple of towns, siphoning money from local commerce through unfair tolls and forced payments. The party helps residents free one or two towns through quests and combat. Leave the locations open. Mr. Farty Pants recognizes the mages but gives little away. “Aye, now they show themselves.”
 2. **At the shrine.** After the friends have earned one another’s trust, John admits the extortionists were his brothers. The party has already seen what it cost ordinary people when the guild sold its sacred duty.
-3. **Reclaim the guild.** Until the party liberates the guild, the cult can keep using its wind mages to enforce its will. Rooting out the corruption ends that control and restores the guild’s ability to protect the valley and resist the cult.
+3. **Weigh the risk.** John might want to stop once the towns are free. He fears his magic is no longer strong enough to face his former brothers. Jim asks what will stop the guild from sending more collectors tomorrow. Freeing towns one at a time treats the symptoms while the guild remains an instrument of the cult. Melvin offers to scout the lodge and find out who might still stand with them.
+4. **Choose the next quest together.** After weighing the danger of going back against the cost of walking away, the three friends could agree to reclaim the guild and purge its corruption. Until the party liberates the guild, the cult can keep using its wind mages to enforce its will. Rooting out the corruption ends that control and restores the guild’s ability to protect the valley and resist the cult.
 
 ## Review materials
 
