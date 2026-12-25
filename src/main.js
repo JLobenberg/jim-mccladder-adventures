@@ -67,6 +67,7 @@ import { createHud, createPartyHud } from "./ui/hud.js";
 import { createBossBar } from "./ui/bossBar.js";
 import { loadDialoguePortraits } from "./ui/portraits.js";
 import { createDialogueView } from "./ui/dialogueView.js";
+import { openBetrayal } from "./render/betrayal.js";
 import { openDrink } from "./render/drink.js";
 import { strangerScene } from "./render/stranger.js";
 import { originalScene } from "./render/originalMotion.js";
@@ -1166,6 +1167,10 @@ if (blockedContinue && params.has("skiptitle")) {
 let preview = null;
 function titleAction(action) {
   if (leaving) return;
+  if(action==="betrayal"){
+    preview=openBetrayal(()=>{preview=null;},music,musicOn);
+    return;
+  }
   if(action==="drink"||action==="stranger"||action==="originalMotion"){
     preview = openDrink(()=>{preview=null;},action==="stranger"?strangerScene:action==="originalMotion"?originalScene:undefined);
     return;
@@ -2066,7 +2071,7 @@ function frame(now) {
   if (writingCue(page, now) && !pauseOpen) sfx.play("write");
   { const s = dialogueSound(dialogueWasOpen, dialogue.isOpen); dialogueWasOpen = dialogue.isOpen; if (s) sfx.play(s); }
   if (music.muted) wardenSfx?.stop();
-  music.update(frameSeconds, pauseOpen ? 0.5 : 1);
+  music.update(frameSeconds, preview?.mix ?? (pauseOpen ? 0.5 : 1));
   // The pub owns the full frame. Keep input, dialogue and music above
   // running, but don't render a hidden dungeon or repaint its HUD.
   if (started && c01Pending && company.scene === "wild_pint") {
