@@ -1,6 +1,6 @@
 # John’s Tragedy
 
-Development → Plot Devices. Standalone draft for review. Campaign placement and lore are provisional. Hold each still for player advance. Keep the main-menu theme playing quietly.
+Development → Plot Devices. Standalone draft for review. Campaign placement and lore are provisional. Hold each still for player advance. Keep the main-menu theme playing at 90% of the title volume.
 
 ### shrine.webp
 
@@ -8,19 +8,27 @@ Development → Plot Devices. Standalone draft for review. Campaign placement an
 
 **Jim** That's your emblem there, isn't it?
 
+### proud.webp
+
 **John** Ah! The illustrious Guild of the Flatus! Finest brewers, defenders and windbreakers in all the valley. Though we did have some trouble with the windows.
 
 **Jim** You never told me you belonged to a guild.
 
 **John** Belonged? My dear fellow, I was their Grandmaster!
 
+### deadpan.webp
+
 **Melvin** That would explain the hat.
+
+### curious.webp
 
 **Jim** And what are ye doing out here brewing beer in the middle of a bloody meadow, then?
 
-### flask.webp
+### attentive.webp
 
 *John sets down his flask. His expression changes.*
+
+### watch.webp
 
 **John** Well, Jim… there was a time when that crest meant something. We guarded the old roads. We kept watch through the winters, sometimes for months on end.
 
@@ -29,8 +37,6 @@ Development → Plot Devices. Standalone draft for review. Campaign placement an
 **John** I'd brew a little something for the brothers to keep their spirits up.
 
 **John** Some of those men I'd known since I was a boy. We'd fought beside one another, buried friends together. I trusted them with my life.
-
-### shrine.webp
 
 **Jim** What happened?
 
@@ -46,31 +52,35 @@ Development → Plot Devices. Standalone draft for review. Campaign placement an
 
 **John** One by one, the men I trusted were driven from the lodge.
 
+### replacements.webp
+
 **John** Their places were filled by men who cared more for a heavy purse than their oath. Even my own council began meeting without me.
 
-### shrine.webp
+### disbelief.webp
 
 **Jim** They were taking the bloody place from under your nose.
 
-### flask.webp
-
 **John** Aye. And by the time I understood what was happening, there were precious few brothers left who could do anything about it.
+
+### flask.webp
 
 *John looks down at his hands.*
 
 **John** I'd spent half me life keeping that road shut. There were brothers who never came home from those watches, Jim.
 
-### offer.webp
+### bargain.webp
 
 **John** We paid dearly for the peace those lads had grown accustomed to. And now they were selling it for a handful of gold.
 
-### council.webp
+### barred.webp
 
 **John** I called a meeting. Thought we could settle it amongst ourselves, as brothers ought to. Instead, they barred the doors behind me.
 
+### council.webp
+
 **John** The very man I'd appointed to stand at my right hand stood before the guild and demanded my removal.
 
-### tear.webp · One tear in the council chamber
+### betrayal.webp
 
 **John** I looked around that chamber, waiting for someone to speak up. Not one of them did.
 
@@ -80,11 +90,9 @@ Development → Plot Devices. Standalone draft for review. Campaign placement an
 
 **John** By morning, I had no guild, no home, and scarcely anything to my name. Took me a good long while to find my feet again.
 
-### flask.webp
+### sheepish.webp
 
 **John** Still. They couldn't take my brewing recipe.
-
-### shrine.webp
 
 **Melvin** Nor, evidently, your wind.
 
@@ -100,14 +108,12 @@ Development → Plot Devices. Standalone draft for review. Campaign placement an
 
 *John looks at Jim, then Melvin. For once, he has absolutely nothing to say.*
 
-### laughter.webp · Heavy fart once on the cut
+### laughter.webp
 
 *John lets out a huge fart. Jim and Melvin fall over in disgust.*
 
 **John** OHOHOHOH!
 
+### aftermath.webp
+
 **Melvin** I'm dead, and I swear I could smell that one.
-
-## Art review
-
-Hold on the three friends in silence before the gag. For the historical close-up, show the brothers trading the old road seal for gold behind John. The current tear still shows torches and the crest. Keep the present-day shrine dry-eyed.
