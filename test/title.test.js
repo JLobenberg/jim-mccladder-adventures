@@ -381,12 +381,12 @@ test("controller typing replaces the selected name, corrects one character and h
         this.selectionStart=this.selectionEnd=start+text.length;
       }
     };
-    for(const key of ["J","a","c","j","Erase","k","Space","2"])editText(field,key);
+    for(const key of ["J","i","n","Erase","m","Space","2"])editText(field,key);
     assert.equal(field.value,"Jim 2");
     field.selectionStart=field.selectionEnd=0;
     editText(field,"Erase");
     assert.equal(field.value,"Jim 2");
-    field.selectionEnd=6;
+    field.selectionEnd=field.value.length;
     editText(field,"Erase");
     assert.equal(field.value,"");
     for(let i=0;i<24;i++)editText(field,"Q");
