@@ -2,11 +2,18 @@
 export * from "../test5/index.js";
 import * as base from "../test5/index.js";
 import * as edition from "./scenes.js";
+import { dressMeadow, dressRoad, migrateRoad } from "./countryRoad.js";
 
 export const createPerformance=options=>base.createPerformance({...options,edition});
 
 export function buildTrial(save,characters,portraits){
+  migrateRoad(save);
   const w=base.buildTrial(save,characters,portraits,{commerce:true});
+  w.dry_arrival=dressMeadow(w.dry_arrival);
+  w.dry_crossing=dressRoad(w.dry_crossing);
+  // The meadow's north gate now lands at the foot of the long road.
+  const up=w.dry_arrival.exits.find(e=>e.id==="north");
+  up.to={...up.to,y:w.dry_crossing.spawns.south.y};
   const {dry_arrival:meadow,dry_forest:woods,uw_1:hall}=w;
   function lock(room,id,flag,lockedMessage){
     const exit=room.exits.find(e=>e.id===id);
@@ -53,6 +60,7 @@ export function stationScene(t,story){
   if(t.gi==="gi_gravy")return g("co_friends")&&!g("gi_env3")?"gi_gravy":"gi_recipe";
   if(t.gi==="gi_tree")return g("gi_oak")?"gi_bark":"gi_tree";
   if(t.gi==="gi_lids")return "gi_lids";
+  if(key.startsWith("gi_way_"))return key;
   if(t.gi==="gi_records")return !g("co_recipe")?"early_office":!g("t5_search")?"mayor":"desk_menu";
   const clue={gi_hook:"gi_coatCheck",gi_absbook:"gi_absences",gi_stampbox:"gi_docket",gi_notice:"gi_notice"}[t.gi];
   if(clue)return clue;
@@ -109,6 +117,7 @@ export function questMarker(t,s,state){
 }
 export function syncReturnToSenderStations(state,story){
   base.syncReturnToSenderStations(state,story);
+  if(state.room.id==="dry_crossing"&&!story.get("gi_road2"))story.apply({gi_road2:true});
   if(state.room.id==="dry_tap"){
     state.interactables=state.interactables.filter(t=>t.id!=="gi_mail");
     const mail=state.room.interactables.find(t=>t.id==="gi_mail");

@@ -1,6 +1,7 @@
 // Selected beats from the four public scripts. Effects commit only at a
 // scene boundary, so retrying a puzzle or resuming a page never skips a lead.
 import * as L from "./lines.js";
+import { wayScenes } from "./countryRoad.js";
 import { option as ask, leave, safe, nextScene } from "../test5/scenes.js";
 
 const jim=text=>["Jim",text], mel=text=>["Melvin",text], read=text=>["",text];
@@ -44,6 +45,7 @@ export function script(id,base,g) {
   add("gi_frame",[read("Six stamps fit the six windows. THEY WRITE IT DOWN BEFORE HAND."),mel("She always said the round only made sense if you did it in order."),
     read("Under the last stamp, in tiny writing. FRIDAY — NEXT WEEK’S LOADS. CHECK THE BOOK BETWEEN THE CHAINS.")],{gi_frame:true});
   add("gi_dermot",[["Dermot","Course I’m home. Same way I went. By barrel."],jim("I’ll have whatever he’s having.")],{gi_dermot:true});
+  wayScenes(add,g);
   // Village investigation: two register pages, a wall notice, three clerk's things.
   add("gi_clerk",L.clerk,{gi_inspect:true});
   if(!g("co_route")){
@@ -143,7 +145,7 @@ export function next(state,story) {
   if(!safe(state))return;
   const {room,player:p}=state,g=story.get;
   const auto=nextScene(state,story);
-  if(room.id==="dry_arrival" && g("co_seal")&&!g("gi_peg")&&p.y<8)return "gi_kindness";
+  if(room.id==="dry_arrival" && g("co_seal")&&!g("gi_peg")&&p.y<8&&p.x<32)return "gi_kindness";
   if(auto==="publican"&&g("gi_tap"))return;
   if(room.id==="dry_forest"&&g("gi_trudi")&&g("gi_oak")&&!g("gi_people"))return "gi_sums";
   if(room.id==="uw_1"&&!g("gi_moved")){

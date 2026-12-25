@@ -310,3 +310,71 @@ test("Melvin's thread can start in the woods, then move from tracked to complete
   assert.ok(goal().sides.find(q=>q.id==="linen").done);
   assert.equal(goal().questPicker.active,0);
 });
+
+// Every item worth walking to, on the roomier meadow and the long road.
+function stand(room,flags={}){
+  const s=createState(structuredClone(room),defs);
+  for(const g of s.gates)if(g.openWhen)g.open=!!flags[g.openWhen];
+  return s;
+}
+const nearby=(reach,t,slack)=>{
+  for(let dy=-slack;dy<=slack;dy+=.5)for(let dx=-slack;dx<=slack;dx+=.5)
+    if(reach(Math.round((t.x+dx)*2)/2,Math.round((t.y+dy)*2)/2))return true;
+  return false;
+};
+test("meadow and long road: the walk and every detour are reachable both ways",()=>{
+  const w=game.buildTrial(chapters.town.save), flags={orchard_gate:true,cart_open:true};
+  for(const [id,from] of [["dry_arrival","south"],["dry_arrival","north"],["dry_crossing","south"],["dry_crossing","north"]]){
+    const room=w[id], s=stand(room,flags);
+    Object.assign(s.player,room.spawns[from]);
+    const reach=walkable(s);
+    for(const e of room.exits)if(e.to)assert.ok(nearby(reach,e,1.5),id+" "+from+" exit "+e.id);
+    for(const t of [...room.interactables,...room.npcs])assert.equal(nearby(reach,t,1.5),t.id!=="gi_way_lane",id+" "+from+" "+t.id);
+    for(const p of room.pickups??[]){
+      const behindCrate=p.id==="gi_meadow_water"||p.id==="gi_meadow_yeast";
+      assert.equal(nearby(reach,p,.5),!behindCrate,id+" "+from+" "+p.id);
+    }
+    for(const t of room.targets??[])assert.ok(nearby(reach,t,1.5),id+" "+from+" "+t.id);
+  }
+  // Breaking the crate is only ever optional, and opens the nook.
+  const s=stand(w.dry_arrival,{gi_meadow_crate:true});
+  Object.assign(s.player,w.dry_arrival.spawns.north);
+  assert.ok(walkable(s)(42,28));
+  const lane=stand(w.dry_crossing,{gi_road_crate_a:true});
+  Object.assign(lane.player,w.dry_crossing.spawns.south);
+  assert.ok(nearby(walkable(lane),w.dry_crossing.interactables.find(t=>t.id==="gi_way_lane"),1.5));
+  assert.equal(w.dry_crossing.bounds.maxY,104);
+  assert.ok(w.dry_crossing.exits.every(e=>!(e.when??{}).gi_road_crate_a));
+});
+test("meadow and long road: arrivals, older saves and other campaigns line up",()=>{
+  const w=game.buildTrial(chapters.town.save);
+  const up=w.dry_arrival.exits.find(e=>e.id==="north");
+  assert.deepEqual(up.to,{room:"dry_crossing",...w.dry_crossing.spawns.south});
+  assert.deepEqual(up.when,{co_seal:true,gi_peg:true});
+  const down=w.dry_crossing.exits.find(e=>e.id==="south");
+  assert.equal(down.to.room,"dry_arrival");
+  const top=w.dry_crossing.exits.find(e=>e.id==="north");
+  assert.equal(top.to.room,"dry_village");
+  const town=w.dry_village.exits.find(e=>e.to?.room==="dry_crossing");
+  assert.ok(town.to.y<6);
+  const save={room:"dry_crossing",player:{x:16,y:19},story:{flags:{...chapters.town.save.story.flags}},
+    ground:[{room:"dry_crossing",x:5,y:5},{room:"dry_arrival",x:5,y:5}]};
+  game.buildTrial(save);
+  assert.equal(save.player.y,101);
+  assert.deepEqual(save.ground.map(k=>k.y),[87,5]);
+  const fresh={room:"dry_crossing",player:{x:16,y:5},story:{flags:{...save.story.flags,gi_road2:true}}};
+  game.buildTrial(fresh);assert.equal(fresh.player.y,5);
+  const before=old(five.town.save);
+  assert.deepEqual(before.dry_arrival.bounds,{minX:0,minY:0,maxX:32,maxY:22});
+  assert.deepEqual(before.dry_crossing.bounds,{minX:0,minY:0,maxX:32,maxY:22});
+});
+test("meadow and long road: optional remarks, one-time coins, old beats in place",()=>{
+  const a=run("meadow");
+  a.talk("gi_way_saucer");a.talk("gi_way_saucer");assert.equal(a.g("schnitzel_coin")||0,3);
+  a.talk("gi_way_stones");a.talk("gi_way_picnic");a.talk("gi_way_waller");
+  a.enter("dry_crossing");
+  for(const id of ["gi_way_hops","gi_way_toll","gi_way_picker","gi_way_drayman","gi_way_lane","gi_way_lane"])a.talk(id);
+  assert.equal(a.g("schnitzel_coin"),6);
+  assert.ok(a.g("gi_way_lane_found"));
+  assert.equal(a.room.enemies.find(e=>e.id==="bridge-hen").y,90);
+});
