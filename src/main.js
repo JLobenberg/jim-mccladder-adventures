@@ -115,7 +115,7 @@ if (params.has("slot") && !params.has("campaign")) params.set("campaign", "adven
 const shortcut = params.has("chapter") || params.has("chapterRun");
 const loadChapters = async () => (await import("./data/test4Chapters.js")).chapters;
 // Only the explicit Development campaign may resolve chapter fixtures.
-const loadSixth = async () => (await import("./data/goneToIreland/chapters.js")).chapters;
+const loadSixth = async () => (await import("./data/goneToIreland/checkpoints.js")).chapters;
 const testFiveShortcut = params.get("campaign") === "test5";
 const loadFifth = async () => (await import("./data/test5/chapters.js")).chapters;
 const chapterRun = !shortcut ? null :
