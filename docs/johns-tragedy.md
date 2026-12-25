@@ -14,6 +14,12 @@ John could bear losing his title. What breaks him is seeing his brothers trade t
 
 Use **Mr. Farty Pants** in dialogue, captions, menus, journals and NPC labels until the reveal. Keep his real name out of all earlier hints. In this draft he introduces himself at the shrine. One alternative under consideration would move the first hint to a woman at another guild in Trade Town who recognizes him and asks “John?” shortly before the confession. Leave that encounter undecided.
 
+## Future campaign arc (planning only)
+
+1. **Before the confession.** The cult uses the corrupted Guild of the Soaring Winds as its instrument. Wind mages terrorize traders in a couple of towns, siphoning money from local commerce through unfair tolls and forced payments. The party helps residents free one or two towns through quests and combat. Leave the locations open. Mr. Farty Pants recognizes the mages but gives little away. “Aye, now they show themselves.”
+2. **At the shrine.** After the friends have earned one another’s trust, John admits the extortionists were his brothers. The party has already seen what it cost ordinary people when the guild sold its sacred duty.
+3. **Reclaim the guild.** Until the party liberates the guild, the cult can keep using its wind mages to enforce its will. Rooting out the corruption ends that control and restores the guild’s ability to protect the valley and resist the cult.
+
 ## Review materials
 
 The [review/wind-oath branch](https://github.com/JLobenberg/jim-mccladder-adventures/tree/review/wind-oath) holds the staged scene. These links preserve the exact revision at `1fc73ca`.
