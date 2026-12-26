@@ -670,7 +670,7 @@
         "./src/sim/wild.js": "./src/sim/wild.js?v=lost-roads-level1",
         "./src/render/introductions.js": "./src/render/introductions.js?v=lost-roads-level1",
         "./src/sim/midgame.js": "./src/sim/midgame.js?v=lost-roads-level1",
-        "./src/main.js": "./src/main.js?v=iso1",
+        "./src/main.js": "./src/main.js?v=iso-arch1",
         "./src/data/world/wildHalls.js": "./src/data/world/wildHalls.js?v=lost-roads-drink",
         "./src/data/music.js": "./src/data/music.js?v=lost-roads-drink",
         "./src/data/world/awakening.js": "./src/data/world/awakening.js?v=lost-roads-drink",
@@ -844,7 +844,7 @@
           loading=setTimeout(()=>{panel.hidden=false;},550);
           slow=setTimeout(()=>offerRetry("Loading is taking longer than usual."),18000);
         }
-        await import("./src/main.js?v=iso1");
+        await import("./src/main.js?v=iso-arch1");
         panel.remove();
       } catch (error) {
         console.error("Room startup failed", error);

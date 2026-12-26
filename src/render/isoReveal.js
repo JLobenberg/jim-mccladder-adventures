@@ -106,35 +106,69 @@ function landscape(a){
   return canvas;
 }
 function gate(c,t){
-  const k=smooth((t-13.53)/1.82);
+  // John's Tragedy (ward.webp and gale.webp): round masonry portal,
+  // ironbound dark doors, paired fires and the historical gold seal.
+  const k=smooth((t-13.53)/1.82),q=k*PI/2;
   for(const side of [-1,1]){
-    const z=side*65;
-    for(let j=0;j<10;j++){
-      const x=(j+.5)*6.5*cos(k*PI/2),u=z-side*(j+.5)*6.5*sin(k*PI/2);
-      block(c,x-4,u-4,0,8,8,47,'#b4986f','#553843','#392a36');
-      for(const h of [5,35])block(c,x-4,u-4,h,9,9,3,'#d4b578','#b48b55','#91653b');
+    const door=(u,h)=>project(u*cos(q),side*(65-u*sin(q)),h);
+    for(let i=0;i<13;i++){
+      const u=i*5,h=39+51*Math.sqrt(1-((62.5-u)/65)**2);
+      line(c,['#292437','#30293a','#211d2a'][i%3],1,
+        [door(u,0),door(u+5,0),door(u+5,h),door(u,h)],true);
+      line(c,'#171427',1,[door(u,0),door(u,h)]);
     }
-    for(let l=0;l<5;l++){
-      const i=side<0?4-l:l;
-      for(let j=0;j<9;j++){
-        const x=-10-(i%2===0?4:0),u=z+side*i*16;
-        block(c,x,u-9,j*8,21,17,7.8,i%2?'#c6b69a':'#9a907e',j%2?'#70606a':'#817278','#53465b');
+    for(const h of [8,36]){
+      line(c,'#100f1c',5,[door(0,h),door(56,h)]);
+      line(c,'#65586a',1,[door(0,h+2),door(56,h+2)]);
+      for(let u=6;u<56;u+=12){c.fillStyle='#c69858';c.fillRect(...door(u,h),2,2);}
+    }
+  }
+  // Each voussoir spans the full thickness of the vault.
+  const ring=(x,r,theta)=>[x,r*cos(theta),39+r*.79*sin(theta)];
+  for(let i=0;i<21;i++){
+    const lo=i*PI/21,hi=(i+1)*PI/21;
+    const r=i===10?91:85;
+    for(const radius of [65,r]){
+      plane(c,radius===65?'#483746':'#a7948a',ring(-14,radius,lo),ring(13,radius,lo),ring(13,radius,hi),ring(-14,radius,hi));
+    }
+  }
+  for(let i=0;i<21;i++){
+    const lo=i*PI/21,hi=(i+1)*PI/21,r=i===10?91:85;
+    const face=[ring(-14,65,lo),ring(-14,65,hi),ring(-14,r,hi),ring(-14,r,lo)];
+    plane(c,['#736075','#93818a','#897374','#ae9888'][i%4],...face);
+    line(c,'#362938',1,[...face,face[0]].map(p=>project(...p)));
+    line(c,'#e5c899',1,face.slice(2).map(p=>project(...p)));
+  }
+  for(const side of [-1,1]){
+    const z=side*75;
+    for(let j=0;j<5;j++){
+      block(c,-14,z-10,j*8,27,20,8,'#b8a393',j%2?'#806971':'#927e73','#554458');
+    }
+    for(const h of [0,38])block(c,-17,z-12,h,33,24,5,'#d6af86','#b38c66','#715352');
+    const [x,y]=project(-21,z,36);
+    line(c,'#251b24',4,[[x,y+14],[x,y-4]]);
+    line(c,'#493442',4,[[x-6,y],[x+6,y]]);
+    glow(c,x,y-6,27,'#ff9314e0');
+    for(let i=-4;i<=4;i+=2){
+      line(c,'#fe7512',3,[[x+i,y-1],[x+i-1,y-12+Math.abs(i)+2*sin(i+t*25)]]);
+      line(c,'#fff4a6',2,[[x+i,y-2],[x+i,y-7+Math.abs(i)]]);
+    }
+  }
+  if(k>.97){
+    c.save();c.globalAlpha=sat((k-.97)/.03);
+    c.translate(...project(-4,0));c.transform(.707,.408,0,.816,0,0);
+    for(const side of [-1,1]){
+      for(let i=-9;i<=9;i++){
+        c.beginPath();c.ellipse(i*5,-36+side*i*2.1,4.4,i%2?1.4:2.5,side*.45,0,7);
+        c.strokeStyle='#0c0b16';c.lineWidth=3;c.stroke();
+        c.strokeStyle='#c1bacc';c.lineWidth=1.3;c.stroke();
       }
-      if(i%2===0)block(c,-16,z+side*i*16-10,72,24,20,10,'#d0bd9e','#958077','#6b5c67');
     }
-  }
-  // Wedge stones form a continuous arch over the moving doors.
-  for(let i=0;i<20;i++){
-    const z=-65+i*6.5, h=47+28*Math.sqrt(1-((z+3.25)/65)**2);
-    block(c,-10,z,h,20,6.6,84-h,'#b9a695','#635564','#493c4a');
-    block(c,-14,z,h-3,24,6.5,8,'#c6aa8b',i%2?'#988582':'#857473','#564656');
-    if(i%2===0)block(c,-12,z,84,24,13,5,'#cfb59a','#78666d','#544553');
-  }
-  for(const z of [-75,58]){
-    for(let j=0;j<12;j++)block(c,-18,z,j*8,32,19,7.8,'#ae978b',j%2?'#796975':'#887876','#534659');
-    block(c,-20,z-2,96,36,23,6,'#ead0aa','#94847f','#705c64');
-    const [x,y]=project(-19,z+9,58);
-    glow(c,x,y,15,'#ffaf3a99');line(c,'#ffdb7c',2,[[x-3,y],[x,y-6],[x+3,y],[x,y+6],[x-3,y]]);
+    c.beginPath();c.arc(0,-65,19,0,7);c.fillStyle='#211e30';c.fill();
+    c.strokeStyle='#a67c47';c.lineWidth=2;c.stroke();
+    const gold=[];
+    for(let i=0;i<74;i++)gold.push([i*.21*cos(i*.2),-65+i*.21*sin(i*.2)]);
+    line(c,'#ffca76',3,gold);c.restore();
   }
 }
 function paint(c,a,s){
@@ -152,7 +186,7 @@ function paint(c,a,s){
   }
   const queue=[];
   function draw(p,fn){
-    queue.push([p.z-p.x,()=>{
+    queue.push([p.z-p.x+(p.x<0?120:-120),()=>{
       c.save();c.translate(...project(p.x,p.z));
       c.fillStyle='#1a0a2780';c.beginPath();c.ellipse(0,0,p.fall?16:10,5,0,0,7);c.fill();
       if(p.hit>0)c.filter='brightness(2)';
@@ -226,9 +260,9 @@ function paint(c,a,s){
     }
   }
   if(t>=15.35){
-    const [x,y]=project(-5,0,30);
+    const [x,y]=project(-5,0,26);
     glow(c,x,y,38+60*(1-smooth((t-15.35)*2)),'#70ffe9');
-    c.save();c.translate(x,y);c.transform(.85,.49,0,1,0,0);
+    c.save();c.translate(x,y);c.transform(.68,.39,0,.75,0,0);
     c.strokeStyle='#ffe78f';c.lineWidth=2;c.beginPath();c.arc(0,0,20,0,7);c.stroke();
     for(let i=0;i<2;i++){
       c.rotate(PI);line(c,'#fff8c4',2,[[-15,-2],[-4,-6],[7,-3],[13,-7],[8,-12],[4,-10]]);
