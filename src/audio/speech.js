@@ -19,5 +19,5 @@ export function createSpeech(music, library=clips, audio=url=>new Audio(url)){
       current.play()?.catch(()=>{});
     }catch{stop();}
   }
-  return {say,stop};
+  return {say,stop,get active(){return !!current && !current.paused && !current.ended;}};
 }

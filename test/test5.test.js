@@ -990,12 +990,14 @@ test("Bridge Road holds the real party marks through the walk, elbow recovery an
   const root={append(){},classList:{toggle(){},remove(){}}};
   let stage;
   try {
-    globalThis.document={createElement:()=>({style:{}})};
+    globalThis.document={createElement:()=>({style:{}}),addEventListener(){}};
+    globalThis.Audio=class {pause(){}};
     globalThis.window={addEventListener(){}};
     stage=createCompanyStage(root,state,story,{},null);
   } finally {
     delete globalThis.document;
     delete globalThis.window;
+    delete globalThis.Audio;
   }
   for(const key of ["walk","assist"]){
     Object.assign(state.player,{x:16,y:key==="walk"?19:11});
@@ -1071,7 +1073,7 @@ test("cottage release starts the cloud, burst and one short sound together and h
     assert.equal(release.entranceBurst,0);
     assert.equal(pose(.75).entranceBurst,3);
     assert.equal(pose(1.45).entranceBurst,undefined);
-    assert.deepEqual(plays,[["./assets/audio/sfx/farty-pants/fart-regular-2.wav?v=6ca12293",1]]);
+    assert.deepEqual(plays,[["./assets/audio/sfx/elevenlabs-v1/fart-raspberry.wav",.9]]);
     stage.cue("pies",22);
     assert.equal(pose(.45).entranceBurst,0);
     pose(.55);
@@ -1084,6 +1086,7 @@ test("cottage release starts the cloud, burst and one short sound together and h
     delete globalThis.Audio;
     delete globalThis.document;
     delete globalThis.window;
+    delete globalThis.Audio;
   }
 });
 

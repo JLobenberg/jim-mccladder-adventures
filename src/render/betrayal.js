@@ -1,4 +1,4 @@
-import { createSfx } from "../audio/sfx.js";
+import { createSfx, fx as effect } from "../audio/sfx.js";
 
 // Review copy only. Empty speaker = a player-held stage direction.
 export const art = ["shrine","proud","grandmaster","deadpan","curious","attentive","watch","brothers","offer","expulsion","replacements","disbelief","flask","bargain","barred","council","betrayal","departure","sheepish","friends","gale","ward","resolve","moved","laughter","aftermath"];
@@ -48,7 +48,7 @@ export const beats = [
 ];
 
 export function openBetrayal(close, music, speech) {
-  const fx = createSfx({sounds:{blast:{file:"farty-pants/smash-raspberry.wav",gain:1.8}},
+  const fx = createSfx({sounds:{blast:effect("fart-thunder","poot",1.35)},
     volume:0.5,isMuted:()=>music.muted,isHidden:()=>document.hidden});
   const dialog=document.createElement("dialog");
   dialog.id="betrayal";
@@ -102,10 +102,10 @@ export function openBetrayal(close, music, speech) {
   dialog.oncancel=e=>{e.preventDefault();leave();};
   document.body.append(dialog);show(0);dialog.showModal();next.focus();
   // Keep the title player running. Only lower its mix while this preview is open.
-  return {mix:0.75,input(code){
+  return {mix:0.75,stopSounds:fx.stop,input(code){
     if(["Escape","b","back"].includes(code))leave();
     else if(["ArrowLeft","left","Backspace"].includes(code))back.click();
     else if(["Enter","Space","KeyE","ArrowRight","right","a"].includes(code))next.click();
-    else if(code==="KeyO")music.toggleMute();
+    else if(code==="KeyO"){music.toggleMute();if(music.muted)fx.stop();}
   }};
 }

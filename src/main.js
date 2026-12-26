@@ -61,7 +61,7 @@ import { TITLE_MUSIC, openingMusic } from "./data/music.js";
 import { createMusic, startRegionMusic } from "./audio/music.js";
 import { installTitleArt } from "./ui/titleArt.js";
 import { createRumble } from "./input/rumble.js";
-import { createSfx, createWritingCue, dialogueSound, COMBAT_SFX, combatCues, WARDEN_SFX, wardenCue } from "./audio/sfx.js";
+import { createSfx, createWritingCue, dialogueSound, COMBAT_SFX, FARTY_COMBAT_SFX, FART_SFX, ITEM_SFX, fx, combatCues, WARDEN_SFX, wardenCue } from "./audio/sfx.js";
 import { createTouch } from "./input/touch.js";
 import { caption, controllerTest } from "./input/controllers.js";
 import { createGamepad, mergeIntent } from "./input/gamepad.js";
@@ -296,22 +296,20 @@ const zones = createZoneTracker({ defaultTrack: room.music || null, zones: room.
 // Dialogue open / close chimes: preloaded now, muted together with the music, one voice at a time.
 const sfx = createSfx({ volume: 0.4, isMuted: () => music.muted, isHidden: () => document.hidden });
 const combatSounds = room.guild ? {...COMBAT_SFX,
-  toot:{file:"farty-pants/fart-regular-1.wav",gain:1.6,group:"poot"},
-  sizzle:{file:"farty-pants/fart-regular-2.wav",gain:1.6,group:"poot"},
-  blast:{file:"farty-pants/fart-heavy.wav",gain:1.8,group:"poot"}
-} : fighter?.id==="farty" ? {...COMBAT_SFX,
-  splash:{file:"farty-pants/smash-raspberry.wav",gain:1.6,group:"poot"}} : COMBAT_SFX;
+  toot:FART_SFX.squeaker,sizzle:FART_SFX.sputter,blast:FART_SFX.thunder
+} : fighter?.id==="farty" ? FARTY_COMBAT_SFX : COMBAT_SFX;
+const itemSfx=createSfx({sounds:ITEM_SFX,volume:.46,isMuted:()=>music.muted,isHidden:()=>document.hidden,preload:"metadata"});
 const combatSfx = createSfx({ sounds: combatSounds, volume: 0.5, isMuted: () => music.muted, isHidden: () => document.hidden });
 const wardenSfx = room.blackthorn || room.plan?.trial || room.brawl || room.porter || (smash || fifth) && room.enemies.some(e=>e.boss==="warden")
   ? createSfx({sounds:WARDEN_SFX, volume:combatSfx.volume, isMuted:()=>music.muted, isHidden:()=>document.hidden})
   : null;
-const machinerySfx = room.plan && createSfx({sounds:{chain:"freight-chain.wav",clunk:"keg-thump.wav",...(fifth&&room.id==="uw_2"?{pressure:WARDEN_SFX.wardenSteam}:{})}, volume:.28, isMuted:()=>music.muted, isHidden:()=>document.hidden});
-const innSfx = room.dungeon?.id === "long_way_down" || room.house || room.hill || room.nightCart ? createSfx({ sounds: { bell: "inn-bell.wav", knock: "inn-knock.wav" }, volume: .42, isMuted: () => music.muted, isHidden: () => document.hidden }) : null;
+const machinerySfx = room.plan && createSfx({sounds:{chain:fx("freight-chain"),clunk:fx("keg-thump"),...(fifth&&room.id==="uw_2"?{pressure:WARDEN_SFX.wardenSteam}:{})}, volume:.28, isMuted:()=>music.muted, isHidden:()=>document.hidden});
+const innSfx = room.dungeon?.id === "long_way_down" || room.house || room.hill || room.nightCart ? createSfx({ sounds: { bell:fx("inn-bell"),knock:fx("inn-knock") }, volume: .42, isMuted: () => music.muted, isHidden: () => document.hidden }) : null;
 if (room.hill && loaded?.story?.flags?.k_rang) innSfx.play("bell"); // still ringing as the light changes
 const gamepad = createGamepad({ filterSnapback: smash || adventure || !!campaign.development });
 const rumble = createRumble({getPads:()=>[gamepad.raw]}); // controller vibration; the Vibration option in the menus turns it off
 const writingCue = createWritingCue();
-let dialogueWasOpen = false;
+let dialogueWasOpen = false, fxWasMuted = false;
 const musicOn = musicTracks.length > 0;
 const playlistMode = musicOn && Array.isArray(room.musicPlaylist) && room.musicPlaylist.length > 0;
 if (!started) installTitleArt();
@@ -815,6 +813,8 @@ function interact(choice, space = false) {
       return goToRoom(device.to);
     }
     const previous = story.version;
+    const closedGates=(state.gates||[]).filter(g=>g.openWhen&&!story.get(g.openWhen));
+    const fixture=room.plan?.fixtures?.find(f=>f.deviceId===hit.target.id);
     const sequence=room.plan?.sequence, scale=room.plan?.scale;
     const misses=sequence && story.get(sequence.flag+"_misses");
     const message = useDevice(state,story,hit.target);
@@ -835,7 +835,13 @@ function interact(choice, space = false) {
     } else if (message && hit.target.id === "wild_threshold") {
       lockedDoorHint(hit.target, message);
     } else if (message) hud.say(message,room.plan ? 4100 : 2300);
-    if (machinerySfx && previous !== story.version) {
+    const succeeded=previous!==story.version;
+    if (succeeded && device.flag==="cell_unlocked") itemSfx.play("lock");
+    else if (succeeded && (fixture?.kind==="chest" || (room.props||[]).some(p=>p.chest&&p.chest===device.flag)) && story.get(device.flag)) itemSfx.play("chest");
+    else if (succeeded && closedGates.some(g=>story.get(g.openWhen)) && !room.plan?.wild) itemSfx.play("gate");
+    else if (succeeded && device.item && state.opened.has(device.flag)) itemSfx.play("pickup");
+    else if (succeeded && (fixture?.kind==="lever" || ["lever","rope","steam"].includes(device.control)) && !room.plan?.wild) itemSfx.play("lever");
+    else if (machinerySfx && succeeded) {
       const rejected=sequence && misses!==story.get(sequence.flag+"_misses");
       const heavy=scale && state.blocks.reduce((n,b)=>n+(b.n===b.steps?b.weight:0),0)>scale.goal;
       if(room.dungeon?.id==="dungeon-2-0" && (device.flag==="bell_paid" || device.control==="sequence" && !rejected))
@@ -959,6 +965,7 @@ function syncMug() {
     }
     if(ev.type==="spring") {combatSfx.play("heal");continue;}
     if (ev.type === "mechanism") {
+      if (ev.sound==="barrel" || ev.sound==="coin" || ev.sound==="gate") {itemSfx.play(ev.sound); if(ev.message)hud.say(ev.message,ev.ms??2200);continue;}
       if (ev.message) hud.say(ev.message,ev.ms ?? 2200);
       if (ev.sound === "bell") innSfx?.play("bell");
       if(room.plan?.wild && ev.message.startsWith("Echo Custodian")) stage.sound("echo");
@@ -981,6 +988,7 @@ function syncMug() {
     if (ev.type === "wave") { hud.say(`Wave ${ev.n} / ${ev.total}`); continue; }
     if (ev.type === "backpack_full") { hud.say(BACKPACK_FULL_MESSAGE, 2600); continue; }
     if (ev.type === "reclaim") {
+      itemSfx.play("pickup");
       flash("Recovered " + itemDef(ev.kind).name + " ×" + ev.qty);
       saveNow();
       continue;
@@ -990,6 +998,7 @@ function syncMug() {
       continue;
     }
     if (ev.type !== "pickup") continue;
+    itemSfx.play(ev.kind==="coin"?"coin":"pickup");
     if (!ev.drop) story.apply({ ["got_" + ev.id]: true });
     flash(PICKUP_TEXT[ev.kind] || (PICKUP_ITEMS[ev.kind] ? `Picked up: ${itemDef(PICKUP_ITEMS[ev.kind]).name}` : "Picked up"));
   }
@@ -1745,8 +1754,10 @@ window.addEventListener("keydown", (e) => {
 // An outgoing frame becomes hidden on every doorway. Only the shell's
 // visibility should pause a shared dungeon track.
 const musicDoc = dungeonAudio?.music ? fsDoc : document;
+function stopGameFx(){sfx.stop();combatSfx.stop();itemSfx.stop();wardenSfx?.stop();machinerySfx?.stop?.();innSfx?.stop?.();stage?.stopSounds?.();preview?.stopSounds?.();}
+window.addEventListener("pagehide",stopGameFx);
 const onVisibility = () => {
-  if (musicDoc.hidden) wardenSfx?.stop();
+  if (musicDoc !== document && musicDoc.hidden) stopGameFx();
   music.setHidden(musicDoc.hidden);
   if(musicDoc.hidden)speech.stop();
 };
@@ -1936,6 +1947,7 @@ function setHidden(element, hidden) {
   if (element.hidden !== hidden) element.hidden = hidden;
 }
 document.addEventListener("visibilitychange", () => {
+  if(document.hidden)stopGameFx();
   clearActions();
   last = performance.now(); // no catch-up attack when returning from a hidden tab
 });
@@ -2121,9 +2133,10 @@ function frame(now) {
   if (introMode==="preview" && !leaving && story.get(introEnds[chapterRun.id])) exitToTitle();
   introView?.(company,page,!started||pauseOpen||leaving);
   dialogueInput.rendered(page.choices);
-  if (writingCue(page, now) && !pauseOpen) sfx.play("write");
+  if (writingCue(page, now) && !pauseOpen && !speech.active) sfx.play("write");
   { const s = dialogueSound(dialogueWasOpen, dialogue.isOpen); dialogueWasOpen = dialogue.isOpen; if (s) sfx.play(s); }
-  if (music.muted) { speech.stop(); wardenSfx?.stop(); }
+  if (music.muted && !fxWasMuted) { speech.stop(); stopGameFx(); }
+  fxWasMuted=music.muted;
   const inPub = started && c01Pending && company.scene === "wild_pint";
   music.update(frameSeconds, preview?.mix ?? (pauseOpen ? 0.5 : inPub ? 0.75 : 1));
   // The pub owns the full frame. Keep input, dialogue and music above

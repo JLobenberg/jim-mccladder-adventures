@@ -8,31 +8,61 @@
 
 // open / close / advance / choice sounds. Open and close share one voice (so they never overlap); the small
 // UI ticks have their own voices, so a blip never cuts a chime off.
+export const fx = (name, group = "default", gain = 1) => ({file: "elevenlabs-v1/" + name + ".wav", group, gain});
 export const DIALOGUE_SFX = {
-  open: "dialogue-open.wav",
-  close: "dialogue-close.wav",
-  advance: { file: "dialogue-advance.wav", group: "tick", gain: 2 },
-  move: { file: "dialogue-move.wav", group: "move" },
-  select: { file: "dialogue-select.wav", group: "tick" },
-  // title / pause menus: a light tick when the highlight moves, a fuller click when a button is pressed
-  menumove: { file: "menu-move.wav", group: "move" },
-  menuselect: { file: "menu-select.wav", group: "menuselect" },
-  write: { file: "dialogue-write.wav", group: "tick" },
-  campaignstart: { file: "campaign-start.wav", group: "campaignstart" } // Continue / Test Campaign: the "off we go" whoosh
+  open: fx("dialogue-open","default",.75),
+  close: fx("dialogue-close","default",.75),
+  advance: fx("dialogue-advance","tick",.65),
+  move: fx("dialogue-move","move",.55),
+  select: fx("dialogue-select","tick",.75),
+  menumove: fx("menu-move","move",.75),
+  menuselect: fx("menu-select","menuselect",.85),
+  write: {...fx("dialogue-write","tick",.40),skipIfBusy:true},
+  campaignstart: fx("campaign-start","campaignstart",.9)
 };
 // Swing, launch and contact use separate voices. Version the replacement files so
 // returning players bypass cached copies of the old cues.
 // Slightly lift the quiet launch and light strike and leave room for layered splash/impact sounds.
-const combat = (name, group = name, gain = 1) => ({ file: "combat/" + name + ".wav", group, gain });
+const combat = (name, group = name, gain = 1) => fx(name,group,gain);
 export const COMBAT_SFX = {
-  swing: { ...combat("tankard-swing"), revision: "63befd50" },
+  swing: combat("tankard-swing"),
   hit: combat("tankard-light-hit", "melee", 1.1),
   heavy: combat("tankard-heavy-hit", "melee"),
-  launch: { ...combat("beer-blast-launch", "launch", 1.2), revision: "9963174a" },
+  launch: combat("beer-blast-launch", "launch", 1.0),
   impact: combat("beer-blast-impact", "impact", 0.9), splash: combat("foam-splash", "splash", 0.9),
   dodge: combat("dodge"), block: combat("block", "guard"), broke: combat("guard-break", "guard"),
   hurt: combat("player-hurt", "health"), defeat: combat("player-defeat", "health"), heal: combat("player-heal")
 };
+
+// Fighter-specific samples retain the same combat cue names and voice groups.
+export const FARTY_COMBAT_SFX = {...COMBAT_SFX,
+  swing: combat("wind-staff-swing","swing"),
+  hit: combat("wind-staff-hit","melee"), heavy: combat("wind-staff-hit","melee",1.2),
+  launch: combat("wind-blast-launch","launch"), impact: combat("wind-blast-impact","impact"),
+  splash: fx("fart-raspberry","poot",1.05)
+};
+export const FART_SFX = {
+  squeaker: fx("fart-squeaker","poot"), raspberry: fx("fart-raspberry","poot"),
+  thunder: fx("fart-thunder","poot"), sputter: fx("fart-sputter","poot")
+};
+export const ITEM_SFX = {
+  pickup: fx("item-pickup","loot",.8), coin: fx("coin-pickup","loot",.9),
+  chest: fx("chest-open","mechanism",1), lock: fx("lock-open","mechanism",1),
+  lever: fx("lever-pull","mechanism",.9), gate: fx("gate-open","mechanism",.8),
+  barrel: fx("barrel-break","mechanism",1.0)
+};
+export const STAGE_SFX = Object.fromEntries(Object.entries({
+  thump:"keg-thump",belch:"belch",burp:"tiny-burp",echo:"memory-echo",vessel:"memory-vessel",
+  flame:"memory-flame",stone:"memory-stone",resonance:"memory-resonance",slide:"stone-slide",
+  join:"party-join",thought:"thought",clink:"pub-clink",creak:"wood-creak",crash:"object-crash",
+  slam:"door-slam",knock:"knock-single",answer:"knock-answer-single",cluck:"chicken-cluck"
+}).map(([key,name])=>[key,fx(name,key==="knock"||key==="answer"?"knock":"stage",key==="thought"?.65:1)]));
+// Reuse the preloaded player, maintain the original rhythm, and cancel stale schedules on hide/mute.
+export function createKnockSequence(player, {setTimer=setTimeout,clearTimer=clearTimeout}={}) {
+  let pending=[];
+  const stop=()=>{for(const timer of pending)clearTimer(timer);pending=[];};
+  return {stop,play(name){stop();player.play(name);pending=[200,720].map(ms=>setTimer(()=>player.play(name),ms));}};
+}
 
 // One shared boss voice. Preserve the player's own contact feedback when
 // the same blow lands or is blocked. An avoided strike still has weight.
@@ -110,6 +140,7 @@ export function createSfx({
   volume = 0.4,
   isMuted = () => false,
   isHidden = () => false,
+  preload = "auto",
   audioFactory = (url) => new Audio(url)
 } = {}) {
   const clips = new Map(), groups = new Map(); // groups: name -> clip name
@@ -121,9 +152,9 @@ export function createSfx({
     groups.set(name, typeof def === "string" ? "default" : def.group || "default");
     const revision = def.revision ? "?v=" + def.revision : "";
     const a = audioFactory(`${baseUrl}/${file}${revision}`);
-    a.preload = "auto";
+    a.preload = preload;
     a.volume = level(name);
-    if (typeof a.load === "function") a.load();
+    if (preload === "auto" && typeof a.load === "function") a.load();
     clips.set(name, a);
   }
 

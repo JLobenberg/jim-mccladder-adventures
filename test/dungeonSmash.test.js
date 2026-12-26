@@ -619,7 +619,7 @@ test("Warden mixer keeps one boss voice, gives contact priority and respects mut
       clips.push(a);return a;
     }});
   assert.deepEqual(clips.map(c=>c.volume),[.4,.375,.325]);
-  assert.ok(clips[1].url.endsWith("/combat/tankard-heavy-hit.wav"));
+  assert.ok(clips[1].url.endsWith("/elevenlabs-v1/tankard-heavy-hit.wav"));
   assert.ok(sfx.play("wardenSteam"));
   assert.ok(!sfx.play("wardenSteam"));
   sfx.play("wardenWarning");
