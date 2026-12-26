@@ -1,0 +1,68 @@
+# The Lost Roads — lore treatment
+
+Draft for Jeremy's review, December 25, 2026. This expands the [future story foundations](future-story-foundations.md); it is a proposed explanation, not yet fixed canon or a request to change the playable campaign.
+
+## The central idea
+
+The Lost Roads were once humanity's most extraordinary gift: a way to travel between distant lands without crossing the distance that separates them. They became the means by which an ancient order subdued those lands. The Valley's people believe the roads are folklore precisely because the guilds defeated that order and closed the roads to ordinary travel. The cult, however, never abandoned the network. It secretly sustains the remaining passages, controls who can use them, and is rebuilding its old power.
+
+The irony is that the Valley's isolation was initially an act of liberation. Centuries later the very isolation that kept the people free helps their former oppressors conceal their return.
+
+## The age of the open roads
+
+Long before the Valley was isolated, travellers discovered stretches of an intermediate world between familiar places. A roadway through this realm could reach places that were impossibly distant on ordinary maps. Its ancient crossings connected the Valley with Ireland and other lands. The early roadkeepers built bridges, milestones, wayhouses and gates around those crossings; the network allowed merchants, pilgrims and travellers to move between worlds.
+
+The roads did not make Ireland and the Valley the same place. Both have their own people, customs and geography, and travel through the intermediate realm takes real effort. A milestone might name a destination whose distance has no meaning outside the network.
+
+Leave the origins of the intermediate realm and the identity of its earliest roadbuilders unknown for now. They are potential later discoveries, not facts to explain in the opening.
+
+## The first occupation and liberation
+
+The ancient cult gradually took control of the crossing houses. It could choke trade, stop people from leaving, and move its followers and prisoners through routes no ordinary army could follow. It made the freedom to travel a privilege granted by its rulers.
+
+The Guild of the Soaring Winds led the liberation of Schnitzelfritz. Its mages did not simply win a grand battle; they broke the occupation's ability to send reinforcements. At a decisive crossing they drove the cult back through an ancient gate and sealed the route. The guild's sacred charge became to guard the Valley's freedom and keep the crossings out of the cult's hands. Other guilds may have aided the resistance; the Soaring Winds' foundational victory remains their own.
+
+An eventual playable flashback can show the guild's first victory with the same wind shield and gate-sealing technique John uses in his modern rescue. The player should recognize the visual echo before fully understanding it.
+
+## Why nobody believes in Ireland
+
+The victory cut the Valley off from ordinary passage. Over generations, abandoned stations fell into ruin, maps lost their usefulness and testimony about places outside the Valley became folklore. Ireland's stories about fairies and impossible disappearances are the other side of the same history. Both societies have sincere, reasonable grounds for accepting their ordinary world as the whole of reality.
+
+The cult secretly sustains a handful of surviving links. No one else knows how many are still active, so travellers who disappear are written off as runaway debtors, missing persons, fairy victims, or people who have supposedly "gone to Ireland." There need not be a worldwide memory spell. Isolation, time, and the cult's deliberate suppression of evidence suffice.
+
+Leprechauns could be an exception: their elders preserve strange fragments of old routes and recognise a place Jim describes. They do not need to know everything; some of their accounts may contradict each other.
+
+## What the roads are like now
+
+The intermediate realm is falling apart. Think abandoned causeways suspended over a misty gulf, old street lamps burning where there is no town, successive gates that face landscapes belonging to different worlds, and road signs pointing toward places no one in the Valley has seen. It should have beauty and melancholy as well as danger. Roads have collapsed; doors that once led somewhere may open on empty space. A lost wayhouse can still contain ordinary objects brought there by generations of travellers.
+
+Proposed rules to keep magic understandable: a usable passage needs an intact crossing at each end and a maintained connection between them. A key, seal or marker can identify an endpoint, but it does not create a route by itself. A guild's ward can close an existing gate or deny entry, at a cost to the caster. Reopening a route requires knowledge and effort, rather than simply casting a stronger spell. Cult corridors are vulnerable, finite and progressively discoverable; the cult cannot teleport wherever it wants.
+
+## The modern conspiracy
+
+The cult buys the allegiance of corrupt wind mages with fortune, influence and empty promises of greatness. The mages begin by exploiting commerce: draining settlements through extortion, controlling freight and weakening the old defenses. Their betrayal tears apart the very institution charged with keeping the cult out. John understands the scale of the danger long before his friends know what he used to be.
+
+The cult is moving people and goods through hidden channels. Its exact ultimate purpose for each captive is still open. Jim witnesses evidence in Ireland, accepts the stranger's pint and becomes one of its prisoners. The ordinary paperwork, barrels, witness disappearances, and sealed freight arch are fragments of the same system, not independent mysteries. Keep the Temporary House's precise original purpose and the captives' fate unresolved until later chapters.
+
+## A gradual reveal, not one exposition scene
+
+| Stage | What Jim and the player learn |
+|---|---|
+| Ireland and the Temporary House | People are disappearing. Freight and a peculiar route are connected. Jim has firsthand evidence but no explanation. |
+| Village and Trade Town | Documents, the Returning Hare freight knot, the Receiving Halls and a sealed arch demonstrate that the routes operate today. Do not rebrand the existing brewery emblem itself as the cult's symbol. |
+| Occupied settlements | Rogue wind mages are exploiting towns; Jim sees effects of a wider conspiracy. Farty is visibly troubled by their techniques. |
+| Farty's power reveal | A familiar-seeming army uses unfamiliar lightning. Farty drives it back and seals a crossing. The audience sees his power, not his entire past. |
+| John's Tragedy | John explains the guild's sacred duty, the first liberation and betrayal. His friends persuade him that freeing towns is insufficient while the guild remains captured. |
+| Reclaiming the Guild | Restore a defender institution and learn enough to confront the lost-road network. John regains his guildmaster attire. |
+| Beyond the Valley | Travel through the decaying intermediate realm, discover old routes, reach other lands and uncover what the cult is actually rebuilding. This begins another large act, not the end of the game. |
+
+## Open decisions
+
+- Were the roads discovered or constructed, and by whom?
+- Why is the intermediate realm decaying? Did the closing of the roads cause it, or is the cult exploiting an older failure?
+- What does the cult ultimately want from the people it takes? What became of the publican and the other Irish pub occupants?
+- Was the wind guild's founding victory the closure of a single decisive road or a campaign across several crossings?
+- Are Ireland, Germany and other locations important in their own right or mainly part of a much bigger geography?
+- The cult's true title and rank structure remain unnamed.
+
+No existing dialogue, quest, or asset needs to be changed until these proposals are reviewed. Preserve the current reveal order and Jim's urgency to find a way home.
