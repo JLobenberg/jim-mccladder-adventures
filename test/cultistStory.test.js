@@ -201,3 +201,9 @@ test("two original-voice rescue panels trigger once per playback at verified fil
  assert.equal(nextRescueCue(29,seen),null);seen.clear();assert.equal(nextRescueCue(9.667,seen).id,"arrival");
  assert.equal(new Set(RESCUE_CUES.map(c=>c.art)).size,2);
 });
+
+test("grounded Last Stand master is complete, preserving the precise prior audio and timing",()=>{
+ const hash=createHash("sha256");
+ for(let i=0;i<6;i++)hash.update(readFileSync("assets/plot/power/last-stand/grounded-"+String(i).padStart(2,"0")+".bin"));
+ assert.equal(hash.digest("hex"),"8fb451e5995e0bdd4693b95205629ecfc373520d88a31557e40d993d70fbb0e2");
+});

@@ -1251,7 +1251,7 @@ if (blockedContinue && params.has("skiptitle")) {
 let preview = null;
 const introMode=introductionMode(campaign.id,room.id,chapterRun?.id);
 const introView=introMode ? introductionView(interact,introMode==="preview" ? exitToTitle : null) : null;
-const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js?v=farty-rescue-panels1") : null;
+const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js?v=farty-grounded1") : null;
 const openLastStand=lastStandVideo?.openLastStand;
 lastStandVideo?.prepareLastStand().catch(()=>{});
 const cultistView=duelStory ? (await import("./render/cultistPanels.js?v=hooded-reactions1")).cultistPanels(stageEl,interact,speech,crossing.shots,room.conversations,(scene,i)=>{if(scene==="cultist_escape"&&i===2)arcSfx?.play("panelArc");}) : null;

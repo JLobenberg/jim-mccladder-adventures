@@ -1,8 +1,8 @@
-// The delayed-reveal cut uses the approved audio and original sprite render. Prior approved master remains in approved-*.bin.
+// Grounded-reveal cut retains the precise delayed timeline and AAC stream. Prior approved and delayed masters remain intact.
 let media;
 export function prepareLastStand(){
   if(media)return media;
-  const pending=Promise.all(Array.from({length:6},(_,i)=>fetch("./assets/plot/power/last-stand/delayed-"+String(i).padStart(2,"0")+".bin").then(r=>{if(!r.ok)throw Error("Last Stand media unavailable");return r.arrayBuffer();}))).then(parts=>new Blob(parts,{type:"video/mp4"}));
+  const pending=Promise.all(Array.from({length:6},(_,i)=>fetch("./assets/plot/power/last-stand/grounded-"+String(i).padStart(2,"0")+".bin").then(r=>{if(!r.ok)throw Error("Last Stand media unavailable");return r.arrayBuffer();}))).then(parts=>new Blob(parts,{type:"video/mp4"}));
   media=pending;pending.catch(()=>{if(media===pending)media=null;});return pending;
 }
 export const HORDE_LINE={time:3.1,duration:2.51,text:"Great Mercivul Jayyzus!",path:"./assets/audio/voices/cultist/bark-horde.mp3"};
