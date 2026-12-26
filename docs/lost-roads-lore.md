@@ -136,3 +136,13 @@ Jeremy raised a meaningful choice about reopening gates: perhaps there are risks
 6. **Lost Roads expeditions:** explore the Expanse, known regional routes, unknown junctions and the cult's deeper roads. Reveal the scale of the conspiracy gradually. The road network continues beyond the Valley into future major acts, and may become a stewardship obligation.
 
 No new map, dialogue, gate behavior, fast-travel feature, faction or campaign integration is authorized by this planning record alone. Use it to guide later scoped work; retain Test 6 continuity and keep Test 5 untouched.
+
+
+### Gate taxonomy — December 26, later direction
+
+Jeremy distinguishes **two kinds of crossing**, by their scale and function, within the same Lost Roads network:
+
+- **Major Road Gates** (working designation): large monumental stone entrances, historically defended by the wind guild. They connect to the wider Lost Roads and the substantial intermediate expanses that lead toward specific outside-world regions or deeper unknown routes. The gate that Farty seals during his power reveal is one of these. The standalone Expanse study depicts the far side of a major crossing; its eventual geographic placement is deliberately undecided.
+- **Minor Threshold Gates** (working designation): smaller entrances/exit thresholds that link a local intermediate complex to the Valley or another part of the routes. Jim's opening escape from the Temporary House through the Last Threshold toward Barstool Meadow is the established example. The Barstool gate belongs to that Ireland-connected route, but is not itself a direct doorway to every destination. This explains why the small bridge/chasm in the opening and the vast Expanse can belong to one realm without being the same scale or map.
+
+Both share the established stone architecture and Twin Currents medallion language, with different scale and setting. The distinction is not inconsistent magic: routes have regional and local segments. **Names and detailed crossing mechanics remain working terms**, but the two-tier distinction is the new author direction. No immediate gameplay or art changes; preserve existing maps, seals and flags.
