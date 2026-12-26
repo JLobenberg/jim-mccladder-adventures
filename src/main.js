@@ -1,4 +1,4 @@
-import {folklorePlacements,attachFolklore,stepFolklore,folklorePoses,folkloreConversations} from "./sim/folklore.js";
+import {folklorePlacements,attachFolklore,stepFolklore,folklorePoses,folkloreConversations,nearFolklore} from "./sim/folklore.js";
 import {folkloreSheets} from "./render/folkloreSprites.js";
 import { isAwakening } from "./data/world/awakening.js";
 import { createFirstFight } from "./story/firstFight.js";
@@ -776,7 +776,7 @@ function interact(choice, space = false) {
   if (!dialogueInput.allowWorldPress() || state.player.defeated) return;
   if (company && journal.open) return;
   if (company?.active) return;
-  const hit = findInteractable(state);
+  const hit = findInteractable(state) ?? nearFolklore(state,folklore);
   if (fifth && hit) {
     const scene = rivals.stationScene(hit.target,story);
     if (scene) {
@@ -899,6 +899,7 @@ function promptFor(hit) {
   if (target?.device?.item && story.get(target.device.flag))
     return target.device.flag.startsWith("wl_") ? "Seal recovered" : "Chest opened";
   if (!target?.dialogue && !target?.device) return null;
+  if(target.dialogue==="folklore_gold")return `${device === "touch" ? "Use" : talkKey()}: inspect pot of gold`;
   const action = (fifth && rivals.talkPrompt(target,story)) || (hit.kind === "npc"
     ? rivals?.talkPrompt?.(target, story) ?? "talk to " + target.name
     : target.prompt || "inspect");
@@ -2182,7 +2183,7 @@ function frame(now) {
   if(started && folklore.length && !pausedForUI() && !invOpen && !journal.open && !state.player.defeated){
     folkloreTime+=playSeconds;stepFolklore(state,folklore,folkloreTime,playSeconds);
   }
-  const near = townShot?.active || daybreak || journal.open || invOpen || company?.active || dialogue.isOpen || pauseOpen ? null : findInteractable(state);
+  const near = townShot?.active || daybreak || journal.open || invOpen || company?.active || dialogue.isOpen || pauseOpen ? null : (findInteractable(state) ?? nearFolklore(state,folklore));
   // In the isolated preview, follow the ledger choice with the actual bar follow-up.
   if (chapterRun?.id==="intro_tap" && !company.active && !pausedForUI() &&
       story.get("gi_tap") && !story.get("gi_brief")) company.begin("gi_handwriting");

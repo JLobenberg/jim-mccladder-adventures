@@ -1,6 +1,6 @@
 // Optional wildlife only, never combat targets or solid NPC footprints.
 import {activeColliders} from "./gates.js";
-import {resolveWorld} from "./collision.js";
+import {resolveWorld,rayHitsBox} from "./collision.js";
 const p=(id,name,character,x,y)=>({id,name,character,x,y,facing:"south",dialogue:character,footprint:{w:.55,d:.48}});
 export function folklorePlacements(campaign,room){
  if(campaign!=="test6")return [];
@@ -44,3 +44,15 @@ export function stepFolklore(state,actors,elapsed,dt){
 }
 export const folklorePoses=(actors,t)=>actors.map(n=>({id:n.id,x:n.x,y:n.y,facing:n.vector,walk:n.character==="fairy"?t*1.8:n.walk,moving:n.character==="fairy"||n.moving,
  ...(n.character==="fairy"&&{lift:.14+.1*Math.sin(t*4+n.origin)})}));
+
+// The tiny flitting sprites have a little extra conversation reach. Facing is
+// unnecessary when close, but no conversation through a wall.
+export function nearFolklore(state,actors){
+ let hit=null;
+ for(const n of actors){const dx=n.x-state.player.x,dy=n.y-state.player.y,d=Math.hypot(dx,dy);
+  if(d>1.55||hit&&d>=hit.distance)continue;
+  if(d&&activeColliders(state).some(w=>rayHitsBox(state.player.x,state.player.y,dx/d,dy/d,w,0,0,d-.05)))continue;
+  hit={target:n,npc:n,kind:"npc",distance:d};
+ }
+ return hit;
+}
