@@ -66,3 +66,11 @@ The cult is moving people and goods through hidden channels. Its exact ultimate 
 - The cult's true title and rank structure remain unnamed.
 
 No existing dialogue, quest, or asset needs to be changed until these proposals are reviewed. Preserve the current reveal order and Jim's urgency to find a way home.
+
+## Geographic and visual continuity — crossing design
+
+Jeremy's direction for Farty's reveal: cultists enter the Valley from the intervening realm through a stone gate the wind mages historically guarded. Farty repels them through that gate and seals their entry to the Valley, not just the other side of an ordinary river. The Valley side is ordinary earth and vegetation. Behind the gate, a stone bridge spans a visibly bottomless, energetic void; the surviving road leads toward the unnatural intermediate realm, not an ordinary forest. The magical ward is visibly driven by Farty's air magic and blocks the crossing.
+
+Proposed geography: scattered fortified crossing sites, rather than a continuous perimeter wall. This one stands at a ravine. The intact bridge and ancient threshold give passage a physical, navigable shape even if the gate connects places that cannot be reached by conventional geography. An open gate admits traffic only when its route is sustained; a closed and warded gate denies access at this endpoint without destroying the entire network. Exact map placement and the full crossing rules remain to be designed.
+
+When revising John's Tragedy later, consider showing the original guild defending recognizable stone crossing architecture against cultists emerging from the other realm. The earlier rescue scene will then be a visual echo, and John's explanation will put that familiar technique into historical context. Do not replace the existing flashback art or voices until that script revision is reviewed.
