@@ -87,6 +87,14 @@
       "loop": true,
       "volume": 0.6,
       "use": "Test 6: Jim’s Cottage / waking up"
+    },
+    {
+      "id": "the-hooded-stranger",
+      "file": "the-hooded-stranger.mp3",
+      "title": "The Hooded Stranger",
+      "loop": true,
+      "volume": 0.66,
+      "use": "Connected first cultist story prototype only: meeting, fight, escalation; quiet and approved film silent"
     }
   ]
 }

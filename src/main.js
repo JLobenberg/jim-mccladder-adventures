@@ -61,6 +61,7 @@ import { createRenderer } from "./render/renderer.js";
 import { loadAssetDefs } from "./loader.js";
 import { TITLE_MUSIC, openingMusic } from "./data/music.js";
 import { createMusic, startRegionMusic } from "./audio/music.js";
+import { createCultistScore,CULTIST_SCORE } from "./audio/cultistScore.js";
 import { installTitleArt } from "./ui/titleArt.js";
 import { createRumble } from "./input/rumble.js";
 import { createSfx, createWritingCue, dialogueSound, COMBAT_SFX, FARTY_COMBAT_SFX, FART_SFX, ITEM_SFX, fx, combatCues, WARDEN_SFX, wardenCue } from "./audio/sfx.js";
@@ -305,6 +306,7 @@ const mixKey = (layout || regionalMix) && room.musicPlaylist?.length
 const dungeonAudio = shell?.(musicTracks.length ? mixKey ?? room.dungeon?.id : null,
   musicTracks, started && params.has("playing"), regionalMix);
 const music = dungeonAudio?.music ?? createMusic({ tracks: musicTracks });
+const cultistScore=duelStory&&musicTracks.some(t=>t.id===CULTIST_SCORE)?createCultistScore(music):null;
 music.setHidden(document.hidden);
 const speech=createSpeech(music,duelStory ? crossing.voices : undefined);
 window.addEventListener("pagehide",speech.stop);
@@ -1115,7 +1117,7 @@ if (arrival) { // we arrived through a fade-out: fade back in
 function leave(url, stayFaded, to) {
   if (leaving) return;
   leaving = true;
-  speech.stop();
+  speech.stop();cultistScore?.stop();
   if (to?.hoist) fadeEl.textContent = "Old hoist · " + to.hoist + " to " + places[to.room];
   if (stayFaded) {
     const back = to && returnDirection(registry[to.room],to,room.id);
@@ -1826,7 +1828,7 @@ window.addEventListener("keydown", (e) => {
 // visibility should pause a shared dungeon track.
 const musicDoc = dungeonAudio?.music ? fsDoc : document;
 function stopGameFx(){arcSfx?.stop();sfx.stop();combatSfx.stop();itemSfx.stop();wardenSfx?.stop();machinerySfx?.stop?.();innSfx?.stop?.();stage?.stopSounds?.();preview?.stopSounds?.();}
-window.addEventListener("pagehide",stopGameFx);
+window.addEventListener("pagehide",()=>{stopGameFx();cultistScore?.stop();});
 const onVisibility = () => {
   if (musicDoc !== document && musicDoc.hidden) stopGameFx();
   music.setHidden(musicDoc.hidden);
@@ -2146,7 +2148,7 @@ function frame(now) {
   if(duelStory && started && !menuOpen() && !leaving && !state.player.defeated){
     const pending=crossing.pendingPresentation(state);
     if(pending==="last_stand" && !preview && !dialogue.isOpen){
-      clearActions();stopGameFx();preview=openLastStand(()=>{preview=null;exitToTitle();},music);
+      clearActions();stopGameFx();cultistScore?.stop();preview=openLastStand(()=>{preview=null;exitToTitle();},music);
     }else if(pending && pending!=="last_stand" && !dialogue.isOpen && !preview){
       clearActions();dialogue.open(pending);
     }
@@ -2228,7 +2230,8 @@ function frame(now) {
   if (music.muted && !fxWasMuted) { speech.stop(); stopGameFx(); }
   fxWasMuted=music.muted;
   const inPub = started && c01Pending && company.scene === "wild_pint";
-  music.update(frameSeconds, preview?.mix ?? (pauseOpen ? 0.5 : inPub ? 0.75 : 1));
+  const scoreMix=cultistScore&&started&&!leaving?cultistScore.update(state.midgame.phase,frameSeconds):1;
+  music.update(frameSeconds, (preview?.mix ?? (pauseOpen ? 0.5 : inPub ? 0.75 : 1))*scoreMix);
   // The pub owns the full frame. Keep input, dialogue and music above
   // running, but don't render a hidden dungeon or repaint its HUD.
   if (inPub || (crossing && preview)) {

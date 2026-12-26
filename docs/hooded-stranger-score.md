@@ -1,0 +1,5 @@
+# The Hooded Stranger
+
+Original instrumental ElevenLabs Music v2 game cue, generation OYMgOj52EeerTBDY8roN (flow F2EUzFpHnYbMdP1IMyYq). 75 seconds generated; retained first 69.5 seconds, removing the nearly silent tail, applying short edge fades and 1.6 dB attenuation for headroom, and encoding as stereo 48 kHz 160kbps MP3. One requested take, 562.375 included-plan credits. No protected source material or existing song was used.
+
+The connected development meeting starts the cue at 40% of its usual level under the confrontation dialogue; the same looping player rises to full score level for the boss fight without restarting. Escape dialogue lowers the score and the brief quiet beat fades it out. Reinforcements resume the score. At Farty's approved cinematic handoff, the score is explicitly released before opening the exact existing film; the film keeps its own sound design. Music is muted and hidden by the same game player and stops on room departure/exit. No campaign region or original preview soundtrack changes.

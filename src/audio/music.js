@@ -122,6 +122,21 @@ export function createMusic({
       if (!unlocked) { pendingList = list; return; }
       start(introId || list[0], fadeSeconds, false);
     },
+    // Explicit silence/release for an encounter ending in an approved film.
+    // Do not leave a pending cue or outgoing fade that could restart on
+    // the next unlock or tab visibility change.
+    stop() {
+      for (const t of [current, ...fading]) {
+        if (!t) continue;
+        t.audio.pause();
+        if (typeof t.audio.removeAttribute === "function") {
+          t.audio.removeAttribute("src");
+          t.audio.load?.();
+        }
+      }
+      current=null; fading.length=0; list=null; pendingList=null; pendingId=null;
+      introId=null; listIndex=0; nextIn=null;
+    },
     // Try on room entry, then retry on user input if autoplay was blocked.
     unlock() {
       unlocked = true;

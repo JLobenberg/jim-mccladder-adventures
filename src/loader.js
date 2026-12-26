@@ -25,7 +25,7 @@ export async function loadAssetDefs(base = "./assets") {
     getJson(`${portraitRoot}/manifest.json`, true),
     getJson(`${base}/dialogue/dialogue.json`, true),
     getJson(`${base}/sprites/manifest.json`, true),
-    getJson(`${base}/audio/music/manifest.json?v=ireland-morning1`, true),
+    getJson(`${base}/audio/music/manifest.json?v=hooded-score1`, true),
     getJson(`${base}/ui/dialogue-ui.json`, true),
     getJson(`${base}/story/quests.json`, true)
   ]);
