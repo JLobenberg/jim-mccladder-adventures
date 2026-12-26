@@ -69,7 +69,7 @@ import { createBossBar } from "./ui/bossBar.js";
 import { loadDialoguePortraits } from "./ui/portraits.js";
 import { createDialogueView } from "./ui/dialogueView.js";
 import { createSpeech } from "./audio/speech.js";
-import { ends as introEnds, introductionStarts, introductionView } from "./render/introductions.js";
+import { ends as introEnds, introductionMode, introductionStarts, introductionView } from "./render/introductions.js";
 import { openBetrayal } from "./render/betrayal.js";
 import { openDrink } from "./render/drink.js";
 import { strangerScene } from "./render/stranger.js";
@@ -1175,7 +1175,8 @@ if (blockedContinue && params.has("skiptitle")) {
   warnUnreadable();
 }
 let preview = null;
-const introView=introId(chapterRun?.id)?introductionView(interact,exitToTitle):null;
+const introMode=introductionMode(campaign.id,room.id,chapterRun?.id);
+const introView=introMode ? introductionView(interact,introMode==="preview" ? exitToTitle : null) : null;
 function titleAction(action) {
   if (leaving) return;
   if(action==="controller"){preview=controllerTest(gamepad,()=>{preview=null;});return;}
@@ -2084,8 +2085,8 @@ function frame(now) {
       story.get("gi_tap") && !story.get("gi_brief")) company.begin("gi_handwriting");
   const page = stage?.visual.memory?.page ?? dialogue.view();
   dialogueView.render(page, promptFor(near));
-  if (introView && !leaving && story.get(introEnds[chapterRun.id])) exitToTitle();
-  introView?.(company,page,pauseOpen||leaving);
+  if (introMode==="preview" && !leaving && story.get(introEnds[chapterRun.id])) exitToTitle();
+  introView?.(company,page,!started||pauseOpen||leaving);
   dialogueInput.rendered(page.choices);
   if (writingCue(page, now) && !pauseOpen) sfx.play("write");
   { const s = dialogueSound(dialogueWasOpen, dialogue.isOpen); dialogueWasOpen = dialogue.isOpen; if (s) sfx.play(s); }

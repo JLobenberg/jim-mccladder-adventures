@@ -20,6 +20,13 @@ export function introductionStarts(chapters) {
 // Zero-based beats, including timed cues. The campaign director still owns
 // dialogue, input, both blasts and the transition to the family recipe.
 export const ends={intro_melvin:"co_seal",intro_tap:"gi_brief",intro_farty:"co_pies"};
+// The director owns first visits and restored beats. Only disposable previews
+// can skip the second bar interaction or leave the room on a completion flag.
+export function introductionMode(campaign,room,chapter){
+  if(campaign!=="test6")return null;
+  if(Object.hasOwn(ends,chapter))return "preview";
+  return ["dry_arrival","dry_tap","dry_village"].includes(room)?"campaign":null;
+}
 const shots={
   meeting:[[0,"hedge"],[2,"bow"],[16,"hand"],[21,"seal"]],
   publican:[[0,"shoes"],[7,"mark"],[13,"ledger"]],
@@ -46,7 +53,7 @@ export function introductionView(advance,exit) {
     #intro-preview strong{display:block;color:#ffc769;font-size:1.3em;margin-bottom:.4em}
     #intro-preview nav{display:flex;justify-content:space-between}
     #intro-preview button{padding:.55em 1em;border:1px solid #856236;border-radius:6px;font:bold clamp(16px,2.4vmin,26px) Georgia;background:#30241a;color:#ffe3ae}
-    #intro-preview button:last-child{background:#f4c779;color:#28190b}
+    #intro-preview nav button:last-child{background:#f4c779;color:#28190b}
     #intro-preview aside button{display:block;font-size:.85em;margin:.3em 0;text-align:left}
     #intro-preview aside button[aria-pressed=true]{background:#f4c779;color:#28190b}
     @media(max-aspect-ratio:1/1){#intro-preview:not([hidden]){grid-template-columns:1fr;grid-template-rows:46% 1fr}}
@@ -54,7 +61,11 @@ export function introductionView(advance,exit) {
     <nav><button>Exit</button><button>Next</button></nav></section>`;
   document.body.append(el);
   const [quit,next]=el.querySelectorAll("button"),image=el.querySelector("img");
-  quit.onclick=exit;
+  if(exit)quit.onclick=exit;
+  else{
+    quit.remove();
+    next.style.marginLeft="auto";
+  }
   image.onclick=next.onclick=()=>{if(!next.disabled)advance();};
   const choices=el.querySelector("aside");
   let last,menu;

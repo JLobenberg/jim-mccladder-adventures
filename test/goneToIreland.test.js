@@ -387,3 +387,20 @@ test("returning from a village shortcut or legacy village save reaches the north
   game.buildTrial(save);
   assert.equal(save.player.y,w.dry_crossing.spawns.north.y);
 });
+
+for(const choice of [0,1,2])test("Dry Tap answer "+choice+" preserves the separate counter, parcel and cottage triggers",()=>{
+  const a=run("tap");
+  a.auto("publican",12,8.75,choice);
+  assert.equal(!!a.g("gi_told_horse"),choice===1);
+  assert.ok(a.g("gi_tap")&&!a.g("gi_brief"));
+  a.goal("gi_brief");
+  a.enter("dry_tap");
+  a.talk("publican");
+  assert.ok(a.g("gi_brief")&&!a.g("co_publican"));
+  a.goal("gi_post");
+  a.talk("gi_mail",3);
+  assert.ok(a.g("co_publican")&&!a.g("co_friends"));
+  a.enter("dry_village");
+  a.auto("entrance",38,27);
+  assert.ok(a.g("co_pies")&&a.g("co_friends"));
+});

@@ -6,7 +6,7 @@ import {next} from "../src/data/goneToIreland/scenes.js";
 import {hedge,hand,county,handwriting} from "../src/data/goneToIreland/lines.js";
 import {lines} from "../src/data/test5/lines.js";
 import {createStory} from "../src/story/story.js";
-import {introductionStarts,shot} from "../src/render/introductions.js";
+import {introductionStarts,introductionMode,shot} from "../src/render/introductions.js";
 
 test("illustrated starts enter the real triggers without editing chapter saves",()=>{
   const before=JSON.stringify(chapters);
@@ -30,4 +30,17 @@ test("each introduction panel covers one continuous run of actual beats",()=>{
   assert.deepEqual(panels,["hedge","bow","hand","seal","shoes","mark","ledger","referral","welcome","reaction","offer","table"]);
   for(const name of panels)assert.equal(readFileSync(new URL("../assets/plot/introductions/"+name+".webp",import.meta.url)).toString("ascii",8,12),"WEBP");
   assert.equal(shot("friends",0),undefined);
+});
+
+test("only Plot Devices exits after a meeting, ordinary chapters continue",()=>{
+  for(const [room,chapter,preview] of [["dry_arrival","meadow","intro_melvin"],["dry_tap","tap","intro_tap"],["dry_village","village","intro_farty"]]){
+    assert.equal(introductionMode("test6",room,preview),"preview");
+    for(const id of [undefined,chapter]){
+      assert.equal(introductionMode("test6",room,id),"campaign");
+      for(const campaign of ["test5","adventure","test4"])assert.equal(introductionMode(campaign,room,id),null);
+    }
+  }
+  assert.equal(introductionMode("test6","wild_halls"),null);
+  for(const scene of ["wild_pint","friends","gi_parcels","gi_slate","tap","supper"])assert.equal(shot(scene,0),undefined);
+  for(const scene of ["gi_asking","gi_address"])assert.equal(shot(scene,0),"ledger");
 });
