@@ -19,7 +19,7 @@ export function introductionStarts(chapters) {
 
 // Zero-based beats, including timed cues. The campaign director still owns
 // dialogue, input, both blasts and the transition to the family recipe.
-export const ends={intro_melvin:"co_seal",intro_tap:"gi_brief",intro_farty:"co_pies"};
+export const ends={intro_melvin:"co_seal",intro_tap:"gi_brief",intro_farty:"co_friends"};
 // The director owns first visits and restored beats. Only disposable previews
 // can skip the second bar interaction or leave the room on a completion flag.
 export function introductionMode(campaign,room,chapter){
@@ -33,8 +33,9 @@ const shots={
   gi_asking:[[0,"ledger"]],
   gi_address:[[0,"ledger"]],
   gi_handwriting:[[0,"referral"]],
-  entrance:[[0,"welcome"],[2,"reaction"]],
-  pies:[[0,"offer"],[4,"table"]]
+  entrance:[[0,"farty-entrance-welcome"],[1,"farty-entrance-boast"],[2,"farty-entrance-blast1"],[5,"farty-entrance-retort"],[7,"farty-entrance-blast2"]],
+  pies:[[0,"farty-pies-offer"],[4,"farty-pies-table"],[8,"farty-pies-chair"]],
+  friends:[[0,"farty-friends-bills"],[6,"farty-friends-decision"]]
 };
 export function shot(scene,beat) {
   return shots[scene]?.findLast(([start])=>beat>=start)?.[1];
@@ -77,7 +78,7 @@ export function introductionView(advance,exit) {
       last=id;
       image.src=new URL("../../assets/plot/introductions/"+id+".webp",import.meta.url).href;
       el.querySelector("header").textContent=director.scene==="meeting"?"Barstool Meadow":
-        ["entrance","pies"].includes(director.scene)?"Eastern Lane":"The Dry Tap";
+        ["entrance","pies","friends"].includes(director.scene)?"Eastern Lane":"The Dry Tap";
     }
     const signature=JSON.stringify(page.choices);
     if(menu!==signature){
