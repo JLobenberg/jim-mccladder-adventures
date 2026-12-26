@@ -5,8 +5,8 @@
   "status": "review; standalone assets, not runtime integration",
   "selection_method": "Technical objective waveform ranking: valid decode, event duration and onset, decoded samples above full scale (MP3 overshoot may contribute), natural decay, DC, transient crest for hits. Subjective listening not performed. Review selected effects for semantic fidelity and in-game mix before release.",
   "processing": "Trim relative active envelope with short margins, remove DC, 2 ms attack/declick and 12\u201328 ms release fade, per-effect peak ceilings with gain capped +18 dB (+24 dB for clean low-level keg thump); no added dynamics or compression or pitch changes.",
-  "total_source_takes": 104,
-  "decoded_takes": 104,
+  "total_source_takes": 210,
+  "decoded_takes": 210,
   "missing_effects": [],
   "unavailable_takes": [],
   "effects": [
@@ -2389,6 +2389,2396 @@
       "fade_out_ms": 12.0,
       "sha256": "c3dcaf2c962929b4b3a37f9c7ba76d6864e87a19efdb34ca39f3bd8a873f0f68",
       "alternates": []
+    },
+    {
+      "effect": "knock-single",
+      "path": "assets/audio/sfx/elevenlabs-v1/knock-single.wav",
+      "generation_id": "2UNsolpcoR9S1DRp9ESp",
+      "session_id": "BHYz9wvCBg4p3idzystO",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One isolated firm knuckle tap on an old oak door. Single short dry hollow wood knock, one perceptible impact only, no other repeats, no echo, no voices or music.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.48,
+        "onset_ms": 0.0,
+        "active_seconds": 0.3257,
+        "trim_start_sample": 0,
+        "trim_end_sample": 7732,
+        "source_peak_dbfs": -29.5,
+        "source_rms_dbfs": -46.71,
+        "crest_db": 17.2,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -44.79,
+        "dc_offset": -0.000135,
+        "initial_rms_db": -35.83,
+        "distinct_impulse_peaks": 1,
+        "impulse_ms": [
+          92.5
+        ]
+      },
+      "selection_score": 0.7278,
+      "processed_seconds": 0.3507,
+      "target_peak_dbfs": -8,
+      "gain_db": 18,
+      "peak_dbfs": -13.71,
+      "rms_dbfs": -27.77,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "5d25511b7fe8808f282fd0bb3196e6c95371b4803dc296c7c1c745918adfe9bb",
+      "alternates": [
+        {
+          "generation_id": "u1W8bYA9q6tnMcd6D4Dp",
+          "score": 11.4226,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.361,
+            "trim_start_sample": 0,
+            "trim_end_sample": 8510,
+            "source_peak_dbfs": -38.82,
+            "source_rms_dbfs": -56.1,
+            "crest_db": 17.28,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -32.53,
+            "dc_offset": 2.5e-05,
+            "initial_rms_db": -47.93,
+            "distinct_impulse_peaks": 2,
+            "impulse_ms": [
+              72.7,
+              215.6
+            ]
+          }
+        },
+        {
+          "generation_id": "NHyyH33eNtbDaCRb27nx",
+          "score": 21.5091,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.2384,
+            "trim_start_sample": 0,
+            "trim_end_sample": 5808,
+            "source_peak_dbfs": -42.13,
+            "source_rms_dbfs": -54.88,
+            "crest_db": 12.76,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -28.65,
+            "dc_offset": 0.00086,
+            "initial_rms_db": -45.93,
+            "distinct_impulse_peaks": 3,
+            "impulse_ms": [
+              13.7,
+              74.6,
+              131.9
+            ]
+          }
+        },
+        {
+          "generation_id": "li5nY3dubFG5rip7r3rD",
+          "score": 31.1638,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.3518,
+            "trim_start_sample": 0,
+            "trim_end_sample": 8309,
+            "source_peak_dbfs": -35.28,
+            "source_rms_dbfs": -50.81,
+            "crest_db": 15.53,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -37.74,
+            "dc_offset": 0.000985,
+            "initial_rms_db": -46.95,
+            "distinct_impulse_peaks": 4,
+            "impulse_ms": [
+              19.0,
+              77.6,
+              137.4,
+              216.2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "effect": "knock-answer-single",
+      "path": "assets/audio/sfx/elevenlabs-v1/knock-answer-single.wav",
+      "generation_id": "uTuIoOg0H9javrBsXEPh",
+      "session_id": "wyYwax1PghG8xFteljCZ",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One isolated lighter higher wooden knock from the far side of a heavy old door, slightly muffled but distinct. Single hit only, no repeated knocks, no voices or music.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.48,
+        "onset_ms": 0.0,
+        "active_seconds": 0.2618,
+        "trim_start_sample": 0,
+        "trim_end_sample": 6324,
+        "source_peak_dbfs": -31.21,
+        "source_rms_dbfs": -45.39,
+        "crest_db": 14.18,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -48.26,
+        "dc_offset": 3.1e-05,
+        "initial_rms_db": -37.14,
+        "distinct_impulse_peaks": 1,
+        "impulse_ms": [
+          13.3
+        ]
+      },
+      "selection_score": 0.7709,
+      "processed_seconds": 0.2868,
+      "target_peak_dbfs": -8,
+      "gain_db": 18,
+      "peak_dbfs": -13.23,
+      "rms_dbfs": -25.16,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "5a131de5084c4464c2005794d8b65565588024857a7b2b75357ec4e69709f335",
+      "alternates": [
+        {
+          "generation_id": "ariqoqrrd04drSnxIgC0",
+          "score": 10.2142,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.3517,
+            "trim_start_sample": 0,
+            "trim_end_sample": 8305,
+            "source_peak_dbfs": -20.02,
+            "source_rms_dbfs": -34.36,
+            "crest_db": 14.34,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -48.11,
+            "dc_offset": -0.000242,
+            "initial_rms_db": -25.05,
+            "distinct_impulse_peaks": 2,
+            "impulse_ms": [
+              27.0,
+              84.8
+            ]
+          }
+        },
+        {
+          "generation_id": "pNpV9CL9zOysjEYS28ii",
+          "score": 10.9718,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.48,
+            "trim_start_sample": 0,
+            "trim_end_sample": 10584,
+            "source_peak_dbfs": -30.34,
+            "source_rms_dbfs": -42.9,
+            "crest_db": 12.56,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -35.99,
+            "dc_offset": 0.000149,
+            "initial_rms_db": -34.59,
+            "distinct_impulse_peaks": 2,
+            "impulse_ms": [
+              36.6,
+              126.4
+            ]
+          }
+        },
+        {
+          "generation_id": "jgrxh0gcG8JCa3IdxQ4c",
+          "score": 20.4318,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.3893,
+            "trim_start_sample": 0,
+            "trim_end_sample": 9134,
+            "source_peak_dbfs": -24.18,
+            "source_rms_dbfs": -35.62,
+            "crest_db": 11.44,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -46.96,
+            "dc_offset": -0.002954,
+            "initial_rms_db": -30.33,
+            "distinct_impulse_peaks": 3,
+            "impulse_ms": [
+              11.3,
+              87.2,
+              186.8
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "effect": "memory-echo",
+      "path": "assets/audio/sfx/elevenlabs-v1/memory-echo.wav",
+      "generation_id": "MztxHih25V9yFRY5vcQi",
+      "session_id": "9VnLsIgUBtTGrWq1QWVF",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "A mysterious soft resonant airy hollow reverberation, low ghostly shimmer evolving and fading, one brief non-musical magical sound cue, no melody, voices, or words.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 1.48,
+        "onset_ms": 0.0,
+        "active_seconds": 1.358,
+        "trim_start_sample": 0,
+        "trim_end_sample": 30494,
+        "source_peak_dbfs": -11.13,
+        "source_rms_dbfs": -25.94,
+        "crest_db": 14.81,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -60.38,
+        "dc_offset": 1.7e-05,
+        "initial_rms_db": -22.36
+      },
+      "selection_score": 0.0,
+      "processed_seconds": 1.3829,
+      "target_peak_dbfs": -8,
+      "gain_db": 3.13,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -22.54,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "3eae5aa3904ec88c907ced180447f3d6641fdb8f416a09281294e229c118e1b6",
+      "alternates": [
+        {
+          "generation_id": "QYHd7zyJ6W7zThLemibr",
+          "score": 0.0,
+          "metrics": {
+            "original_seconds": 1.48,
+            "onset_ms": 0.0,
+            "active_seconds": 1.3672,
+            "trim_start_sample": 0,
+            "trim_end_sample": 30697,
+            "source_peak_dbfs": -8.82,
+            "source_rms_dbfs": -24.82,
+            "crest_db": 16.0,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -60.29,
+            "dc_offset": -3.4e-05,
+            "initial_rms_db": -18.49
+          }
+        },
+        {
+          "generation_id": "tEWIfDJGb5PmwBH9CJ7g",
+          "score": 0.0,
+          "metrics": {
+            "original_seconds": 1.48,
+            "onset_ms": 0.0,
+            "active_seconds": 1.2898,
+            "trim_start_sample": 0,
+            "trim_end_sample": 28992,
+            "source_peak_dbfs": -9.47,
+            "source_rms_dbfs": -24.64,
+            "crest_db": 15.17,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -60.34,
+            "dc_offset": -4e-06,
+            "initial_rms_db": -19.67
+          }
+        },
+        {
+          "generation_id": "zRwFSiYuFpywSJgRkIVJ",
+          "score": 0.0,
+          "metrics": {
+            "original_seconds": 1.48,
+            "onset_ms": 0.0,
+            "active_seconds": 1.3668,
+            "trim_start_sample": 0,
+            "trim_end_sample": 30690,
+            "source_peak_dbfs": -9.53,
+            "source_rms_dbfs": -23.23,
+            "crest_db": 13.7,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -58.72,
+            "dc_offset": 1.3e-05,
+            "initial_rms_db": -22.55
+          }
+        }
+      ]
+    },
+    {
+      "effect": "memory-vessel",
+      "path": "assets/audio/sfx/elevenlabs-v1/memory-vessel.wav",
+      "generation_id": "N2Tqjey6XRIQscsclMUM",
+      "session_id": "GdgYyffMMUnnxV1ZYL9T",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "An isolated ceramic vessel gently struck, rounded hollow clay resonance with a quiet magical shimmer, clearly distinct tactile timbre, one cue, no melody or voices.",
+      "available_takes": 3,
+      "source_metrics": {
+        "original_seconds": 0.88,
+        "onset_ms": 0.0,
+        "active_seconds": 0.6635,
+        "trim_start_sample": 0,
+        "trim_end_sample": 15182,
+        "source_peak_dbfs": -29.51,
+        "source_rms_dbfs": -48.95,
+        "crest_db": 19.44,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -41.52,
+        "dc_offset": -3e-05,
+        "initial_rms_db": -37.94
+      },
+      "selection_score": 0.6257,
+      "processed_seconds": 0.6885,
+      "target_peak_dbfs": -8,
+      "gain_db": 18,
+      "peak_dbfs": -13.0,
+      "rms_dbfs": -30.02,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "893612340ba40946b72778b66dfa648427f87cfa779d548f8e0c658b8dba074d",
+      "alternates": [
+        {
+          "generation_id": "HvLLsVUlTBOdh58HwRZR",
+          "score": 0.7678,
+          "metrics": {
+            "original_seconds": 0.88,
+            "onset_ms": 0.0,
+            "active_seconds": 0.7897,
+            "trim_start_sample": 0,
+            "trim_end_sample": 17963,
+            "source_peak_dbfs": -31.54,
+            "source_rms_dbfs": -44.66,
+            "crest_db": 13.12,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -40.62,
+            "dc_offset": -3.6e-05,
+            "initial_rms_db": -36.2
+          }
+        },
+        {
+          "generation_id": "1eElSa7RdAYja8Kr2Krk",
+          "score": 1.2137,
+          "metrics": {
+            "original_seconds": 0.88,
+            "onset_ms": 0.0,
+            "active_seconds": 0.4157,
+            "trim_start_sample": 0,
+            "trim_end_sample": 9717,
+            "source_peak_dbfs": -37.91,
+            "source_rms_dbfs": -57.39,
+            "crest_db": 19.49,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -32.33,
+            "dc_offset": -0.000126,
+            "initial_rms_db": -46.62
+          }
+        }
+      ]
+    },
+    {
+      "effect": "memory-flame",
+      "path": "assets/audio/sfx/elevenlabs-v1/memory-flame.wav",
+      "generation_id": "9IhCJVGHUVvJulbbXAi3",
+      "session_id": "7xu4EMKg8v7mDykxCvIs",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One brief warm magical fire flutter, an ember crackle with soft airy rising shimmer, isolated with a clean fade, no melody or speech.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.88,
+        "onset_ms": 0.0,
+        "active_seconds": 0.7709,
+        "trim_start_sample": 0,
+        "trim_end_sample": 17550,
+        "source_peak_dbfs": -14.37,
+        "source_rms_dbfs": -31.74,
+        "crest_db": 17.37,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -54.45,
+        "dc_offset": 0.000141,
+        "initial_rms_db": -26.62
+      },
+      "selection_score": 0.0237,
+      "processed_seconds": 0.7959,
+      "target_peak_dbfs": -8,
+      "gain_db": 6.38,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -24.94,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "be5969b980b5c78a429945169361a7eb27b44b36f61a9726d0858f9592babbf3",
+      "alternates": [
+        {
+          "generation_id": "f6qRv2iDbtlkItQDbX2X",
+          "score": 0.0574,
+          "metrics": {
+            "original_seconds": 0.88,
+            "onset_ms": 0.0,
+            "active_seconds": 0.6842,
+            "trim_start_sample": 0,
+            "trim_end_sample": 15637,
+            "source_peak_dbfs": -17.74,
+            "source_rms_dbfs": -37.17,
+            "crest_db": 19.43,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -55.46,
+            "dc_offset": 4.5e-05,
+            "initial_rms_db": -24.9
+          }
+        },
+        {
+          "generation_id": "iV4X1YoYKh5z0eMPnbd5",
+          "score": 0.0662,
+          "metrics": {
+            "original_seconds": 0.88,
+            "onset_ms": 0.0,
+            "active_seconds": 0.6521,
+            "trim_start_sample": 0,
+            "trim_end_sample": 14930,
+            "source_peak_dbfs": -18.62,
+            "source_rms_dbfs": -35.11,
+            "crest_db": 16.5,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -55.16,
+            "dc_offset": 5.4e-05,
+            "initial_rms_db": -26.71
+          }
+        },
+        {
+          "generation_id": "tpTHaRzy19vWhHYbFF1D",
+          "score": 0.4871,
+          "metrics": {
+            "original_seconds": 0.88,
+            "onset_ms": 0.0,
+            "active_seconds": 0.316,
+            "trim_start_sample": 0,
+            "trim_end_sample": 7518,
+            "source_peak_dbfs": -27.53,
+            "source_rms_dbfs": -49.98,
+            "crest_db": 22.44,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -44.45,
+            "dc_offset": 3.6e-05,
+            "initial_rms_db": -34.59
+          }
+        }
+      ]
+    },
+    {
+      "effect": "memory-stone",
+      "path": "assets/audio/sfx/elevenlabs-v1/memory-stone.wav",
+      "generation_id": "ARhIcg03oCMcHRC2ROAN",
+      "session_id": "ejlVjQbDFNfBRBsPle6k",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One deep resonant stone tap, old granite vibrating with a compact mineral chime, distinct low tactile timbre, no speech or melody.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.88,
+        "onset_ms": 5.2,
+        "active_seconds": 0.7732,
+        "trim_start_sample": 0,
+        "trim_end_sample": 17714,
+        "source_peak_dbfs": -8.78,
+        "source_rms_dbfs": -31.02,
+        "crest_db": 22.24,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -59.72,
+        "dc_offset": 3e-06,
+        "initial_rms_db": -51.48
+      },
+      "selection_score": 0.0177,
+      "processed_seconds": 0.8034,
+      "target_peak_dbfs": -8,
+      "gain_db": 0.78,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -29.85,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "1b43d5715b293490185c970b49a2f2121c519b980208ab47fd246c278d1e8d4c",
+      "alternates": [
+        {
+          "generation_id": "SS1msm6mz2ANUay86PeY",
+          "score": 0.0377,
+          "metrics": {
+            "original_seconds": 0.88,
+            "onset_ms": 0.0,
+            "active_seconds": 0.7438,
+            "trim_start_sample": 0,
+            "trim_end_sample": 16952,
+            "source_peak_dbfs": -15.77,
+            "source_rms_dbfs": -35.53,
+            "crest_db": 19.76,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -53.76,
+            "dc_offset": 0.000232,
+            "initial_rms_db": -22.09
+          }
+        },
+        {
+          "generation_id": "QJNRM986mMJEWfIzOvK8",
+          "score": 0.0991,
+          "metrics": {
+            "original_seconds": 0.88,
+            "onset_ms": 0.0,
+            "active_seconds": 0.7284,
+            "trim_start_sample": 0,
+            "trim_end_sample": 16612,
+            "source_peak_dbfs": -21.91,
+            "source_rms_dbfs": -38.36,
+            "crest_db": 16.46,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -51.64,
+            "dc_offset": -2.5e-05,
+            "initial_rms_db": -28.14
+          }
+        },
+        {
+          "generation_id": "OUqhNcsc7wJqJsoRfE6K",
+          "score": 0.1679,
+          "metrics": {
+            "original_seconds": 0.88,
+            "onset_ms": 0.0,
+            "active_seconds": 0.7125,
+            "trim_start_sample": 0,
+            "trim_end_sample": 16261,
+            "source_peak_dbfs": -22.97,
+            "source_rms_dbfs": -39.83,
+            "crest_db": 16.87,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -46.37,
+            "dc_offset": -1.6e-05,
+            "initial_rms_db": -29.58
+          }
+        }
+      ]
+    },
+    {
+      "effect": "memory-resonance",
+      "path": "assets/audio/sfx/elevenlabs-v1/memory-resonance.wav",
+      "generation_id": "OHNxwFKEjqLrEjLEvIPN",
+      "session_id": "f2gPlOJhsX9286pGy2rU",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "A clear bright glassy magical resonance, crystalline shimmer blooming and gently fading, single non-musical effect, isolated, no speech.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 1.0,
+        "onset_ms": 0.0,
+        "active_seconds": 0.669,
+        "trim_start_sample": 0,
+        "trim_end_sample": 15302,
+        "source_peak_dbfs": -6.07,
+        "source_rms_dbfs": -23.77,
+        "crest_db": 17.71,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -50.75,
+        "dc_offset": 2.3e-05,
+        "initial_rms_db": -17.72
+      },
+      "selection_score": 0.0,
+      "processed_seconds": 0.694,
+      "target_peak_dbfs": -8,
+      "gain_db": -1.93,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -24.13,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "504d3b7dbe66663135be9736103a7169338921cc1f40e5842814cbea6f964f13",
+      "alternates": [
+        {
+          "generation_id": "lrj7zC3pQH8LmkLYWRAl",
+          "score": 0.0,
+          "metrics": {
+            "original_seconds": 1.0,
+            "onset_ms": 0.0,
+            "active_seconds": 0.6503,
+            "trim_start_sample": 0,
+            "trim_end_sample": 14891,
+            "source_peak_dbfs": -3.68,
+            "source_rms_dbfs": -18.91,
+            "crest_db": 15.24,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -48.34,
+            "dc_offset": -0.000138,
+            "initial_rms_db": -15.15
+          }
+        },
+        {
+          "generation_id": "mAC3NEdhyKXkv4DCNKiw",
+          "score": 0.0,
+          "metrics": {
+            "original_seconds": 1.0,
+            "onset_ms": 0.0,
+            "active_seconds": 0.7106,
+            "trim_start_sample": 0,
+            "trim_end_sample": 16219,
+            "source_peak_dbfs": -6.65,
+            "source_rms_dbfs": -25.29,
+            "crest_db": 18.65,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -47.75,
+            "dc_offset": -3.4e-05,
+            "initial_rms_db": -28.56
+          }
+        },
+        {
+          "generation_id": "yi9yGuJ6i86kLHM6NzCN",
+          "score": 0.0,
+          "metrics": {
+            "original_seconds": 1.0,
+            "onset_ms": 0.0,
+            "active_seconds": 0.6919,
+            "trim_start_sample": 0,
+            "trim_end_sample": 15808,
+            "source_peak_dbfs": -3.94,
+            "source_rms_dbfs": -20.19,
+            "crest_db": 16.25,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -50.92,
+            "dc_offset": 9.1e-05,
+            "initial_rms_db": -19.99
+          }
+        }
+      ]
+    },
+    {
+      "effect": "stone-slide",
+      "path": "assets/audio/sfx/elevenlabs-v1/stone-slide.wav",
+      "generation_id": "pBOtOK0yrcV5yw6511D0",
+      "session_id": "bJtyUlFpNy9S9BvN4q3K",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One compact ancient stone slab sliding along a stone groove, coarse rubbing scrape with a small heavy stop, isolated, no other ambience or voice.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 1.0,
+        "onset_ms": 0.0,
+        "active_seconds": 0.9318,
+        "trim_start_sample": 0,
+        "trim_end_sample": 21097,
+        "source_peak_dbfs": -0.13,
+        "source_rms_dbfs": -16.57,
+        "crest_db": 16.43,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -60.16,
+        "dc_offset": -0.00037,
+        "initial_rms_db": -19.32
+      },
+      "selection_score": 0.0382,
+      "processed_seconds": 0.9568,
+      "target_peak_dbfs": -8,
+      "gain_db": -7.87,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -24.25,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "b3b91d27d81be6753112c0543f79a8be7769fd87046043b478295d64a9c21820",
+      "alternates": [
+        {
+          "generation_id": "rAoZsVP2ld1GFO0hwbjt",
+          "score": 0.2496,
+          "metrics": {
+            "original_seconds": 1.0,
+            "onset_ms": 0.0,
+            "active_seconds": 0.8333,
+            "trim_start_sample": 0,
+            "trim_end_sample": 18926,
+            "source_peak_dbfs": 1.65,
+            "source_rms_dbfs": -15.37,
+            "crest_db": 17.02,
+            "clipped_samples_pct": 0.14512,
+            "tail_relative_db": -70.67,
+            "dc_offset": 0.000537,
+            "initial_rms_db": -31.74
+          }
+        },
+        {
+          "generation_id": "Lq5SnfvSPkoAyxs5QDqw",
+          "score": 0.5304,
+          "metrics": {
+            "original_seconds": 1.0,
+            "onset_ms": 0.0,
+            "active_seconds": 0.8894,
+            "trim_start_sample": 0,
+            "trim_end_sample": 20163,
+            "source_peak_dbfs": 2.76,
+            "source_rms_dbfs": -13.84,
+            "crest_db": 16.6,
+            "clipped_samples_pct": 0.30839,
+            "tail_relative_db": -68.95,
+            "dc_offset": -8e-05,
+            "initial_rms_db": -21.75
+          }
+        },
+        {
+          "generation_id": "4oDkZhZX86zNt67dmpII",
+          "score": 1.6381,
+          "metrics": {
+            "original_seconds": 1.0,
+            "onset_ms": 0.0,
+            "active_seconds": 0.8793,
+            "trim_start_sample": 0,
+            "trim_end_sample": 19940,
+            "source_peak_dbfs": 3.25,
+            "source_rms_dbfs": -11.39,
+            "crest_db": 14.65,
+            "clipped_samples_pct": 0.95238,
+            "tail_relative_db": -69.08,
+            "dc_offset": -9.3e-05,
+            "initial_rms_db": -13.03
+          }
+        }
+      ]
+    },
+    {
+      "effect": "party-join",
+      "path": "assets/audio/sfx/elevenlabs-v1/party-join.wav",
+      "generation_id": "DRkDZs7mFySFaf2dzzSn",
+      "session_id": "pSSIMDe76SNe8k6VVNGL",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "A brief warm reassuring sparkle as an ally joins, a compact single soft magical shimmer with tiny bell-like overtones, non-melodic sound effect, no speech or music.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.72,
+        "onset_ms": 0.0,
+        "active_seconds": 0.6867,
+        "trim_start_sample": 0,
+        "trim_end_sample": 15693,
+        "source_peak_dbfs": -6.59,
+        "source_rms_dbfs": -24.95,
+        "crest_db": 18.36,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -43.14,
+        "dc_offset": 8.3e-05,
+        "initial_rms_db": -16.5
+      },
+      "selection_score": 0.0,
+      "processed_seconds": 0.7117,
+      "target_peak_dbfs": -10,
+      "gain_db": -3.41,
+      "peak_dbfs": -10.0,
+      "rms_dbfs": -28.34,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "c7a2ce8ebfec43630e988d0ec0ab0c0b671e909d29a28ff8c3fa14d82d1394d7",
+      "alternates": [
+        {
+          "generation_id": "fUcNGTdyk9un1zq4hxMP",
+          "score": 0.0247,
+          "metrics": {
+            "original_seconds": 0.72,
+            "onset_ms": 0.0,
+            "active_seconds": 0.7184,
+            "trim_start_sample": 0,
+            "trim_end_sample": 15876,
+            "source_peak_dbfs": -14.47,
+            "source_rms_dbfs": -31.75,
+            "crest_db": 17.28,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -37.33,
+            "dc_offset": 2.3e-05,
+            "initial_rms_db": -22.94
+          }
+        },
+        {
+          "generation_id": "H4TzNhrs3vgAHZjmc8hp",
+          "score": 0.036,
+          "metrics": {
+            "original_seconds": 0.72,
+            "onset_ms": 0.0,
+            "active_seconds": 0.5423,
+            "trim_start_sample": 0,
+            "trim_end_sample": 12508,
+            "source_peak_dbfs": -15.6,
+            "source_rms_dbfs": -30.26,
+            "crest_db": 14.67,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -44.81,
+            "dc_offset": -0.000147,
+            "initial_rms_db": -22.28
+          }
+        },
+        {
+          "generation_id": "c7TcXnSFbZkfASZ1EQj5",
+          "score": 0.3268,
+          "metrics": {
+            "original_seconds": 0.72,
+            "onset_ms": 0.0,
+            "active_seconds": 0.4873,
+            "trim_start_sample": 0,
+            "trim_end_sample": 11297,
+            "source_peak_dbfs": -25.24,
+            "source_rms_dbfs": -42.87,
+            "crest_db": 17.62,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -43.92,
+            "dc_offset": -3.7e-05,
+            "initial_rms_db": -33.06
+          }
+        }
+      ]
+    },
+    {
+      "effect": "thought",
+      "path": "assets/audio/sfx/elevenlabs-v1/thought.wav",
+      "generation_id": "5GSqwAZ7sL7rzcXSlYAr",
+      "session_id": "vcPI7CgYrdNWIIlMgbcU",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "A subtle whimsical realization sound, one gentle bright pluck and a soft airy sparkle, tiny understated humorous cue, no speech or musical phrase.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.64,
+        "onset_ms": 0.0,
+        "active_seconds": 0.4371,
+        "trim_start_sample": 0,
+        "trim_end_sample": 10188,
+        "source_peak_dbfs": -8.55,
+        "source_rms_dbfs": -25.51,
+        "crest_db": 16.96,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -50.29,
+        "dc_offset": -1.8e-05,
+        "initial_rms_db": -14.97
+      },
+      "selection_score": 0.0,
+      "processed_seconds": 0.462,
+      "target_peak_dbfs": -10,
+      "gain_db": -1.45,
+      "peak_dbfs": -10.0,
+      "rms_dbfs": -25.7,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "2a1c5b0aae76abe30c45867d2e975d77a8c4ee1fb4e0acef20de887fc6929528",
+      "alternates": [
+        {
+          "generation_id": "a28W6dD0ydDHHx0A2IbB",
+          "score": 0.0867,
+          "metrics": {
+            "original_seconds": 0.64,
+            "onset_ms": 0.0,
+            "active_seconds": 0.4888,
+            "trim_start_sample": 0,
+            "trim_end_sample": 11328,
+            "source_peak_dbfs": -16.01,
+            "source_rms_dbfs": -35.17,
+            "crest_db": 19.16,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -53.55,
+            "dc_offset": -0.000133,
+            "initial_rms_db": -21.98
+          }
+        },
+        {
+          "generation_id": "7azRpfD9IKgCLSAv0Ydf",
+          "score": 0.2172,
+          "metrics": {
+            "original_seconds": 0.64,
+            "onset_ms": 0.0,
+            "active_seconds": 0.6005,
+            "trim_start_sample": 0,
+            "trim_end_sample": 13791,
+            "source_peak_dbfs": -15.66,
+            "source_rms_dbfs": -28.83,
+            "crest_db": 13.17,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -42.02,
+            "dc_offset": -2e-06,
+            "initial_rms_db": -20.33
+          }
+        },
+        {
+          "generation_id": "gptIp281PTRac5sBDiUQ",
+          "score": 0.3536,
+          "metrics": {
+            "original_seconds": 0.64,
+            "onset_ms": 0.0,
+            "active_seconds": 0.5651,
+            "trim_start_sample": 0,
+            "trim_end_sample": 13012,
+            "source_peak_dbfs": -23.65,
+            "source_rms_dbfs": -40.55,
+            "crest_db": 16.91,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -42.69,
+            "dc_offset": -1.7e-05,
+            "initial_rms_db": -31.08
+          }
+        }
+      ]
+    },
+    {
+      "effect": "tiny-burp",
+      "path": "assets/audio/sfx/elevenlabs-v1/tiny-burp.wav",
+      "generation_id": "w74NERS1MGA6qc45qNxI",
+      "session_id": "e8xuADULcsy6gAOUwkLP",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One short little cartoon beer burp, tiny bubbly rounded pop from the throat, dry isolated humorous sound, no words or music.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.48,
+        "onset_ms": 0.0,
+        "active_seconds": 0.3325,
+        "trim_start_sample": 0,
+        "trim_end_sample": 7882,
+        "source_peak_dbfs": -3.79,
+        "source_rms_dbfs": -22.5,
+        "crest_db": 18.71,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -66.69,
+        "dc_offset": -0.000845,
+        "initial_rms_db": -29.03
+      },
+      "selection_score": 0.0,
+      "processed_seconds": 0.3575,
+      "target_peak_dbfs": -10,
+      "gain_db": -6.23,
+      "peak_dbfs": -10.0,
+      "rms_dbfs": -27.45,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "54d29cc6d31c721d30c7170619d631e9bdcd5d954033b221cdbf8d842dfd6719",
+      "alternates": [
+        {
+          "generation_id": "SPgfF1oXj44lAg5sovbV",
+          "score": 0.107,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.2036,
+            "trim_start_sample": 0,
+            "trim_end_sample": 5040,
+            "source_peak_dbfs": -22.1,
+            "source_rms_dbfs": -42.0,
+            "crest_db": 19.9,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -47.34,
+            "dc_offset": 0.000353,
+            "initial_rms_db": -34.58
+          }
+        },
+        {
+          "generation_id": "VBCkPQ5AI075HkmnAGvs",
+          "score": 1.1376,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.2388,
+            "trim_start_sample": 0,
+            "trim_end_sample": 5816,
+            "source_peak_dbfs": 2.68,
+            "source_rms_dbfs": -16.33,
+            "crest_db": 19.01,
+            "clipped_samples_pct": 0.66138,
+            "tail_relative_db": -76.73,
+            "dc_offset": 0.000208,
+            "initial_rms_db": -34.0
+          }
+        },
+        {
+          "generation_id": "Pn1OAHleOv9pydQQxIIm",
+          "score": 2.8912,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.48,
+            "trim_start_sample": 0,
+            "trim_end_sample": 10584,
+            "source_peak_dbfs": 2.71,
+            "source_rms_dbfs": -13.74,
+            "crest_db": 16.45,
+            "clipped_samples_pct": 1.62509,
+            "tail_relative_db": -38.05,
+            "dc_offset": 0.001306,
+            "initial_rms_db": -3.4
+          }
+        }
+      ]
+    },
+    {
+      "effect": "barrel-break",
+      "path": "assets/audio/sfx/elevenlabs-v1/barrel-break.wav",
+      "generation_id": "VTI6wbkFRqQ3g7rieEJZ",
+      "session_id": "EklUiL0SjdXAjBg9904T",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One wooden barrel breaking with a sharp staving crack and short cluster of oak splinters and metal hoop clatter, dry and close, no speech or music.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.64,
+        "onset_ms": 0.0,
+        "active_seconds": 0.293,
+        "trim_start_sample": 0,
+        "trim_end_sample": 7012,
+        "source_peak_dbfs": 3.86,
+        "source_rms_dbfs": -20.36,
+        "crest_db": 24.22,
+        "clipped_samples_pct": 0.14172,
+        "tail_relative_db": -63.47,
+        "dc_offset": 0.000259,
+        "initial_rms_db": -17.42
+      },
+      "selection_score": 0.2438,
+      "processed_seconds": 0.318,
+      "target_peak_dbfs": -8,
+      "gain_db": -11.86,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -29.19,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "e016261c6b4c23f3d5465395f8d033641113185c0cd91b60209fec42b9b94f0d",
+      "alternates": [
+        {
+          "generation_id": "Wwdw76kRk0E5ETwCuNih",
+          "score": 0.3494,
+          "metrics": {
+            "original_seconds": 0.64,
+            "onset_ms": 2.4,
+            "active_seconds": 0.337,
+            "trim_start_sample": 0,
+            "trim_end_sample": 8035,
+            "source_peak_dbfs": 3.73,
+            "source_rms_dbfs": -20.04,
+            "crest_db": 23.77,
+            "clipped_samples_pct": 0.19841,
+            "tail_relative_db": -71.6,
+            "dc_offset": 0.000228,
+            "initial_rms_db": -37.84
+          }
+        },
+        {
+          "generation_id": "5oPw8IooNWz4bBRAFCGG",
+          "score": 0.4021,
+          "metrics": {
+            "original_seconds": 0.64,
+            "onset_ms": 67.9,
+            "active_seconds": 0.2757,
+            "trim_start_sample": 1300,
+            "trim_end_sample": 8128,
+            "source_peak_dbfs": 2.7,
+            "source_rms_dbfs": -22.34,
+            "crest_db": 25.04,
+            "clipped_samples_pct": 0.09921,
+            "tail_relative_db": -70.99,
+            "dc_offset": -0.000132,
+            "initial_rms_db": -45.6
+          }
+        },
+        {
+          "generation_id": "QhLcIPNbLrTZ3cHvdj1g",
+          "score": 0.6154,
+          "metrics": {
+            "original_seconds": 0.64,
+            "onset_ms": 68.3,
+            "active_seconds": 0.1149,
+            "trim_start_sample": 1307,
+            "trim_end_sample": 4590,
+            "source_peak_dbfs": 1.56,
+            "source_rms_dbfs": -24.35,
+            "crest_db": 25.92,
+            "clipped_samples_pct": 0.0496,
+            "tail_relative_db": -67.87,
+            "dc_offset": -0.0002,
+            "initial_rms_db": -51.9
+          }
+        }
+      ]
+    },
+    {
+      "effect": "chest-open",
+      "path": "assets/audio/sfx/elevenlabs-v1/chest-open.wav",
+      "generation_id": "owLnKDk0K7AWHxceQbuK",
+      "session_id": "ENQ4PwjVD6p3m1Mn3XEW",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One wooden treasure chest unlatching and opening, small iron click then brief wood creak and soft open stop, no music or voice.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.72,
+        "onset_ms": 0.0,
+        "active_seconds": 0.222,
+        "trim_start_sample": 0,
+        "trim_end_sample": 5445,
+        "source_peak_dbfs": 2.9,
+        "source_rms_dbfs": -21.36,
+        "crest_db": 24.26,
+        "clipped_samples_pct": 0.20786,
+        "tail_relative_db": -74.56,
+        "dc_offset": 7.7e-05,
+        "initial_rms_db": -32.15
+      },
+      "selection_score": 0.4191,
+      "processed_seconds": 0.2469,
+      "target_peak_dbfs": -8,
+      "gain_db": -10.9,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -27.62,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "21d971108255d2830cbdbb43720d665f07d46174e46f0b8418fe75aae7eece5a",
+      "alternates": [
+        {
+          "generation_id": "pmo3CtNXhL9eLzPk7xhv",
+          "score": 0.7042,
+          "metrics": {
+            "original_seconds": 0.72,
+            "onset_ms": 0.0,
+            "active_seconds": 0.3966,
+            "trim_start_sample": 0,
+            "trim_end_sample": 9297,
+            "source_peak_dbfs": 2.92,
+            "source_rms_dbfs": -18.74,
+            "crest_db": 21.65,
+            "clipped_samples_pct": 0.40942,
+            "tail_relative_db": -71.1,
+            "dc_offset": 0.001074,
+            "initial_rms_db": -24.33
+          }
+        },
+        {
+          "generation_id": "gAtBhOEOUiiLv3Yi7SGa",
+          "score": 1.0738,
+          "metrics": {
+            "original_seconds": 0.72,
+            "onset_ms": 0.0,
+            "active_seconds": 0.2445,
+            "trim_start_sample": 0,
+            "trim_end_sample": 5943,
+            "source_peak_dbfs": 3.42,
+            "source_rms_dbfs": -17.56,
+            "crest_db": 20.98,
+            "clipped_samples_pct": 0.61728,
+            "tail_relative_db": -76.41,
+            "dc_offset": -9e-05,
+            "initial_rms_db": -35.37
+          }
+        },
+        {
+          "generation_id": "MzP9ZZfxP8mrtBVRTx7w",
+          "score": 3.0552,
+          "metrics": {
+            "original_seconds": 0.72,
+            "onset_ms": 0.0,
+            "active_seconds": 0.35,
+            "trim_start_sample": 0,
+            "trim_end_sample": 8269,
+            "source_peak_dbfs": 3.57,
+            "source_rms_dbfs": -12.27,
+            "crest_db": 15.84,
+            "clipped_samples_pct": 1.77627,
+            "tail_relative_db": -64.61,
+            "dc_offset": -0.000537,
+            "initial_rms_db": -18.71
+          }
+        }
+      ]
+    },
+    {
+      "effect": "coin-pickup",
+      "path": "assets/audio/sfx/elevenlabs-v1/coin-pickup.wav",
+      "generation_id": "tzpXr2qi13jAbRB4VTVI",
+      "session_id": "e5J4Gemr3fQUfIMUsBx6",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "A single bright satisfying metallic coin clink, small warm gold coin dropping onto another, short dry pickup feedback, no melody or speech.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.48,
+        "onset_ms": 0.0,
+        "active_seconds": 0.3219,
+        "trim_start_sample": 0,
+        "trim_end_sample": 7648,
+        "source_peak_dbfs": -4.51,
+        "source_rms_dbfs": -23.47,
+        "crest_db": 18.96,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -50.86,
+        "dc_offset": -0.000654,
+        "initial_rms_db": -19.98
+      },
+      "selection_score": 0.0263,
+      "processed_seconds": 0.3468,
+      "target_peak_dbfs": -10,
+      "gain_db": -5.47,
+      "peak_dbfs": -10.0,
+      "rms_dbfs": -27.54,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "609b939269e1af7c10597c328e7fda2b912b68c061c3325b520373342c90a532",
+      "alternates": [
+        {
+          "generation_id": "85o48FmKrqM7R9IvAZM3",
+          "score": 0.0539,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.3449,
+            "trim_start_sample": 0,
+            "trim_end_sample": 8156,
+            "source_peak_dbfs": -4.63,
+            "source_rms_dbfs": -27.75,
+            "crest_db": 23.13,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -57.19,
+            "dc_offset": -7e-06,
+            "initial_rms_db": -20.61
+          }
+        },
+        {
+          "generation_id": "NyZY3vBMzKJGsoJuZp7B",
+          "score": 0.2137,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.4781,
+            "trim_start_sample": 0,
+            "trim_end_sample": 10584,
+            "source_peak_dbfs": -4.8,
+            "source_rms_dbfs": -22.87,
+            "crest_db": 18.07,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -42.79,
+            "dc_offset": -0.001831,
+            "initial_rms_db": -14.62
+          }
+        },
+        {
+          "generation_id": "YmiuJdPUWwiOhmeDmB5O",
+          "score": 0.2337,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.48,
+            "trim_start_sample": 0,
+            "trim_end_sample": 10584,
+            "source_peak_dbfs": -13.77,
+            "source_rms_dbfs": -27.03,
+            "crest_db": 13.26,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -21.16,
+            "dc_offset": -0.014695,
+            "initial_rms_db": -21.48
+          }
+        }
+      ]
+    },
+    {
+      "effect": "item-pickup",
+      "path": "assets/audio/sfx/elevenlabs-v1/item-pickup.wav",
+      "generation_id": "G26khPFAkoT79zFYmPM1",
+      "session_id": "pRstH2BR3fhUaG6aJ0eB",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "An understated satisfying small item pickup cue, short dry fabric rustle and soft little wooden tap with a light sparkle, no melody or speech.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.48,
+        "onset_ms": 0.0,
+        "active_seconds": 0.3811,
+        "trim_start_sample": 0,
+        "trim_end_sample": 8955,
+        "source_peak_dbfs": -19.79,
+        "source_rms_dbfs": -40.0,
+        "crest_db": 20.21,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -46.0,
+        "dc_offset": 0.001937,
+        "initial_rms_db": -33.62
+      },
+      "selection_score": 0.1152,
+      "processed_seconds": 0.4061,
+      "target_peak_dbfs": -10,
+      "gain_db": 9.6,
+      "peak_dbfs": -10.0,
+      "rms_dbfs": -29.95,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "3274f2ee785adf1ecf890e1fd048c988e3f4ee8ae554d330a65baeaf26b64242",
+      "alternates": [
+        {
+          "generation_id": "V9j1QnNE40RhSkJowewU",
+          "score": 0.178,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.4222,
+            "trim_start_sample": 0,
+            "trim_end_sample": 9860,
+            "source_peak_dbfs": -21.14,
+            "source_rms_dbfs": -36.83,
+            "crest_db": 15.69,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -50.86,
+            "dc_offset": 0.000133,
+            "initial_rms_db": -34.94
+          }
+        },
+        {
+          "generation_id": "mOAY1v1pTQbgIXZW2IVv",
+          "score": 0.4871,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.3275,
+            "trim_start_sample": 0,
+            "trim_end_sample": 7772,
+            "source_peak_dbfs": -27.53,
+            "source_rms_dbfs": -45.93,
+            "crest_db": 18.4,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -42.03,
+            "dc_offset": -6e-05,
+            "initial_rms_db": -37.5
+          }
+        },
+        {
+          "generation_id": "QXzAHQdXHpCDqENzCU3t",
+          "score": 0.6054,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.3547,
+            "trim_start_sample": 0,
+            "trim_end_sample": 8373,
+            "source_peak_dbfs": -29.14,
+            "source_rms_dbfs": -46.28,
+            "crest_db": 17.14,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -41.76,
+            "dc_offset": -7.7e-05,
+            "initial_rms_db": -47.87
+          }
+        }
+      ]
+    },
+    {
+      "effect": "lock-open",
+      "path": "assets/audio/sfx/elevenlabs-v1/lock-open.wav",
+      "generation_id": "tOYGO99mDcDFUOeV5Jfj",
+      "session_id": "98ULQ5dmMLjHERlOZC6g",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "A heavy old lock unlocking with one firm key turn and clean metal latch click, compact satisfying mechanism, no speech or music.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.6,
+        "onset_ms": 12.3,
+        "active_seconds": 0.3754,
+        "trim_start_sample": 73,
+        "trim_end_sample": 9099,
+        "source_peak_dbfs": -4.67,
+        "source_rms_dbfs": -28.92,
+        "crest_db": 24.25,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -48.04,
+        "dc_offset": 7e-05,
+        "initial_rms_db": -58.47
+      },
+      "selection_score": 0.0419,
+      "processed_seconds": 0.4093,
+      "target_peak_dbfs": -8,
+      "gain_db": -3.33,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -30.59,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "228caa8e0c71063a1579ba8991cc85bc254ac227d292c4113884a1da55c5dd56",
+      "alternates": [
+        {
+          "generation_id": "38ZrK4UysUTNToScNeWY",
+          "score": 0.0718,
+          "metrics": {
+            "original_seconds": 0.6,
+            "onset_ms": 0.0,
+            "active_seconds": 0.5098,
+            "trim_start_sample": 0,
+            "trim_end_sample": 11792,
+            "source_peak_dbfs": -10.52,
+            "source_rms_dbfs": -34.41,
+            "crest_db": 23.89,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -56.07,
+            "dc_offset": -8.5e-05,
+            "initial_rms_db": -36.98
+          }
+        },
+        {
+          "generation_id": "wNbAXkJoBga6g59Y6etv",
+          "score": 0.0955,
+          "metrics": {
+            "original_seconds": 0.6,
+            "onset_ms": 28.0,
+            "active_seconds": 0.2649,
+            "trim_start_sample": 419,
+            "trim_end_sample": 7009,
+            "source_peak_dbfs": -8.34,
+            "source_rms_dbfs": -37.01,
+            "crest_db": 28.67,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -61.81,
+            "dc_offset": 5.1e-05,
+            "initial_rms_db": -60.68
+          }
+        },
+        {
+          "generation_id": "MB50bx50adfeb4HpRov7",
+          "score": 0.1049,
+          "metrics": {
+            "original_seconds": 0.6,
+            "onset_ms": 0.0,
+            "active_seconds": 0.5374,
+            "trim_start_sample": 0,
+            "trim_end_sample": 12401,
+            "source_peak_dbfs": -10.36,
+            "source_rms_dbfs": -38.53,
+            "crest_db": 28.17,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -41.23,
+            "dc_offset": -0.000568,
+            "initial_rms_db": -55.61
+          }
+        }
+      ]
+    },
+    {
+      "effect": "lever-pull",
+      "path": "assets/audio/sfx/elevenlabs-v1/lever-pull.wav",
+      "generation_id": "F4879qdDNBjE38Vd4JjX",
+      "session_id": "VjYMXx1QbXAK1x0GVirL",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One old mechanical iron lever pulled firmly, short rusty ratchet and solid final thunk, dry, no music or speech.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.64,
+        "onset_ms": 0.0,
+        "active_seconds": 0.2591,
+        "trim_start_sample": 0,
+        "trim_end_sample": 6265,
+        "source_peak_dbfs": -0.67,
+        "source_rms_dbfs": -27.31,
+        "crest_db": 26.64,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -58.8,
+        "dc_offset": 0.000211,
+        "initial_rms_db": -26.55
+      },
+      "selection_score": 0.0,
+      "processed_seconds": 0.2841,
+      "target_peak_dbfs": -8,
+      "gain_db": -7.33,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -31.12,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "7c45d96d3eeac2ca17a1e0ed0840cbdace9d35cf996c4e7f6cfceba1ff042aa8",
+      "alternates": [
+        {
+          "generation_id": "bSQ6TrMARRBQh0hViYXL",
+          "score": 0.0041,
+          "metrics": {
+            "original_seconds": 0.64,
+            "onset_ms": 1.2,
+            "active_seconds": 0.3156,
+            "trim_start_sample": 0,
+            "trim_end_sample": 7538,
+            "source_peak_dbfs": -8.61,
+            "source_rms_dbfs": -33.38,
+            "crest_db": 24.77,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -62.98,
+            "dc_offset": 1.8e-05,
+            "initial_rms_db": -45.73
+          }
+        },
+        {
+          "generation_id": "4oNa5NUZhavTLHyk5nmB",
+          "score": 0.0061,
+          "metrics": {
+            "original_seconds": 0.64,
+            "onset_ms": 1.8,
+            "active_seconds": 0.3027,
+            "trim_start_sample": 0,
+            "trim_end_sample": 7266,
+            "source_peak_dbfs": -2.97,
+            "source_rms_dbfs": -29.6,
+            "crest_db": 26.63,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -65.2,
+            "dc_offset": 0.000148,
+            "initial_rms_db": -41.06
+          }
+        },
+        {
+          "generation_id": "azrZDCTyeXl9LK2xRnyD",
+          "score": 0.0136,
+          "metrics": {
+            "original_seconds": 0.64,
+            "onset_ms": 0.0,
+            "active_seconds": 0.5613,
+            "trim_start_sample": 0,
+            "trim_end_sample": 12927,
+            "source_peak_dbfs": -2.24,
+            "source_rms_dbfs": -28.38,
+            "crest_db": 26.13,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -51.73,
+            "dc_offset": -0.000152,
+            "initial_rms_db": -20.84
+          }
+        }
+      ]
+    },
+    {
+      "effect": "gate-open",
+      "path": "assets/audio/sfx/elevenlabs-v1/gate-open.wav",
+      "generation_id": "jHzgpsDPV7AYcr1Isuc1",
+      "session_id": "8TCSKyolQrTVRumejgbX",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "A heavy ancient iron gate with short grinding movement and decisive clank to a stop, resonant rusty machinery, no voice or music.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 1.0,
+        "onset_ms": 0.0,
+        "active_seconds": 0.8727,
+        "trim_start_sample": 0,
+        "trim_end_sample": 19793,
+        "source_peak_dbfs": 2.91,
+        "source_rms_dbfs": -13.86,
+        "crest_db": 16.77,
+        "clipped_samples_pct": 0.40816,
+        "tail_relative_db": -60.2,
+        "dc_offset": -0.012405,
+        "initial_rms_db": -7.25
+      },
+      "selection_score": 0.702,
+      "processed_seconds": 0.8976,
+      "target_peak_dbfs": -8,
+      "gain_db": -10.92,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -24.33,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "8a2f65acd4cced7a299ff9daac43e3484bb70b324b42897a66e9352b1b3fd5e4",
+      "alternates": [
+        {
+          "generation_id": "qBaJooXlnDC8DsiBaP1n",
+          "score": 0.7878,
+          "metrics": {
+            "original_seconds": 1.0,
+            "onset_ms": 0.0,
+            "active_seconds": 0.8199,
+            "trim_start_sample": 0,
+            "trim_end_sample": 18629,
+            "source_peak_dbfs": 3.47,
+            "source_rms_dbfs": -14.62,
+            "crest_db": 18.09,
+            "clipped_samples_pct": 0.45805,
+            "tail_relative_db": -55.99,
+            "dc_offset": -0.010982,
+            "initial_rms_db": -8.12
+          }
+        },
+        {
+          "generation_id": "y3xfz52ee3WJADYyy5Uj",
+          "score": 1.1467,
+          "metrics": {
+            "original_seconds": 1.0,
+            "onset_ms": 0.0,
+            "active_seconds": 0.8028,
+            "trim_start_sample": 0,
+            "trim_end_sample": 18253,
+            "source_peak_dbfs": 2.93,
+            "source_rms_dbfs": -12.81,
+            "crest_db": 15.74,
+            "clipped_samples_pct": 0.66667,
+            "tail_relative_db": -56.38,
+            "dc_offset": 0.01154,
+            "initial_rms_db": -7.66
+          }
+        },
+        {
+          "generation_id": "15lxarqE5yTw6L8IoWpQ",
+          "score": 1.1596,
+          "metrics": {
+            "original_seconds": 1.0,
+            "onset_ms": 0.0,
+            "active_seconds": 0.855,
+            "trim_start_sample": 0,
+            "trim_end_sample": 19404,
+            "source_peak_dbfs": 3.58,
+            "source_rms_dbfs": -12.79,
+            "crest_db": 16.38,
+            "clipped_samples_pct": 0.66667,
+            "tail_relative_db": -54.19,
+            "dc_offset": -0.016613,
+            "initial_rms_db": -6.69
+          }
+        }
+      ]
+    },
+    {
+      "effect": "dialogue-open",
+      "path": "assets/audio/sfx/elevenlabs-v1/dialogue-open.wav",
+      "generation_id": "eKQXSwgv8hHglSOCVzDl",
+      "session_id": "ZwEZ65JKFJ3iOfChr2Ql",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One gentle tactile parchment opening rustle and small warm rounded click, soft bed for spoken dialogue, no melody or voice.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.48,
+        "onset_ms": 0.0,
+        "active_seconds": 0.3709,
+        "trim_start_sample": 0,
+        "trim_end_sample": 8729,
+        "source_peak_dbfs": -22.99,
+        "source_rms_dbfs": -43.42,
+        "crest_db": 20.43,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -44.61,
+        "dc_offset": -5.9e-05,
+        "initial_rms_db": -42.75
+      },
+      "selection_score": 0.1944,
+      "processed_seconds": 0.3959,
+      "target_peak_dbfs": -14,
+      "gain_db": 9.0,
+      "peak_dbfs": -14.0,
+      "rms_dbfs": -33.6,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "459a2276e4ce93f1a4bba348859b4738a3ac473af808f67ef639d27395a64d9c",
+      "alternates": [
+        {
+          "generation_id": "Yu5omSqWPHOnsiNat6Gb",
+          "score": 0.2003,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.4161,
+            "trim_start_sample": 0,
+            "trim_end_sample": 9725,
+            "source_peak_dbfs": -22.3,
+            "source_rms_dbfs": -44.44,
+            "crest_db": 22.14,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -46.96,
+            "dc_offset": -7.3e-05,
+            "initial_rms_db": -48.09
+          }
+        },
+        {
+          "generation_id": "tw01iYV48rSCxUBja8XZ",
+          "score": 0.5193,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.315,
+            "trim_start_sample": 0,
+            "trim_end_sample": 7496,
+            "source_peak_dbfs": -27.99,
+            "source_rms_dbfs": -43.6,
+            "crest_db": 15.61,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -41.52,
+            "dc_offset": -5.1e-05,
+            "initial_rms_db": -41.84
+          }
+        },
+        {
+          "generation_id": "m89QlqEPlmooFzFZA6Du",
+          "score": 0.9716,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.4253,
+            "trim_start_sample": 0,
+            "trim_end_sample": 9928,
+            "source_peak_dbfs": -33.16,
+            "source_rms_dbfs": -50.09,
+            "crest_db": 16.93,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -34.64,
+            "dc_offset": -9e-05,
+            "initial_rms_db": -48.43
+          }
+        }
+      ]
+    },
+    {
+      "effect": "dialogue-close",
+      "path": "assets/audio/sfx/elevenlabs-v1/dialogue-close.wav",
+      "generation_id": "IFwJKYkp8kpzI5RZem8q",
+      "session_id": "ACeaywUSgJD100xYa9eV",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One quiet parchment fold and low soft click, subtle dry interface sound, no music or words.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.48,
+        "onset_ms": 64.8,
+        "active_seconds": 0.1898,
+        "trim_start_sample": 1230,
+        "trim_end_sample": 6164,
+        "source_peak_dbfs": -7.59,
+        "source_rms_dbfs": -35.23,
+        "crest_db": 27.64,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -63.39,
+        "dc_offset": -7.3e-05,
+        "initial_rms_db": -63.32
+      },
+      "selection_score": 0.2209,
+      "processed_seconds": 0.2238,
+      "target_peak_dbfs": -14,
+      "gain_db": -6.41,
+      "peak_dbfs": -14.01,
+      "rms_dbfs": -38.33,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "9b524600a201560468eba2cd654991a01ccdd67377e0b4b01346c4ddb0eea139",
+      "alternates": [
+        {
+          "generation_id": "ijAVklcX0We2BfXxtN5J",
+          "score": 0.229,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.3554,
+            "trim_start_sample": 0,
+            "trim_end_sample": 8388,
+            "source_peak_dbfs": -23.75,
+            "source_rms_dbfs": -49.87,
+            "crest_db": 26.12,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -45.49,
+            "dc_offset": -5.8e-05,
+            "initial_rms_db": -55.13
+          }
+        },
+        {
+          "generation_id": "0wEs0dkYsljag2kaTUbq",
+          "score": 0.3593,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.4197,
+            "trim_start_sample": 0,
+            "trim_end_sample": 9805,
+            "source_peak_dbfs": -24.51,
+            "source_rms_dbfs": -46.88,
+            "crest_db": 22.37,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -45.91,
+            "dc_offset": -6.7e-05,
+            "initial_rms_db": -59.03
+          }
+        },
+        {
+          "generation_id": "zjwt2u874u3tBRhJtwlI",
+          "score": 0.4381,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 34.3,
+            "active_seconds": 0.344,
+            "trim_start_sample": 558,
+            "trim_end_sample": 8893,
+            "source_peak_dbfs": -25.16,
+            "source_rms_dbfs": -48.47,
+            "crest_db": 23.31,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -46.95,
+            "dc_offset": -4.9e-05,
+            "initial_rms_db": -72.89
+          }
+        }
+      ]
+    },
+    {
+      "effect": "dialogue-advance",
+      "path": "assets/audio/sfx/elevenlabs-v1/dialogue-advance.wav",
+      "generation_id": "8iQqj01nalvYTBRpGhPc",
+      "session_id": "iOMzc7AakoBI4h9uC7tF",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "A tiny soft dry wooden tick, short and unobtrusive, satisfying next-page feedback, no beeps, melody or voice.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.48,
+        "onset_ms": 0.0,
+        "active_seconds": 0.3263,
+        "trim_start_sample": 0,
+        "trim_end_sample": 1102,
+        "source_peak_dbfs": -16.6,
+        "source_rms_dbfs": -36.46,
+        "crest_db": 19.86,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -48.65,
+        "dc_offset": -5.3e-05,
+        "initial_rms_db": -24.46,
+        "trim_note": "Isolated single UI transient group; excluded distant additional ticks to avoid repeated UI feedback."
+      },
+      "selection_score": 0.1976,
+      "processed_seconds": 0.05,
+      "target_peak_dbfs": -14,
+      "gain_db": 4.07,
+      "peak_dbfs": -14.0,
+      "rms_dbfs": -27.29,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "405ce1140f344147d57f56e1c0275ec7cce9df2949e115170c44a352d00de5fd",
+      "alternates": [
+        {
+          "generation_id": "GhzFmDPWpFzjMHrEBpNx",
+          "score": 0.3406,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.3912,
+            "trim_start_sample": 0,
+            "trim_end_sample": 9177,
+            "source_peak_dbfs": -22.16,
+            "source_rms_dbfs": -38.97,
+            "crest_db": 16.81,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -46.58,
+            "dc_offset": -4e-05,
+            "initial_rms_db": -26.51
+          }
+        },
+        {
+          "generation_id": "A3im8zz1HtQp6qTWJ80K",
+          "score": 0.3962,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.48,
+            "trim_start_sample": 0,
+            "trim_end_sample": 10584,
+            "source_peak_dbfs": -15.21,
+            "source_rms_dbfs": -26.52,
+            "crest_db": 11.31,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -19.34,
+            "dc_offset": 6.3e-05,
+            "initial_rms_db": -22.12
+          }
+        },
+        {
+          "generation_id": "lrhmXDqTR2URYKHGs9p3",
+          "score": 0.6945,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.2439,
+            "trim_start_sample": 0,
+            "trim_end_sample": 5930,
+            "source_peak_dbfs": -29.74,
+            "source_rms_dbfs": -47.52,
+            "crest_db": 17.78,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -39.12,
+            "dc_offset": 3e-06,
+            "initial_rms_db": -39.59
+          }
+        }
+      ]
+    },
+    {
+      "effect": "dialogue-move",
+      "path": "assets/audio/sfx/elevenlabs-v1/dialogue-move.wav",
+      "generation_id": "dIyLu4ySsQ7gpdoDbwDv",
+      "session_id": "VaRgh90TWIM7IlrZKTnc",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "Soft barely audible parchment tick, quick light navigation feedback, one tiny event, no beeps or music.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.48,
+        "onset_ms": 0.0,
+        "active_seconds": 0.061,
+        "trim_start_sample": 0,
+        "trim_end_sample": 1896,
+        "source_peak_dbfs": -7.6,
+        "source_rms_dbfs": -34.06,
+        "crest_db": 26.46,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -47.94,
+        "dc_offset": -6.6e-05,
+        "initial_rms_db": -27.22
+      },
+      "selection_score": 0.0,
+      "processed_seconds": 0.086,
+      "target_peak_dbfs": -17,
+      "gain_db": -9.39,
+      "peak_dbfs": -17.0,
+      "rms_dbfs": -36.18,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "5a26d9249a9ecadf5780f0d3972584ca253d42d6980fcdc752d6daaa7a3abfcf",
+      "alternates": [
+        {
+          "generation_id": "V7Y6VCLMwsg4t2Od4yti",
+          "score": 0.1422,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.2985,
+            "trim_start_sample": 0,
+            "trim_end_sample": 7134,
+            "source_peak_dbfs": -7.45,
+            "source_rms_dbfs": -35.76,
+            "crest_db": 28.3,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -56.84,
+            "dc_offset": 2e-06,
+            "initial_rms_db": -45.34
+          }
+        },
+        {
+          "generation_id": "JG2Dgc3nEsca7LTDMSl8",
+          "score": 0.2921,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 3.9,
+            "active_seconds": 0.4123,
+            "trim_start_sample": 0,
+            "trim_end_sample": 9729,
+            "source_peak_dbfs": -3.52,
+            "source_rms_dbfs": -35.22,
+            "crest_db": 31.7,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -59.46,
+            "dc_offset": -3.5e-05,
+            "initial_rms_db": -51.3
+          }
+        },
+        {
+          "generation_id": "467q1NM6W3hAdBqjnVY3",
+          "score": 0.4761,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 88.3,
+            "active_seconds": 0.286,
+            "trim_start_sample": 1749,
+            "trim_end_sample": 8805,
+            "source_peak_dbfs": -16.79,
+            "source_rms_dbfs": -41.41,
+            "crest_db": 24.62,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -53.35,
+            "dc_offset": -2.7e-05,
+            "initial_rms_db": -81.59
+          }
+        }
+      ]
+    },
+    {
+      "effect": "dialogue-select",
+      "path": "assets/audio/sfx/elevenlabs-v1/dialogue-select.wav",
+      "generation_id": "57iBXLV4hT55WXCYHraz",
+      "session_id": "s6ykRMcvnxaxDGp5MJMs",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One quiet firm wooden click with a tiny bright metallic accent, gentle confirm feedback, no speech or music.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.48,
+        "onset_ms": 1.7,
+        "active_seconds": 0.0776,
+        "trim_start_sample": 0,
+        "trim_end_sample": 2300,
+        "source_peak_dbfs": -7.25,
+        "source_rms_dbfs": -36.11,
+        "crest_db": 28.86,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -63.82,
+        "dc_offset": -1.6e-05,
+        "initial_rms_db": -44.62
+      },
+      "selection_score": 0.0111,
+      "processed_seconds": 0.1043,
+      "target_peak_dbfs": -14,
+      "gain_db": -6.75,
+      "peak_dbfs": -14.0,
+      "rms_dbfs": -36.23,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "c38bc8ad46dee76c1ab5508be4098f01e858bb4fbfd12a6f83b37580884b419c",
+      "alternates": [
+        {
+          "generation_id": "0zqn7TILhJxPoJlznLBE",
+          "score": 0.0112,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.1299,
+            "trim_start_sample": 0,
+            "trim_end_sample": 3415,
+            "source_peak_dbfs": -13.12,
+            "source_rms_dbfs": -36.94,
+            "crest_db": 23.82,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -52.53,
+            "dc_offset": -1.4e-05,
+            "initial_rms_db": -21.26
+          }
+        },
+        {
+          "generation_id": "KlDVQf0yiYSuMjt8Ju8q",
+          "score": 0.0436,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.2863,
+            "trim_start_sample": 0,
+            "trim_end_sample": 6863,
+            "source_peak_dbfs": -6.79,
+            "source_rms_dbfs": -33.73,
+            "crest_db": 26.94,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -59.58,
+            "dc_offset": -3.9e-05,
+            "initial_rms_db": -43.31
+          }
+        },
+        {
+          "generation_id": "79qPimsmxLZMfbeIRsft",
+          "score": 0.0968,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.1673,
+            "trim_start_sample": 0,
+            "trim_end_sample": 4241,
+            "source_peak_dbfs": -21.68,
+            "source_rms_dbfs": -48.36,
+            "crest_db": 26.68,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -42.43,
+            "dc_offset": -1.7e-05,
+            "initial_rms_db": -32.67
+          }
+        }
+      ]
+    },
+    {
+      "effect": "dialogue-write",
+      "path": "assets/audio/sfx/elevenlabs-v1/dialogue-write.wav",
+      "generation_id": "JmzfLbmqdcCVXghu2Wy6",
+      "session_id": "8ewXl3JZLlFIQdDea5LH",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One tiny soft scratch of a quill on parchment, brief dry subdued texture suitable for repeated text cues, no speech or music.",
+      "available_takes": 3,
+      "source_metrics": {
+        "original_seconds": 0.48,
+        "onset_ms": 0.7,
+        "active_seconds": 0.4335,
+        "trim_start_sample": 5601,
+        "trim_end_sample": 9548,
+        "source_peak_dbfs": -16.77,
+        "source_rms_dbfs": -37.27,
+        "crest_db": 20.49,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -45.77,
+        "dc_offset": -4e-06,
+        "initial_rms_db": -58.31,
+        "trim_note": "Isolated single UI transient group; excluded distant additional ticks to avoid repeated UI feedback."
+      },
+      "selection_score": 0.3903,
+      "processed_seconds": 0.179,
+      "target_peak_dbfs": -17,
+      "gain_db": -0.22,
+      "peak_dbfs": -17.0,
+      "rms_dbfs": -34.03,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "f80ca4f18a6d84d63438a58d044886259d3cfbce1c6431e5890dbc3e95c74b57",
+      "alternates": [
+        {
+          "generation_id": "JidpJ6G3We9UMLtC9I6b",
+          "score": 0.4342,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.4295,
+            "trim_start_sample": 0,
+            "trim_end_sample": 10022,
+            "source_peak_dbfs": -21.88,
+            "source_rms_dbfs": -41.28,
+            "crest_db": 19.41,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -45.27,
+            "dc_offset": -7.7e-05,
+            "initial_rms_db": -44.15
+          }
+        },
+        {
+          "generation_id": "TaSG2xReTeE7CzB7zTeP",
+          "score": 0.7666,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 3.9,
+            "active_seconds": 0.4057,
+            "trim_start_sample": 0,
+            "trim_end_sample": 9583,
+            "source_peak_dbfs": -26.95,
+            "source_rms_dbfs": -43.17,
+            "crest_db": 16.22,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -45.83,
+            "dc_offset": -6.4e-05,
+            "initial_rms_db": -62.64
+          }
+        }
+      ]
+    },
+    {
+      "effect": "menu-move",
+      "path": "assets/audio/sfx/elevenlabs-v1/menu-move.wav",
+      "generation_id": "miYDZhuipARqLToa6lPp",
+      "session_id": "SZcrs3UCXDo8654EdNEy",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One quick quiet light wooden menu tick, dry organic and unobtrusive, no melody or voice.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.48,
+        "onset_ms": 5.0,
+        "active_seconds": 0.2863,
+        "trim_start_sample": 3616,
+        "trim_end_sample": 5733,
+        "source_peak_dbfs": -11.51,
+        "source_rms_dbfs": -41.47,
+        "crest_db": 29.96,
+        "clipped_samples_pct": 0.0,
+        "tail_relative_db": -59.5,
+        "dc_offset": -5.1e-05,
+        "initial_rms_db": -62.08,
+        "trim_note": "Isolated single UI transient group; excluded distant additional ticks to avoid repeated UI feedback."
+      },
+      "selection_score": 0.1446,
+      "processed_seconds": 0.096,
+      "target_peak_dbfs": -17,
+      "gain_db": -5.49,
+      "peak_dbfs": -17.0,
+      "rms_dbfs": -40.3,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "810e77de9ecab00cd04f5233f6f41802b80ef013c3917fd55298faa3452c2c39",
+      "alternates": [
+        {
+          "generation_id": "tarvziV74iSYa7UfIuV8",
+          "score": 0.1885,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.2734,
+            "trim_start_sample": 0,
+            "trim_end_sample": 6580,
+            "source_peak_dbfs": -19.64,
+            "source_rms_dbfs": -46.52,
+            "crest_db": 26.88,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -46.04,
+            "dc_offset": -4.4e-05,
+            "initial_rms_db": -57.95
+          }
+        },
+        {
+          "generation_id": "e0gcBDnrVW4GhDsZp9H9",
+          "score": 0.2786,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.4122,
+            "trim_start_sample": 0,
+            "trim_end_sample": 9639,
+            "source_peak_dbfs": -10.79,
+            "source_rms_dbfs": -39.7,
+            "crest_db": 28.91,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -57.51,
+            "dc_offset": -6.5e-05,
+            "initial_rms_db": -46.46
+          }
+        },
+        {
+          "generation_id": "rIANB7NBMITo48UxwUAC",
+          "score": 0.2896,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.4138,
+            "trim_start_sample": 0,
+            "trim_end_sample": 9676,
+            "source_peak_dbfs": -12.9,
+            "source_rms_dbfs": -35.82,
+            "crest_db": 22.92,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -54.18,
+            "dc_offset": 8e-06,
+            "initial_rms_db": -41.68
+          }
+        }
+      ]
+    },
+    {
+      "effect": "menu-select",
+      "path": "assets/audio/sfx/elevenlabs-v1/menu-select.wav",
+      "generation_id": "Y5e6kdfnDcY2vORS1YC9",
+      "session_id": "ns8rmIitGunxEgoahU3Y",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "A short positive wooden button press with a warm soft metallic tap, clean and brief, no voice or melody.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.48,
+        "onset_ms": 0.0,
+        "active_seconds": 0.0696,
+        "trim_start_sample": 0,
+        "trim_end_sample": 2086,
+        "source_peak_dbfs": 2.69,
+        "source_rms_dbfs": -17.49,
+        "crest_db": 20.18,
+        "clipped_samples_pct": 0.42517,
+        "tail_relative_db": -66.8,
+        "dc_offset": -0.001254,
+        "initial_rms_db": -22.69
+      },
+      "selection_score": 0.7313,
+      "processed_seconds": 0.0946,
+      "target_peak_dbfs": -14,
+      "gain_db": -16.66,
+      "peak_dbfs": -14.0,
+      "rms_dbfs": -27.1,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "7d833802a2b3275d6c63a2b89a169e521b1f1666b5348cf72eddbfdf950d861a",
+      "alternates": [
+        {
+          "generation_id": "FPH2ThejyiszUJFfLAlR",
+          "score": 1.0975,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.0973,
+            "trim_start_sample": 0,
+            "trim_end_sample": 2697,
+            "source_peak_dbfs": -36.25,
+            "source_rms_dbfs": -57.23,
+            "crest_db": 20.98,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -34.92,
+            "dc_offset": -7e-06,
+            "initial_rms_db": -43.18
+          }
+        },
+        {
+          "generation_id": "9DwOzgo2fajmOXVkHP7Q",
+          "score": 1.2347,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.2272,
+            "trim_start_sample": 0,
+            "trim_end_sample": 5561,
+            "source_peak_dbfs": -38.21,
+            "source_rms_dbfs": -55.3,
+            "crest_db": 17.09,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -33.71,
+            "dc_offset": -0.000991,
+            "initial_rms_db": -45.59
+          }
+        },
+        {
+          "generation_id": "d6pQbaFRhUkdlv7Bvpo4",
+          "score": 1.9382,
+          "metrics": {
+            "original_seconds": 0.48,
+            "onset_ms": 0.0,
+            "active_seconds": 0.3836,
+            "trim_start_sample": 0,
+            "trim_end_sample": 9010,
+            "source_peak_dbfs": -45.97,
+            "source_rms_dbfs": -51.49,
+            "crest_db": 5.52,
+            "clipped_samples_pct": 0.0,
+            "tail_relative_db": -23.92,
+            "dc_offset": 0.002305,
+            "initial_rms_db": -51.47
+          }
+        }
+      ]
+    },
+    {
+      "effect": "campaign-start",
+      "path": "assets/audio/sfx/elevenlabs-v1/campaign-start.wav",
+      "generation_id": "MGCUOSYh2siEwQbQD5sK",
+      "session_id": "BUvksGV2yB8TovEdQovQ",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One inviting short whoosh of a page turning and warm air moving forward, with a compact final thump, no voice or music.",
+      "available_takes": 4,
+      "source_metrics": {
+        "original_seconds": 0.72,
+        "onset_ms": 0.0,
+        "active_seconds": 0.4078,
+        "trim_start_sample": 0,
+        "trim_end_sample": 9544,
+        "source_peak_dbfs": 2.78,
+        "source_rms_dbfs": -11.79,
+        "crest_db": 14.56,
+        "clipped_samples_pct": 1.25346,
+        "tail_relative_db": -72.45,
+        "dc_offset": 0.000142,
+        "initial_rms_db": -24.12
+      },
+      "selection_score": 2.156,
+      "processed_seconds": 0.4328,
+      "target_peak_dbfs": -8,
+      "gain_db": -10.78,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -20.36,
+      "fade_in_ms": 2.0,
+      "fade_out_ms": 12.0,
+      "sha256": "3505e287cda029bdf303dc17575a517bd31f8ff504a5bab255ed27e2b438e604",
+      "alternates": [
+        {
+          "generation_id": "UvRxNjdJlg0SRxMHS0LR",
+          "score": 8.7067,
+          "metrics": {
+            "original_seconds": 0.72,
+            "onset_ms": 0.0,
+            "active_seconds": 0.3416,
+            "trim_start_sample": 0,
+            "trim_end_sample": 8083,
+            "source_peak_dbfs": 2.81,
+            "source_rms_dbfs": -9.36,
+            "crest_db": 12.17,
+            "clipped_samples_pct": 5.02646,
+            "tail_relative_db": -77.83,
+            "dc_offset": 0.022643,
+            "initial_rms_db": -26.85
+          }
+        },
+        {
+          "generation_id": "mlUH23bTyLmIbVj1ey2j",
+          "score": 13.4339,
+          "metrics": {
+            "original_seconds": 0.72,
+            "onset_ms": 0.0,
+            "active_seconds": 0.3492,
+            "trim_start_sample": 0,
+            "trim_end_sample": 8251,
+            "source_peak_dbfs": 2.74,
+            "source_rms_dbfs": -6.17,
+            "crest_db": 8.91,
+            "clipped_samples_pct": 11.94885,
+            "tail_relative_db": -71.75,
+            "dc_offset": -0.009202,
+            "initial_rms_db": -11.45
+          }
+        },
+        {
+          "generation_id": "q9HhVISSELU5Gv1MIwIT",
+          "score": 13.9571,
+          "metrics": {
+            "original_seconds": 0.72,
+            "onset_ms": 0.6,
+            "active_seconds": 0.3836,
+            "trim_start_sample": 0,
+            "trim_end_sample": 9024,
+            "source_peak_dbfs": 2.82,
+            "source_rms_dbfs": -6.15,
+            "crest_db": 8.97,
+            "clipped_samples_pct": 12.7677,
+            "tail_relative_db": -77.5,
+            "dc_offset": -0.067871,
+            "initial_rms_db": -26.03
+          }
+        }
+      ]
     }
+  ],
+  "supplemental_notes": "27 additional stage, UI, environment and object sounds. Knock files are isolated single taps, to be scheduled by gameplay at 0, .2 and .72s; do not loop or play a baked sequence. The two unavailable takes were never used. Interface clicks intentionally peak lower to avoid fatigue.",
+  "unavailable_sessions": [
+    "tMvSv0OWiSwQCJ9rh7",
+    "j8IZBxGZdMyQlDeZUJ"
   ]
 }
