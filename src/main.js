@@ -2081,10 +2081,11 @@ function frame(now) {
   if (writingCue(page, now) && !pauseOpen) sfx.play("write");
   { const s = dialogueSound(dialogueWasOpen, dialogue.isOpen); dialogueWasOpen = dialogue.isOpen; if (s) sfx.play(s); }
   if (music.muted) { speech.stop(); wardenSfx?.stop(); }
-  music.update(frameSeconds, preview?.mix ?? (pauseOpen ? 0.5 : 1));
+  const inPub = started && c01Pending && company.scene === "wild_pint";
+  music.update(frameSeconds, preview?.mix ?? (pauseOpen ? 0.5 : inPub ? 0.75 : 1));
   // The pub owns the full frame. Keep input, dialogue and music above
   // running, but don't render a hidden dungeon or repaint its HUD.
-  if (started && c01Pending && company.scene === "wild_pint") {
+  if (inPub) {
     requestAnimationFrame(frame);
     return;
   }
