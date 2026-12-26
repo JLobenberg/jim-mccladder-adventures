@@ -220,7 +220,7 @@ test("Wild Labyrinth always starts in the Halls, even with stale save data", asy
   const { listSaves } = await import("../src/save/save.js");
   const storage = { getItem: () => JSON.stringify({ v: 2, room: "wild_gate" }) };
   const menu = createTitleMenu({ campaigns: listSaves(CAMPAIGNS, storage), slotCampaign: "adventure" });
-  menu.move(2);
+  menu.move(menu.view().items.indexOf("Development"));
   menu.pick();
   pickLabel(menu, "Dungeons");
   menu.select(menu.view().items.indexOf("Wild Labyrinth"));
@@ -258,7 +258,7 @@ test("Root Cellar starts a fresh temporary Company run with the farm gate open a
   const { createInventory, addItem } = await import("../src/sim/inventory.js");
   const storage = { getItem: () => JSON.stringify({ v: 2, room: "dry_vault" }) };
   const menu = createTitleMenu({ campaigns: listSaves(CAMPAIGNS, storage), slotCampaign: "adventure" });
-  menu.pick(2);
+  pickLabel(menu, "Development");
   pickLabel(menu, "Dungeons");
   assert.equal(menu.view().items.filter(label => label === "Root Cellar").length, 1);
   assert.equal(pickLabel(menu, "Root Cellar"), "new:cellar");
@@ -438,4 +438,12 @@ test("Test 6 shortcut reuses chapter menu and returns to its launching row",asyn
  m.move(1);m.pick();const rows=m.view().items;assert.equal(m.view().screen,"test6-chapters");m.back();
  assert.equal(m.view().items[m.view().selected],"Test Campaign 6");pickLabel(m,"Development");pickLabel(m,"Test Campaigns");pickLabel(m,"Test Campaign 6");
  assert.deepEqual(m.view().items,rows);assert.equal(pickLabel(m,"Sample start"),"chapter:test6:sample");
+});
+
+test("Expanse paths connect the gate and waystation; open chasm and masonry stop movement",async()=>{
+ const {canWalk}=await import("../src/render/expanseStudy.js");
+ for(let x=163;x<700;x++)assert.equal(canWalk(x,271),true,'causeway '+x);
+ for(let y=116;y<475;y++)assert.equal(canWalk(404,y),true,'fork '+y);
+ for(const [x,y] of [[150,220],[655,238],[280,230],[460,415],[530,486]])
+   assert.equal(canWalk(x,y),false);
 });
