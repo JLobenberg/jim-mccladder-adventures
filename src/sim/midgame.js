@@ -464,6 +464,7 @@ export function snapFoe(e) {
   const m = e.mg;
   if (!m) return null;
   const out = { trialRole: m.art, open: (m.open || 0) > 0 };
+  if (e.brain === "cultist") out.cultist=true;
   if (e.brain === "cultist") out.attack = m.move ? {phase:"windup",progress:Math.min(1,e.t/48)} : null;
   if (e.brain === "caller") out.attack = m.move ? { phase: "windup", progress: Math.min(1, e.t / CALL[m.move]) } : null;
   if (e.brain === "boss") {

@@ -45,7 +45,7 @@ function recover(s,e,broken){
   s.events.push({type:'mechanism',message:broken?'Cast broken!':'Winded! Strike now!',ms:900});
 }
 
-function maintain(s,firstHit){
+export function maintain(s,firstHit){
   const m=s.midgame,p=s.player,e=s.enemies[0],t=m.ticks;
   // Melvin assists on openings rather than draining the courier during tells.
   if(!m.until || t>=m.until || m.turn%2) s.party[0].cooldown=Math.max(2,s.party[0].cooldown);

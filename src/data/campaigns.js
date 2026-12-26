@@ -26,7 +26,8 @@ export const CAMPAIGNS = [
   { id: "combat", development: true, dungeon: true, label: "Combat Test", start: "brewery_dungeon_01",
     initial: { mug_tier: 3, drink_stout: true, drink_ipa: true, hops: 3, water: 3 } },
   // Midgame combat prototype (docs/MIDGAME_COMBAT.md). Disposable: never writes a save slot.
-  { id: "first-cultist", development:true, dungeon:true, sessionOnly:true, label:"First Cultist Encounter", start:"first_cultist" },
+  { id: "first-cultist", development:true, dungeon:true, sessionOnly:true, label:"Hooded Stranger Duel · Original", start:"first_cultist" },
+  { id: "first-cultist-story", development:true, dungeon:true, sessionOnly:true, label:"First Hooded Stranger Encounter", start:"first_cultist_story" },
   { id: "expanse-region", development:true, dungeon:true, sessionOnly:true, label:"Realm Study", start:"expanse_region" },
   { id: "lost-crossing", development:true, dungeon:true, sessionOnly:true, label:"Lost Roads · Playable Reveal (Original View)", start:"lost_crossing" },
   { id: "stress", development: true, dungeon: true, sessionOnly: true, label: "Engine Stress Test", start: "stress_arena" },

@@ -12,11 +12,11 @@ const DEV_GROUPS = [
     "labyrinth", "labyrinth-legacy", "sandbox", "cellar", "root-cellar-v2", "dock",
     "dungeon-crawl", "dungeon-crawl-v2", "dungeon-type-1", "dungeon-type-2", "dungeon-type-3", "claude-dungeon", "claude-dungeon-2", "claude-dungeon-3", "dungeon-2-0", "guild-of-the-flatus-dungeon", "blackthorn-keep"
   ] },
-  { id: "combat", label: "Combat", tip: "Test combat systems.", launches: ["combat", "ranged-aim-test", "brewhand-pilot", "brewhand-fork", "malt-trials", "midgame", "midgame-levels", "stress", "first-cultist"] },
+  { id: "combat", label: "Combat", tip: "Test combat systems.", launches: ["combat", "ranged-aim-test", "brewhand-pilot", "brewhand-fork", "malt-trials", "midgame", "midgame-levels", "stress", "first-cultist-story", "first-cultist"] },
   { id: "boss-design", label: "Boss Design", tip: "Fight experimental bosses.", launches: ["claude-boss-1"] },
   { id: "town-design", label: "Town Design", tip: "Walk around experimental towns and hubs.", launches: ["claude-town-1"] },
   { id: "animation", label: "Animation", tip: "Preview illustrated cutscenes.", launches: ["drink","stranger","originalMotion"] },
-  { id: "plot-devices", label: "Plot Devices", tip: "Review draft story scenes.", launches: ["betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","lost-crossing"] },
+  { id: "plot-devices", label: "Plot Devices", tip: "Review draft story scenes.", launches: ["betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","powerRevealOriginal","lost-crossing"] },
   { id: "expanse", label: "The Expanse", tip: "Walk the roads beyond the gate.", launches: ["expanse-region","realmStudy"] },
   { id: "isometric", label: "Isometric Testing", tip: "Play the Lost Roads crossing.", launches: ["isoReveal"] },
   { id: "systems", label: "Quest & Systems", tip: "Test various game systems.", launches: ["taste", "trade-town", "roads-remember"] }
@@ -56,6 +56,7 @@ export function createTitleMenu({ campaigns = [{ id: "test", label: "Test Campai
     tools.set("intro_melvin",{id:"intro_melvin",label:"Meeting Melvin"});
     tools.set("intro_tap",{id:"intro_tap",label:"The Dry Tap Publican"});
     tools.set("powerReveal",{id:"powerReveal",label:"Farty’s Power Reveal"});
+    tools.set("powerRevealOriginal",{id:"powerRevealOriginal",label:"Farty’s Power Reveal · Original Preview"});
     tools.set("realmStudy",{id:"realmStudy",label:"Original Visual Study"});
     tools.set("isoReveal",{id:"isoReveal",label:"Lost Roads · Isometric Reveal Test"});
     tools.set("intro_farty",{id:"intro_farty",label:"Meeting Mr. Farty Pants"});

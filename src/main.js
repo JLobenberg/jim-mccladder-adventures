@@ -152,9 +152,10 @@ const dungeonTemplate = !!campaign.template;
 const keepsItself = !!trials || !!campaign.autosave;
 const shootTest = campaign.id === RANGED_AIM_TEST;
 const stress = campaign.id === "stress" ? await import("./stress.js") : null;
-const duel = campaign.id==="first-cultist";
+const duelStory = campaign.id==="first-cultist-story";
+const duel = duelStory || campaign.id==="first-cultist";
 const expanse = campaign.id==="expanse-region";
-const crossing = expanse ? await import("./expanseRealm.js") : duel ? await import("./firstCultist.js?v=route2") : campaign.id==="lost-crossing" ? await import("./nativeCrossing.js") : null;
+const crossing = expanse ? await import("./expanseRealm.js") : duelStory ? await import("./cultistStory.js") : duel ? await import("./firstCultist.js?v=route2") : campaign.id==="lost-crossing" ? await import("./nativeCrossing.js") : null;
 const midgame = !!crossing || !!stress || campaign.id === "midgame" || campaign.id === "midgame-levels";
 const combatPilot = campaign.id === BREWHAND_PILOT || forkPilot;
 const canShowCombatOutlines = shootTest || campaign.id === BREWHAND_PILOT;
@@ -305,7 +306,7 @@ const dungeonAudio = shell?.(musicTracks.length ? mixKey ?? room.dungeon?.id : n
   musicTracks, started && params.has("playing"), regionalMix);
 const music = dungeonAudio?.music ?? createMusic({ tracks: musicTracks });
 music.setHidden(document.hidden);
-const speech=createSpeech(music);
+const speech=createSpeech(music,duelStory ? crossing.voices : undefined);
 window.addEventListener("pagehide",speech.stop);
 const zones = createZoneTracker({ defaultTrack: room.music || null, zones: room.musicZones || [] });
 // Dialogue open / close chimes: preloaded now, muted together with the music, one voice at a time.
@@ -399,7 +400,7 @@ if (isSkinned(skin)) {
   paginateText = (text, speaker) => {
     // The opening has a responsive, single-beat box. Let CSS reflow
     // the whole line even if the phone rotates mid-speech.
-    if (c01Pending && story.get("t5_scene_wild_pint")) return [text];
+    if (duelStory || c01Pending && story.get("t5_scene_wild_pint")) return [text];
     if (fifth && story.get("t5_scene_wild_wake") && text.includes("blockhead")) return [text];
     const rect = portraitFor(speaker) ? inset : box;
     return paginate(text, measure, rect.width - 5, rect.maxLines);
@@ -489,7 +490,7 @@ const testGoalKind = shootTest ? "aim" : combatPilot ? "pilot" : sandbox ? "sand
 // Keep legacy slots on their original journal and recovery behavior.
 const updatedGameplay = !!campaign.development || fifth || route === EXPANDED_ROUND;
 const pilot = campaign.id === "test" && !testGoalKind;
-const storyGoal = expanse ? ()=>({test:true,title:"The Expanse",text:"Explore the old causeways",task:"Follow the stone roads. Clear cultists; inspect landmarks."}) : duel ? ()=>({test:true,title:"The stranger",text:"Dodge the marks",task:"Strike after the flash."}) : crossing ? ()=>({test:true,title:"The Lost Road",text:"Hold the crossing",task:"Fight alongside Melvin."}) : stress ? () => ({test:true,title:"Engine Stress Test",text:"Endurance mode",task:"Choose a crowd size above."}) : midgame ? () => ({test:true,title:campaign.id === "midgame-levels" ? "Leveling Trial" : "Midgame Trial",text:"Six waves in the Tasting Pit.",task:"Beat the Head Brewer."}) :
+const storyGoal = duelStory ? ()=>({test:true,title:"Old Wayroad",text:state.midgame.phase==="road"?"Clear the road":state.midgame.phase==="approach"?"Investigate the gate":state.midgame.phase==="escalation"?"Hold your ground":"The Hooded Stranger",task:state.midgame.phase==="road"?"Defeat the two creatures on the road.":state.midgame.phase==="approach"?"Follow the old stone road north.":state.midgame.phase==="escalation"?"Fight the approaching hoods.":"Sidestep the lightning marks; strike through the opening."}) : expanse ? ()=>({test:true,title:"The Expanse",text:"Explore the old causeways",task:"Follow the stone roads. Clear cultists; inspect landmarks."}) : duel ? ()=>({test:true,title:"The stranger",text:"Dodge the marks",task:"Strike after the flash."}) : crossing ? ()=>({test:true,title:"The Lost Road",text:"Hold the crossing",task:"Fight alongside Melvin."}) : stress ? () => ({test:true,title:"Engine Stress Test",text:"Endurance mode",task:"Choose a crowd size above."}) : midgame ? () => ({test:true,title:campaign.id === "midgame-levels" ? "Leveling Trial" : "Midgame Trial",text:"Six waves in the Tasting Pit.",task:"Beat the Head Brewer."}) :
   roads ? () => roads.investigation(story) : layout?.goal ? () => layout.goal(room,story) : town ? () => ({test:true,title:"Trade Town · "+room.name,
     text:"Explore the market. Read the board in the square for directions.",
     task:"Use a shop bench to buy or sell. This prototype has its own save."}) :
@@ -554,7 +555,7 @@ const chapter = document.getElementById("chapter");
 const tips = smash ? tutorialPreference(window) : null;
 const currentRoute = fifth && objective && !network ?
   (await import("./data/test5/route.js")).createTest5Route(world,state,story,objective,propDefs) : null;
-const compass = roads || network ? createObjectiveCompass(stageEl,registry,room,story,objective,state,null,
+const compass = duelStory ? createObjectiveCompass(stageEl,registry,room,story,objective,state,null,{guidanceOverride:()=>crossing.guide(state)}) : roads || network ? createObjectiveCompass(stageEl,registry,room,story,objective,state,null,
   {campaign:true,guidanceOverride:(roads ?? network).guide(registry,room,story,state)}) : smash ? createObjectiveCompass(stageEl,registry,room,story,objective,state,createSmashRoute(state,story)) :
   (storyRun || pilot) && objective ? createObjectiveCompass(stageEl, pilot ? registry : world, room, story, objective, state, null, {
     adventure: quietAdventure, campaign: routed || pilot, guidanceOverride: currentRoute
@@ -674,7 +675,7 @@ const dialogueView = createDialogueView(stageEl, {
 });
 const hud = createHud(stageEl);
 const trialHud = trials && createTrialHud(stageEl,state,story);
-const bossBar = room.porter ? createBossBar(stageEl,"Mr Tully, Night Porter",[1/3,2/3]) : room.blackthorn ? createBossBar(stageEl,"Malachy Blackthorn",[1/3,2/3]) : room.guild ? createBossBar(stageEl,"Ma Bríd",[1/3,2/3]) : room.brawl && createBossBar(stageEl, "Bartley McCask", [1 / 3, 2 / 3]);
+const bossBar = duelStory ? createBossBar(stageEl,"The Hooded Stranger",[.5,1/12]) : room.porter ? createBossBar(stageEl,"Mr Tully, Night Porter",[1/3,2/3]) : room.blackthorn ? createBossBar(stageEl,"Malachy Blackthorn",[1/3,2/3]) : room.guild ? createBossBar(stageEl,"Ma Bríd",[1/3,2/3]) : room.brawl && createBossBar(stageEl, "Bartley McCask", [1 / 3, 2 / 3]);
 const tradePrompt = document.getElementById("prompt");
 tradePrompt.addEventListener("click", () => {
   if (started && !pausedForUI() && findInteractable(state)?.target.device?.market) interact();
@@ -755,6 +756,11 @@ function interact(choice, space = false) {
     const r = fifth ? company.advance(choice) : choice === undefined ? (company?.advance() ?? dialogue.advance()) : dialogue.chooseIndex(choice);
     if (r === "next") sfx.play("advance"); else if (r === "chose") sfx.play("select"); // "typed" (skipping the typewriter) is silent; "closed" has its own chime
     if (r === "closed") {
+      if(duelStory){
+        speech.stop();clearActions();
+        if(state.midgame.phase==="meeting")crossing.beginFight(state);
+        else if(state.midgame.phase==="escape"){arcSfx?.play("arc");crossing.finishEscape(state);}
+      }
       if (reading && notes.finish(reading) && !story.get("t5_notes_pending")) saveNotes();
       dialogueInput.closed(space);
       releaseNpcFacing();
@@ -940,6 +946,14 @@ function syncMug() {
     if (ev.type==="mgUnlock") { midgameHud.unlock(ev.id); sfx.play("menuselect"); continue; }
     if (ev.type==="mgTell") { combatSfx.play("splash"); continue; }
     if(ev.type==="arcStrike"){arcSfx?.play("arc");continue;}
+    if(duelStory && (ev.type==="cultistMeet"||ev.type==="cultistEscape")){
+      clearActions();dialogue.open(ev.type==="cultistMeet"?"cultist_meet":"cultist_escape");continue;
+    }
+    if(duelStory && ev.type==="cultistHandoff"){
+      clearActions();stopGameFx();
+      preview=openLastStand(()=>{preview=null;exitToTitle();},music);
+      continue;
+    }
     if(ev.type==="cultistWon"){
       pauseMenu.openSummary(["The man from the pub is down.", "A second hood steps onto the road."],"Encounter won");
       pauseOpen=true;continue;
@@ -1200,7 +1214,7 @@ function flash(text, ms = 2500) {
 }
 
 function getOptions() {
-  return { tips:!!tips?.enabled, compass: compass?.enabled, compassGuidance: routed || pilot, ...(canShowCombatOutlines && {hitboxes:showCombatOutlines}), music: !music.muted, fullscreen: !!fsDoc.fullscreenElement, display: renderer.displayMode, vibration: rumble.enabled };
+  return { tips:!!tips?.enabled, compass: compass?.enabled, compassGuidance: duelStory || routed || pilot, ...(canShowCombatOutlines && {hitboxes:showCombatOutlines}), music: !music.muted, fullscreen: !!fsDoc.fullscreenElement, display: renderer.displayMode, vibration: rumble.enabled };
 }
 function toggleOption(action) {
   if (action === "tips") {
@@ -1233,6 +1247,10 @@ if (blockedContinue && params.has("skiptitle")) {
 let preview = null;
 const introMode=introductionMode(campaign.id,room.id,chapterRun?.id);
 const introView=introMode ? introductionView(interact,introMode==="preview" ? exitToTitle : null) : null;
+const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js") : null;
+const openLastStand=lastStandVideo?.openLastStand;
+lastStandVideo?.prepareLastStand().catch(()=>{});
+const cultistView=duelStory ? (await import("./render/cultistPanels.js")).cultistPanels(stageEl,interact,speech,crossing.shots,room.conversations) : null;
 function titleAction(action) {
   if (leaving) return;
   if(action==="controller"){preview=controllerTest(gamepad,()=>{preview=null;});return;}
@@ -1252,6 +1270,9 @@ function titleAction(action) {
     return;
   }
   if(action==="powerReveal"){
+    sfx.play("campaignstart");leave(location.pathname+"?campaign=first-cultist-story&newgame=1",true);return;
+  }
+  if(action==="powerRevealOriginal"){
     preview=openDrink(()=>{preview=null;},powerReveal,revealAudio(music,combatSfx.volume));
     return;
   }
@@ -2192,6 +2213,7 @@ function frame(now) {
   dialogueView.render(page, promptFor(near));
   if (introMode==="preview" && !leaving && story.get(introEnds[chapterRun.id])) exitToTitle();
   introView?.(company,page,!started||pauseOpen||leaving);
+  cultistView?.(state.midgame.phase,page,!started||pauseOpen||leaving);
   dialogueInput.rendered(page.choices);
   if (writingCue(page, now) && !pauseOpen && !speech.active) sfx.play("write");
   { const s = dialogueSound(dialogueWasOpen, dialogue.isOpen); dialogueWasOpen = dialogue.isOpen; if (s) sfx.play(s); }
@@ -2239,7 +2261,8 @@ function frame(now) {
   if (snap.inn?.leave && !leaving) goToRoom(snap.inn.leave);
   if (snap.nightCart?.leave && !leaving) goToRoom(snap.nightCart.leave);
   const ma = room.guild && snap.enemies.find(e=>e.guildRole==="ma");
-  bossBar?.(ma ? {...ma, awake:ma.awake && ma.hp>0, phase:ma.verse, open:ma.exposed,
+  const courier=duelStory && state.enemies[0];
+  bossBar?.(duelStory ? courier&&{hp:courier.hp,maxHp:courier.maxHp,awake:state.midgame.phase==="fight",phase:courier.hp<=6?2:1,open:state.midgame.until>state.midgame.ticks,call:state.midgame.until>state.midgame.ticks?"Winded · Strike now!":courier.hp<=6?"Forked arc":"Lightning arc"} : ma ? {...ma, awake:ma.awake && ma.hp>0, phase:ma.verse, open:ma.exposed,
     call:ma.exposed ? "Winded! Strike!" : ["","West bell","East bell","Both bells"][ma.verse]} : room.blackthorn ? snap.enemies.find(e=>e.blackthorn) : snap.porter ?? snap.brawl, started && !pauseOpen && !journal.open && !invOpen);
   hud.render(snap.player, !updatedGameplay && !(room.retryOnDefeat && pauseOpen));
   const partyVisible = !(fifth && company.scene==="register") && started && !pauseOpen && !invOpen && !journal.open && !leaving;

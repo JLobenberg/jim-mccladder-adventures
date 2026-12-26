@@ -1,0 +1,187 @@
+// Standalone, walkable storyboard. No story flags, save slots, drops or campaign links.
+import { rooms as old, start as oldStart, maintain as duelTick } from "./firstCultist.js";
+import { initMidgame, retryWave, spawn } from "./sim/midgame.js";
+import { hurtPlayer } from "./sim/damage.js";
+export {cultistVoices as voices} from "./audio/cultistVoices.js";
+import { setGateOpen } from "./sim/gates.js";
+
+const base=old.first_cultist;
+const w=32,h=34;
+const rows=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>
+  Math.abs(x-15.5)<(y>21?2.5:8) ? ((x*17+y*13)%7===0?"p":"s"):"g").join(""));
+const standing=[],barriers=[];
+function art(path,x,y,size,solid){
+  standing.push({id:path+"-"+x+"-"+y,url:"./assets/"+path+".png",x,y,size});
+  if(solid)barriers.push({x,y:y-.3,w:solid,h:.7});
+}
+for(let y=3;y<34;y+=2){
+  for(const x of [1,3.5,5.2,27,29,31]){
+    art("props/"+((x+y)%3<1?"tree-birch-a":"tree-oak-a"),x,y,[48,64],1.2);
+  }
+}
+for(const y of [24,28,32])for(const x of [10,21.5])art("props/rock-moss-large-a",x,y,[32,24],1);
+art("old-wayroad/props/wayroad-sealed-freight-arch",16,10.05,[96,80]);
+art("old-wayroad/props/wayroad-milestone",12.4,24,[24,32],.85);
+for(const x of [5.5,7.5,24.5,26.5])art("props/wall-stone-a",x,9,[32,32],1.8);
+for(let y=22;y<34;y+=2)for(const x of [11,20.5])art("props/bush-woodland-a",x,y,[16,16],.65);
+barriers.push({x:3,y:17,w:6,h:34},{x:29,y:17,w:6,h:34},{x:16,y:5,w:32,h:10});
+export const rooms={first_cultist_story:{
+  ...base,id:"first_cultist_story",name:"Old Wayroad · The Stranger",
+  terrain:{legend:{g:"grass",p:"path",s:"stone"},rows},standing,barriers,
+  bounds:{minX:0,minY:0,maxX:w,maxY:h},playerStart:{x:16,y:30},
+  cast:[{...base.cast[0],x:14.5,y:31}],gates:[{id:"duel-exit",x:16,y:21.3,w:20,h:1,customSurface:true}],
+  midgame:{...base.midgame,hearts:5,mugTier:2,maintain,unlocks:{}},
+  conversations:{
+    cultist_meet:{lines:[
+      {speaker:"Jim",text:"Hey! Aren't you the fella who put me in this place?"},
+      {speaker:"The Hooded Stranger",text:"You should have stayed where you were sent."},
+      {speaker:"Jim",text:"I've a few questions for you, lad. Starting with that pint."},
+      {speaker:"Melvin",text:"Jim, I don't think he's in a conversational mood."},
+      {speaker:"The Hooded Stranger",text:"Then I shall send you back."}
+    ]},
+    cultist_escape:{lines:[
+      {speaker:"Jim",text:"Ah, would you look at the state of me tankard."},
+      {speaker:"The Hooded Stranger",text:"All that trouble for me? I'm only an initiate. You've no idea what's coming."},
+      {speaker:"Melvin",text:"An initiate? Oh. That is particularly worrying."},
+      {speaker:"Jim",text:"Come back here, you miserable coward!"}
+    ]}
+  }
+}};
+export async function prepare(){
+  const hood=new Image();hood.src="./assets/sprites/opening-stranger.png";await hood.decode();
+  return {hood,expanse:true,cultistSelective:true};
+}
+function position(s,x,y){
+  const p=s.player;Object.assign(p,{x,y,prevX:x,prevY:y,vx:0,vy:0,attack:null,dodge:null,queuedAction:null,knockTicks:0});
+  s.party.forEach(c=>Object.assign(c,{x:x-1.5,y:y+1,trail:[{x,y}],swing:0,cooldown:0}));
+}
+export function start(s){
+  setGateOpen(s,"duel-exit",true);
+  Object.assign(s.midgame,{phase:"road",next:Infinity,slack:0,turn:0});
+  const e=spawn(s,"swarmer",16,12);
+  Object.assign(e,{id:"road-courier",brain:"cultist",mg:{move:null},hp:12,maxHp:12,armor:.08,lessonFloor:1,poise:true,disabled:true,practiceTarget:true,targetZones:[]});
+  for(const [i,kind,x,y] of [[0,"shambler",14,25],[1,"swarmer",18,23.5]]){
+    const o=spawn(s,kind,x,y);Object.assign(o,{id:"road-vermin-"+i,hp:3,maxHp:3,sight:8,relentless:false,provoked:false});
+  }
+  s.player.facing={x:0,y:-1};
+  s.fx.length=0;
+}
+export function beginFight(s,slack=0){
+  const entering=s.midgame.phase==="meeting",hp=s.player.hp,fill=s.player.loadout.fill;
+  s.enemies=[];s.projectiles=[];s.hazards=[];s.fx=[];
+  initMidgame(s);position(s,16,17);oldStart(s);
+  if(entering){s.player.hp=hp;s.player.loadout.fill=fill;}
+  Object.assign(s.midgame,{slack,phase:"fight",next:145}); // full first telegraph
+  const e=s.enemies[0];e.lessonFloor=1;e.id="road-courier";
+  setGateOpen(s,"duel-exit",false);
+}
+export function retry(s){
+  const slack=Math.min(24,s.midgame.slack+6),road=["road","approach"].includes(s.midgame.phase);
+  retryWave(s);if(road){initMidgame(s);start(s);}else beginFight(s,slack);
+}
+function maintain(s,firstHit){
+  const m=s.midgame,e=s.enemies[0],p=s.player;
+  if(m.phase==="road"){
+    for(const a of s.enemies.filter(a=>a.id.startsWith("road-vermin")&&a.hp>0)){a.x=Math.max(8,Math.min(24,a.x));a.y=Math.max(22,Math.min(30,a.y));}
+    if(s.enemies.filter(a=>a.id.startsWith("road-vermin")).every(a=>a.hp<=0)){
+      m.phase="approach";s.events.push({type:"mechanism",message:"Road clear · Investigate the gate",ms:3000});
+    }
+    return;
+  }
+  if(m.phase==="approach"){
+    if(Math.hypot(p.x-e.x,p.y-e.y)<=4.7){
+      m.phase="meeting";
+      s.events.push({type:"cultistMeet"});
+    }
+    return;
+  }
+  if(m.phase==="quiet"){
+    if(m.ticks>=m.quietUntil)arrive(s);
+    return;
+  }
+  if(m.phase==="escape"||m.phase==="handoff")return;
+  if(m.phase==="escalation"){escalation(s,firstHit);return;}
+  if(m.phase==="won"||m.phase==="meeting")return;
+  // Cap injury at a genuine survival threshold; damage system never records a kill.
+  if(e.hp<=1 && !p.defeated){
+    e.hp=1;e.disabled=true;e.practiceTarget=true;e.mode="idle";e.mg.move=null;
+    m.route=null;m.phase="escape";s.projectiles=[];s.hazards=[];p.attack=null;
+    s.events.push({type:"cultistEscape"});return;
+  }
+  p.y=Math.min(20.65,p.y);
+  duelTick(s,firstHit);
+}
+export function finishEscape(s){
+  if(s.midgame.phase!=="escape")return false;
+  s.enemies=[];s.hazards=[];s.projectiles=[];
+  const m=s.midgame;
+  Object.assign(m,{phase:"quiet",quietUntil:m.ticks+125,route:null});
+  s.events.push({type:"mechanism",message:"Melvin: ... I think he's gone.",ms:2100});
+  return true;
+}
+function arrive(s){
+  const m=s.midgame;
+  Object.assign(m,{phase:"escalation",arrival:m.ticks,waveIndex:0,nextCast:m.ticks+135,route:null,castCursor:0});
+  s.player.invuln=Math.max(s.player.invuln,125);
+  for(const [x,y,hp] of [[11,10.7,8],[16,10.7,10],[21,10.7,8]]) addHood(s,x,y,hp);
+  s.events.push({type:"mechanism",message:"Hooded stranger driven off · Three more approach!",ms:3200});
+}
+export function guide(s){
+  const m=s.midgame;
+  if(m.phase==="road")return {stage:"road",key:"road",room:s.room.id,x:16,y:24,label:"Clear the road"};
+  if(m.phase==="approach")return {stage:"gate",key:"gate",room:s.room.id,x:16,y:12,label:"Investigate the gate"};
+  return null;
+}
+export const shots={cultist_meet:["recognition","warning","questions","melvin-wary","sparks"],cultist_escape:["battered","initiate","vanish","aftermath"]};
+
+function addHood(s,x,y,hp){
+  const e=spawn(s,"swarmer",x,y);
+  Object.assign(e,{hp,maxHp:hp,brain:"cultist",mg:{move:null},armor:.85,poise:true});
+  return e;
+}
+function escalation(s,firstHit){
+  const m=s.midgame,p=s.player,t=m.ticks,age=t-m.arrival;
+  const alive=s.enemies.filter(e=>e.hp>0);
+  // All casters move independently, but casts are staggered to preserve dodging lanes.
+  if(!m.waveIndex&&(age>=270||(p.hp<=1&&age>=125))){
+    addHood(s,8,11.4,7);addHood(s,24,11.4,7);
+    m.waveIndex=1;m.reinforcedAt=t;
+    s.events.push({type:"mechanism",message:"Two more hooded strangers!",ms:2700});
+  }
+  if(m.waveIndex && ((p.hp<=1&&t-m.reinforcedAt>=45)||age>=960)){
+    m.phase="handoff";m.route=null;
+    s.hazards=[];s.projectiles=[];
+    p.attack=null;p.invuln=Math.max(p.invuln,120);
+    for(const e of alive){e.disabled=true;e.mg.move=null;e.mode="idle";}
+    s.events.push({type:"cultistHandoff"});return;
+  }
+  if(age<125 || p.hp<=1)return;
+  for(const e of alive){
+    if(m.route?.caster===e.id)continue;
+    const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;
+    if(d>3.6){e.x=Math.max(6.5,Math.min(25.5,e.x+.025*dx/d));e.y=Math.max(10.5,Math.min(20.2,e.y+.025*dy/d));}
+  }
+  const r=m.route;
+  if(r){
+    const e=alive.find(e=>e.id===r.caster);
+    if(!e||s.events.slice(firstHit).some(h=>h.type==="hit"&&h.id===e.id&&!h.ranged&&!h.splash)){
+      if(e){e.mg.move=null;e.mode="idle";}m.route=null;m.nextCast=t+44;return;
+    }
+    r.age=t-r.fire;e.mg.move="arc";e.mode="attack";e.t=r.age+54;
+    if(r.age<=-22)r.lines=[arcLine(e,p)];
+    if(r.age===0)s.events.push({type:"arcStrike"});
+    if(r.age>=0&&r.age<6&&!r.hit){
+      const l=r.lines[0],dx=p.x-l.x,dy=p.y-l.y,k=Math.max(0,Math.min(l.len,dx*l.dx+dy*l.dy));
+      if(Math.hypot(dx-k*l.dx,dy-k*l.dy)<.53)r.hit=hurtPlayer(s,1,e.x,e.y,{blockable:true,sourceId:e.id});
+    }
+    if(r.age>=6){e.mg.move=null;e.mode="idle";m.route=null;m.nextCast=t+Math.max(26,70-15*m.waveIndex);}
+  }else if(t>=m.nextCast&&alive.length){
+    const elig=alive.filter(e=>Math.hypot(e.x-p.x,e.y-p.y)<10);
+    const e=elig[m.castCursor++%elig.length];
+    if(e)m.route={caster:e.id,fire:t+54,age:-54,lines:[arcLine(e,p)]};
+  }
+}
+function arcLine(e,p){
+  const a=Math.atan2(p.y-e.y,p.x-e.x),dx=Math.cos(a),dy=Math.sin(a);
+  return {x:e.x,y:e.y,dx,dy,len:Math.min(10,Math.hypot(p.x-e.x,p.y-e.y)+1.2),delay:0};
+}

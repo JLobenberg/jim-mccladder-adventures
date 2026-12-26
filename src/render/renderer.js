@@ -63,7 +63,7 @@ export function createRenderer(canvas, room, opts = {}) {
   scene.add(sun);
 
   const ground = createGround(room, terrainDef, atlasUrl, propDefs, environment, opts.valleyArt);
-  if(opts.crossingArt){
+  if(opts.crossingArt?.floor){
     const map=ground.mesh.material.map;
     map.image.getContext("2d").drawImage(opts.crossingArt.floor,0,0,map.image.width,map.image.height);
     map.needsUpdate=true;
@@ -802,9 +802,10 @@ export function createRenderer(canvas, room, opts = {}) {
       if (charge) charge.mesh.visible=false;
       if (crown) crown.mesh.visible=false;
       for (const e of snap.enemies) {
+        const hood=opts.crossingArt&&(!opts.crossingArt.cultistSelective||e.cultist);
         let m = enemyMeshes.get(e.id);
         if (!m) {
-          const hand = opts.crossingArt ? {file:opts.crossingArt.hood,frameW:40,frameH:40,cols:2,rows:1} : e.porter ? {file:"./assets/temporary-house/porter.png",frameW:32,frameH:40,cols:8,rows:4} : e.blackthorn ? {file:"./assets/sprites/opening-stranger.png",frameW:40,frameH:40,cols:2,rows:1} :
+          const hand = hood ? {file:opts.crossingArt.hood,frameW:40,frameH:40,cols:2,rows:1} : e.porter ? {file:"./assets/temporary-house/porter.png",frameW:32,frameH:40,cols:8,rows:4} : e.blackthorn ? {file:"./assets/sprites/opening-stranger.png",frameW:40,frameH:40,cols:2,rows:1} :
             e.trialRole ? {file:"./assets/sprites/malt/"+e.trialRole+".png",frameW:32,frameH:40,cols:8,rows:4} :
             e.guildRole ? {file:"./assets/sprites/guild/"+e.guildRole+".png",frameW:32,frameH:40,cols:8,rows:4} :
             e.kind === "brewhand" ? actionSheets.brewhand : null;
@@ -868,7 +869,7 @@ export function createRenderer(canvas, room, opts = {}) {
           const action = pose.sheet === "brewhand" ? m : m.poses[pose.sheet];
           const useAction = !!action?.loaded;
           const spr = useAction ? action : m;
-          if(opts.crossingArt) spr.setFrame(e.attack?1:0,0);
+          if(hood) spr.setFrame(e.attack?1:0,0);
           else if(e.blackthorn) spr.setFrame(e.casting?1:0,0);
           else if (!useAction && pose.sheet) spr.setFrame(0, m.row);
           else spr.setFrame(pose.col, pose.row);
@@ -882,11 +883,11 @@ export function createRenderer(canvas, room, opts = {}) {
           // Keep the same pixels per unit and foot anchor, even before it loads.
           const heightScale = useAction || m.directional || e.brawl ? 1 : 1 + lift * 0.4;
           mesh.scale.set(pose.flip && useAction ? -1 : 1, dead && !fallen ? 0.2 : heightScale, 1);
-          if(opts.crossingArt){
+          if(hood){
             mesh.scale.x=e.facing.x>0?-1:1;
             mesh.material.color.setHex(flash?0xff5555:opts.crossingArt.expanse&&e.expanseRole==="caster"?0xc5a0ff:tint);
           }
-          mesh.scale.multiplyScalar(opts.crossingArt?.hood ? (opts.crossingArt.expanse&&e.expanseRole==="caster"?1:.8) : e.blackthorn?1.36:e.scale);
+          mesh.scale.multiplyScalar(hood ? (opts.crossingArt.expanse&&e.expanseRole==="caster"?1:.8) : e.blackthorn?1.36:e.scale);
           if(e.blackthorn){
             if(e.facing.x>0) mesh.scale.x*=-1;
             mesh.material.color.setHex(e.seal!==null ? 0xffc666 : flash ? 0xff5247 : 0xffffff);

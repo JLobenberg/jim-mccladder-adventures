@@ -102,11 +102,11 @@ const groups = {
   "Test Campaigns": ["test", "test2", "test3", "test4", "test5", "test6"],
   Dungeons: ["labyrinth", "labyrinth-legacy", "sandbox", "cellar", "root-cellar-v2", "dock",
     "dungeon-crawl", "dungeon-crawl-v2", "dungeon-type-1", "dungeon-type-2", "dungeon-type-3", "claude-dungeon", "claude-dungeon-2", "claude-dungeon-3", "dungeon-2-0", "guild-of-the-flatus-dungeon", "blackthorn-keep"],
-  Combat: ["combat", "ranged-aim-test", "brewhand-pilot", "brewhand-fork", "malt-trials", "midgame", "midgame-levels", "stress", "first-cultist"],
+  Combat: ["combat", "ranged-aim-test", "brewhand-pilot", "brewhand-fork", "malt-trials", "midgame", "midgame-levels", "stress", "first-cultist-story", "first-cultist"],
   "Boss Design": ["claude-boss-1"],
   "Town Design": ["claude-town-1"],
   Animation: ["drink","stranger","originalMotion"],
-  "Plot Devices": ["betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","lost-crossing"],
+  "Plot Devices": ["betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","powerRevealOriginal","lost-crossing"],
   "The Expanse": ["expanse-region","realmStudy"],
   "Isometric Testing": ["isoReveal"],
   "Quest & Systems": ["taste", "trade-town", "roads-remember"]
@@ -143,7 +143,7 @@ test("every Development launch has one category and its original action", async 
     assert.equal(v.big, folder);
     assert.ok(v.scrollItems);
     assert.equal(v.selected, 0);
-    const labels = ids.map(id => id === "realmStudy" ? "Original Visual Study" : id === "isoReveal" ? "Lost Roads · Isometric Reveal Test" : id === "intro_melvin" ? "Meeting Melvin" : id === "powerReveal" ? "Farty’s Power Reveal" : id === "intro_tap" ? "The Dry Tap Publican" : id === "intro_farty" ? "Meeting Mr. Farty Pants" : id === "betrayal" ? "John’s Tragedy" : id === "originalMotion" ? "Original Art · High-Res Motion" : id === "stranger" ? "The hooded stranger" : id === "drink" ? "Jim drinks a beer" : id === "taste" ? "Tasting Vault · Practice" : CAMPAIGNS.find(c => c.id === id).label);
+    const labels = ids.map(id => id === "realmStudy" ? "Original Visual Study" : id === "isoReveal" ? "Lost Roads · Isometric Reveal Test" : id === "intro_melvin" ? "Meeting Melvin" : id === "powerRevealOriginal" ? "Farty’s Power Reveal · Original Preview" : id === "powerReveal" ? "Farty’s Power Reveal" : id === "intro_tap" ? "The Dry Tap Publican" : id === "intro_farty" ? "Meeting Mr. Farty Pants" : id === "betrayal" ? "John’s Tragedy" : id === "originalMotion" ? "Original Art · High-Res Motion" : id === "stranger" ? "The hooded stranger" : id === "drink" ? "Jim drinks a beer" : id === "taste" ? "Tasting Vault · Practice" : CAMPAIGNS.find(c => c.id === id).label);
     if (folder === "Test Campaigns") labels.push("Original Adventure · Save Slots");
     assert.deepEqual(v.items, [...labels, "Back"]);
     ids.forEach((id, row) => {
@@ -153,7 +153,7 @@ test("every Development launch has one category and its original action", async 
         action = pickLabel(menu,"Play Full Campaign");
         menu.back();
       }
-      assert.equal(action, ["drink","stranger","originalMotion","betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","isoReveal","realmStudy","taste"].includes(id) ? id : "new:" + id);
+      assert.equal(action, ["drink","stranger","originalMotion","betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","powerRevealOriginal","isoReveal","realmStudy","taste"].includes(id) ? id : "new:" + id);
       launches.push(action);
     });
     if (folder === "Test Campaigns") assert.equal(pickLabel(menu,"Original Adventure · Save Slots"),"slots");
@@ -163,7 +163,7 @@ test("every Development launch has one category and its original action", async 
     assert.equal(menu.view().items[menu.view().selected], folder);
   }
   const expected = CAMPAIGNS.filter(c => c.development).map(c => "new:" + c.id);
-  assert.deepEqual(launches.sort(), [...expected, "taste","drink","stranger","originalMotion","betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","isoReveal","realmStudy"].sort());
+  assert.deepEqual(launches.sort(), [...expected, "taste","drink","stranger","originalMotion","betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","powerRevealOriginal","isoReveal","realmStudy"].sort());
   menu.back();
   assert.equal(menu.view().items[menu.view().selected], "Development");
 });
@@ -181,7 +181,7 @@ test("saved tests retain Continue, protected reset and focus while temporary lau
   for (const [folder, ids] of Object.entries(groups)) {
     pickLabel(menu, folder);
     ids.forEach((id, row) => {
-      if (["drink","stranger","originalMotion","betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","isoReveal","realmStudy","taste"].includes(id)) return assert.equal(menu.pick(row), id);
+      if (["drink","stranger","originalMotion","betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","powerRevealOriginal","isoReveal","realmStudy","taste"].includes(id)) return assert.equal(menu.pick(row), id);
       if (CAMPAIGNS.find(c => c.id === id).sessionOnly) return assert.equal(menu.pick(row), "new:" + id);
       menu.pick(row);
       if (id === "test4" || id === "test5" || id === "test6") pickLabel(menu,"Play Full Campaign");
