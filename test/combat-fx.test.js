@@ -85,15 +85,15 @@ function sfxRig(opts = {}) {
   return { made, sfx: createSfx({ sounds: COMBAT_SFX, volume: 0.5, audioFactory, ...opts }) };
 }
 
-test("combat sounds preload at moderate volume and use the beer files", () => {
+test("combat sounds preload at moderate volume and use generated beer files", () => {
   const { made } = sfxRig();
   assert.equal(made.length,12);
   for (const [clip, file] of [[made[0], "tankard-swing"], [made[3], "beer-blast-launch"]]) {
-    const path = "./assets/audio/sfx/combat/" + file + ".wav";
+    const path = "./assets/audio/sfx/elevenlabs-v1/" + file + ".wav";
     const revision = createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 8);
-    assert.equal(clip.url, path + "?v=" + revision);
+    assert.equal(clip.url, path);
   }
-  assert.equal(made[1].url,"./assets/audio/sfx/combat/tankard-light-hit.wav");
+  assert.equal(made[1].url,"./assets/audio/sfx/elevenlabs-v1/tankard-light-hit.wav");
   for (const clip of made) assert.ok(existsSync(clip.url.split("?")[0]),clip.url);
   assert.ok(made.every((a) => a.preload === "auto" && a.volume >= 0.45 && a.volume <= 0.6));
 });

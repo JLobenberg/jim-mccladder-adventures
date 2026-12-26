@@ -47,7 +47,7 @@ export function barrelDrop(state,story,t) {
     roll=Math.floor(50*(1+jitter(state.tick+Math.round(t.x*13),Math.round(t.y*37))));
     const coin=barrelPrize(roll)==="coin";
     story.apply({[key]:roll,...(coin && {schnitzel_coin:{add:2}})});
-    if(coin) state.events.push({type:"mechanism",message:"+2 Schnitzelcoins"});
+    if(coin) state.events.push({type:"mechanism",message:"+2 Schnitzelcoins",sound:"coin"});
   }
   const prize=barrelPrize(roll);
   return prize==="coin"?null:prize;

@@ -134,7 +134,7 @@ export function tickMechanisms(state, story) {
     if (story.get(t.breakFlag)) t.hp = 0;
     else if (t.hp <= 0) {
       story.apply({[t.breakFlag]:true});
-      state.events.push({type:"mechanism",message:t.breakMessage ?? "Passage cleared"});
+      state.events.push({type:"mechanism",message:t.breakMessage ?? "Passage cleared",sound:"barrel"});
     }
   }
   for(const t of state.targets) if(t.loot && story.get(t.breakFlag)) {

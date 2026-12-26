@@ -2,7 +2,7 @@ import { PRISON, WICKS } from "../data/world/awakening.js";
 import { createDescent } from "./descent.js";
 import { drawSeal } from "./vesselReveal.js";
 import { lines, wakeBanter, pieBanter } from "../data/companyLines.js";
-import { createSfx } from "../audio/sfx.js";
+import { createSfx, fx, STAGE_SFX, createKnockSequence } from "../audio/sfx.js";
 import { createFartySfx } from "../audio/fartyPants.js";
 import { createFartCue, dialogueFrame, drinkPose } from "./companyActions.js";
 import { drawFist, handle, pubGrip } from "./tankard.js";
@@ -145,71 +145,30 @@ export function createCompanyStage(root, state, story, music, renderer, art = {}
   const fart = state.room.id === "dry_village" ? art["mr-farty-pants-fart"] : null;
   const voiceOptions = { isMuted: () => music.muted, isHidden: () => document.hidden };
   const voice = fart && (state.room.test5
-    ? createSfx({ ...voiceOptions, volume: 1, baseUrl: "./assets/audio/sfx/farty-pants",
-        sounds: { release: { file: "fart-regular-2.wav", revision: "6ca12293" } } })
+    ? createSfx({ ...voiceOptions, volume: .9, sounds: {release:fx("fart-raspberry","poot")} })
     : createFartySfx({ ...voiceOptions, releaseFile: fart.audio.existingDiscreet }));
   if (voice) {
     document.addEventListener("visibilitychange", () => { if (document.hidden) voice.stop(); });
     window.addEventListener("pagehide", voice.stop);
   }
   const recall = state.room.id === "dry_crossing" && !story.get("co_walk") && createMemory(canvas, sound);
-  const impactSound = recall && createSfx({
-    sounds: { thump: "keg-thump.wav" }, volume: 0.63,
-    isMuted: () => music.muted, isHidden: () => document.hidden
-  });
+  const stageFx=createSfx({...voiceOptions,sounds:STAGE_SFX,volume:.56,preload:"metadata"});
+  const sequence=createKnockSequence(stageFx);
+  function stopSounds(){sequence.stop();stageFx.stop();voice?.stop();}
+  document.addEventListener?.("visibilitychange",()=>{if(document.hidden)stopSounds();});
+  window.addEventListener("pagehide",stopSounds);
   let lastMemoryTime = 0;
   let gag = null;
-  let audio;
-  function unlock() {
-    if (!window.AudioContext) return;
-    audio ||= new AudioContext();
-    if (audio.state === "suspended") audio.resume();
-  }
-  for (const event of ["keydown", "pointerdown"]) window.addEventListener(event, unlock, { once: true });
+  function unlock() {} // existing callers: no synthesized AudioContext required
   function sound(id) {
-    if (id === "thump") return impactSound.play(id);
-    if (music.muted || !audio) return;
-    if (id==="belch" || id==="burp") {
-      const duration=id==="burp"?.2:1.08, t=audio.currentTime;
-      const voice=audio.createOscillator(), level=audio.createGain();
-      voice.type="sawtooth";
-      for(let i=0;i<15;i++)voice.frequency.setValueAtTime(99+Math.sin(i*4)*11-3*i,t+duration*i/15);
-      level.gain.setValueAtTime(.04,t);level.gain.exponentialRampToValueAtTime(.0001,t+duration);
-      voice.connect(level).connect(audio.destination);voice.start(t);voice.stop(t+duration);return;
-    }
-    const tones = {
-      echo: [110, 165, 220],
-      vessel:[196,392], flame:[247,494], stone:[294,588], resonance:[392,784],
-      slide:[95,78,59,47,44],
-      join: [392, 494, 587],
-      thought: [523, 659, 784],
-      clink: [1175],
-      creak: [233, 254, 208],
-      crash: [95, 64, 41],
-      slam: [68],
-      knock: [156, 156, 156],
-      answer: [235, 235, 235],
-      cluck: [690, 540]
-    };
-    tones[id].forEach((hz, i) => {
-      const osc = audio.createOscillator(),
-        amp = audio.createGain(),
-        start = audio.currentTime + (id === "knock" || id === "answer" ? knocks[i] : i * 0.085);
-      const sustain = id === "echo" ? 1.1 : ["slide","vessel","flame","stone","resonance"].includes(id) ? .9 : .26;
-      osc.type = id === "join" || id === "echo" ? "sine" : "triangle";
-      osc.frequency.setValueAtTime(hz, start);
-      if (id !== "join" && id !== "echo") osc.frequency.exponentialRampToValueAtTime(hz * 0.55, start + 0.14);
-      amp.gain.setValueAtTime(0.075, start);
-      amp.gain.exponentialRampToValueAtTime(0.0001, start + sustain);
-      osc.connect(amp).connect(audio.destination);
-      osc.start(start);
-      osc.stop(start + sustain + .01);
-    });
+    if (music.muted || document.hidden) return;
+    if(id==="knock"||id==="answer")sequence.play(id);
+    else stageFx.play(id);
   }
   return {
     visual: {},
     sound,
-    unlock,
+    unlock, stopSounds,
     resumeMemory(t) { lastMemoryTime=t; },
     memoryCue(t) { return memoryBeat(t,lastMemoryTime,true).sounds.length>0; },
     memory(t) {
