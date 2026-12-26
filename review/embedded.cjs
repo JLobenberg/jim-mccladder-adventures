@@ -12,7 +12,7 @@ function stone(s){
  d=d.replace('function doors(c,t){','function drawStone(c,t){')
  return s.slice(0,i)+s.slice(i,j).replace("function doors(","function activeDoor(")+d+`
  function doors(c,t){
-   const fade=ease((t-15.90)/.29);
+   const fade=ease((t-15.90)/1.98);
    if(fade<1)activeDoor(c,t);
    if(!fade)return;
    c.save();c.globalAlpha=fade;

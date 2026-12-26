@@ -14,6 +14,6 @@ try{
   const cv=document.createElement('canvas');cv.width=1024;cv.height=768;const ctx=cv.getContext('2d')
   window.draw=t=>{scene.render(ctx,a,t);return cv.toDataURL().split(',')[1]}
  })
- for(let i=0;i<673;i++)fs.writeFileSync(__dirname+'/framesEmbedded/'+String(i).padStart(3,'0')+'.png',Buffer.from(await p.evaluate(t=>draw(t),i/30),'base64'))
+ for(let i=0;i<673;i++)fs.writeFileSync(__dirname+'/framesWinds/'+String(i).padStart(3,'0')+'.png',Buffer.from(await p.evaluate(t=>draw(t),i/30),'base64'))
 }finally{await b.close()}
 })()
