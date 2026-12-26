@@ -75,3 +75,15 @@ See [The Lost Roads lore treatment](lost-roads-lore.md) for a proposed history o
 With Farty away on an errand, Jim and Melvin confront the very man who offered Jim the pint in Ireland. Jim recognises him immediately. One comparatively low-ranking cultist makes a tough opponent for the pair. Their victory buys a breath, then a second hood appears. The standalone Combat rehearsal stops there.
 
 In the planned continuation, more arrive in escalating waves. Reserve the elite casters for the later assault. Critical health for either Jim or Melvin hands control to the Last Stand rescue as the camera pulls back. Farty returns, shields them, drives the attackers through the crossing and seals it. His past remains unspoken.
+
+## December 26 development — roads, commerce and the next arc
+
+The [December 26 Lost Roads additions](lost-roads-lore.md#december-26--connected-routes-the-expanse-and-stewardship) preserve the latest conversation in detail. Use them as the current planning reference; the earlier proposed sequencing and direct bribery model above are not final.
+
+- **Established direction:** connected, destination-specific gate routes; the Temporary House and small chasm are one of many intermediate areas; the gate Farty seals reveals a much larger void-road environment. Fast travel is a later story-earned mechanic, not available in the opening.
+- **Developing proposal:** the Expanse as an open traversal environment of ancient roads over the abyss, known routes to other lands and cryptic routes into the realm itself; responsibility for opening/resecuring gates and stewardship as possible later gameplay.
+- **Developing proposal:** a corrupt merchant cohort brokers the cult's commercial bargain with the wind guild, using wealth and power to induce betrayal. Both merchants and guild may seem like plausible antagonists before the full cult conspiracy is understood. HQ beyond Trade Town and exiled mages joining the merchants are possibilities, not decisions.
+- **Reveal pacing:** Jim actively voices evidence-based suspicions; the first hooded boss and Farty's power reveal occur without full exposition. Later occupied-town liberation earns John's confession, which precedes guild reclamation. Full knowledge of the cult and Lost Roads network unfolds across subsequent acts. Exact relative order of early wind-mage encounters and Farty's rescue remains flexible.
+- **Next implementation constraint:** preserve all three ends of The Standing Order. Use the common sealed goods arch and knocks as the bridge into an Old Wayroad freight-relay investigation; vary the clue according to the chosen ending, not the availability of the new chapter. Preserve the Returning Hare's existing meaning.
+
+No campaign changes in this documentation pass.
