@@ -1,6 +1,6 @@
 # A question of etiquette
 
-Proposed future Guild of the Flatus quest. Nothing here is active in the campaign.
+**Archived prototype proposal.** The mask and gas-immunity requirements are obsolete. See [The Guild of the Soaring Winds](future-story-foundations.md#the-guild-of-the-soaring-winds) for current campaign direction. The original proposal follows for reference.
 
 John McGuffin, formerly Grandmaster, returns on Guild business to find the members who ousted him have turned the Guild against its neighbours. Jim and Melvin help John retake his chamber and restore the absurd dignity of Guild etiquette.
 

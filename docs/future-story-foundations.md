@@ -21,7 +21,7 @@ Leave open when and how each person disappeared, where they went and what became
 
 **Author knowledge.** The hooded stranger in the Irish pub belongs to the cult. Jim and the player should have no clear reason to identify him as a member yet.
 
-**Possible staging, pending approval.** His friendly interest gives him a chance to find out what Jim witnessed. Once he knows Jim noticed the delivery, he offers the pint. Keep the existing opening and voice recordings intact for now.
+**Possible staging, pending approval.** Play the publican as innocent. The recent disappearances and the unfamiliar barrel make him worry for Jim. The stranger might be a low-ranking collector. Time his entrance to follow Jim’s mention of witnesses. His apparent friendliness lets him gauge what Jim saw before he offers the pint. A glance and a pause might carry this with the existing dialogue. Leave the opening and recordings unchanged for now.
 
 **Proposed trail of evidence.** Preserve the opening events and the Temporary House. The cult could be quietly using an ancient prison built for another purpose, without making it their headquarters. Before changing anything, review the clues players already encounter and which ones they can miss. For example, the square stamp at the Last Threshold already helps solve the bridge. Could the same mark appear on a suspicious Valley freight record and turn up more often in Trade Town? At first it should look like routine paperwork.
 
@@ -39,4 +39,25 @@ Jeremy wants the missing-underwear side quest to become a substantial recurring 
 
 The Temporary House opening labyrinth is currently Jeremy's strongest section. The Valley is improved but needs further work. Use the same deliberate sense of discovery and progression in the overworld, with clues, meaningful NPC relationships and investigation rather than treating every lead as an errand. Do not overload the opening or rush revelations. Aim for roughly 80% comedy and 20% heartfelt depth, with amusing surface details and a credible, sometimes tragic history beneath. Continue playtesting before committing to a broad rewrite.
 
-See also [A question of etiquette](guild-return-proposal.md) for the separate future Guild of the Flatus arc.
+## The Guild of the Soaring Winds
+
+**Author direction.** The guild’s mages command the air. They swore to defend the valley and keep its people free. Mr. Farty Pants is a personal nickname. His comic habits say nothing about the order’s training. The corrupt mages serve the cult and remain enemies until the party reclaims the guild and purges its corruption.
+
+**First display of power.** During a major cult offensive, Farty is away on an errand. Jim and Melvin are outnumbered by unfamiliar cultists wielding powers they have never faced. Farty returns, throws up a powerful shield around his friends, fights back and temporarily seals those attackers out of the valley. This is a separate battle from the fight to reclaim the guild. Let the party see what he can do while keeping his name, former rank and history for [John’s Tragedy](johns-tragedy.md). Keep that distinction in dialogue and UI.
+
+### Proposed sequence for review
+
+1. The party fights corrupt wind mages to free settlements from extortion. Farty recognizes their techniques but keeps his connection to the guild to himself.
+2. The cult retaliates in the offensive above. A brief playable turn as Farty could let players hold the shield while Jim and Melvin clear a path. Sustaining the barrier might exhaust him, giving the others a reason to protect him in turn.
+3. In the later confession, John explains what his brothers sold and why he doubts he can face them. Jim argues that freeing towns will only buy time while the cult still commands the guild. Melvin helps them work out how to face the risk together.
+4. They reclaim the guild so its mages can help defend the valley in the wider campaign.
+
+The exact order, locations, playable sequence and limits on magic remain open. Keep [the original dungeon](GUILD_OF_THE_FLATUS.md) and [its earlier quest proposal](guild-return-proposal.md) as prototype history. Gas immunity and the mandatory plague-doctor mask are retired from campaign planning.
+
+## Combat progression
+
+**Design goal.** Grow from Jim’s first tankard smacks into deeper action-RPG battles in the vein of Diablo. Introduce one decision at a time. The following mechanics are proposals.
+
+- **Early encounters** teach players to read a windup, dodge or block, and punish a missed swing. Keep the opening controls simple.
+- **Mixed groups** introduce distinct enemy roles and patterns. Let earned equipment and personal skills give players ways to interrupt a caster, control a crowd or time an area attack around its cooldown.
+- **Party battles** reward coordination. One companion might hold a defensive line while another groups enemies for Jim’s attack. Teach those roles separately before asking players to combine them.
