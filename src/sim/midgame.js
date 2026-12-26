@@ -265,7 +265,8 @@ export function stepMidgame(state, dt, firstHit) {
       state.events.push({ type: "mechanism", message: "Melvin: Shoulder check!" });
     }
   }
-  stepRoster(state);
+  if (cfg.maintain) cfg.maintain(state);
+  else stepRoster(state);
 }
 
 function walk(state, e, dx, dy, speed, dt) {

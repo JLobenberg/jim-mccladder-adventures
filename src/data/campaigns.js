@@ -26,6 +26,7 @@ export const CAMPAIGNS = [
   { id: "combat", development: true, dungeon: true, label: "Combat Test", start: "brewery_dungeon_01",
     initial: { mug_tier: 3, drink_stout: true, drink_ipa: true, hops: 3, water: 3 } },
   // Midgame combat prototype (docs/MIDGAME_COMBAT.md). Disposable: never writes a save slot.
+  { id: "stress", development: true, dungeon: true, sessionOnly: true, label: "Engine Stress Test", start: "stress_arena" },
   { id: "midgame", development: true, dungeon: true, sessionOnly: true, label: "Combat Test · Midgame Trial", start: "midgame_arena" },
   { id: "sandbox", development: true, dungeon: true, label: "Dungeon Sandbox", start: "lab_prep",
     initial: { mug_tier: 3, drink_stout: true, drink_ipa: true, drink_shandy: true } },

@@ -661,8 +661,14 @@ export function createRenderer(canvas, room, opts = {}) {
   const DISPLAY_KEY = "jim-mccladder.display"; // "auto" (whole-number pixels, a little more world) or "stretch" (exact view, filled by a fractional scale)
   let displayMode = window.matchMedia("(pointer:coarse) and (max-height: 540px), (pointer:coarse) and (max-width: 540px)").matches ? "stretch" : "auto";
   try { const saved = localStorage.getItem(DISPLAY_KEY); if (saved === "stretch" || saved === "auto") displayMode = saved; } catch (e) { /* storage blocked: stay on auto */ }
+  let stressScale = 1;
   function fit() {
-    const { scale, width, height, internalW, internalH } = computeView(window.innerWidth, window.innerHeight, window.devicePixelRatio || 1, displayMode);
+    let { scale, width, height, internalW, internalH } = computeView(window.innerWidth, window.innerHeight, window.devicePixelRatio || 1, displayMode);
+    // Extra native pixels for the stress arena only. CSS and HUD scale stay fixed.
+    if (stressScale !== 1) {
+      internalW = 2 * Math.round(internalW * stressScale / 2);
+      internalH = 2 * Math.round(internalH * stressScale / 2);
+    }
     if (internalW !== shownW || internalH !== shownH) {
       shownW = internalW; shownH = internalH;
       renderer.setSize(internalW, internalH, false); // the drawing surface follows the picture size
@@ -685,6 +691,7 @@ export function createRenderer(canvas, room, opts = {}) {
       projected.set(npc.x, height, npc.y - (tilted ? 0 : 1)).project(follow.camera);
       return { left: (1 + projected.x) * 50, top: (1 - projected.y) * 50 };
     },
+    setStressView(factor) { if (room.id === "stress_arena") { stressScale = factor; fit(); } },
     get displayMode() { return displayMode; },
     toggleDisplayMode() {
       displayMode = displayMode === "auto" ? "stretch" : "auto";

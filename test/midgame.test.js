@@ -213,3 +213,36 @@ test("ordinary rooms carry no midgame state", async () => {
   assert.equal(s.midgame, undefined);
   assert.equal(snapshot(s).midgame, undefined);
 });
+
+test("stress presets use repeatable, capped mixed rosters and remain session only",async()=>{
+  const {stressRoom,startStress}=await import("../src/stress.js");
+  const c=campaignById("stress");
+  assert.ok(c.development && c.sessionOnly && c.start===stressRoom(20).id);
+  assert.equal(stressRoom(999).midgame.count,20);
+  assert.equal(MIDGAME.maintain,undefined);
+  const make=n=>{
+    const s=createState(roomForCombatProfile(stressRoom(n)),propDefs);
+    initMidgame(s); startStress(s);
+    return s;
+  };
+  for(const n of [10,20,40,80]){
+    const s=make(n);
+    const positions=s=>s.enemies.map(({kind,x,y})=>[kind,x,y]);
+    assert.deepEqual(positions(s),positions(make(n)));
+    assert.equal(s.enemies.length,n);
+    assert.equal(new Set(s.enemies.map(e=>e.kind)).size,5);
+    assert.ok(s.enemies.every(e=>e.relentless && e.provoked));
+    assert.ok(s.midgame.unlocked.includes("finisher"));
+    const initial=positions(s);
+    s.enemies[0].hp=0;
+    s.player.hp=2;
+    requestSkill(s,"shield");
+    run(s,10);
+    assert.ok(s.midgame.cooldowns.shield>0);
+    assert.equal(s.player.hp,s.player.maxHp);
+    assert.equal(s.enemies.filter(e=>e.hp>0).length,n);
+    assert.equal(s.enemies.length,n);
+    assert.ok(s.enemies.some(e=>e.id==="mg-"+(n+1)));
+    assert.notDeepEqual(initial,positions(s));
+  }
+});

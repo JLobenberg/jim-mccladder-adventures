@@ -148,7 +148,8 @@ const dungeonTemplate = !!campaign.template;
 // Long enough to want its own durable save, written as Jim goes along.
 const keepsItself = !!trials || !!campaign.autosave;
 const shootTest = campaign.id === RANGED_AIM_TEST;
-const midgame = campaign.id === "midgame";
+const stress = campaign.id === "stress" ? await import("./stress.js") : null;
+const midgame = !!stress || campaign.id === "midgame";
 const combatPilot = campaign.id === BREWHAND_PILOT || forkPilot;
 const canShowCombatOutlines = shootTest || campaign.id === BREWHAND_PILOT;
 let showCombatOutlines = false;
@@ -200,7 +201,7 @@ function prepareRun(rawSave) {
     trial ? rivals.buildTrial(seed,characters,portraits) :
     rivals ? rivals.buildWorld(seed,characters,portraits) :
     routed ? storyRooms(route, rawSave) : cellarTest ? cellarPreview : companyRooms;
-  const registry = (midgame ? midgameRooms : null) ?? trials ?? town ?? (smash ? smashRegistry(smashSeed,fighter,rawSave) : routed || cellarTest ? world : shootTest ? rangedAimRooms : dungeonTemplate ? templateRegistry(campaign.id) : forkPilot ? brewhandForkRooms : combatPilot ? brewhandPilotRooms : sandbox ? sandboxRooms : campaign.sessionOnly ? companyRooms : ROOMS);
+  const registry = (stress ? {stress_arena:stress.stressRoom(Number(params.get("count")))} : midgame ? midgameRooms : null) ?? trials ?? town ?? (smash ? smashRegistry(smashSeed,fighter,rawSave) : routed || cellarTest ? world : shootTest ? rangedAimRooms : dungeonTemplate ? templateRegistry(campaign.id) : forkPilot ? brewhandForkRooms : combatPilot ? brewhandPilotRooms : sandbox ? sandboxRooms : campaign.sessionOnly ? companyRooms : ROOMS);
   const debugRoom = !devStory && !round && Object.hasOwn(registry, params.get("room")) && registry[params.get("room")];
   const candidate = debugRoom || (Object.hasOwn(registry, rawSave?.room) && registry[rawSave.room]);
   const maxHp=candidate?.progression ? rank(candidate.progression,k=>rawSave?.story?.flags?.[k]).maxHp : fighter?.hearts ?? PLAYER_MAX_HP;
@@ -430,6 +431,7 @@ if (loaded) {
 }
 if(room.progression) installProgression(state,story);
 if (midgame) initMidgame(state);
+if (stress) stress.startStress(state);
 if (fighter) {
   applySmashFittings();
   state.player.guard=guardCapacity(state.player);
@@ -472,7 +474,7 @@ const testGoalKind = shootTest ? "aim" : combatPilot ? "pilot" : sandbox ? "sand
 // Keep legacy slots on their original journal and recovery behavior.
 const updatedGameplay = !!campaign.development || fifth || route === EXPANDED_ROUND;
 const pilot = campaign.id === "test" && !testGoalKind;
-const storyGoal = midgame ? () => ({test:true,title:"Midgame Trial",text:"Six waves in the Tasting Pit.",task:"Beat the Head Brewer."}) :
+const storyGoal = stress ? () => ({test:true,title:"Engine Stress Test",text:"Endurance mode",task:"Choose a crowd size above."}) : midgame ? () => ({test:true,title:"Midgame Trial",text:"Six waves in the Tasting Pit.",task:"Beat the Head Brewer."}) :
   roads ? () => roads.investigation(story) : layout?.goal ? () => layout.goal(room,story) : town ? () => ({test:true,title:"Trade Town · "+room.name,
     text:"Explore the market. Read the board in the square for directions.",
     task:"Use a shop bench to buy or sell. This prototype has its own save."}) :
@@ -1255,7 +1257,7 @@ const partyRoster = () => [
   `${fighter?.name || "Jim"} · ${state.player.hp}/${state.player.maxHp} hearts`,
   ...partyCast.filter(n => state.party?.some(c => c.id === n.id)).map(n => n.name)
 ];
-const pauseMenu = createPauseMenu({ allowed, getOptions, party: partyRoster, defeatRetry: midgame ? "Retry Wave" : "Retry Room", sessionOnly: !!chapterRun || tasting || campaign.sessionOnly, smash, retry:midgame ? "Restart Trial" : smash ? "New Dungeon" : room.plan?.keep ? "Restart Blackthorn Keep" : room.guild ? "Restart Guild" : cellarTest ? "Restart Root Cellar V2" : room.dungeon?.id === "dungeon-2-0" ? "Restart Dungeon2.0" : room.dungeon?.id === "long_way_down" ? "Restart Claude Dungeon 2" : room.house && !fifth ? "Restart Claude Dungeon 3" : dungeonTemplate && room.plan && !room.plan.wild ? "Restart Underworks" : dungeonTemplate ? "Restart Template" : shootTest ? "Reset " + room.name : combatPilot, panel: sandbox ? labPanel(state,story) : null });
+const pauseMenu = createPauseMenu({ allowed, getOptions, party: partyRoster, defeatRetry: midgame ? "Retry Wave" : "Retry Room", sessionOnly: !!chapterRun || tasting || campaign.sessionOnly, smash, retry:stress ? "Restart Test" : midgame ? "Restart Trial" : smash ? "New Dungeon" : room.plan?.keep ? "Restart Blackthorn Keep" : room.guild ? "Restart Guild" : cellarTest ? "Restart Root Cellar V2" : room.dungeon?.id === "dungeon-2-0" ? "Restart Dungeon2.0" : room.dungeon?.id === "long_way_down" ? "Restart Claude Dungeon 2" : room.house && !fifth ? "Restart Claude Dungeon 3" : dungeonTemplate && room.plan && !room.plan.wild ? "Restart Underworks" : dungeonTemplate ? "Restart Template" : shootTest ? "Reset " + room.name : combatPilot, panel: sandbox ? labPanel(state,story) : null });
 const pauseView = createTitleView(stageEl, { onScroll: () => sfx.play("move"), id: "pause", onPick: (i) => { sfx.play("menuselect"); pauseAction(pauseMenu.pick(i)); }, onHover: (i) => { if (pauseMenu.view().selected !== i) { pauseMenu.select(i); sfx.play("menumove"); } } });
 function manualSave() {
   if (!saves) return "Temporary session · Saving disabled";
@@ -1421,6 +1423,8 @@ function pauseAction(action) {
     leave(campaignUrl("newgame=1"),true);
   } else if (sandbox && action === "reset") {
     goToRoom(chamberReset(room));
+  } else if (stress && action === "retry") {
+    restartStress(room.midgame.count);
   } else if (midgame && action === "retry") {
     if (state.player.defeated) { retryWave(state); midgameRetries++; closePause(); state.events.length = 0; hud.say("Again!", 1500); }
     else { session.clear(); leave(campaignUrl("newgame=1"),true); }
@@ -1616,7 +1620,9 @@ function checkSmashTips(){
 }
 const menuOpen = () => smashIntro?.open || !started || pauseOpen || journal.open || invOpen || lessons.hasButtons;
 const pausedForUI = () => townShot?.active || firstFight.paused() || (fifth && company.active) || !!daybreak || company?.revealing || document.hidden || dialogue.isOpen || leaving || menuOpen();
-const midgameHud = midgame && createMidgameHud(stageEl, room.midgame);
+const restartStress = n => leave(campaignUrl("newgame=1&count="+n),true);
+const stressMeter = stress?.meter(stageEl,state,restartStress,renderer.setStressView);
+const midgameHud = midgame && !stress && createMidgameHud(stageEl, room.midgame);
 const castSkill = id => { if (!pausedForUI() && !state.player.defeated) requestSkill(state, id); };
 const touchControls=createTouch({stick:shootMove,cluster:shootControls,intent:touchMove,
   extra: midgame ? SKILLS.map(id=>({id,label:room.midgame.abilities[id].name,ready:()=>unlocked(state,id),press:()=>castSkill(id)})) : [],
@@ -2022,6 +2028,7 @@ function frame(now) {
   const stopped = paused ? 0 : Math.min(freeze, frameSeconds);
   freeze -= stopped;
   const playSeconds = paused ? 0 : frameSeconds - stopped;
+  const simStart = stress && performance.now();
   const alpha = clock.advance(playSeconds, (dt) => {
     if (mechanisms && !state.player.defeated) tickMechanisms(state,story);
     if (roads && room.wayroad) roads.updateRoad(state,story);
@@ -2035,6 +2042,7 @@ function frame(now) {
     if(smash)trackChamber(state,story);
   });
 
+  const simTime = stress && performance.now()-simStart;
   if (started && musicOn && !playlistMode) { const track = zones.update(state.player.x, state.player.y); if (track) music.play(track); }
   if (!menuOpen()) dialogue.update(frameSeconds);
   if (fifth && isAwakening(room.id)) stageEl.classList.toggle("blockhead",company?.scene==="wild_wake" && story.get("t5_beat")===2);
@@ -2046,7 +2054,7 @@ function frame(now) {
   if (started && !paused) roomFeedback(frameSeconds);
   if (!menuOpen()) syncMug();
   trialHud?.update(!started || menuOpen() || state.player.defeated);
-  if (midgame) midgameHud.update(snapshot(state), !started || menuOpen() || state.player.defeated, device);
+  if (midgameHud) midgameHud.update(snapshot(state), !started || menuOpen() || state.player.defeated, device);
   if (!menuOpen() && hasEconomy && (!room.plan || room.plan.rootV2) && story.version !== paidVersion) {
     const earned = settlePayments(story);
     paidVersion = story.version;
@@ -2191,7 +2199,9 @@ function frame(now) {
       frac: snap.midgame.cooldowns[id], note: id==="slam" && loadout.fill < room.midgame.abilities.slam.cost ? "refill" : "" })) : []).map(a=>device==="touch"?{...a,key:""}:a));
   hud.renderLoadout({ showBlast:allowed("ranged"),showPack:allowed("Backpack"),name: fighter?.id === "farty" ? "Wind Staff" : mugDef(loadout.mug).name, fill: loadout.fill, capacity: capacity(loadout) }, resources(),
     DRINKS.map((d, i) => ({ key: device==="touch"||padMode ? "" : i + 1, name: d.name, unlocked: drinkUnlocked(d.id), selected: loadout.drink === d.id })));
+  const drawStart = stress && performance.now();
   renderer.draw(snap, alpha, menuOpen() || (paused && !company?.active) ? 0 : frameSeconds);
+  stressMeter?.(now, paused || !started, simTime, performance.now()-drawStart);
   if (!aimMark.hidden) {
     const picked = chooseAim(aimList(),shoot.selected);
     const p = state.player, f = shootFacing();
