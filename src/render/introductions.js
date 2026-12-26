@@ -7,6 +7,10 @@ export function introductionStarts(chapters) {
     return {label,save,verified:true};
   }
   return {
+    intro_melvin:start("meadow","Meeting Melvin",18,12,{
+      wild_reveal:true,arch_arrival:true,arch_sealed:true,co_chicken:true,co_first:true,co_gravy:true
+    }),
+    intro_tap:start("tap","The Dry Tap Publican",12,8.75,{}),
     intro_farty:start("village","Meeting Mr. Farty Pants",38,27,{
       co_tap:true,gi_tap:true,gi_brief:true,gi_post:true,gi_slate:true,co_publican:true
     })
@@ -15,7 +19,13 @@ export function introductionStarts(chapters) {
 
 // Zero-based beats, including timed cues. The campaign director still owns
 // dialogue, input, both blasts and the transition to the family recipe.
+export const ends={intro_melvin:"co_seal",intro_tap:"gi_brief",intro_farty:"co_pies"};
 const shots={
+  meeting:[[0,"hedge"],[2,"bow"],[16,"hand"],[21,"seal"]],
+  publican:[[0,"shoes"],[7,"mark"],[13,"ledger"]],
+  gi_asking:[[0,"ledger"]],
+  gi_address:[[0,"ledger"]],
+  gi_handwriting:[[0,"referral"]],
   entrance:[[0,"welcome"],[2,"reaction"]],
   pies:[[0,"offer"],[4,"table"]]
 };
@@ -37,24 +47,42 @@ export function introductionView(advance,exit) {
     #intro-preview nav{display:flex;justify-content:space-between}
     #intro-preview button{padding:.55em 1em;border:1px solid #856236;border-radius:6px;font:bold clamp(16px,2.4vmin,26px) Georgia;background:#30241a;color:#ffe3ae}
     #intro-preview button:last-child{background:#f4c779;color:#28190b}
+    #intro-preview aside button{display:block;font-size:.85em;margin:.3em 0;text-align:left}
+    #intro-preview aside button[aria-pressed=true]{background:#f4c779;color:#28190b}
     @media(max-aspect-ratio:1/1){#intro-preview:not([hidden]){grid-template-columns:1fr;grid-template-rows:46% 1fr}}
-  </style><img alt=""><section><header></header><article><strong></strong><span></span></article>
+  </style><img alt=""><section><header></header><article><strong></strong><span></span><aside></aside></article>
     <nav><button>Exit</button><button>Next</button></nav></section>`;
   document.body.append(el);
   const [quit,next]=el.querySelectorAll("button"),image=el.querySelector("img");
   quit.onclick=exit;
   image.onclick=next.onclick=()=>{if(!next.disabled)advance();};
-  let last;
+  const choices=el.querySelector("aside");
+  let last,menu;
   return (director,page,paused)=>{
     const id=shot(director.scene,director.beat);
-    el.hidden=!id||paused||!!page.choices;
+    el.hidden=!id||paused;
     if(el.hidden)return;
     if(id!==last){
       last=id;
       image.src=new URL("../../assets/plot/introductions/"+id+".webp",import.meta.url).href;
-      el.querySelector("header").textContent="Eastern Lane";
+      el.querySelector("header").textContent=director.scene==="meeting"?"Barstool Meadow":
+        ["entrance","pies"].includes(director.scene)?"Eastern Lane":"The Dry Tap";
     }
-    next.disabled=!page.open;
+    const signature=JSON.stringify(page.choices);
+    if(menu!==signature){
+      menu=signature;
+      choices.replaceChildren();
+      page.choices?.options.forEach((label,i)=>{
+        const button=document.createElement("button");
+        button.textContent=label;
+        button.setAttribute("aria-pressed",String(i===page.choices.selected));
+        button.onclick=()=>advance(i);
+        choices.append(button);
+      });
+      choices.querySelector('[aria-pressed=true]')?.scrollIntoView({block:"nearest"});
+    }
+    next.hidden=!!page.choices;
+    next.disabled=!page.open||!!page.choices;
     el.querySelector("strong").textContent=page.speaker||"";
     el.querySelector("span").textContent=(page.text||"").replaceAll("\n"," ");
   };

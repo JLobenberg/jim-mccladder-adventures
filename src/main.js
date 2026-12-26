@@ -69,7 +69,7 @@ import { createBossBar } from "./ui/bossBar.js";
 import { loadDialoguePortraits } from "./ui/portraits.js";
 import { createDialogueView } from "./ui/dialogueView.js";
 import { createSpeech } from "./audio/speech.js";
-import { introductionStarts, introductionView } from "./render/introductions.js";
+import { ends as introEnds, introductionStarts, introductionView } from "./render/introductions.js";
 import { openBetrayal } from "./render/betrayal.js";
 import { openDrink } from "./render/drink.js";
 import { strangerScene } from "./render/stranger.js";
@@ -120,7 +120,7 @@ const shortcut = params.has("chapter") || params.has("chapterRun");
 const loadChapters = async () => (await import("./data/test4Chapters.js")).chapters;
 // Only the explicit Development campaign may resolve chapter fixtures.
 const loadSixth = async () => (await import("./data/goneToIreland/checkpoints.js")).chapters;
-const introId=id=>id==="intro_farty";
+const introId=id=>Object.hasOwn(introEnds,id);
 const testFiveShortcut = params.get("campaign") === "test5";
 const loadFifth = async () => (await import("./data/test5/chapters.js")).chapters;
 const chapterRun = !shortcut ? null :
@@ -1175,7 +1175,7 @@ if (blockedContinue && params.has("skiptitle")) {
   warnUnreadable();
 }
 let preview = null;
-const introView=introId(chapterRun?.id)?introductionView(()=>interact(),exitToTitle):null;
+const introView=introId(chapterRun?.id)?introductionView(interact,exitToTitle):null;
 function titleAction(action) {
   if (leaving) return;
   if(action==="controller"){preview=controllerTest(gamepad,()=>{preview=null;});return;}
@@ -2079,9 +2079,12 @@ function frame(now) {
   } else if (autoDefeat) pauseView.show(autoDefeat);
   refreshStations();
   const near = townShot?.active || daybreak || journal.open || invOpen || company?.active || dialogue.isOpen || pauseOpen ? null : findInteractable(state);
+  // In the isolated preview, follow the ledger choice with the actual bar follow-up.
+  if (chapterRun?.id==="intro_tap" && !company.active && !pausedForUI() &&
+      story.get("gi_tap") && !story.get("gi_brief")) company.begin("gi_handwriting");
   const page = stage?.visual.memory?.page ?? dialogue.view();
   dialogueView.render(page, promptFor(near));
-  if (introView && !leaving && story.get("co_pies")) exitToTitle();
+  if (introView && !leaving && story.get(introEnds[chapterRun.id])) exitToTitle();
   introView?.(company,page,pauseOpen||leaving);
   dialogueInput.rendered(page.choices);
   if (writingCue(page, now) && !pauseOpen) sfx.play("write");
