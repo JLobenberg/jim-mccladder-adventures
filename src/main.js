@@ -186,7 +186,7 @@ const permanent = newGame ? null : saves?.read();
 const session = chapterRun ? createSession(chapterRun.sessionId, chapterRun.run) :
   adventure ? createSession(saves.scope, permanent?.runId, undefined, saves.currentEdition ? saves.revision : undefined) :
   createSession(tasting ? "test3.taste" : campaign.id + "." + (saves?.id || 0), smash ? smashSeed : permanent?.runId);
-const playback = (!smash || params.has('seed')) && !newGame && params.has("playing") && params.get("skiptitle") === "1" ? session.inspect() : null;
+const playback = !duelStory && (!smash || params.has('seed')) && !newGame && params.has("playing") && params.get("skiptitle") === "1" ? session.inspect() : null;
 const route = adventure ? saves.route :
   trial ? CURRENT_ROUND :
   campaign.id === "test4" ? EXPANDED_ROUND :
@@ -1940,7 +1940,7 @@ function padPress(b) {
 let lastStoryVersion = story.version, sinceSave = 0;
 const roundCheckpoint = devStory && saves ? round?.watchRoundCheckpoints(story) : null;
 function saveNow() {
-  if (!started || leaving || expanse) return;
+  if (!started || leaving || expanse || duelStory) return;
   const save=makeSave(state,story);
   session.write(save,music.introTime);
   if(keepsItself && save && !saves.write(save) && !saves.isCurrent(save)) hud.say("Save failed. Check browser storage.",3000);
