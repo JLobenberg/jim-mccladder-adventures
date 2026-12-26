@@ -707,5 +707,179 @@ export const clips = [
     "speaker": "Publican",
     "text": "Somebody left a parcel on the collection shelf. For whoever knows where a stamp goes. Try my sister’s postcard if you’re stuck.",
     "path": "assets/audio/voices/dry-tap/publican-c148f4c243434df7.mp3"
+  },
+  {
+    "scene": "gi_lunch",
+    "speaker": "Publican",
+    "text": "That’s my lunch.",
+    "path": "assets/audio/voices/dry-tap/publican-8761441bc0bb4584.mp3"
+  },
+  {
+    "scene": "gi_slate",
+    "speaker": "Jim",
+    "text": "Have you a slate?",
+    "path": "assets/audio/voices/dry-tap/jim-c51add040754c32a.mp3"
+  },
+  {
+    "scene": "gi_slate",
+    "speaker": "Publican",
+    "text": "You’ve no tab here.",
+    "path": "assets/audio/voices/dry-tap/publican-7b9c45825fa74c3d.mp3"
+  },
+  {
+    "scene": "gi_slate",
+    "speaker": "Jim",
+    "text": "It’s not for what I owe.",
+    "path": "assets/audio/voices/dry-tap/jim-28b12721f6bd2551.mp3"
+  },
+  {
+    "scene": "gi_slate",
+    "speaker": "Melvin",
+    "text": "That’s very neat. You’ve left room at the bottom.",
+    "path": "assets/audio/voices/dry-tap/melvin-a9bcccd41b362846.mp3"
+  },
+  {
+    "scene": "gi_slate",
+    "speaker": "Jim",
+    "text": "There’ll be more.",
+    "path": "assets/audio/voices/dry-tap/jim-78240c827a27cea9.mp3"
+  },
+  {
+    "scene": "bar",
+    "speaker": "Publican",
+    "text": "Eastern Lane. Follow the washing.",
+    "path": "assets/audio/voices/dry-tap/publican-e87e7fd1e535c48b.mp3"
+  },
+  {
+    "scene": "guild",
+    "speaker": "Publican",
+    "text": "The Guild of the Bottomless Cask needs a taster. That fellow east of the square is selling very thin ale.",
+    "path": "assets/audio/voices/dry-tap/publican-47dfec3680504854.mp3"
+  },
+  {
+    "scene": "guild",
+    "speaker": "Jim",
+    "text": "I’ve had a mouthful. Iron and cloves. Where’s the rest of it?",
+    "path": "assets/audio/voices/dry-tap/jim-42bb0d3681d1d254.mp3"
+  },
+  {
+    "scene": "guild",
+    "speaker": "Publican",
+    "text": "We can argue about hops all night. When a man sells water as ale, we want his customers paid back.",
+    "path": "assets/audio/voices/dry-tap/publican-a876e062653e1ea2.mp3"
+  },
+  {
+    "scene": "guild",
+    "speaker": "Publican",
+    "text": "Can you taste three local waters and prove which he’s adding?",
+    "path": "assets/audio/voices/dry-tap/publican-bf29b619a6c7ef82.mp3"
+  },
+  {
+    "scene": "later_guild",
+    "speaker": "Publican",
+    "text": "I’ll keep the sample. I doubt it’ll go off.",
+    "path": "assets/audio/voices/dry-tap/publican-7263bdfd0bed1320.mp3"
+  },
+  {
+    "scene": "waters",
+    "speaker": "Publican",
+    "text": "Try my west cask, the porter outside to the west and the cart on Bridge Road. Then see the seller east of the square.",
+    "path": "assets/audio/voices/dry-tap/publican-1aa0686c64d1f331.mp3"
+  },
+  {
+    "scene": "notes",
+    "speaker": "Publican",
+    "text": "Still to try: West cask, Porter, Cart.",
+    "path": "assets/audio/voices/dry-tap/publican-7e4645dc8bb88237.mp3"
+  },
+  {
+    "scene": "member",
+    "speaker": "Publican",
+    "text": "He’s paying everyone back. Four Schnitzelcoins for your trouble. Welcome to the Bottomless Cask.",
+    "path": "assets/audio/voices/dry-tap/publican-5e1180572b0bf303.mp3"
+  },
+  {
+    "scene": "member",
+    "speaker": "Jim",
+    "text": "Am I free to join other guilds?",
+    "path": "assets/audio/voices/dry-tap/jim-0b7650070ec8fbfc.mp3"
+  },
+  {
+    "scene": "member",
+    "speaker": "Publican",
+    "text": "Of course. Half of us are in the choir. You can tell which half.",
+    "path": "assets/audio/voices/dry-tap/publican-4433c39730eb0342.mp3"
+  },
+  {
+    "scene": "minutes",
+    "speaker": "Publican",
+    "text": "Evening, fellow member. The minutes of our last meeting are still drying.",
+    "path": "assets/audio/voices/dry-tap/publican-f81f27f02e4b6b23.mp3"
+  },
+  {
+    "scene": "gi_slate",
+    "speaker": "Jim",
+    "text": "The freight list! She copied it on the backs. I read her round book.",
+    "path": "assets/audio/voices/dry-tap/jim-fb4b422503f66151.mp3"
+  },
+  {
+    "scene": "bar",
+    "speaker": "Publican",
+    "text": "I’ll keep the book open. Spring first.",
+    "path": "assets/audio/voices/dry-tap/publican-d055fa82aa9144e7.mp3"
+  },
+  {
+    "scene": "bar",
+    "speaker": "Publican",
+    "text": "The Dry Tap",
+    "path": "assets/audio/voices/dry-tap/publican-4b4dc2d44a5fac5b.mp3"
+  },
+  {
+    "scene": "guild",
+    "speaker": "Publican",
+    "text": "Ready to put that tongue to work?",
+    "path": "assets/audio/voices/dry-tap/publican-77a297f5b33149ce.mp3"
+  },
+  {
+    "scene": "notes",
+    "speaker": "Publican",
+    "text": "Still to try: Porter, Cart.",
+    "path": "assets/audio/voices/dry-tap/publican-dbf981b5d03fc73b.mp3"
+  },
+  {
+    "scene": "notes",
+    "speaker": "Publican",
+    "text": "Still to try: West cask, Cart.",
+    "path": "assets/audio/voices/dry-tap/publican-8edc5b66ed8c116f.mp3"
+  },
+  {
+    "scene": "notes",
+    "speaker": "Publican",
+    "text": "Still to try: Cart.",
+    "path": "assets/audio/voices/dry-tap/publican-a9e754f0dffd61b2.mp3"
+  },
+  {
+    "scene": "notes",
+    "speaker": "Publican",
+    "text": "Still to try: West cask, Porter.",
+    "path": "assets/audio/voices/dry-tap/publican-cd0cda7ca4c07ba5.mp3"
+  },
+  {
+    "scene": "notes",
+    "speaker": "Publican",
+    "text": "Still to try: Porter.",
+    "path": "assets/audio/voices/dry-tap/publican-e146bfdd4411240c.mp3"
+  },
+  {
+    "scene": "notes",
+    "speaker": "Publican",
+    "text": "Still to try: West cask.",
+    "path": "assets/audio/voices/dry-tap/publican-5914afe54ffc7d9c.mp3"
+  },
+  {
+    "scene": "notes",
+    "speaker": "Publican",
+    "text": "You’ve your notes. What do you make of them?",
+    "path": "assets/audio/voices/dry-tap/publican-63486da788b31b54.mp3"
   }
 ];

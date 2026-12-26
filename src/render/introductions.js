@@ -29,15 +29,30 @@ export function introductionMode(campaign,room,chapter){
 }
 const shots={
   meeting:[[0,"hedge"],[2,"bow"],[17,"hand"],[23,"seal"]],
-  publican:[[0,"shoes"],[7,"mark"],[13,"ledger"]],
-  gi_asking:[[0,"ledger"]],
-  gi_address:[[0,"ledger"]],
-  gi_handwriting:[[0,"referral"]],
+  publican:[[0,"shoes"],[7,"mark"],[8,"tap-county-reaction"],[13,"ledger"]],
+  gi_asking:[[0,"tap-asking"]],
+  gi_address:[[0,"tap-address"]],
+  gi_handwriting:[[0,"tap-commissioner"],[3,"tap-recount"],[6,"tap-seal"],[9,"referral"],[12,"tap-parcel-shelf"]],
+  gi_parcels:[[0,"tap-parcels"]],
+  gi_brick:[[0,"tap-parcels"]],
+  gi_sorry:[[0,"tap-parcels"]],
+  gi_lunch:[[0,"tap-lunch"]],
+  gi_slate:[[0,"tap-slate"]],
+  bar:[[0,"tap-bar"]],
+  guild:[[0,"tap-guild"]],
+  later_guild:[[0,"tap-decline"]],
+  waters:[[0,"tap-waters"]],
+  notes:[[0,"tap-notes"]],
+  member:[[0,"tap-member"]],
+  minutes:[[0,"tap-minutes"]],
   entrance:[[0,"farty-entrance-welcome"],[1,"farty-entrance-boast"],[2,"farty-entrance-blast1"],[5,"farty-entrance-retort"],[7,"farty-entrance-blast2"]],
   pies:[[0,"farty-pies-offer"],[4,"farty-pies-table"],[8,"farty-pies-chair"]],
   friends:[[0,"farty-friends-bills"],[6,"farty-friends-decision"]]
 };
-export function shot(scene,beat) {
+export function shot(scene,beat,page) {
+  // The horse choice inserts one silent beat before the address. Use the
+  // actual final narration page rather than guessing its shifted index.
+  if(scene==="gi_address" && beat>=4 && page && !page.speaker)return "tap-address-close";
   return shots[scene]?.findLast(([start])=>beat>=start)?.[1];
 }
 export function introductionView(advance,exit) {
@@ -71,7 +86,7 @@ export function introductionView(advance,exit) {
   const choices=el.querySelector("aside");
   let last,menu;
   return (director,page,paused)=>{
-    const id=shot(director.scene,director.beat);
+    const id=shot(director.scene,director.beat,page);
     el.hidden=!id||paused;
     if(el.hidden)return;
     if(id!==last){

@@ -1,6 +1,6 @@
 # ElevenLabs Creator handoff
 
-The manifest enumerates the c01, tragedy, meeting and 30 Dry Tap recordings. Stranger means Hooded Stranger. Use voiceId and text verbatim for each export. Save one reviewed MP3 per path relative to the repository root. Never commit account credentials.
+The manifest enumerates the c01, tragedy, meeting and the Dry Tap recordings. Stranger means Hooded Stranger. Use voiceId and text verbatim for each export. Save one reviewed MP3 per path relative to the repository root. Never commit account credentials.
 
 From the repository root run `node scripts/voiceManifest.js` after delivery or a script edit. Commit the MP3s, manifest.json and generated src/audio/voices.js together. The generator includes only files present with an assigned voice. A filename depends on the exact speaker and text. Beat is for review only. Changed dialogue stays silent until recorded again.
 
@@ -14,3 +14,5 @@ Test Development → Test Campaigns → Test Campaign 6 → The Pub · A Strange
 - Gentleman (later identified as Commissioner Coddington): Giles – Aristocratic British Narrator, `Qnp3tqhQHIbPOCt45v0T`.
 
 All four use eleven_v4, default actor settings, one reviewed take per spoken box (MP3, 44.1 kHz/128 kbps). The caption “(Snickers.)” was rendered as `[chuckles]` performance direction, not spoken text. Scene assets live in `dry-tap/`; the manifest’s scene IDs match the actual game events. Dry Tap speech was level-matched against the existing Meeting Melvin scene (median −18.8 dBFS) with peak-safe gain only; music volume is unchanged. Choice buttons and narration remain silent. The chapter preview and campaign director share these clips.
+
+The early Dry Tap follow-up expansion adds 29 distinct exact-caption variants (lunch retry, slate, repeat bar, Bottomless Cask quest offer/decline/directions, all sample combinations, member and minutes). Existing first-visit and referral recordings are preserved without replacement. Jim and Melvin retain their established voices; Sean continues as Dry Tap publican. Narration, menu choice text and later jug/supper scenes are unchanged.

@@ -253,6 +253,7 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
     },
     cancel(){
       if(!key||!scene.cancel)return false;
+      if(edition?.voiceScene?.(key))speech?.stop();
       dialogue.close();move(null);return true;
     },
     advance(choice){

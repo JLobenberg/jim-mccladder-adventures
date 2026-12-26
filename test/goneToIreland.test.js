@@ -12,7 +12,7 @@ import {passageOpen,objectiveCue} from "../src/story/ledgerCompass.js";
 import {chapterLaunchUrl,resolveChapter} from "../src/data/test4ChapterRouting.js";
 import {saveKey} from "../src/save/save.js";
 import {walkable} from "./walkable.js";
-import {next,script,dryTapVoiceScenes} from "../src/data/goneToIreland/scenes.js";
+import {next,script,dryTapVoiceScenes,dryTapFollowupScenes,voiceScene} from "../src/data/goneToIreland/scenes.js";
 import {sceneBook} from "../src/data/test5/scenes.js";
 import {hedge,hand} from "../src/data/goneToIreland/lines.js";
 import {introductionStarts,shot} from "../src/render/introductions.js";
@@ -61,7 +61,7 @@ function run(id,speech){
     const a=game.roundGoal(story,s.room,false);assert.equal(a.roundStep,id);
     assert.ok(objectiveCue(w,s.room,story,a),id);
   }
-  return {g,story,enter,begin,finish,talk,auto,goal,get room(){return s.room;}};
+  return {g,story,enter,begin,finish,talk,auto,goal,cancel:()=>c.cancel(),get room(){return s.room;}};
 }
 test("sixth edition and chapter saves never replace Test 5",()=>{
   assert.notEqual(saveKey("test5"),saveKey("test6"));
@@ -469,8 +469,54 @@ test("Dry Tap all three choice paths voice each spoken beat once, stop on advanc
    assert.deepEqual(calls,expected);
    assert.ok(stops>=calls.length);
    a.talk("gi_mail",3);assert.ok(a.g("co_publican"));
-   assert.deepEqual(calls,expected,"the parcel interaction is not voiced");
+   const parcel=script("gi_slate",sceneBook(a.story),a.story.get).rows.filter(r=>r[0]).map(r=>["gi_slate",...r]);
+   assert.deepEqual(calls,[...expected,...parcel],"the parcel result's dialogue is now voiced");
  }
+});
+test("early Dry Tap follow-up variants all have exact reviewed speech and visible panels",()=>{
+ const flags=["ev_round","co_brew","round_offering","co_friends","t5_declined","round_barrel","round_porter","round_cart"];
+ const variants=new Set();
+ for(let mask=0;mask<2**flags.length;mask++){
+   const story=createStory(Object.fromEntries(flags.map((f,i)=>[f,Boolean(mask&(1<<i))])));
+   const book=sceneBook(story);
+   for(const id of dryTapFollowupScenes){
+     const rows=(script(id,book,story.get)??book[id]).rows;
+     assert.equal(voiceScene(id),id);
+     for(const [i,[speaker,text]] of rows.entries()){
+       assert.ok(shot(id,i),id);
+       if(!speaker)continue;
+       const clip=clips.find(c=>c.scene===id&&c.speaker===speaker&&c.text===text);
+       assert.ok(clip,text);
+       assert.ok(readFileSync(clip.path).length>1000,clip.path);
+       variants.add(clip.path);
+     }
+   }
+ }
+ assert.equal(variants.size,29);
+ assert.equal(voiceScene("supper"),null);
+});
+test("actual Dry Tap retry, slate, optional guild and repeat counter can advance and cancel voiced interactions",()=>{
+ const calls=[];let stops=0;
+ const a=run("tap",{say:(...args)=>calls.push(args),stop:()=>stops++});
+ a.talk("publican",0);a.talk("publican");
+ calls.length=0;
+ a.story.apply({ev_round:true});a.talk("gi_mail",0,1,2,3);
+ assert.ok(a.g("co_publican")&&a.g("gi_post"));
+ assert.deepEqual(calls,[
+  ["gi_lunch","Publican","That’s my lunch."],
+  ...script("gi_slate",sceneBook(a.story),a.story.get).rows.filter(r=>r[0]).map(r=>["gi_slate",...r])
+ ]);
+ calls.length=0; a.talk("publican",1,0);assert.ok(a.g("t5_declined"));
+ assert.ok(calls.some(c=>c[0]==="later_guild"));
+ calls.length=0; a.talk("publican",1,1);assert.ok(a.g("round_tasting"));
+ assert.ok(calls.some(c=>c[0]==="waters"));
+ assert.ok(calls.some(c=>c[2]==="Ready to put that tongue to work?"));
+ a.story.apply({round_barrel:true,round_cart:true}); calls.length=0;
+ a.talk("publican",1);assert.deepEqual(calls.at(-1),["notes","Publican","Still to try: Porter."]);
+ a.story.apply({round_porter:true,round_exposed:true});calls.length=0;
+ a.talk("publican",1);assert.ok(a.g("round_cask_member"));assert.ok(calls.some(c=>c[0]==="member"));
+ a.talk("publican",1);assert.ok(calls.some(c=>c[0]==="minutes"));
+ a.begin("publican");const before=stops;assert.ok(a.cancel());assert.equal(stops,before+1);
 });
 test("real Meeting Melvin preview advances each exact spoken beat once and stops at party join",()=>{
  const calls=[];let stops=0;

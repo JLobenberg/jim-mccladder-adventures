@@ -20,14 +20,14 @@ test("illustrated starts enter the real triggers without editing chapter saves",
 });
 test("each introduction panel covers one continuous run of actual beats",()=>{
   const panels=[];
-  for(const [scene,rows] of Object.entries({meeting:[...hedge,...hand],publican:county,gi_handwriting:handwriting,entrance:lines.entrance,pies:lines.pies,friends:lines.friends})){
+  for(const [scene,rows] of Object.entries({meeting:[...hedge,...hand],publican:county,gi_handwriting:[...handwriting,["Publican","parcel"]],entrance:lines.entrance,pies:lines.pies,friends:lines.friends})){
     rows.forEach((_,beat)=>{
       const name=shot(scene,beat);
       assert.ok(name);
       if(name!==panels.at(-1))panels.push(name);
     });
   }
-  assert.deepEqual(panels,["hedge","bow","hand","seal","shoes","mark","ledger","referral",
+  assert.deepEqual(panels,["hedge","bow","hand","seal","shoes","mark","tap-county-reaction","ledger","tap-commissioner","tap-recount","tap-seal","referral","tap-parcel-shelf",
     "farty-entrance-welcome","farty-entrance-boast","farty-entrance-blast1","farty-entrance-retort","farty-entrance-blast2",
     "farty-pies-offer","farty-pies-table","farty-pies-chair",
     "farty-friends-bills","farty-friends-decision"]);
@@ -45,8 +45,9 @@ test("only Plot Devices exits after a meeting, ordinary chapters continue",()=>{
     }
   }
   assert.equal(introductionMode("test6","wild_halls"),null);
-  for(const scene of ["wild_pint","gi_parcels","gi_slate","tap","supper"])assert.equal(shot(scene,0),undefined);
-  for(const scene of ["gi_asking","gi_address"])assert.equal(shot(scene,0),"ledger");
+  for(const scene of ["wild_pint","tap","supper"])assert.equal(shot(scene,0),undefined);
+  assert.equal(shot("gi_asking",0),"tap-asking");
+  assert.equal(shot("gi_address",0),"tap-address");
 });
 
 test("Eastern Lane changes pictures on the exact dialogue and sound beats",()=>{
@@ -61,4 +62,18 @@ test("Eastern Lane changes pictures on the exact dialogue and sound beats",()=>{
       assert.equal(shot(scene,beat),`farty-${scene}-${current}`);
     });
   }
+});
+
+test("Dry Tap follow-ups have unique art, and both ledger choices keep the actual close beat",()=>{
+  const names=["tap-asking","tap-address","tap-address-close","tap-parcels","tap-lunch","tap-slate","tap-bar","tap-guild","tap-decline","tap-waters","tap-notes","tap-member","tap-minutes"];
+  const scenes=["gi_asking","gi_address",null,"gi_parcels","gi_lunch","gi_slate","bar","guild","later_guild","waters","notes","member","minutes"];
+  for(const [i,name] of names.entries()){
+    if(scenes[i])assert.equal(shot(scenes[i],0),name);
+    assert.equal(readFileSync(new URL("../assets/plot/introductions/"+name+".webp",import.meta.url)).toString("ascii",8,12),"WEBP");
+  }
+  assert.equal(shot("gi_address",0,{speaker:""}),"tap-address"); // horse notation
+  assert.equal(shot("gi_address",4,{speaker:"Gentleman"}),"tap-address");
+  for(const beat of [4,5])assert.equal(shot("gi_address",beat,{speaker:""}),"tap-address-close");
+  assert.equal(shot("gi_brick",0),"tap-parcels");
+  assert.equal(shot("gi_sorry",0),"tap-parcels");
 });
