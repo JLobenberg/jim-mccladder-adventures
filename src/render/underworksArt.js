@@ -1,4 +1,4 @@
-import {roadMedallion} from "./roadMedallion.js";
+import {roadGate} from "./roadMedallion.js?v=slabs1";
 import { getJson, decodeFloorImage } from "../areaLoad.js";
 import {cellHash} from "./terrain.js";
 export { decodeFloorImage };
@@ -33,9 +33,9 @@ export async function loadUnderworksArt(floor,wild=false,chasm=false) {
     n === "barrel-break-fx" || /^wall-(cap|inner)/.test(n) ||
     (!wild && floor === 2 && n.startsWith("reservoir-")));
   await Promise.all(required.map(n => decodeFloorImage(bitmap(n))));
-  if(chasm)for(const kind of ["closed","activated"]){
+  if(chasm)for(const kind of ["closed","activated","open"]){
     const def=defs["monumental-gateway-"+kind];
-    def.roadImage=roadMedallion(def.image,kind==="activated");
+    def.roadImage=roadGate(def.image,kind);
   }
   function draw(ctx,name,x,y,ticks=0,opening=0) {
     const img=defs[name].roadImage || bitmap(name);

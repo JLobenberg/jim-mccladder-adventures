@@ -1,4 +1,4 @@
-import {roadMedallion} from "./roadMedallion.js";
+import {roadGate} from "./roadMedallion.js?v=slabs1";
 // Silent business is separate from dialogue. Draw in the same 384×216
 // coordinates as the opening, never change the camera or collision bodies.
 import { paintInterior } from "./interior.js";
@@ -224,7 +224,7 @@ export function createWorldDetails({THREE,scene,sortOrder,room,document,oldRoad=
   const props=[];
   function existing(url,x,y,w,h,show,door){
     const map=new THREE.TextureLoader().load(url,texture=>{
-      if(oldRoad && door && door!=="open")texture.image=roadMedallion(texture.image,door==="activated");
+      if(oldRoad && door)texture.image=roadGate(texture.image,door);
     });
     map.magFilter=map.minFilter=THREE.NearestFilter;map.colorSpace=THREE.SRGBColorSpace;
     const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:false,alphaTest:.5,depthTest:false}));
@@ -241,8 +241,8 @@ export function createWorldDetails({THREE,scene,sortOrder,room,document,oldRoad=
       stone("b",1.1,-.36,3.7,3.8);
       stone("b",-2.05,-.23,3.45,3.1);
       stone("a",2.35,-.18,3.1,2.65);
-      stone("a",-2.52,.04,2.1,1.4);
-      stone("b",2.36,.06,2.2,1.55);
+      stone("a",-2.68,.04,1.45,.8);
+      stone("b",2.72,.06,1.55,.92);
     }
     for(const kind of ["open","activated","closed"])
       existing("./assets/art-staging/forgotten-underworks/A-entrances/png/under-monumental-gateway-"+kind+".png",
