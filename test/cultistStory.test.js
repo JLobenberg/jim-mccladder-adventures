@@ -111,3 +111,12 @@ test("only the six requested Jim and Melvin clips now use their verified v4 cast
  for(const v of fixed){assert.equal(v.modelId,"eleven_v4");assert.ok(v.path.endsWith("-v4.mp3"));assert.equal(v.voiceId,v.speaker==="Jim"?"wg01jRdtEcKaG8ROhVeN":"ADdNBCZBXFGCRHv3v3UM");}
  for(const v of voices.filter(x=>x.speaker==="The Hooded Stranger")){assert.equal(v.voiceId,"6EU3dLLLYzGeNKDAlCCs");assert.ok(!v.path.endsWith("-v4.mp3"));}
 });
+
+test("major Road Gate is the open Last Stand standard, centered on the old road, collision unchanged",()=>{
+ const gate=room.standing.find(x=>x.roadGate==="open");
+ assert.ok(gate);assert.equal(gate.id,"last-stand-major-gate-open");
+ assert.deepEqual([gate.x,gate.y,gate.size],[16,10.05,[112,96]]);
+ assert.ok(room.barriers.some(x=>x.x===16&&x.y===5&&x.w===32&&x.h===10),"northern threshold remains impassable in this review");
+ assert.notEqual(room.terrain.rows[11][15],"g");
+ assert.notEqual(room.terrain.rows[11][16],"g");
+});

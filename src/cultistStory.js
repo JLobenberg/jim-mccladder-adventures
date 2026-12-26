@@ -2,6 +2,7 @@
 import { rooms as old, start as oldStart, maintain as duelTick } from "./firstCultist.js";
 import { initMidgame, retryWave, spawn } from "./sim/midgame.js";
 import { hurtPlayer } from "./sim/damage.js";
+import { roadGate } from "./render/roadMedallion.js";
 export {cultistVoices as voices} from "./audio/cultistVoices.js";
 import { setGateOpen } from "./sim/gates.js";
 
@@ -20,9 +21,15 @@ for(let y=3;y<34;y+=2){
   }
 }
 for(const y of [24,28,32])for(const x of [10,21.5])art("props/rock-moss-large-a",x,y,[32,24],1);
-art("old-wayroad/props/wayroad-sealed-freight-arch",16,10.05,[96,80]);
+// The courier encounter faces the same major Road Gate that the approved
+// Last Stand film closes. Keep the existing collision/road anchor.
+const majorGate={id:"last-stand-major-gate-open",x:16,y:10.05,size:[112,96],roadGate:"open"};
+standing.push(majorGate);
 art("old-wayroad/props/wayroad-milestone",12.4,24,[24,32],.85);
 for(const x of [5.5,7.5,24.5,26.5])art("props/wall-stone-a",x,9,[32,32],1.8);
+// Fill the visible gap to the gate pillars with existing stone segments.
+// Visual-only registration; the original north collision strip is unchanged.
+for(const x of [9.5,11.5,20.5,22.5])art("props/wall-stone-a",x,10.05,[32,32]);
 for(let y=22;y<34;y+=2)for(const x of [11,20.5])art("props/bush-woodland-a",x,y,[16,16],.65);
 barriers.push({x:3,y:17,w:6,h:34},{x:29,y:17,w:6,h:34},{x:16,y:5,w:32,h:10});
 export const rooms={first_cultist_story:{
@@ -48,7 +55,26 @@ export const rooms={first_cultist_story:{
   }
 }};
 export async function prepare(){
-  const hood=new Image();hood.src="./assets/sprites/opening-stranger.png";await hood.decode();
+  const hood=new Image(),depth=new Image(),bridge=new Image();
+  hood.src="./assets/sprites/opening-stranger.png";
+  depth.src="./assets/plot/expanse-void.webp";
+  bridge.src="./assets/old-wayroad/tiles/wayroad-bridge-deck.png";
+  await Promise.all([hood.decode(),depth.decode(),bridge.decode()]);
+  // Canonical native open arch plus a small glimpse of the exact established
+  // Expanse background and existing stone bridge tile, clipped to the opening.
+  // No new image generation or change to the shared gate renderer.
+  const gate=majorGate.canvas=roadGate({width:112,height:96},"open");
+  const ctx=gate.getContext("2d");ctx.save();ctx.imageSmoothingEnabled=false;
+  ctx.beginPath();ctx.moveTo(22,77);
+  for(let x=22;x<=90;x++)ctx.lineTo(x,Math.round(61-23*Math.sqrt(Math.max(0,1-((x-56)/39)**2)))+5);
+  ctx.lineTo(90,77);ctx.closePath();ctx.clip();
+  ctx.drawImage(depth,17,38,78,41);
+  for(let row=0;row<4;row++){
+    const y=49+row*7,w=24+row*6;
+    ctx.drawImage(bridge,56-w/2,y,w/2,7);
+    ctx.drawImage(bridge,56,y,w/2,7);
+  }
+  ctx.restore();
   return {hood,expanse:true,cultistSelective:true};
 }
 function position(s,x,y){
