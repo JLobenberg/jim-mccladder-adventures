@@ -41,7 +41,7 @@ The Temporary House opening labyrinth is currently Jeremy's strongest section. T
 
 ## The Guild of the Soaring Winds
 
-**Author direction.** The guild’s mages command the air. They swore to defend the valley and keep its people free. Mr. Farty Pants is a personal nickname. His comic habits say nothing about the order’s training. The corrupt mages serve the cult and remain enemies until the party reclaims the guild and purges its corruption.
+**Author direction.** The guild’s mages command the air. They swore to defend the valley and keep its people free. Mr. Farty Pants is a personal nickname. His comic habits say nothing about the order’s training. The corrupt mages serve the cult and remain enemies until the party reclaims the guild and purges its corruption. The guild is a pawn of the cult: commercial extortion and exploitation are its visible corruption, but the cult's deeper objective is to regain dominion over the valley.
 
 **First display of power.** During a major cult offensive, Farty is away on an errand. Jim and Melvin are outnumbered by unfamiliar cultists wielding powers they have never faced. Farty returns, throws up a powerful shield around his friends, fights back and temporarily seals those attackers out of the valley. This is a separate battle from the fight to reclaim the guild. Let the party see what he can do while keeping his name, former rank and history for [John’s Tragedy](johns-tragedy.md). Keep that distinction in dialogue and UI.
 
@@ -50,9 +50,9 @@ The Temporary House opening labyrinth is currently Jeremy's strongest section. T
 1. The party fights corrupt wind mages to free settlements from extortion. Farty recognizes their techniques but keeps his connection to the guild to himself.
 2. The cult retaliates in the offensive above. A brief playable turn as Farty could let players hold the shield while Jim and Melvin clear a path. Sustaining the barrier might exhaust him, giving the others a reason to protect him in turn.
 3. In the later confession, John explains what his brothers sold and why he doubts he can face them. Jim argues that freeing towns will only buy time while the cult still commands the guild. Melvin helps them work out how to face the risk together.
-4. They reclaim the guild so its mages can help defend the valley in the wider campaign.
+4. They reclaim the guild so its mages can help defend the valley in the wider campaign. After reclamation, John wears his Guildmaster attire, a visible and lasting milestone in his return to the responsibility he once held.
 
-The exact order, locations, playable sequence and limits on magic remain open. Keep [the original dungeon](GUILD_OF_THE_FLATUS.md) and [its earlier quest proposal](guild-return-proposal.md) as prototype history. Gas immunity and the mandatory plague-doctor mask are retired from campaign planning.
+John's Tragedy must occur before the guild reclamation. The precise locations, surrounding events, playable sequence and limits on magic remain open. Keep [the original dungeon](GUILD_OF_THE_FLATUS.md) and [its earlier quest proposal](guild-return-proposal.md) as prototype history. Gas immunity and the mandatory plague-doctor mask are retired from campaign planning.
 
 ## Combat progression
 
