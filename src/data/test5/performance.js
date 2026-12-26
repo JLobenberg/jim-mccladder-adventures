@@ -152,6 +152,7 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
       c01.start(pubPrelude ? pubCue(index) : index,resuming,row[2]);
       return;
     }
+    if(edition && key==="meeting")speech?.say("meeting",name,text);
     if(key==="mend"&&(!index||resuming))music?.play(PUB_MUSIC);
     const [action,frame]=pose(key,index,row,g("in_threshold"));
     if(!resuming){
@@ -209,7 +210,7 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
     return key?"next":"closed";
   }
   function finishBeat(choice){
-    if(draft(key))speech?.stop();
+    if(draft(key)||(edition&&key==="meeting"))speech?.stop();
     if(index+1<scene.rows.length)return move(key,index+1);
     notes?.finish(key);
     const option=scene.choices?.[choice];

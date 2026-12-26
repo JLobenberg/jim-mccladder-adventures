@@ -13,10 +13,13 @@ import {chapterLaunchUrl,resolveChapter} from "../src/data/test4ChapterRouting.j
 import {saveKey} from "../src/save/save.js";
 import {walkable} from "./walkable.js";
 import {next} from "../src/data/goneToIreland/scenes.js";
+import {hedge,hand} from "../src/data/goneToIreland/lines.js";
+import {introductionStarts} from "../src/render/introductions.js";
+import {chapters as checkpoints} from "../src/data/goneToIreland/checkpoints.js";
 
 const defs=Object.assign({},...["props","buildings"].map(k=>indexDefs(JSON.parse(readFileSync("assets/"+k+"/manifest.json")),k)));
-function run(id){
-  const save=chapters[id].save, story=createStory(save.story.flags),g=story.get;
+function run(id,speech){
+  const save=(id==="intro_melvin"?introductionStarts(checkpoints)[id]:chapters[id]).save, story=createStory(save.story.flags),g=story.get;
   let w=game.buildTrial(save),s,c,d;
   function enter(room){
     if(room==="dry_arrival"&&g("co_route")&&!w.dry_arrival.npcs.some(n=>n.id==="nessa"))w=game.buildTrial({story:{flags:story.snapshot()}});
@@ -24,7 +27,7 @@ function run(id){
     const conversations={...s.room.conversations};
     d=createDialogue({story,conversations});
     c=game.createPerformance({state:s,story,conversations,dialogue:d,commit:()=>true,notify(){},
-      stage:{visual:{},cue(){},pose(){},end(){},sound(){},memory:()=>true,reveal(){}}});
+      speech,stage:{visual:{},cue(){},pose(){},end(){},sound(){},memory:()=>true,reveal(){}}});
     c.skipReveal();
   }
   enter(save.room);
@@ -403,4 +406,13 @@ for(const choice of [0,1,2])test("Dry Tap answer "+choice+" preserves the separa
   a.enter("dry_village");
   a.auto("entrance",38,27);
   assert.ok(a.g("co_pies")&&a.g("co_friends"));
+});
+
+test("real Meeting Melvin preview advances each exact spoken beat once and stops at party join",()=>{
+ const calls=[];let stops=0;
+ const a=run("intro_melvin",{say:(...args)=>calls.push(args),stop:()=>stops++});
+ a.auto("meeting",18,12);
+ assert.ok(a.g("co_seal"));
+ assert.deepEqual(calls,[...hedge,...hand].map(row=>["meeting",...row]));
+ assert.equal(stops,calls.length);
 });
