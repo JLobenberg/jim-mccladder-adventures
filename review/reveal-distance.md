@@ -14,3 +14,9 @@ Jeremy approved this 24-enemy render’s Lost Roads gate as the future standard.
 This offline comparison stages eight staggered ranks. The crowd compresses into six lanes on the far bridge. Fallen sprites scale down by up to 22% in the distance for readability. The render does not measure live combat performance.
 
 To reproduce with Chromium and Playwright, serve this branch on localhost port 50639, create review/frames48 and run `node review/render48.cjs`. Encode its numbered PNG frames at 30 fps.
+
+## Bridge surge comparison
+
+[Converging winds](Lost-Roads-Converging-Winds.mp4) uses 78 staged attackers. Thirteen staggered ranks flow along the bridge, then spread out across the Valley. The frontal gust clears the center. Paired curling gusts sweep in from the sides to drive the remaining wings through the stone gateway. Prone sprites compress by up to 31% at the far end. The distant ranks partially overlap at this density.
+
+Render only. Use the same server as above, create review/framesGust, run node review/renderSurge.cjs and encode those frames at 30 fps. No changes to the playable encounter.
