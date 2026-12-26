@@ -107,7 +107,7 @@ const groups = {
   "Town Design": ["claude-town-1"],
   Animation: ["drink","stranger","originalMotion"],
   "Plot Devices": ["betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","lost-crossing"],
-  "The Expanse": ["realmStudy"],
+  "The Expanse": ["expanse-region","realmStudy"],
   "Isometric Testing": ["isoReveal"],
   "Quest & Systems": ["taste", "trade-town", "roads-remember"]
 };
@@ -143,7 +143,7 @@ test("every Development launch has one category and its original action", async 
     assert.equal(v.big, folder);
     assert.ok(v.scrollItems);
     assert.equal(v.selected, 0);
-    const labels = ids.map(id => id === "realmStudy" ? "Realm Study" : id === "isoReveal" ? "Lost Roads · Isometric Reveal Test" : id === "intro_melvin" ? "Meeting Melvin" : id === "powerReveal" ? "Farty’s Power Reveal" : id === "intro_tap" ? "The Dry Tap Publican" : id === "intro_farty" ? "Meeting Mr. Farty Pants" : id === "betrayal" ? "John’s Tragedy" : id === "originalMotion" ? "Original Art · High-Res Motion" : id === "stranger" ? "The hooded stranger" : id === "drink" ? "Jim drinks a beer" : id === "taste" ? "Tasting Vault · Practice" : CAMPAIGNS.find(c => c.id === id).label);
+    const labels = ids.map(id => id === "realmStudy" ? "Original Visual Study" : id === "isoReveal" ? "Lost Roads · Isometric Reveal Test" : id === "intro_melvin" ? "Meeting Melvin" : id === "powerReveal" ? "Farty’s Power Reveal" : id === "intro_tap" ? "The Dry Tap Publican" : id === "intro_farty" ? "Meeting Mr. Farty Pants" : id === "betrayal" ? "John’s Tragedy" : id === "originalMotion" ? "Original Art · High-Res Motion" : id === "stranger" ? "The hooded stranger" : id === "drink" ? "Jim drinks a beer" : id === "taste" ? "Tasting Vault · Practice" : CAMPAIGNS.find(c => c.id === id).label);
     if (folder === "Test Campaigns") labels.push("Original Adventure · Save Slots");
     assert.deepEqual(v.items, [...labels, "Back"]);
     ids.forEach((id, row) => {

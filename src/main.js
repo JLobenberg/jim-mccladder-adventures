@@ -153,7 +153,8 @@ const keepsItself = !!trials || !!campaign.autosave;
 const shootTest = campaign.id === RANGED_AIM_TEST;
 const stress = campaign.id === "stress" ? await import("./stress.js") : null;
 const duel = campaign.id==="first-cultist";
-const crossing = duel ? await import("./firstCultist.js?v=route2") : campaign.id==="lost-crossing" ? await import("./nativeCrossing.js") : null;
+const expanse = campaign.id==="expanse-region";
+const crossing = expanse ? await import("./expanseRealm.js") : duel ? await import("./firstCultist.js?v=route2") : campaign.id==="lost-crossing" ? await import("./nativeCrossing.js") : null;
 const midgame = !!crossing || !!stress || campaign.id === "midgame" || campaign.id === "midgame-levels";
 const combatPilot = campaign.id === BREWHAND_PILOT || forkPilot;
 const canShowCombatOutlines = shootTest || campaign.id === BREWHAND_PILOT;
@@ -364,7 +365,7 @@ window.addEventListener("keydown", unlockAudio);
 window.addEventListener("pointerdown", unlockAudio);
 // Dialogue: E / Space / Enter talks to the NPC you are facing, then skips / advances.
 const stageEl = document.getElementById("stage");
-const arcSfx = duel ? createSfx({sounds:{arc:{file:"Electrical_arc_zap_a_%231-1798262035731.wav",gain:.7}},volume:combatSfx.volume,isMuted:()=>music.muted,isHidden:()=>document.hidden}) : null;
+const arcSfx = duel || expanse ? createSfx({sounds:{arc:{file:"Electrical_arc_zap_a_%231-1798262035731.wav",gain:.7}},volume:combatSfx.volume,isMuted:()=>music.muted,isHidden:()=>document.hidden}) : null;
 if (fifth) stageEl.classList.add("t5");
 if (room.ireland) stageEl.classList.add("ireland");
 const collisionLegend = document.getElementById("combat-collision-legend");
@@ -488,7 +489,7 @@ const testGoalKind = shootTest ? "aim" : combatPilot ? "pilot" : sandbox ? "sand
 // Keep legacy slots on their original journal and recovery behavior.
 const updatedGameplay = !!campaign.development || fifth || route === EXPANDED_ROUND;
 const pilot = campaign.id === "test" && !testGoalKind;
-const storyGoal = duel ? ()=>({test:true,title:"The stranger",text:"Dodge the marks",task:"Strike after the flash."}) : crossing ? ()=>({test:true,title:"The Lost Road",text:"Hold the crossing",task:"Fight alongside Melvin."}) : stress ? () => ({test:true,title:"Engine Stress Test",text:"Endurance mode",task:"Choose a crowd size above."}) : midgame ? () => ({test:true,title:campaign.id === "midgame-levels" ? "Leveling Trial" : "Midgame Trial",text:"Six waves in the Tasting Pit.",task:"Beat the Head Brewer."}) :
+const storyGoal = expanse ? ()=>({test:true,title:"The Expanse",text:"Explore the old causeways",task:"Follow the stone roads. Clear cultists; inspect landmarks."}) : duel ? ()=>({test:true,title:"The stranger",text:"Dodge the marks",task:"Strike after the flash."}) : crossing ? ()=>({test:true,title:"The Lost Road",text:"Hold the crossing",task:"Fight alongside Melvin."}) : stress ? () => ({test:true,title:"Engine Stress Test",text:"Endurance mode",task:"Choose a crowd size above."}) : midgame ? () => ({test:true,title:campaign.id === "midgame-levels" ? "Leveling Trial" : "Midgame Trial",text:"Six waves in the Tasting Pit.",task:"Beat the Head Brewer."}) :
   roads ? () => roads.investigation(story) : layout?.goal ? () => layout.goal(room,story) : town ? () => ({test:true,title:"Trade Town · "+room.name,
     text:"Explore the market. Read the board in the square for directions.",
     task:"Use a shop bench to buy or sell. This prototype has its own save."}) :
@@ -938,7 +939,7 @@ function syncMug() {
     if (ev.type==="mgWave") { midgameHud.wave(ev, state.tick); continue; }
     if (ev.type==="mgUnlock") { midgameHud.unlock(ev.id); sfx.play("menuselect"); continue; }
     if (ev.type==="mgTell") { combatSfx.play("splash"); continue; }
-    if(ev.type==="arcStrike"){arcSfx.play("arc");continue;}
+    if(ev.type==="arcStrike"){arcSfx?.play("arc");continue;}
     if(ev.type==="cultistWon"){
       pauseMenu.openSummary(["The man from the pub is down.", "A second hood steps onto the road."],"Encounter won");
       pauseOpen=true;continue;
@@ -1482,7 +1483,7 @@ function pauseAction(action) {
     restartStress(room.midgame.count);
   } else if (midgame && action === "retry") {
     if (state.player.defeated) {
-      if (duel) crossing.retry(state);
+      if (duel || expanse) crossing.retry(state);
       else retryWave(state);
       midgameRetries++; closePause(); state.events.length = 0; hud.say("Again!", 1500);
     }
@@ -1918,7 +1919,7 @@ function padPress(b) {
 let lastStoryVersion = story.version, sinceSave = 0;
 const roundCheckpoint = devStory && saves ? round?.watchRoundCheckpoints(story) : null;
 function saveNow() {
-  if (!started || leaving) return;
+  if (!started || leaving || expanse) return;
   const save=makeSave(state,story);
   session.write(save,music.introTime);
   if(keepsItself && save && !saves.write(save) && !saves.isCurrent(save)) hud.say("Save failed. Check browser storage.",3000);
@@ -2104,7 +2105,7 @@ function frame(now) {
     if(smash)trackChamber(state,story);
   });
 
-  if(crossing && !paused && state.midgame.reveal && !preview){
+  if(crossing && !expanse && !paused && state.midgame.reveal && !preview){
     clearActions();stopGameFx();
     const restart=()=>leave(campaignUrl("newgame=1"),true);
     const {scene,audio}=crossing.rescue(state,music,combatSfx.volume,restart);

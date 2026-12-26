@@ -246,3 +246,27 @@ test("stress presets use repeatable, capped mixed rosters and remain session onl
     assert.notDeepEqual(initial,positions(s));
   }
 });
+
+test("Expanse: actual native combat, three spaced encounters, returnable road, retry and no ability unlocks", async()=>{
+ const {rooms,start,retry,surface,voidBarriers}=await import("../src/expanseRealm.js");
+ const c=campaignById("expanse-region");assert.ok(c.development&&c.sessionOnly);
+ const s=createState(roomForCombatProfile(rooms.expanse_region),propDefs); initMidgame(s); start(s);
+ assert.deepEqual(s.party.map(p=>p.id),["melvin"]);assert.deepEqual(s.midgame.unlocked,[]);
+ // Real walking around entrance: south is protected by the void collider.
+ run(s,300,{moveX:0,moveY:1});assert.ok(s.player.y<54 && surface(s.player.x,s.player.y));
+ Object.assign(s.player,{x:12,y:48.8});run(s,290,{moveX:1,moveY:0});assert.ok(s.player.x>29);
+ // Flood coverage establishes all major destinations and the return path on the single connected platform network.
+ const q=[[12,50]],visited=new Set();while(q.length){let [x,y]=q.shift(),k=x+","+y;if(visited.has(k)||!surface(x,y))continue;visited.add(k);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])q.push([x+dx,y+dy]);}
+ for(const k of ["40,48","41,24","41,8","70,25","17,23"])assert.ok(visited.has(k),k);
+ assert.ok(voidBarriers().length<100);
+ Object.assign(s.player,{x:40,y:48});run(s,2);assert.equal(s.enemies.length,2);
+ let e=s.enemies[0];hold(e);Object.assign(s.player,{x:e.x,y:e.y+1,facing:{x:0,y:-1},aim:{x:0,y:-1}});
+ run(s,35,{moveX:0,moveY:0,attack:true});assert.ok(e.hp<e.maxHp,"native melee hits a cultist");
+ for(const e of s.enemies)e.hp=0;run(s,1);assert.ok(s.midgame.expanseGroups[0].cleared);
+ Object.assign(s.player,{x:41,y:24});run(s,2);assert.equal(s.enemies.filter(e=>e.hp>0).length,2);for(let i=0;i<240&&!s.midgame.route;i++)run(s,1);assert.ok(s.midgame.route,"caster telegraphs an arc");
+ const route=s.midgame.route;assert.ok(route.lines[0].len>0&&route.lines[0].len<=8.5);
+ for(const e of s.enemies)e.hp=0;run(s,1);
+ Object.assign(s.player,{x:41,y:9});run(s,2);assert.equal(s.enemies.filter(e=>e.hp>0).length,3);
+ for(const e of s.enemies)e.hp=0;run(s,1);assert.ok(s.midgame.expanseWon);assert.equal(s.midgame.unlocked.length,0);
+ s.player.hp=0;s.player.defeated=true;retry(s);assert.equal(s.player.hp,7);assert.equal(s.enemies.length,0);assert.equal(s.player.x,12);assert.equal(s.player.y,50);assert.equal(s.midgame.expanseGroups.length,3);assert.ok(s.midgame.expanseGroups.every(g=>!g.started));
+});

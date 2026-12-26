@@ -470,6 +470,7 @@ export function snapFoe(e) {
     const a = m.move && BOSS[m.move];
     out.attack = a ? { phase: e.t < a.windup ? "windup" : e.t < a.windup + a.active ? "active" : "recovery", progress: Math.min(1, e.t / a.windup) } : null;
   }
+  if(e.expanseRole)out.expanseRole=e.expanseRole;
   if (m.scale) out.scale = m.scale; // the boss and the elites are drawn bigger
   return out;
 }

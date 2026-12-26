@@ -51,7 +51,7 @@ export function createMidgameView({ THREE, scene, sortOrder }) {
     if (m) {
       const p = snap.player, t = snap.tick;
       if (m.route) {
-        const {age,lines} = m.route, caster=m.marks[0];
+        const {age,lines} = m.route, caster=m.marks.find(e=>e.id===m.route.caster)??m.marks[0];
         if(caster) dot(t%6<3?0xffffff:0xb777ff,caster.x+.36,caster.y,.29,90000,1.05);
         for(const l of lines){
           const a=age-l.delay;

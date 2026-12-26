@@ -884,9 +884,9 @@ export function createRenderer(canvas, room, opts = {}) {
           mesh.scale.set(pose.flip && useAction ? -1 : 1, dead && !fallen ? 0.2 : heightScale, 1);
           if(opts.crossingArt){
             mesh.scale.x=e.facing.x>0?-1:1;
-            mesh.material.color.setHex(flash?0xff5555:tint);
+            mesh.material.color.setHex(flash?0xff5555:opts.crossingArt.expanse&&e.expanseRole==="caster"?0xc5a0ff:tint);
           }
-          mesh.scale.multiplyScalar(opts.crossingArt?.hood ? .8 : e.blackthorn?1.36:e.scale);
+          mesh.scale.multiplyScalar(opts.crossingArt?.hood ? (opts.crossingArt.expanse&&e.expanseRole==="caster"?1:.8) : e.blackthorn?1.36:e.scale);
           if(e.blackthorn){
             if(e.facing.x>0) mesh.scale.x*=-1;
             mesh.material.color.setHex(e.seal!==null ? 0xffc666 : flash ? 0xff5247 : 0xffffff);
@@ -1301,7 +1301,7 @@ export function createRenderer(canvas, room, opts = {}) {
         }
       });
       // A boss room is one screen. Hold it still while the fight is on.
-      const still = opts.crossingArt ? [x,Math.max(12,y-1.6)] : room.blackthorn && snap.enemies.some(e=>e.blackthorn && e.awake)
+      const still = opts.crossingArt && !opts.crossingArt.expanse ? [x,Math.max(12,y-1.6)] : room.blackthorn && snap.enemies.some(e=>e.blackthorn && e.awake)
         ? room.blackthorn.view : snap.porter?.awake ? room.porter.view : snap.brawl?.awake && room.brawl.view;
       follow.update(still ? still[0] : x + (pose.panX || 0), still ? still[1] : y + (pose.panY || 0), snap.bounds, frameDt, pose.focus);
       if (shakeLeft > 0) { // jolt the camera by whole internal pixels so the picture stays crisp

@@ -27,6 +27,7 @@ export const CAMPAIGNS = [
     initial: { mug_tier: 3, drink_stout: true, drink_ipa: true, hops: 3, water: 3 } },
   // Midgame combat prototype (docs/MIDGAME_COMBAT.md). Disposable: never writes a save slot.
   { id: "first-cultist", development:true, dungeon:true, sessionOnly:true, label:"First Cultist Encounter", start:"first_cultist" },
+  { id: "expanse-region", development:true, dungeon:true, sessionOnly:true, label:"Realm Study", start:"expanse_region" },
   { id: "lost-crossing", development:true, dungeon:true, sessionOnly:true, label:"Lost Roads · Playable Reveal (Original View)", start:"lost_crossing" },
   { id: "stress", development: true, dungeon: true, sessionOnly: true, label: "Engine Stress Test", start: "stress_arena" },
   { id: "midgame-levels", development: true, dungeon: true, sessionOnly: true, label: "Combat Test · Leveling Trial", start: "midgame_levels" },
