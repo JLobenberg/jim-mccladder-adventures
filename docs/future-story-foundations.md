@@ -11,9 +11,11 @@ Design notes from Jeremy's December 24, 2026 Test 6 playthrough. These are futur
 
 ## The Irish pub after Jim disappears
 
-**Established for a later reveal.** After Jim disappeared, everyone else in the Irish pub disappeared too, including the publican. No witnesses remained. Someone deliberately concealed what happened. Keep this out of the opening scene.
+**Established for a later reveal.** After Jim disappeared, everyone else in the Irish pub disappeared too, including the publican. No witnesses remained inside the pub. Someone deliberately concealed what happened. Keep this out of the opening scene.
 
 Leave open when and how each person disappeared, where they went and what became of them. Jim may meet the publican again.
+
+**Optional lead.** One person outside the pub might have seen only part of the incident. The authorities dismiss their account. This witness remains a possibility.
 
 ## Leprechauns
 
