@@ -9,6 +9,12 @@ Design notes from Jeremy's December 24, 2026 Test 6 playthrough. These are futur
 - The irony is reciprocal: Ireland is a land of folklore to the Valley, while the Valley and its inhabitants are folklore to Ireland. The phrase 'Gone to Ireland' therefore carries a folkloric explanation for disappearance, but the freight evidence and the hidden truth should gradually complicate that explanation.
 - Do not yet settle what Ireland's special significance is, how the metaphysical routes work, why the conspirators use them, or the full history of the imprisonment system. These must eventually knit together coherently, with discoveries advancing the mystery instead of redundant exposition.
 
+## The Irish pub after Jim disappears
+
+**Established for a later reveal.** After Jim disappeared, everyone else in the Irish pub disappeared too, including the publican. No witnesses remained. Someone deliberately concealed what happened. Keep this out of the opening scene.
+
+Leave open when and how each person disappeared, where they went and what became of them. Jim may meet the publican again.
+
 ## Leprechauns
 
 Jeremy wants leprechauns in the game and liked the reciprocal irony between Ireland treating leprechauns as mythical and the Valley treating Ireland as mythical. Candidate direction: leprechauns preserve memories or knowledge of the larger world, including Ireland, while mainstream Valley society dismisses them as unreliable. Their encounters with Jim can be funny, but their testimony and history may have genuine importance. Do not establish them as an omniscient exposition device or foreclose alternative explanations yet.
