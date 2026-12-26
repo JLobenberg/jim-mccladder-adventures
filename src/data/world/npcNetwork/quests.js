@@ -25,6 +25,7 @@ const STEPS = {
       ?? Object.values(SELLER)[ORDERS.findIndex(o => !has("so_" + o))];
     return [
       [!has("so_start"), "Ask Lotte at the Taproom who handles the hare-marked casks.", who("lotte")],
+      [has.test6&&!has("so_four")&&!has("so_casks"),"Show the hare to Róisín in Coopers’ Court. She makes the barrels.",who("roisin")],
       [!has("so_four"), n ? `Find who else sells to Mr. N. O’Body (${n} of 4). Show people the hare.` : "Show the hare to people who deal in odd things. " + CAST[next].name + " is a good start.", who(next)],
       [!has("so_laid"), "Ask Anselm at the Town Archive to lay the orders side by side.", who("anselm")],
       [!has("so_minute") && has("td_done"), "Greta and Klaus are speaking again, so both keys to the guild strongbox can turn. Ask either of them. Or work out where Passenger Row was, and tell Anselm.", who("greta")],
@@ -81,8 +82,9 @@ const STORY = {
 export const started = (id, has) => has(id + "_start");
 export const finished = (id, has) => has(id + "_done");
 // { id, n, title, main, active, done, summary, task, target, steps: [{ text, done }] }
-export function questLog(flags) {
+export function questLog(flags, test6=false) {
   const has = reader(flags);
+  has.test6=test6;
   return QUESTS.map(q => {
     const done = finished(q.id, has), active = !done && (q.main || started(q.id, has)), steps = STEPS[q.id](has);
     const at = steps.findIndex(([open]) => open), step = steps[at];
@@ -96,6 +98,7 @@ export { SPOTS };
 export function clues(flags) {
   const has = reader(flags), list = [];
   const add = (when, title, text, extra = {}) => when && list.push({ title, text, ...extra });
+  add(has("qm_knot"),"The knot from Ireland","Róisín showed Jim a quick-release knot ordered this spring. He saw the same knot on the barrel behind his Irish pub. Fritz’s porters collect the casks after dark.");
   add(has("so_n"), "Mr. N. O’Body’s orders", ORDERS.filter(o => has("so_" + o)).map(o => "· " + SOLD[o] + ".").join("\n") + (has("so_laid") ? "\n\nThe same stamp on every order. “Witnesses. Hold separately.”" : ""));
   const clash = (when, title, a, b, solved, answer) => add(when, title, a + "\n" + b + (solved ? "\n\n" + answer : "\n\nThese can’t both be right."), { clash: !solved });
   clash(has("lh_ida") && has("lh_edda"), "Horse or cart?", "Ida: “Two bells for a loose horse.”", "Edda: “Loose horses don’t have iron tyres.”", has("lh_seen"), "Both right. It’s a cart, and there’s nobody holding the horse.");

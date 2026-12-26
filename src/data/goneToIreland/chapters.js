@@ -19,6 +19,7 @@ for (const [id, {save}] of Object.entries(chapters)) {
     f.t5_leaf=0;
     f.gi_clerk=false;
   }
+  if (f.co_recipe) f.gi_coat=true; // Mandatory discovery from the revised nest, not the optional letter.
   if (f.co_route) Object.assign(f,{gi_clerk:true,gi_absences:true});
   if (f.visited_underworks || f.co_manifest) Object.assign(f,{
     gi_odo:true,gi_trudi:true,gi_oak:true,gi_people:true,gi_truth:true,gi_ride:true,gi_spoon:true,

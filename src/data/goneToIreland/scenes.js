@@ -4,6 +4,7 @@ import { prologueScenes, prologueNext } from "./prologue.js";
 import * as L from "./lines.js";
 import { wayScenes } from "./countryRoad.js";
 import { option as ask, leave, safe, nextScene } from "../test5/scenes.js";
+import { needsTally } from "../test5/emptyRun.js";
 
 const jim=text=>["Jim",text], mel=text=>["Melvin",text], read=text=>["",text];
 const farty=text=>["Mr. Farty Pants",text];
@@ -50,16 +51,23 @@ export function script(id,base,g) {
   add("gi_letter1",[read("Both pints come up. Jim gets the envelope free. He leaves his own glass raised a moment longer."),read("THU. EMPTY 40. Same every week. Beside the stamp, THEY.")],{gi_env1:true});
   add("gi_pipe",L.pipe,{gi_env2:true,gi_cough:true});
   add("gi_gravy",L.gravy,{gi_env3:true});
-  add("gi_hat",L.hat,null,null,[ask("Give him a cabbage.","gi_coat"),...(g("gi_env3")?[ask("Give him the roofer’s bill.","gi_coat")]:[]),leave],true);
+  // The visible fence by the nest replaces an unrendered scarecrow. The hat
+  // and its optional letter remain a second inspection, not a progression gate.
+  const coat=[read("There’s a decent coat hanging on the fence beside the nest, like a scarecrow. A bus ticket in the pocket. Single."),
+    mel("What’s a bus?"),jim("A sort of rumour. That’s Fintan Daly’s coat. He owes me a fiver."),
+    read("Jim checks the other pocket. It’s not in it."),jim("First Nora and Dinny. Then himself and Small Eamon. I made a joke about the fairies."),
+    mel("Perhaps the book remembers him as well.")];
+  add("nest",[...base.nest.rows,...(!g("gi_coat")?coat:[])],{...base.nest.set,gi_coat:true},base.nest.next,base.nest.choices,base.nest.cancel);
+  add("gi_hat",[read("A paper hat folded from an envelope on the fencepost. The stamp’s in the top right. Twelve hens are watching it.")],null,null,
+    [ask("Give him a cabbage.","gi_coat"),...(g("gi_env3")?[ask("Give him the roofer’s bill.","gi_coat")]:[]),leave],true);
   add("gi_coat",[read("Under the hat, MON. EMPTY 19. (Barked.) DOWN. The hens keep their distance."),
-    read("A bus ticket in the coat. Single."),mel("What’s a bus?"),jim("A sort of rumour. That’s Fintan Daly’s coat. He owes me a fiver."),
-    read("Jim checks the other pocket. It’s not in it."),jim("First Nora and Dinny. Then himself and Small Eamon. I made a joke about the fairies.")],{gi_env4:true,gi_coat:true});
+    ...(!g("gi_coat")?coat:[])],{gi_env4:true,gi_coat:true});
   add("gi_frame",[read("Six stamps fit the six windows. THEY WRITE IT DOWN BEFORE HAND."),mel("She always said the round only made sense if you did it in order."),
     read("Under the last stamp, in tiny writing. FRIDAY — NEXT WEEK’S LOADS. CHECK THE BOOK BETWEEN THE CHAINS.")],{gi_frame:true});
   add("gi_dermot",[["Dermot","Course I’m home. Same way I went. By barrel."],jim("I’ll have whatever he’s having.")],{gi_dermot:true});
   wayScenes(add,g);
   // Village investigation: two register pages, a wall notice, three clerk's things.
-  add("gi_clerk",L.clerk,{gi_inspect:true});
+  add("gi_clerk",[g("gi_finding")||g("t5_leaf")>=4?L.clerk[0]:mel("A clerk would keep these in order."),...L.clerk.slice(1)],{gi_inspect:true});
   if(!g("co_route")){
     const leaf=Number(g("t5_leaf")), menu=base.desk_menu;
     const review=leaf?[ask("Review records","review_leaves")]:[];
@@ -88,22 +96,28 @@ export function script(id,base,g) {
   }
   retry("gi_wrong",["Mayor McWuzzle","It’s a sad coat. It doesn’t tell me when anything happened."],"gi_compare");
   add("gi_answer",[read("Jim lays the docket beside the first name in the book."),...L.mayor,jim("I’ve seen the beds they put people in.")],{gi_absences:true},"route");
-  add("route",[...base.route.rows,["Mayor McWuzzle","Empty loads pass free. Try Odo at the southern fork in the Rotten Woods."],
+  add("route",[farty("With the public lift we can move our own goods. Coddington’s notice says it’s finished. I’ll lodge an objection."),
+    jim("So we fix the lift, fetch Granny’s jug and brew the Hare. And see who else has gone down on it."),
+    ...base.route.rows.slice(2),["Mayor McWuzzle","Empty loads pass free. Try Odo at the southern fork in the Rotten Woods."],
     mel("The card said M. The oak, dry side. I should like to see that.")],{co_route:true});
   add("gi_weigh",L.weigh,{gi_odo:true,t5_dray:true});
-  add("gi_dial",[["Odo","An empty’s twelve stone. Give the rims a knock. The dial sticks till the fourth weighing."]],
-    null,null,[...Array.from({length:3},(_,i)=>ask("Weigh cask "+(i+1+3*Number(!!g("gi_bank"))), "gi_knock"+i)),ask("Other three casks","gi_dial",{gi_bank:!g("gi_bank")})],true);
+  add("gi_dial",[["Odo","An empty’s twelve stone. Give the rims a knock. CLANG. Twelve stone."]],
+    null,null,Array.from({length:3},(_,i)=>ask("Weigh cask "+(i+1),"gi_knock"+i)),true);
   for(let i=0;i<3;i++){
-    const k="gi_test"+(i+3*Number(!!g("gi_bank")));
-    const count=Number(g("gi_knocks"));
-    if(g(k)) retry("gi_knock"+i,mel("Twelve. I’ve a feeling we’ve met this barrel."),"gi_dial");
-    else if(count>=3)add("gi_knock"+i,[read("The needle jumps to twenty-two.")],null,"gi_trudi");
+    // Old saves have up to three counted casks across two banks. If all
+    // three have been counted already, any knock must let the scene finish.
+    const k="gi_test"+i,count=Number(g("gi_knocks"));
+    if(count>=3||(!g(k)&&count>=2))add("gi_knock"+i,[read("The needle jumps to twenty-two.")],{[k]:true,gi_knocks:3},"gi_trudi");
+    else if(g(k))retry("gi_knock"+i,mel("Twelve. I’ve a feeling we’ve met this barrel."),"gi_dial");
     else add("gi_knock"+i,[read("CLANG. Twelve stone. "+(count+1)+" different casks tried.")],{[k]:true,gi_knocks:count+1},"gi_dial");
   }
   add("gi_trudi",L.trudi,{gi_trudi:true});
   add("gi_ledger",L.ledger,{gi_ledger:true,gi_spoon_seen:true});
-  add("water",[...L.soup,...base.water.rows.slice(0,-1),mel(g("round_hops")?"That’s the ingredients. Check the slate before we leave.":"Hops at the logging camp, next.")],base.water.set);
-  add("hops",[...base.hops.rows.slice(0,-1),jim(g("round_water")?"Water and hops. Now for the freight business.":"Spring water next.")],base.hops.set);
+  add("water",[...L.soup,...(g("round_vessel")?[["Otherworld Custodian","One bottle. You have found the jug. Good."],...base.water.rows.slice(1,-1)]:base.water.rows.slice(0,-1)),
+    mel(g("round_hops")?(g("co_manifest")?"That’s the ingredients. Back to Farty’s kettle.":"That’s the ingredients. We can sort the brew after we follow the freight."):"Hops at the logging camp, whenever we’re ready.")],base.water.set);
+  add("hops",[...base.hops.rows.slice(0,-1),jim(g("round_water")?(g("co_manifest")?"Water and hops. Now for Farty’s kettle.":"Water and hops. Now let’s see who’s down there."):"Spring water when we pass the shrine.")],base.hops.set);
+  // The tasting side job points toward the freight route, not a shopping list.
+  if(["dispute","why"].includes(id)&&g("co_route"))return {...base[id],choices:base[id].choices.map(c=>c.next==="early"?{...c,next:"late"}:c)};
   add("gi_tree",[read("Three trunks. A tin box marked M. is nailed low on the dry side. Mushrooms like the damp.")],null,null,
     [ask("Search the moss and mushrooms","gi_wet"),ask("Look under the bare roots","gi_oak"),leave],true);
   retry("gi_wet",mel("You’d need a boat to sit there."),"gi_tree");
@@ -162,6 +176,9 @@ export function next(state,story) {
   if(room.id==="dry_arrival" && g("co_seal")&&!g("gi_peg")&&p.y<8&&p.x<32)return "gi_kindness";
   if(auto==="publican"&&g("gi_tap"))return;
   if(room.id==="dry_forest"&&g("gi_trudi")&&g("gi_oak")&&!g("gi_people"))return "gi_sums";
+  // Test 6 can follow the people before collecting the family’s ingredients.
+  // Use the same representative, location, and durable scene flag as Test 5.
+  if(!auto&&room.id==="dry_forest"&&g("co_route")&&!needsTally(g)&&!g("t5_package_declined")&&Math.hypot(p.x-79,p.y-18)<=6)return "offer";
   if(room.id==="uw_1"&&!g("gi_moved")){
     if(!g("gi_door"))return "gi_mouth";
     if(g("uw_hook")&&!g("gi_caps"))return "gi_caps";

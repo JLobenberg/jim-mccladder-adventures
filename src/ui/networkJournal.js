@@ -49,7 +49,7 @@ export function createNetworkJournal({ townEdition, stage, story, device, world,
   // ---- Pages: [{ title, sub, group, html, quest }]
   const pages = {
     quests() {
-      const log = questLog(flags()), at = where;
+      const log = questLog(flags(),!!townEdition), at = where;
       const page = q => {
         const target = q.target && at(q.target, flags(), world);
         return { quest: q.active ? q : null, title: (tracked(q) ? "♣ " : "") + q.title, group: q.done ? "Finished" : q.main ? "Main quest" : "Side quests",
@@ -83,7 +83,7 @@ export function createNetworkJournal({ townEdition, stage, story, device, world,
   const prefix = when => Object.fromEntries(Object.entries(when).map(([k, v]) => ["nn_" + k, v]));
 
   function town() {
-    const t = world[SQUARE], W = t.bounds.maxX, H = t.bounds.maxY, quest = questLog(flags()).find(tracked), to = quest && where(quest.target, flags(), world);
+    const t = world[SQUARE], W = t.bounds.maxX, H = t.bounds.maxY, quest = questLog(flags(),!!townEdition).find(tracked), to = quest && where(quest.target, flags(), world);
     const doors = t.interactables.filter(i => /^trade_[a-z]+$/.test(i.id));
     const X = x => (x * MAP).toFixed(1); // streets drawn wider than they are, so the names fit
     const block = d => `<rect x="${X(d.x) - 4}" y="${d.y - 5}" width="8" height="3.6" rx=".4" fill="#a9683a"/><text x="${X(d.x)}" y="${d.id === "trade_weights" ? d.y - 6 : d.y + 1}" text-anchor="middle" font-size="2.7" fill="#f4e6c5">${esc(world[d.id].name.replace(/^The /, ""))}</text>`;

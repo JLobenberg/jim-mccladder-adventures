@@ -207,6 +207,8 @@ export function dressTown(world, flags = {}, edition) {
   // ======================================================= Indoors
   indoors(world, flags, { look, use, stand, seen, settle, say, pass });
   world[YARD] = yard(world, flags, { look, use, stand, seen, say });
+  // The compass and journal need the same lead order as Test 6 speech.
+  if(edition)for(const room of Object.values(world))if(room.network)room.network.quietMoments=true;
   return world;
 }
 
@@ -334,7 +336,7 @@ export function restoreTownLayout(room, story) {
   live = watch(story);
 }
 // The main job in a line, for the journal outside the town.
-export function townJob(story) { const { title, task, summary } = questLog(story.snapshot()).find(q => q.main); return { title, task, summary }; }
+export function townJob(story,test6=false) { const { title, task, summary } = questLog(story.snapshot(),test6).find(q => q.main); return { title, task, summary }; }
 export const hour = story => HOURS[Number(story.get("nn_phase")) || 0];
 export const marker = (npc, story, showOffers=false) => npc.person && markFor(npc.person, story, showOffers);
 
@@ -347,7 +349,7 @@ export function where(target, flags, world) {
 }
 export function goal(room, story) {
   const flags = story.snapshot(), pin = Number(story.get("nn_track")) || 0;
-  const open = questLog(flags).filter(q => q.active || (q.main && q.done && !flags.nn_epilogue)), active = open.some(q => q.n === pin) ? pin : -1;
+  const open = questLog(flags,!!room.network?.quietMoments).filter(q => q.active || (q.main && q.done && !flags.nn_epilogue)), active = open.some(q => q.n === pin) ? pin : -1;
   const shown = open.find(q => q.n === active) ?? open[0];
   return { title: shown?.title ?? "Trade Town", text: shown?.task ?? "", task: hour(story), questPicker: { active,
     choices: open.map(q => { const at = where(q.target, flags); return { title: q.title, trackingId: q.n, text: q.task, objective: true, room: at?.room, x: at?.x, y: at?.y }; }) } };
@@ -358,7 +360,7 @@ export function guide(world, room, story, state) {
   const doorTo = id => world[SQUARE].interactables.find(i => i.id === id);
   function aim() {
     const flags = story.snapshot(), pin = Number(story.get("nn_track")) || 0;
-    const quest = questLog(flags).find(q => q.n === pin && (q.active || (q.main && !flags.nn_epilogue)));
+    const quest = questLog(flags,!!room.network?.quietMoments).find(q => q.n === pin && (q.active || (q.main && !flags.nn_epilogue)));
     const to = quest && where(quest.target, flags, world);
     if (!to) return null;
     const stage = (quest.main ? "job:" : "side:") + quest.id + quest.task;

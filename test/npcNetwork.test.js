@@ -16,6 +16,7 @@ import { syncParty } from "../src/sim/party.js";
 import { counters } from "../src/sim/market.js";
 import { createStory } from "../src/story/story.js";
 import { createDialogue } from "../src/dialogue/dialogue.js";
+import {townEdition} from "../src/data/goneToIreland/index.js";
 import { chapters } from "../src/data/test5/chapters.js";
 import { buildTrial, buildWorld, roundGoal } from "../src/data/test5/index.js";
 
@@ -24,23 +25,23 @@ const defs = Object.assign({}, ...["props", "buildings"].map(k => indexDefs(JSON
 const start = { ...Object.fromEntries(Object.entries(chapters.town.save.story.flags).filter(([k]) => /^(mug_tier$|co_supper$|t5_)/.test(k))), nn_arrived: true };
 // Walking between rooms rebuilds the town; a run asks for the same one again and again.
 const cache = new Map();
-const cached = flags => {
-  const key = JSON.stringify(Object.entries(flags).filter(([k]) => !/^(nn_[ho]_|choice_read_|schnitzel|nn_told_)/.test(k)).sort());
+const cached = (flags, edition) => {
+  const key = (!!edition) + JSON.stringify(Object.entries(flags).filter(([k]) => !/^(nn_[ho]_|choice_read_|schnitzel|nn_told_)/.test(k)).sort());
   if (cache.size > 400) cache.clear();
-  return cache.get(key) ?? cache.set(key, build(flags).world).get(key);
+  return cache.get(key) ?? cache.set(key, build(flags,edition).world).get(key);
 };
-const build = flags => { const characters = {}; return { characters, world: town.dressTown(town.buildTown(characters), flags) }; };
+const build = (flags,edition) => { const characters = {}; return { characters, world: town.dressTown(town.buildTown(characters), flags, edition) }; };
 const settled = flags => { const f = { ...start, ...own(flags) }; return { ...f, ...derived(f) }; };
 
 // ---- A player: walks through doors, opens things, reads, chooses. Uses the real
 // story and dialogue engines and rebuilds the town on every arrival, like the game.
-function play(random, { saveOften = false } = {}) {
+function play(random, { saveOften = false, edition } = {}) {
   let story, world, room, dialogue, looks;
   const log = [], told = new Set();
   const arrive = (to, flags) => {
     story = createStory({ ...flags, ...to.set });
     if (play.visits) story.load({ flags: story.snapshot(), visits: play.visits });
-    world = cached(story.snapshot()); room = world[to.room];
+    world = cached(story.snapshot(),edition); room = world[to.room];
     assert.ok(room, "no such room at this hour: " + to.room);
     town.restoreTownLayout(room, story);
     dialogue = createDialogue({ conversations: room.conversations, story });
@@ -50,7 +51,7 @@ function play(random, { saveOften = false } = {}) {
   play.visits = null;
   arrive({ room: town.SQUARE }, start);
   const me = {
-    get flags() { return story.snapshot(); }, get room() { return room; }, get world() { return world; }, get story() { return story; }, log, told,
+    edition, get flags() { return story.snapshot(); }, get room() { return room; }, get world() { return world; }, get story() { return story; }, log, told,
     go(to) { const flags = keep(); arrive(to, saveOften ? JSON.parse(JSON.stringify(flags)) : flags); },
     talk(id, choose = options => Math.floor(random() * options.length)) {
       const said = [];
@@ -85,7 +86,7 @@ const DONE = QUESTS.map(q => "nn_" + q.id + "_done");
 // Follows the journal like a player would: whatever each quest says to do next.
 function follow(me, random, order, limit = 900) {
   for (let n = 0; n < limit; n++) {
-    const open = questLog(me.flags).filter(q => q.active && (q.id !== "mo" || me.flags.nn_so_done)); // the vote waits for the meeting
+    const open = questLog(me.flags,!!me.edition).filter(q => q.active && (q.id !== "mo" || me.flags.nn_so_done)); // the vote waits for the meeting
     if (me.flags.nn_so_done && !open.length) return n;
     const q = order.map(id => open.find(o => o.id === id)).find(Boolean) ?? open[0];
     if (!q) return n;
@@ -159,7 +160,11 @@ test("everything said in the town can actually be heard, and every flag it reads
   const source = ["talk", "cast", "quests", "town"].map(f => readFileSync(`src/data/world/npcNetwork/${f}.js`, "utf8")).join("\n");
   const read = new Set([...source.matchAll(/has(?:\.num)?\("([a-z_0-9]+)"\)/g)].map(m => m[1]));
   for (const p of Object.values(PEOPLE)) for (const b of [...p.beats, ...p.topics, ...p.idle]) for (const k of Object.keys(b.when ?? {})) read.add(k);
-  const known = new Set(Object.keys({ ...flags, ...derived({}) }));
+  // Include the edition-specific knot decision from a real Test 6 run.
+  const random=rng(77891), six=play(random,{edition:townEdition});
+  six.go({room:"trade_pub"});six.talk("nn_lotte",()=>0);
+  follow(six,random,["so","ko","td","np","sw","lh","mo"]);
+  const known = new Set(Object.keys({ ...flags, ...six.flags, ...derived({}) }));
   assert.deepEqual([...read].filter(k => !known.has("nn_" + k) && !known.has(k) && k !== "t5_note_wl_bowl") /* a field note, Test 5’s own */, []);
 });
 
@@ -443,4 +448,16 @@ test("continuity: later receipts and side quests cannot rewrite Jim’s answer o
   assert.equal(meeting.id, "meeting");
   me.go({ room:town.SQUARE, set:own({ sw_done:true, td_done:true, np_done:true, ko_done:true, h_eoin_hello:true }) });
   assert.deepEqual(record("lotte"), meeting);
+});
+
+test("Test 6 journal first sends Jim to Róisín and can finish the town in either branch",()=>{
+ for (const seed of [1,2,3]) {
+  const random=rng(seed*77891), me=play(random,{saveOften:true,edition:townEdition});
+  me.go({room:"trade_pub"});me.talk("nn_lotte",()=>0);
+  assert.equal(questLog(me.flags,true).find(q=>q.main).target.person,"roisin");
+  assert.ok(!me.flags.nn_ld_ida&&!me.flags.nn_ld_fritz);
+  follow(me,random,["so","ko","td","np","sw","lh","mo"]);
+  assert.ok(me.flags.nn_qm_knot, "knot clue");
+  assert.ok(me.flags.nn_so_done);
+ }
 });
