@@ -69,3 +69,9 @@ John's Tragedy must occur before the guild reclamation. The precise locations, s
 ## Lost Roads history (draft for review)
 
 See [The Lost Roads lore treatment](lost-roads-lore.md) for a proposed history of the open roads, the cult's occupation, the guild's first liberation, the Valley's isolation, and the deteriorating realm between worlds. Its new details remain proposals until Jeremy approves them.
+
+## First cultist encounter after Trade Town
+
+With Farty away on an errand, Jim and Melvin confront the very man who offered Jim the pint in Ireland. Jim recognises him immediately. One comparatively low-ranking cultist makes a tough opponent for the pair. Their victory buys a breath, then a second hood appears. The standalone Combat rehearsal stops there.
+
+In the planned continuation, more arrive in escalating waves. Reserve the elite casters for the later assault. Critical health for either Jim or Melvin hands control to the Last Stand rescue as the camera pulls back. Farty returns, shields them, drives the attackers through the crossing and seals it. His past remains unspoken.

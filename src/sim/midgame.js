@@ -408,7 +408,8 @@ function stepBoss(state, e, dt) {
 }
 
 export function stepBrain(state, e, dt) {
-  if (e.brain === "boss") stepBoss(state, e, dt);
+  if (e.brain === "cultist") { e.facing = unit(state.player.x-e.x,state.player.y-e.y); }
+  else if (e.brain === "boss") stepBoss(state, e, dt);
   else stepCaller(state, e, dt);
   // Jim is never stood inside.
   const p = state.player, dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy), min = e.radius + p.radius;
@@ -453,6 +454,7 @@ export function snapFoe(e) {
   const m = e.mg;
   if (!m) return null;
   const out = { trialRole: m.art, open: (m.open || 0) > 0 };
+  if (e.brain === "cultist") out.attack = m.move ? {phase:"windup",progress:Math.min(1,e.t/48)} : null;
   if (e.brain === "caller") out.attack = m.move ? { phase: "windup", progress: Math.min(1, e.t / CALL[m.move]) } : null;
   if (e.brain === "boss") {
     const a = m.move && BOSS[m.move];

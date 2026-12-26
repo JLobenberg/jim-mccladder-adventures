@@ -50,6 +50,17 @@ export function createMidgameView({ THREE, scene, sortOrder }) {
     for (const q of gusts) q.mesh.visible = false;
     if (m) {
       const p = snap.player, t = snap.tick;
+      for (const h of snap.hazards) if (h.kind==="arc") {
+        if (!h.active) { ring(0xcb93ff,h.x,h.y,h.r,{fill:h.t,size:.13,step:.38}); continue; }
+        const caster=m.marks[0];
+        if(!caster) continue;
+        let x=caster.x,y=caster.y-1.2;
+        for(let i=1;i<=7;i++){
+          const u=i/7, nx=caster.x+(h.x-caster.x)*u+(i===7?0:.27*Math.sin(t*7+i*3)), ny=(caster.y-1.2)*(1-u)+h.y*u;
+          line(0x9447ff,x,y,nx,ny,.25,90000);line(0xfffaff,x,y,nx,ny,.09,90001);
+          x=nx;y=ny;
+        }
+      }
       for (const e of m.marks) {
         const over = sortOrder(e.y, true) + 4;
         if (e.soaked) { // amber drips round the feet
