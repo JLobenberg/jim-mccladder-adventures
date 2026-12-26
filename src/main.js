@@ -150,7 +150,7 @@ const dungeonTemplate = !!campaign.template;
 const keepsItself = !!trials || !!campaign.autosave;
 const shootTest = campaign.id === RANGED_AIM_TEST;
 const stress = campaign.id === "stress" ? await import("./stress.js") : null;
-const crossing = campaign.id==="lost-crossing" ? await import("./nativeCrossing.js") : null;
+const crossing = campaign.id==="lost-crossing" ? await import("./nativeCrossing.js?v=distance1") : null;
 const midgame = !!crossing || !!stress || campaign.id === "midgame" || campaign.id === "midgame-levels";
 const combatPilot = campaign.id === BREWHAND_PILOT || forkPilot;
 const canShowCombatOutlines = shootTest || campaign.id === BREWHAND_PILOT;
@@ -2071,7 +2071,7 @@ function frame(now) {
   if(crossing && !paused && state.midgame.reveal && !preview){
     clearActions();stopGameFx();
     const restart=()=>leave(campaignUrl("newgame=1"),true);
-    const {scene,audio}=crossing.rescue(state,music,combatSfx.volume,restart);
+    const {scene,audio}=crossing.rescue(state,music,combatSfx.volume,restart,renderer.crossingView());
     preview=openDrink(()=>{preview=null;exitToTitle();},scene,audio);
   }
   const simTime = stress && performance.now()-simStart;

@@ -696,6 +696,12 @@ export function createRenderer(canvas, room, opts = {}) {
       projected.set(npc.x, height, npc.y - (tilted ? 0 : 1)).project(follow.camera);
       return { left: (1 + projected.x) * 50, top: (1 - projected.y) * 50 };
     },
+    crossingView(){
+      const rect=canvas.getBoundingClientRect();
+      projected.set(0,0,0).project(follow.camera);
+      return {x:rect.left+(1+projected.x)*rect.width/2,
+        y:rect.top+(1-projected.y)*rect.height/2,scale:rect.width/canvas.width};
+    },
     setStressView(factor) { if (room.id === "stress_arena") { stressScale = factor; fit(); } },
     get displayMode() { return displayMode; },
     toggleDisplayMode() {

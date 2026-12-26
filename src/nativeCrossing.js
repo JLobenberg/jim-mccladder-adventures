@@ -8,12 +8,12 @@ import {powerReveal,revealAudio,attacker} from './render/powerReveal.js';
 const base=midgameRooms.midgame_arena;
 export const rooms={lost_crossing:{
   ...base,id:'lost_crossing',name:'The Lost Road',terrain:null,
-  bounds:{minX:0,minY:0,maxX:32,maxY:21},
-  props:[],obstacles:[],playerStart:{x:15,y:16},
-  cast:[{...base.cast[0],x:17,y:17}],
+  bounds:{minX:0,minY:0,maxX:32,maxY:31},
+  props:[],obstacles:[],playerStart:{x:15,y:26},
+  cast:[{...base.cast[0],x:17,y:27}],
   gates:[{id:"north",x:16,y:9.5,w:9.6,h:1}],
   barriers:[{x:5.6,y:5,w:11.2,h:10},{x:26.4,y:5,w:11.2,h:10},
-    {x:3,y:15,w:6,h:12},{x:29,y:15,w:6,h:12}],
+    {x:3,y:20,w:6,h:22},{x:29,y:20,w:6,h:22}],
   midgame:{...base.midgame,melvin:{...base.midgame.melvin,every:150},maintain}
 }};
 
@@ -25,19 +25,23 @@ function maintain(s){
   const m=s.midgame,p=s.player;
   // Non-lethal holding action. Only the horde can enter the ward from beyond.
   p.hp=Math.max(3,p.hp);
-  p.y=Math.max(10.4,p.y);
+  p.y=Math.max(22.5,p.y);
   if(!m.contact&&s.events.some(e=>e.type==='hit'&&!e.mg&&(e.ranged||e.dummy===false)))m.contact=true;
-  if(m.ticks>=m.next&&m.seq<12){
-    const i=m.seq;
-    const e=spawn(s,'swarmer',13+(i*5%7),i<3?8-i*2:1.5);
+  // One scout, a pair, then four and eight. The road gives the later
+  // ranks several seconds of travel before they reach the party.
+  const arrivals=[1,90,125,235,260,285,310,410,429,448,467,486,505,524,543];
+  const i=m.seq;
+  if(i<arrivals.length&&m.ticks>=arrivals[i]){
+    const e=spawn(s,'swarmer',i===0?15:13+(i*5%7),i===0?19:i<3?15:9);
     e.maxHp=e.hp=4;
-    m.next=m.ticks+(i<2?45:i===2?125:21);
   }
-  // Even a player who clears the first group gets a chance to fight.
-  if(m.seq===12&&!m.contact&&s.enemies.every(e=>e.hp<=0)&&m.ticks>=m.next){
-    spawn(s,'swarmer',16,4);m.next=m.ticks+90;
+  const living=s.enemies.filter(e=>e.hp>0);
+  const close=living.filter(e=>Math.hypot(e.x-p.x,e.y-p.y)<5).length;
+  // A strong player can clear the first ranks. Refill only empty places.
+  if(i>=arrivals.length&&living.length<9&&m.ticks>=m.next){
+    spawn(s,'swarmer',13+i*5%7,9);m.next=m.ticks+18;
   }
-  m.reveal=m.contact&&m.ticks>=535&&m.seq>=12;
+  m.reveal=m.contact&&m.ticks>=735&&close>=5;
 }
 
 export async function prepare(){
@@ -49,7 +53,8 @@ export async function prepare(){
   return {floor:landscape(art),hood:art.hood};
 }
 
-const W=512,H=336,{sin,cos,round,PI}=Math;
+const south=160;
+const W=512,H=336+south,{sin,cos,round,PI}=Math;
 const sat=n=>Math.max(0,Math.min(1,n));
 const ease=n=>sat(n)**2*(3-2*sat(n));
 const mix=(x,y,k)=>x+(y-x)*k;
@@ -91,8 +96,8 @@ function landscape(a){
     const tile=((x*5+y*7)/16)%4;
     c.drawImage(a.tiles,(Math.abs(x-248)<32?4+tile%2:tile)*16,0,16,16,x,y,16,16);
   }
-  for(let i=0;i<80;i++){
-    const x=i%2?429+(i*19)%85:(i*19)%84,y=143+(i*31)%209;
+  for(let i=0;i<146;i++){
+    const x=i%2?429+(i*19)%85:(i*19)%84,y=143+(i*31)%(209+south);
     c.drawImage(a.oak,x-24,y-59);
     c.drawImage(a.fern,x-5,y-8);
   }
@@ -100,7 +105,7 @@ function landscape(a){
     box(c,x,96,6,55,'#201c2b');
     for(const y of [103,137])box(c,x,y,6,4,'#916a44');
   }
-  for(let i=0;i<128;i++)box(c,95+i*47%319,168+i*29%156,2,1,'#ffda8866');
+  for(let i=0;i<240;i++)box(c,95+i*47%319,168+i*29%(156+south),2,1,'#ffda8866');
   for(const side of [-1,1]){
     for(let j=0;j<6;j++){
       const x=256+side*(93+j*17)-9;
@@ -119,7 +124,7 @@ function landscape(a){
     glow(c,x,109,29,'#ff9900ec');box(c,x-6,115,12,5,'#3d2524');
     box(c,x-4,103,8,12,'#ff862a');box(c,x-2,100,4,13,'#fff494');
   }
-  const shade=c.createRadialGradient(256,189,119,256,189,302);
+  const shade=c.createRadialGradient(256,260,168,256,260,370);
   shade.addColorStop(0,'#13112b00');shade.addColorStop(1,'#130e28a9');
   box(c,0,0,W,H,shade);
   return el;
@@ -153,7 +158,7 @@ function doors(c,t){
         const pts=[];
         for(let n=0;n<=64;n++){
           const u=n/64*sat((t-13.42)/.53);
-          pts.push([mix(256,x,u)+sin(u*PI)*(side*41+9*sin(u*18-t*18+j*2)),mix(234,110,u)]);
+          pts.push([mix(256,x,u)+sin(u*PI)*(side*41+9*sin(u*18-t*18+j*2)),mix(234+south,110,u)]);
         }
         path(c,['#65e4ce','#edfff1','#92deff'][j],1.5,pts);
       }
@@ -187,7 +192,15 @@ function doors(c,t){
   }
 }
 
-export function rescue(state,music,volume,restart){
+// Match the last rendered camera, including follow lag and stage margins.
+// Then widen the frame on the same ground plane as the ward forms.
+export function framing(view,width,height,t){
+  const k=ease((t-5.7)/3.8);
+  const scale=mix(view.scale,Math.min(width/W,height/H),k);
+  return {scale,x:mix(view.x,(width-W*scale)/2,k),y:mix(view.y,(height-H*scale)/2,k)};
+}
+
+export function rescue(state,music,volume,restart,view){
   const sound=revealAudio(music,volume),offset=3.6;
   const marks=[state.player,state.party[0],...state.enemies.filter(e=>e.hp>0).sort((a,b)=>b.y-a.y)]
     .map(p=>[p.x*16,p.y*16]);
@@ -201,7 +214,10 @@ export function rescue(state,music,volume,restart){
     // Reuse the authored launch times, varied flight and permanent prone poses.
     const wave=Array.from({length:24},(_,i)=>{
       const e=attacker(i,t);
-      const [x,y]=pos(i+2,256+e.y-153,151+(315-e.x)*.78);
+      const targetY=151+(315-e.x)*.78+south*(1-e.flight)**1.35;
+      // The rest of the column feeds down the road behind the live ranks.
+      const [x,y]=marks[i+2]?pos(i+2,256+e.y-153,targetY):
+        [round(256+e.y-153),round(mix(152-(i+2-marks.length)*17,targetY,ease(elapsed/3.7)))];
       return {...e,x,y,i};
     });
     for(const e of [...wave].sort((a,b)=>a.y-b.y)){
@@ -214,11 +230,12 @@ export function rescue(state,music,volume,restart){
     if(t>14)box(c,175,0,162,114,'rgba(12,6,30,'+.6*ease((t-14)/1.35)+')');
     doors(c,t);
     for(let i=0;i<2;i++){
-      const [x,y]=pos(i,222+i*68+(i?-1:1)*6*ease((t-16.7)/1.4),287-11*ease((t-16.7)/1.4));
+      const [x,y]=pos(i,222+i*68+(i?-1:1)*6*ease((t-16.7)/1.4),south+287-11*ease((t-16.7)/1.4));
       c.drawImage(i?a.melvin:a.jim,k<1?(1+Math.floor(t*10)%4)*24:0,32,24,32,x-12,y-31,24,32);
       if(t>16&&t<18){box(c,x,y-45,3,7,'#fff8a1');box(c,x,y-36,3,2,'#fff8a1');}
     }
-    const y=round(mix(377,258,sat((t-4)/2.6))+10*ease((t-12)/.2));
+    const run=sat((t-4)/2.6);
+    const y=round(mix(H+34,258+south,run)+10*ease((t-12)/.2));
     c.save();c.translate(256,y);
     if(t<6.6)c.drawImage(a.pants,(1+Math.floor(t*10)%4)*24,32,24,32,-12,-31,24,32);
     else if(t<16){
@@ -236,22 +253,24 @@ export function rescue(state,music,volume,restart){
     c.restore();
     if(t>6.34&&t<12.3){
       const f=Math.floor(t*12)%12,r=ease((t-6.34)/.6)*(1-ease((t-12)/.3));
-      c.drawImage(a.dome,f%4*160,Math.floor(f/4)*144,160,144,256-80*r,270-72*r,160*r,144*r);
+      c.drawImage(a.dome,f%4*160,Math.floor(f/4)*144,160,144,256-80*r,270+south-72*r,160*r,144*r);
     }
     for(const [i,start] of [5.2,5.59,7.25,7.8,9,9.8].entries()){
       if(t<start||t>start+.32)continue;
-      const e=wave[i],x=i%2?284:228,end=i<2?278:220;
+      const e=wave[i],x=i%2?284:228,end=south+(i<2?278:220);
       const pts=Array.from({length:17},(_,j)=>[mix(e.x,x,j/16)+(j%16?6*sin(j*18+Math.floor(t*17)):0),mix(e.y-18,end,j/16)]);
       path(c,'#8932df',6,pts);path(c,'#fffaff',2,pts);glow(c,x,end,20,'#eee0ff');
     }
     if(t>10&&t<12.3)glow(c,256,y-28,10+32*ease(t-10),'#c8fff7');
     if(t>=12&&t<12.8){
-      c.save();c.translate(256,276-(t-12)*835);c.rotate(-PI/2);
+      c.save();c.translate(256,276+south-(t-12)*1050);c.rotate(-PI/2);
       c.drawImage(a.breaker,Math.floor(t*12)%4*112,0,112,212,-99,-106,112,212);c.restore();
     }
-    const {width,height}=out.canvas,scale=Math.min(width/W,height/H);
+    const {width,height}=out.canvas;
+    const camera=framing(view,width,height,t);
+    const scale=camera.scale;
     out.imageSmoothingEnabled=false;box(out,0,0,width,height,'#100d19');
-    out.drawImage(buffer,(width-W*scale)/2,(height-H*scale)/2,W*scale,H*scale);
+    out.drawImage(buffer,camera.x,camera.y,W*scale,H*scale);
   }
   return {scene:{...powerReveal,duration:20-offset,restart,render},
     audio:{...sound,tick(t){if(t+offset>=15.35)setGateOpen(state,"north",false);sound.tick(t+offset);},skip(){setGateOpen(state,"north",false);sound.skip();}}};

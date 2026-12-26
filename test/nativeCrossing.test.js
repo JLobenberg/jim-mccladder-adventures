@@ -20,8 +20,8 @@ test("north crossing has native party, nonlethal wave and a solid gate when seal
   assert.deepEqual(s.party.map(p=>p.id),["melvin"]);
   for(let i=0;i<860;i++)step(s,{moveX:0,moveY:-1},1/60);
   assert.equal(s.midgame.reveal,false);
-  assert.equal(s.midgame.seq,12);
-  assert.ok(s.player.hp>0&&s.player.y>=10.4);
+  assert.equal(s.midgame.seq,15);
+  assert.ok(s.player.hp>0&&s.player.y>=22.5);
   assert.ok(s.gates[0].open);
   setGateOpen(s,"north",false);
   assert.ok(activeColliders(s).some(g=>g.id==="gate:north"));
@@ -30,12 +30,12 @@ test("ordinary melee or beer impacts can independently start the rescue",()=>{
   for(const attack of [true,false]){
     const s=enter();
     let shot=false;
-    for(let i=0;i<1000&&!s.midgame.reveal;i++){
+    for(let i=0;i<1800&&!s.midgame.reveal;i++){
       step(s,{moveX:0,moveY:i<2?-1:0,attack:attack&&i%33<8,ranged:!attack&&i%65<17},1/60);
       shot||=s.projectiles.length>0;
     }
     assert.ok(attack?s.midgame.landed:shot);
     assert.ok(s.midgame.reveal);
-    assert.ok(s.midgame.ticks>=535);
+    assert.ok(s.midgame.ticks>=735);
   }
 });
