@@ -25,7 +25,7 @@ export const ends={intro_melvin:"co_seal",intro_tap:"gi_brief",intro_farty:"co_f
 export function introductionMode(campaign,room,chapter){
   if(campaign!=="test6")return null;
   if(Object.hasOwn(ends,chapter))return "preview";
-  return ["dry_arrival","dry_tap","dry_village"].includes(room)?"campaign":null;
+  return ["dry_arrival","dry_tap","dry_village","uw_1"].includes(room)?"campaign":null;
 }
 const shots={
   meeting:[[0,"hedge"],[2,"bow"],[17,"hand"],[23,"seal"]],
@@ -45,9 +45,10 @@ const shots={
   notes:[[0,"tap-notes"]],
   member:[[0,"tap-member"]],
   minutes:[[0,"tap-minutes"]],
-  entrance:[[0,"farty-entrance-welcome"],[1,"farty-entrance-boast"],[2,"farty-entrance-blast1"],[5,"farty-entrance-retort"],[7,"farty-entrance-blast2"]],
-  pies:[[0,"farty-pies-offer"],[4,"farty-pies-table"],[8,"farty-pies-chair"]],
-  friends:[[0,"farty-friends-bills"],[6,"farty-friends-decision"]]
+  entrance:[[0,"farty-entrance-doorway"],[1,"farty-entrance-boast"],[2,"farty-entrance-blast1"],[3,"farty-entrance-deadpan"],[5,"farty-entrance-retort"],[7,"farty-entrance-blast2"]],
+  pies:[[0,"farty-pies-offer"],[3,"farty-pies-seal"],[5,"farty-pies-table"],[6,"farty-pies-adjust"],[8,"farty-pies-chair"]],
+  friends:[[0,"farty-friends-bills"],[2,"farty-friends-worry"],[5,"farty-friends-hen"],[6,"farty-friends-decision"]],
+  gi_casks:[[0,"casks-reveal"],[2,"casks-amused"],[4,"casks-realisation"],[5,"casks-airholes"]]
 };
 export function shot(scene,beat,page) {
   // The horse choice inserts one silent beat before the address. Use the
@@ -93,7 +94,7 @@ export function introductionView(advance,exit) {
       last=id;
       image.src=new URL("../../assets/plot/introductions/"+id+".webp",import.meta.url).href;
       el.querySelector("header").textContent=director.scene==="meeting"?"Barstool Meadow":
-        ["entrance","pies","friends"].includes(director.scene)?"Eastern Lane":"The Dry Tap";
+        ["entrance","pies","friends"].includes(director.scene)?"Eastern Lane":director.scene==="gi_casks"?"Receiving Halls · Goods Inward":"The Dry Tap";
     }
     const signature=JSON.stringify(page.choices);
     if(menu!==signature){

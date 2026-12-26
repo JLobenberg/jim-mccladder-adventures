@@ -21,7 +21,7 @@ import {chapters as checkpoints} from "../src/data/goneToIreland/checkpoints.js"
 
 const defs=Object.assign({},...["props","buildings"].map(k=>indexDefs(JSON.parse(readFileSync("assets/"+k+"/manifest.json")),k)));
 function run(id,speech){
-  const save=(id==="intro_melvin"?introductionStarts(checkpoints)[id]:chapters[id]).save, story=createStory(save.story.flags),g=story.get;
+  const save=(id.startsWith("intro_")?introductionStarts(checkpoints)[id]:chapters[id]).save, story=createStory(save.story.flags),g=story.get;
   let w=game.buildTrial(save),s,c,d;
   function enter(room){
     if(room==="dry_arrival"&&g("co_route")&&!w.dry_arrival.npcs.some(n=>n.id==="nessa"))w=game.buildTrial({story:{flags:story.snapshot()}});
@@ -574,4 +574,28 @@ test("folklore wildlife is Test Six valley-only, passable, talkable, and persist
  const restored=createStory();restored.load(story.toJSON());
  assert.equal(restored.get("gi_met_leprechaun"),true);assert.equal(typeof resolveConversation(conv,restored).lines[0],"string");
  assert.match(folkloreConversations.folklore_gold.variants[0].lines[1].text,/Schnitzel Coins/);
+});
+
+
+test("Farty recruitment and both receiving casks variants play exact dialogue once, preserving flags",()=>{
+  const calls=[];let stops=0;
+  const a=run("intro_farty",{say:(...args)=>calls.push(args),stop:()=>stops++});
+  const rows=["entrance","pies","friends"].flatMap(id=>{
+    const base=sceneBook(a.story);
+    return (script(id,base,a.g)??base[id]).rows.filter(r=>r[0]&&r[1]).map(row=>[id,...row]);
+  });
+  a.auto("entrance",38,27);
+  assert.deepEqual(calls,rows);
+  assert.ok(a.g("co_pies")&&a.g("co_friends"));
+  assert.ok(stops>=calls.length); // timed nonspoken cues also stop any prior voice
+  for(const ev_rota of [false,true]){
+    const heard=[];
+    const b=run("receiving",{say:(...args)=>heard.push(args),stop(){}});
+    b.auto("gi_mouth",48,75);
+    b.story.apply({ev_rota,uw_wheel:true});
+    const expect=script("gi_casks",sceneBook(b.story),b.g).rows.filter(r=>r[0]).map(row=>["gi_casks",...row]);
+    b.auto("gi_casks",48,48);
+    assert.ok(b.g("gi_casks"));
+    assert.deepEqual(heard,expect);
+  }
 });

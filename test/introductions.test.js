@@ -2,9 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {chapters} from "../src/data/goneToIreland/checkpoints.js";
-import {next} from "../src/data/goneToIreland/scenes.js";
-import {hedge,hand,county,handwriting} from "../src/data/goneToIreland/lines.js";
+import {next,script,voiceScene,fartyVoiceScenes} from "../src/data/goneToIreland/scenes.js";
+import {hedge,hand,county,handwriting,casks} from "../src/data/goneToIreland/lines.js";
 import {lines} from "../src/data/test5/lines.js";
+import {sceneBook} from "../src/data/test5/scenes.js";
+import {clips} from "../src/audio/voices.js";
 import {createStory} from "../src/story/story.js";
 import {ends,introductionStarts,introductionMode,shot} from "../src/render/introductions.js";
 
@@ -20,7 +22,7 @@ test("illustrated starts enter the real triggers without editing chapter saves",
 });
 test("each introduction panel covers one continuous run of actual beats",()=>{
   const panels=[];
-  for(const [scene,rows] of Object.entries({meeting:[...hedge,...hand],publican:county,gi_handwriting:[...handwriting,["Publican","parcel"]],entrance:lines.entrance,pies:lines.pies,friends:lines.friends})){
+  for(const [scene,rows] of Object.entries({meeting:[...hedge,...hand],publican:county,gi_handwriting:[...handwriting,["Publican","parcel"]],entrance:lines.entrance,pies:lines.pies,friends:lines.friends,gi_casks:casks})){
     rows.forEach((_,beat)=>{
       const name=shot(scene,beat);
       assert.ok(name);
@@ -28,9 +30,9 @@ test("each introduction panel covers one continuous run of actual beats",()=>{
     });
   }
   assert.deepEqual(panels,["hedge","bow","hand","seal","shoes","mark","tap-county-reaction","ledger","tap-commissioner","tap-recount","tap-seal","referral","tap-parcel-shelf",
-    "farty-entrance-welcome","farty-entrance-boast","farty-entrance-blast1","farty-entrance-retort","farty-entrance-blast2",
-    "farty-pies-offer","farty-pies-table","farty-pies-chair",
-    "farty-friends-bills","farty-friends-decision"]);
+    "farty-entrance-doorway","farty-entrance-boast","farty-entrance-blast1","farty-entrance-deadpan","farty-entrance-retort","farty-entrance-blast2",
+    "farty-pies-offer","farty-pies-seal","farty-pies-table","farty-pies-adjust","farty-pies-chair",
+    "farty-friends-bills","farty-friends-worry","farty-friends-hen","farty-friends-decision","casks-reveal","casks-amused","casks-realisation","casks-airholes"]);
   for(const name of panels)assert.equal(readFileSync(new URL("../assets/plot/introductions/"+name+".webp",import.meta.url)).toString("ascii",8,12),"WEBP");
   assert.equal(ends.intro_farty,"co_friends");
   for(const beat of [2,7])assert.equal(lines.entrance[beat][0],"blast");
@@ -52,9 +54,9 @@ test("only Plot Devices exits after a meeting, ordinary chapters continue",()=>{
 
 test("Eastern Lane changes pictures on the exact dialogue and sound beats",()=>{
   for(const [scene,changes] of Object.entries({
-    entrance:{0:"welcome",1:"boast",2:"blast1",5:"retort",7:"blast2"},
-    pies:{0:"offer",4:"table",8:"chair"},
-    friends:{0:"bills",6:"decision"}
+    entrance:{0:"doorway",1:"boast",2:"blast1",3:"deadpan",5:"retort",7:"blast2"},
+    pies:{0:"offer",3:"seal",5:"table",6:"adjust",8:"chair"},
+    friends:{0:"bills",2:"worry",5:"hen",6:"decision"}
   })){
     let current;
     lines[scene].forEach((_,beat)=>{
@@ -76,4 +78,31 @@ test("Dry Tap follow-ups have unique art, and both ledger choices keep the actua
   for(const beat of [4,5])assert.equal(shot("gi_address",beat,{speaker:""}),"tap-address-close");
   assert.equal(shot("gi_brick",0),"tap-parcels");
   assert.equal(shot("gi_sorry",0),"tap-parcels");
+});
+
+
+test("Farty and Receiving Halls use current Test6 spoken captions, never legacy scripts",()=>{
+  const manifest=JSON.parse(readFileSync(new URL("../assets/audio/voices/manifest.json",import.meta.url),"utf8"));
+  for(const ev_rota of [false,true]){
+    const story=createStory({ev_rota}), base=sceneBook(story);
+    for(const scene of fartyVoiceScenes){
+      assert.equal(voiceScene(scene),scene);
+      const rows=(script(scene,base,story.get)??base[scene]).rows;
+      for(const [beat,[speaker,text]] of rows.entries()){
+        assert.ok(shot(scene,beat),scene+" "+beat);
+        if(!speaker||!text)continue;
+        const clip=clips.find(c=>c.scene===scene&&c.speaker===speaker&&c.text===text);
+        assert.ok(clip?.path,scene+" "+text);
+        assert.ok(readFileSync(new URL("../"+clip.path,import.meta.url)).length>1000);
+        const source=manifest.find(r=>r.scene===scene&&r.speaker===speaker&&r.text===text);
+        if(speaker==="Mr. Farty Pants")assert.equal(source.voiceId,"1cXc44EXBUpeoGH82sY3");
+      }
+    }
+  }
+  assert.equal(introductionMode("test6","uw_1","receiving"),"campaign");
+  assert.equal(introductionMode("test5","uw_1","receiving"),null);
+  assert.equal(shot("gi_casks",0),"casks-reveal");
+  assert.equal(shot("gi_casks",2),"casks-amused");
+  assert.equal(shot("gi_casks",4),"casks-realisation");
+  assert.equal(shot("gi_casks",5),"casks-airholes");
 });

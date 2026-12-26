@@ -881,5 +881,197 @@ export const clips = [
     "speaker": "Publican",
     "text": "You’ve your notes. What do you make of them?",
     "path": "assets/audio/voices/dry-tap/publican-63486da788b31b54.mp3"
+  },
+  {
+    "scene": "entrance",
+    "speaker": "Mr. Farty Pants",
+    "text": "Visitors! Come in, come in! Mind the pies!",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-266575dda22662fa.mp3"
+  },
+  {
+    "scene": "entrance",
+    "speaker": "Mr. Farty Pants",
+    "text": "If you couldn’t tell by me jolly build, I do love me pints! Ho ho ho! But the pints, you see, make me—",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-ada880563d7e7c79.mp3"
+  },
+  {
+    "scene": "entrance",
+    "speaker": "Melvin",
+    "text": "I’m glad I’m already dead.",
+    "path": "assets/audio/voices/farty-intro/melvin-75f8a43b2e8e87b5.mp3"
+  },
+  {
+    "scene": "entrance",
+    "speaker": "Mr. Farty Pants",
+    "text": "Well, that speaks for itself! Ho ho ho! The locals just call me Farty Pants. Mr. Pants for short.",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-004505419a562d55.mp3"
+  },
+  {
+    "scene": "entrance",
+    "speaker": "Jim",
+    "text": "Do that again and it’ll be Mr. Banjaxed by the time I’m through with ye!",
+    "path": "assets/audio/voices/farty-intro/jim-19c45bf57c61d456.mp3"
+  },
+  {
+    "scene": "entrance",
+    "speaker": "Mr. Farty Pants",
+    "text": "Oh, I rather think it’s yourself that’s about to be banjaxed, dear fellow!",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-b91d46b741c31f21.mp3"
+  },
+  {
+    "scene": "entrance",
+    "speaker": "Mr. Farty Pants",
+    "text": "OHOHOHOHO!",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-4f7893f484839b18.mp3"
+  },
+  {
+    "scene": "entrance",
+    "speaker": "Jim",
+    "text": "Ah, never mind. On with it, then!",
+    "path": "assets/audio/voices/farty-intro/jim-223e93a4fc2f7a9c.mp3"
+  },
+  {
+    "scene": "pies",
+    "speaker": "Mr. Farty Pants",
+    "text": "A pie each, gentlemen?",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-a5263849a90c87cf.mp3"
+  },
+  {
+    "scene": "pies",
+    "speaker": "Jim",
+    "text": "I may have lost me appetite in the last two minutes.",
+    "path": "assets/audio/voices/farty-intro/jim-e589bb5b091ab5c8.mp3"
+  },
+  {
+    "scene": "pies",
+    "speaker": "Melvin",
+    "text": "I can’t smell a thing, Jim. Judging by your face, I’m rather glad.",
+    "path": "assets/audio/voices/farty-intro/melvin-e8f814e9d7bd8167.mp3"
+  },
+  {
+    "scene": "pies",
+    "speaker": "Jim",
+    "text": "See this seal? Kept it off a pint a hooded fella gave me in Ireland. Next I knew, I was in a cell.",
+    "path": "assets/audio/voices/farty-intro/jim-c851b98bfccc05e1.mp3"
+  },
+  {
+    "scene": "pies",
+    "speaker": "Mr. Farty Pants",
+    "text": "Granny’s hare. In Ireland, you say? Here, lad, mind the short leg.",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-316118e285ff258b.mp3"
+  },
+  {
+    "scene": "pies",
+    "speaker": "Mr. Farty Pants",
+    "text": "Turn her round a quarter.",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-6d89067b564d075d.mp3"
+  },
+  {
+    "scene": "pies",
+    "speaker": "Jim",
+    "text": "It’s the bloody floor!",
+    "path": "assets/audio/voices/farty-intro/jim-261da50ae135973b.mp3"
+  },
+  {
+    "scene": "pies",
+    "speaker": "Mr. Farty Pants",
+    "text": "Six inches this way and we’re on level ground. Melvin, sit there.",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-78643eb375c0daed.mp3"
+  },
+  {
+    "scene": "pies",
+    "speaker": "Melvin",
+    "text": "I can’t eat.",
+    "path": "assets/audio/voices/farty-intro/melvin-2637ee0ad187ca46.mp3"
+  },
+  {
+    "scene": "pies",
+    "speaker": "Mr. Farty Pants",
+    "text": "Does that affect your weight on a chair?",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-d49be3f2537f949c.mp3"
+  },
+  {
+    "scene": "pies",
+    "speaker": "Melvin",
+    "text": "I’ll find out.",
+    "path": "assets/audio/voices/farty-intro/melvin-1dfedf29615e3c19.mp3"
+  },
+  {
+    "scene": "friends",
+    "speaker": "Mr. Farty Pants",
+    "text": "Third time I’ve put the roofer off. Blackmalt would settle the lot for Granny’s recipes.",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-241b69dba4eb614a.mp3"
+  },
+  {
+    "scene": "friends",
+    "speaker": "Jim",
+    "text": "That pint might get me home to Ireland. Give us a chance to brew it before you sign.",
+    "path": "assets/audio/voices/farty-intro/jim-6c016a38d9e5ace4.mp3"
+  },
+  {
+    "scene": "friends",
+    "speaker": "Mr. Farty Pants",
+    "text": "Jim, that pie’s known you longer than I have.",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-43717eacdc31bbe6.mp3"
+  },
+  {
+    "scene": "friends",
+    "speaker": "Mr. Farty Pants",
+    "text": "Oh, very well. Granny’s collection house kept us fed. I’d sooner keep it going than sell.",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-85a14bf2dabdf8cb.mp3"
+  },
+  {
+    "scene": "friends",
+    "speaker": "Mr. Farty Pants",
+    "text": "Her book’s in the henhouse in the Common Fields.",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-8c4cc66bb4cac78a.mp3"
+  },
+  {
+    "scene": "friends",
+    "speaker": "Jim",
+    "text": "Why?",
+    "path": "assets/audio/voices/farty-intro/jim-2874acd8634b5d13.mp3"
+  },
+  {
+    "scene": "friends",
+    "speaker": "Mr. Farty Pants",
+    "text": "She said to keep it somewhere dry.",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-b4ce60f58687ed9d.mp3"
+  },
+  {
+    "scene": "friends",
+    "speaker": "Mr. Farty Pants",
+    "text": "Come along. Straight east. I know the hens. They know me, too.",
+    "path": "assets/audio/voices/farty-intro/mr-farty-pants-a730dfbf45e18cdb.mp3"
+  },
+  {
+    "scene": "gi_casks",
+    "speaker": "Mr. Farty Pants",
+    "text": "Oh, now, that’s beautifully made.",
+    "path": "assets/audio/voices/receiving-casks/mr-farty-pants-692b16669de149f3.mp3"
+  },
+  {
+    "scene": "gi_casks",
+    "speaker": "Mr. Farty Pants",
+    "text": "It’s exactly my size. …Jim. It’s EXACTLY my size.",
+    "path": "assets/audio/voices/receiving-casks/mr-farty-pants-7aa127ef830bcf8b.mp3"
+  },
+  {
+    "scene": "gi_casks",
+    "speaker": "Melvin",
+    "text": "Mine hasn’t any air holes.",
+    "path": "assets/audio/voices/receiving-casks/melvin-6fc5d251b7cb4ff0.mp3"
+  },
+  {
+    "scene": "gi_casks",
+    "speaker": "Melvin",
+    "text": "That’s quite thoughtful, really.",
+    "path": "assets/audio/voices/receiving-casks/melvin-42da206a7ba44270.mp3"
+  },
+  {
+    "scene": "gi_casks",
+    "speaker": "Jim",
+    "text": "Three fresh beds in the new wing. I saw them.",
+    "path": "assets/audio/voices/receiving-casks/jim-bab21a1457d2f87f.mp3"
   }
 ];

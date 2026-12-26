@@ -12,7 +12,8 @@ export const dryTapVoiceScenes=["publican","gi_asking","gi_address","gi_handwrit
 // The original four scenes have fixed captions; follow-ups may vary with
 // quest progress, so the voice manifest enumerates each exact spoken variant.
 export const dryTapFollowupScenes=["gi_lunch","gi_slate","bar","guild","later_guild","waters","notes","member","minutes"];
-export const voiceScene=id=>id==="meeting"||dryTapVoiceScenes.includes(id)||dryTapFollowupScenes.includes(id)?id:null;
+export const fartyVoiceScenes=["entrance","pies","friends","gi_casks"];
+export const voiceScene=id=>id==="meeting"||dryTapVoiceScenes.includes(id)||dryTapFollowupScenes.includes(id)||fartyVoiceScenes.includes(id)?id:null;
 export const letters=["gi_env1","gi_env2","gi_env3","gi_env4","gi_truth","gi_oak"];
 export function script(id,base,g) {
   const book={};
