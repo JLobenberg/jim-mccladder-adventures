@@ -13,13 +13,23 @@ const duration={look_out:1.7,emerge:1.55,blast:2.3,quiet:1,wait:2.3,door:1.65,ta
 const sceneFlag=k=>"t5_scene_"+k;
 const cottageScene = key => key==="entrance" || key==="pies";
 const introScene=key=>key==="meeting"||key==="publican";
-function migrateIntro(story,key){
-  if(!introScene(key)||story.get("t5_intro_version"))return false;
+function migrateIntro(story,key,edition){
+  if(!introScene(key))return false;
+  const version=story.get("t5_intro_version");
+  if(version){
+    if(!edition||key!=="meeting"||version>=2)return false;
+    const beat=Number(story.get("t5_beat"));
+    // Test 6 gained three new replies and a revised line. A saved old
+    // beat still resumes on exactly the matching old line and page.
+    const mapped=beat+(beat>=15?1:0)+(beat>=21?1:0)+(beat>=24?1:0);
+    story.apply({t5_intro_version:2,t5_beat:mapped,...(beat===14?{t5_page:0,t5_read:0}:{})});
+    return true;
+  }
   const old=Number(story.get("t5_beat"));
   // Old inspection and directions resume at their matching beats.
   const beat=key==="meeting" ? [0,1,2,3,4,5,6,7,9,12][old] : old;
   const changed=key==="meeting" ? old>=5 : [8,9,17].includes(old);
-  story.apply({t5_intro_version:1,t5_beat:beat??0,...(changed?{t5_page:0,t5_read:0}:{})});
+  story.apply({t5_intro_version:edition&&key==="meeting"?2:1,t5_beat:beat??0,...(changed?{t5_page:0,t5_read:0}:{})});
   return true;
 }
 function migrateCottage(story,key){
@@ -31,7 +41,8 @@ function migrateCottage(story,key){
   story.apply({t5_cottage_version:1,t5_beat:beat??0,t5_page:0,t5_read:0});
   return true;
 }
-function pose(key,i,row,gateStory){
+function pose(key,i,row,gateStory,edition){
+  if(edition&&key==="meeting")i-=(i>=15?1:0)+(i>=22?1:0)+(i>=26?1:0);
   if(key==="meeting" && gateStory && i>=9)i=Math.max(8,i-3);
   if(key==="wild_pint")return [key,Math.max(0,i-8)];
   if(key==="meeting")return director.staging.tc4_meeting.pose(i>=7 && i<=9 ? i-1 : i);
@@ -154,7 +165,7 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
     }
     if(edition && key==="meeting")speech?.say("meeting",name,text);
     if(key==="mend"&&(!index||resuming))music?.play(PUB_MUSIC);
-    const [action,frame]=pose(key,index,row,g("in_threshold"));
+    const [action,frame]=pose(key,index,row,g("in_threshold"),edition);
     if(!resuming){
       if(key!=="wild_pint"||index>=8)stage.cue(action,frame);
       if(name==="bell")stage.sound("resonance");
@@ -169,7 +180,7 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
     story.apply({...(old?{[sceneFlag(old)]:false}:{}),...set,
       ...(halls && draft(old) && old!==next ? {t5_c01_first_pending:true,t5_lessons:true} : {}),
       ...(next==="c01_tankard" ? {t5_c01_first_pending:false,t5_c01_first_spoken:true} : {}),
-      ...(introScene(next)?{t5_intro_version:1}:{}),
+      ...(introScene(next)?{t5_intro_version:edition&&next==="meeting"?2:1}:{}),
       ...(cottageScene(next)?{t5_cottage_version:1}:{}),
       ...(draft(next)?{t5_c01_version:pubPrelude ? pubVersion : scriptVersion}:{}),
       ...(next?{[sceneFlag(next)]:true}:{}),t5_beat:beat,t5_page:0,t5_read:0,t5_memory_ms:0});
@@ -283,7 +294,7 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
           stage.sound(edition?"roadClose":"slide");
         }
       }
-      const [action,frame]=pose(key,index,row,g("in_threshold"));
+      const [action,frame]=pose(key,index,row,g("in_threshold"),edition);
       if(row[0]==="memory"){
         const prior=Number(g("t5_memory_ms")), ms=Math.floor(age*1000);
         // Save at sound boundaries as well as every second of the walk.
@@ -301,7 +312,7 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
   };
   if(pending && !(deferOpening && pending==="t5_scene_wild_pint")){
     key=pending.slice(9);
-    const migrated=draft(key) ? (pubPrelude ? migratePub : migrateC01)(story) : migrateIntro(story,key)||migrateCottage(story,key);
+    const migrated=draft(key) ? (pubPrelude ? migratePub : migrateC01)(story) : migrateIntro(story,key,edition)||migrateCottage(story,key);
     scene=script(key);
     index=Number(g("t5_beat"));
     if(scene?.rows[index]){

@@ -15,7 +15,8 @@ import {walkable} from "./walkable.js";
 import {next,script} from "../src/data/goneToIreland/scenes.js";
 import {sceneBook} from "../src/data/test5/scenes.js";
 import {hedge,hand} from "../src/data/goneToIreland/lines.js";
-import {introductionStarts} from "../src/render/introductions.js";
+import {introductionStarts,shot} from "../src/render/introductions.js";
+import {clips} from "../src/audio/voices.js";
 import {chapters as checkpoints} from "../src/data/goneToIreland/checkpoints.js";
 
 const defs=Object.assign({},...["props","buildings"].map(k=>indexDefs(JSON.parse(readFileSync("assets/"+k+"/manifest.json")),k)));
@@ -421,6 +422,34 @@ test("only the Test 6 cottage recognizes the Irish sample, on the original table
  assert.equal(rows[4][0],"Mr. Farty Pants");assert.match(rows[4][1],/Granny’s hare.*Ireland.*short leg/);
  assert.deepEqual(book.pies,original);
  assert.equal(book.pies.rows[4][1],"Short leg. Try it now.");
+});
+test("Melvin questions Jim's account on the hand panel before recognizing the seal",()=>{
+ const rows=[...hedge,...hand], index=rows.findIndex(r=>r[1].includes("A road through a house?"));
+ assert.equal(index,22);
+ assert.match(rows[14][1],/‘Ireland’ is a place in fairy tales/);
+ assert.match(rows[15][1],/I’m from Ireland/);
+ assert.match(rows[16][1],/wearing underwear/);
+ assert.match(rows[26][1],/must have bumped your head/);
+ assert.match(rows[27][1],/publican at the Dry Tap/);
+ assert.match(rows[index-1][1],/road running right through the house/);
+ assert.match(rows[index+1][1],/That lead seal/);
+ assert.equal(shot("meeting",index),"hand");assert.equal(shot("meeting",index+1),"seal");
+ for(const [speaker,text] of rows){
+   const clip=clips.find(c=>c.scene==="meeting"&&c.speaker===speaker&&c.text===text);
+   assert.ok(clip,text);assert.ok(readFileSync(clip.path).length,text);
+ }
+ // A pending beat from the previous Test 6 edition resumes the same
+ // voiced seal line, without playing that line twice.
+ const save=introductionStarts(checkpoints).intro_melvin.save;
+ const story=createStory({...save.story.flags,t5_scene_meeting:true,t5_intro_version:1,t5_beat:21});
+ const state=createState(game.buildTrial(save)[save.room],defs), conversations={...state.room.conversations};
+ const dialogue=createDialogue({story,conversations}), calls=[];
+ const director=game.createPerformance({state,story,conversations,dialogue,commit:()=>true,notify(){},
+   speech:{say:(...args)=>calls.push(args),stop(){}},
+   stage:{visual:{},cue(){},pose(){},end(){},sound(){},memory:()=>true,reveal(){}}});
+ assert.equal(director.beat,23);
+ assert.equal(story.get("t5_intro_version"),2);
+ assert.deepEqual(calls,[["meeting",...rows[23]]]);
 });
 test("real Meeting Melvin preview advances each exact spoken beat once and stops at party join",()=>{
  const calls=[];let stops=0;

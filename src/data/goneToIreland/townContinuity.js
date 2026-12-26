@@ -11,6 +11,8 @@ export const residents = {
 };
 
 const changes = {
+  dieter_hello: {lines:PEOPLE.dieter.beats.find(t=>t.id==="dieter_hello").lines.map(line=>
+    typeof line==="string" ? line.replace(/Ireland!/g,"‘Ireland’!") : line)},
   greta_seal: {lines:["The Returning Hare! Only a small house, but LOVELY beer! I cried when they shut!",
     J("Their brewer’s grandson came in with me."), "I know he did! I heard him from here!"]},
   lotte_hello: {set:{so_start:true,ld_roisin:true},lines:[

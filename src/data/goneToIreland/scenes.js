@@ -139,7 +139,7 @@ export function script(id,base,g) {
     mel("I didn’t count them either. It was my book, once."),jim("You were dead, Melvin."),mel("That’s no excuse.")],{gi_people:true});
   add("carter",L.nessa,null,null,[ask("To find Colm Halloran.","gi_cart"),ask("Say nothing.","gi_cart",{gi_listened:true})]);
   add("gi_cart",[["Nessa","He rode on my tailboard. Used to wait for me on that stool. He went to lift down an empty and it wouldn’t lift."],
-    ["Nessa","‘There’s somebody in this one,’ he said. He thought he was being funny."],["Nessa","I told Peg it was Ireland. She was so good about it, I couldn’t stick it."],
+    ["Nessa","‘There’s somebody in this one,’ he said. He thought he was being funny."],["Nessa","I told Peg it was ‘Ireland’. She was so good about it, I couldn’t stick it."],
     ...when("gi_listened",["Nessa","You’re the first that didn’t tell me it wasn’t my fault."]),["Nessa","You’d best see her at the Meadow Cottage."]],{t5_carter:true});
   add("gi_truth",[...L.peg,...when("gi_spoon_seen",jim("One’s on a nail at Odo’s gate.")),...when("read_five",jim("Somebody dug a tunnel with a spoon in Room Five.")),
     jim("I reckon that spoon puts him on the same road as me. There’s a locked house beyond the arch."),["Peg","Is he well?"],jim("I wish I knew."),["Peg","You’ll tell me if you hear?"],

@@ -28,7 +28,7 @@ export function introductionMode(campaign,room,chapter){
   return ["dry_arrival","dry_tap","dry_village"].includes(room)?"campaign":null;
 }
 const shots={
-  meeting:[[0,"hedge"],[2,"bow"],[16,"hand"],[21,"seal"]],
+  meeting:[[0,"hedge"],[2,"bow"],[17,"hand"],[23,"seal"]],
   publican:[[0,"shoes"],[7,"mark"],[13,"ledger"]],
   gi_asking:[[0,"ledger"]],
   gi_address:[[0,"ledger"]],

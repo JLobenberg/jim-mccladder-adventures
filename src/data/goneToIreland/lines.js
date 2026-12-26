@@ -13,7 +13,8 @@ export const hedge = [
   ["Melvin", "One doesn’t say the name. You turn the milk. You carry people off. You can’t give a straight answer."],
   ["Jim", "Well, that last one’s fair."],
   ["Jim", "There’s no such thing as zombies!"],
-  ["Melvin", "There’s no such thing as Ireland!"],
+  ["Melvin", "‘Ireland’ is a place in fairy tales, Jim. How hard did you hit your head this morning?"],
+  ["Jim", "I’m from Ireland, for God’s sake!"],
   ["Melvin", "I’d always hoped that if I ever met one, I’d be wearing underwear."]
 ];
 export const hand = [
@@ -22,9 +23,11 @@ export const hand = [
   ["Jim", "I walked out through that stone arch down there. It sealed itself up behind me."],
   ["Melvin", "Through it? Those old gates only work in nursery rhymes. Did you bump your head?"],
   ["Jim", "Only on the way out. I had to shift the bloody walls first. There was an old road running right through the house."],
+  ["Melvin", "A road through a house? Are you quite sure, Jim?"],
   ["Melvin", "Hold still. That lead seal under your tankard handle. The Returning Hare!"],
   ["Melvin", "We checked the brewer’s mark against the freight book. How on earth do I know that?"],
   ["Jim", "I kept it off a sample a stranger gave me in Ireland. Who’d know the brew?"],
+  ["Melvin", "I thought we’d settled that, Jim. You must have bumped your head."],
   ["Melvin", "The publican at the Dry Tap. North across the bridge. I’ll take you. I was going that way."],
   ["Jim", "You’re not worried I’ll turn the milk?"],
   ["Melvin", "I’m dead, Jim. I take it black."]
@@ -35,7 +38,7 @@ export const kindness = [
   ["Jim", "Missus, is that for me?"],
   ["Peg", "You leave it out, and they leave you alone."],
   ["Peg", "Would you do me the one kindness, sir? If you see my Colm over there, tell him the door’s not locked."],
-  ["Melvin", "Two summers now. He went out to work, and Ireland took him."],
+  ["Melvin", "Two summers now. He went out to work, and ‘Ireland’ took him."],
   ["Jim", "Melvin. I’m FROM Ireland. I’d have heard."]
 ];
 export const county = [
@@ -51,7 +54,7 @@ export const county = [
   ["Publican", "We don’t say that one in here after dark."],
   ["Jim", "It’s the middle of the day."],
   ["Publican", "We’re not mad about it then, either."],
-  ["Publican", "Ah yes. I know many people who came from Ireland. They’re all in the asylum."],
+  ["Publican", "Ah yes. I know many people who came from ‘Ireland’. They’re all in the asylum."],
   ["Gentleman", "Which county?"]
 ];
 export const handwriting = [
@@ -60,7 +63,7 @@ export const handwriting = [
   ["Publican", "Commissioner Sir Reginald B. Coddington."],
   ["Jim", "I saw two fellas sneaking a barrel round the back of me local. I talked about it. Then a stranger gave me a sample and I woke up in Cell 9."],
   ["Jim", "I followed the old road out of the Temporary House. Came out through the stone arch in Barstool Meadow."],
-  ["Publican", "My gran used to send us through that arch to Ireland. All we ever got was nettled."],
+  ["Publican", "My gran used to send us through that arch to ‘Ireland’. All we ever got was nettled."],
   ["Publican", "But that’s real lead. Here, turn it over."],
   ["Publican", "The Returning Hare! That’s their brewery seal. They shut before I took this place."],
   ["Jim", "If that pint brought me here, maybe another could get me home. Who’d know the recipe?"],
@@ -115,7 +118,7 @@ export const hat = [
 ];
 export const clerk = [
   ["Melvin", "A clerk would have caught that date."],
-  ["Mayor McWuzzle", "Mine would. That’s his desk. He went out for a sandwich, and Ireland took him."],
+  ["Mayor McWuzzle", "Mine would. That’s his desk. He went out for a sandwich, and ‘Ireland’ took him."],
   ["Jim", "Ireland’s where I live. Have ye tried looking along the old roads?"],
   ["Mayor McWuzzle", "My mother told me those stories too. But his coat’s still here. And I’ve a book full of names."]
 ];
@@ -197,7 +200,7 @@ export const road = [
   ["Jim", "The fairies."],
   ["Melvin", "And here, we say it’s you."],
   ["Jim", "Two lads went off that road, and the publican told me. I said don’t tell me it’s the fairies. The whole bar laughed."],
-  ["Nessa", "I said it was Ireland, and everybody cried. It came to the same thing."],
+  ["Nessa", "I said it was ‘Ireland’, and everybody cried. It came to the same thing."],
   ["Jim", "It’s the one road. And each end’s been blaming the other."],
   ["Mr. Farty Pants", "And nobody went and looked."],
   ["Melvin", "I’d like it noted that I never blamed you, Jim."],

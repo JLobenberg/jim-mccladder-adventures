@@ -435,8 +435,14 @@ export const clips = [
   {
     "scene": "meeting",
     "speaker": "Melvin",
-    "text": "There’s no such thing as Ireland!",
-    "path": "assets/audio/voices/meeting/melvin-930f5cd46d5e3a98.mp3"
+    "text": "‘Ireland’ is a place in fairy tales, Jim. How hard did you hit your head this morning?",
+    "path": "assets/audio/voices/meeting/melvin-4ea1e3e4d0ac8019.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Jim",
+    "text": "I’m from Ireland, for God’s sake!",
+    "path": "assets/audio/voices/meeting/jim-c12facf82909dac5.mp3"
   },
   {
     "scene": "meeting",
@@ -477,6 +483,12 @@ export const clips = [
   {
     "scene": "meeting",
     "speaker": "Melvin",
+    "text": "A road through a house? Are you quite sure, Jim?",
+    "path": "assets/audio/voices/meeting/melvin-5eb41c803589c3dc.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
     "text": "Hold still. That lead seal under your tankard handle. The Returning Hare!",
     "path": "assets/audio/voices/meeting/melvin-a6042336a6d69dcd.mp3"
   },
@@ -491,6 +503,12 @@ export const clips = [
     "speaker": "Jim",
     "text": "I kept it off a sample a stranger gave me in Ireland. Who’d know the brew?",
     "path": "assets/audio/voices/meeting/jim-54889a70cc138ca3.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "I thought we’d settled that, Jim. You must have bumped your head.",
+    "path": "assets/audio/voices/meeting/melvin-998f8c14d1266609.mp3"
   },
   {
     "scene": "meeting",

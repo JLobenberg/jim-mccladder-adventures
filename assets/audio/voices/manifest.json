@@ -579,13 +579,21 @@
     "scene": "meeting",
     "beat": 15,
     "speaker": "Melvin",
-    "text": "There’s no such thing as Ireland!",
+    "text": "‘Ireland’ is a place in fairy tales, Jim. How hard did you hit your head this morning?",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
-    "path": "assets/audio/voices/meeting/melvin-930f5cd46d5e3a98.mp3"
+    "path": "assets/audio/voices/meeting/melvin-4ea1e3e4d0ac8019.mp3"
   },
   {
     "scene": "meeting",
     "beat": 16,
+    "speaker": "Jim",
+    "text": "I’m from Ireland, for God’s sake!",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/meeting/jim-c12facf82909dac5.mp3"
+  },
+  {
+    "scene": "meeting",
+    "beat": 17,
     "speaker": "Melvin",
     "text": "I’d always hoped that if I ever met one, I’d be wearing underwear.",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
@@ -593,7 +601,7 @@
   },
   {
     "scene": "meeting",
-    "beat": 17,
+    "beat": 18,
     "speaker": "Melvin",
     "text": "You’re warm. The books all say damp.",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
@@ -601,7 +609,7 @@
   },
   {
     "scene": "meeting",
-    "beat": 18,
+    "beat": 19,
     "speaker": "Jim",
     "text": "That’ll be Galway you’re thinking of.",
     "voiceId": "wg01jRdtEcKaG8ROhVeN",
@@ -609,7 +617,7 @@
   },
   {
     "scene": "meeting",
-    "beat": 19,
+    "beat": 20,
     "speaker": "Jim",
     "text": "I walked out through that stone arch down there. It sealed itself up behind me.",
     "voiceId": "wg01jRdtEcKaG8ROhVeN",
@@ -617,7 +625,7 @@
   },
   {
     "scene": "meeting",
-    "beat": 20,
+    "beat": 21,
     "speaker": "Melvin",
     "text": "Through it? Those old gates only work in nursery rhymes. Did you bump your head?",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
@@ -625,7 +633,7 @@
   },
   {
     "scene": "meeting",
-    "beat": 21,
+    "beat": 22,
     "speaker": "Jim",
     "text": "Only on the way out. I had to shift the bloody walls first. There was an old road running right through the house.",
     "voiceId": "wg01jRdtEcKaG8ROhVeN",
@@ -633,7 +641,15 @@
   },
   {
     "scene": "meeting",
-    "beat": 22,
+    "beat": 23,
+    "speaker": "Melvin",
+    "text": "A road through a house? Are you quite sure, Jim?",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/meeting/melvin-5eb41c803589c3dc.mp3"
+  },
+  {
+    "scene": "meeting",
+    "beat": 24,
     "speaker": "Melvin",
     "text": "Hold still. That lead seal under your tankard handle. The Returning Hare!",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
@@ -641,7 +657,7 @@
   },
   {
     "scene": "meeting",
-    "beat": 23,
+    "beat": 25,
     "speaker": "Melvin",
     "text": "We checked the brewer’s mark against the freight book. How on earth do I know that?",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
@@ -649,7 +665,7 @@
   },
   {
     "scene": "meeting",
-    "beat": 24,
+    "beat": 26,
     "speaker": "Jim",
     "text": "I kept it off a sample a stranger gave me in Ireland. Who’d know the brew?",
     "voiceId": "wg01jRdtEcKaG8ROhVeN",
@@ -657,7 +673,15 @@
   },
   {
     "scene": "meeting",
-    "beat": 25,
+    "beat": 27,
+    "speaker": "Melvin",
+    "text": "I thought we’d settled that, Jim. You must have bumped your head.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/meeting/melvin-998f8c14d1266609.mp3"
+  },
+  {
+    "scene": "meeting",
+    "beat": 28,
     "speaker": "Melvin",
     "text": "The publican at the Dry Tap. North across the bridge. I’ll take you. I was going that way.",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
@@ -665,7 +689,7 @@
   },
   {
     "scene": "meeting",
-    "beat": 26,
+    "beat": 29,
     "speaker": "Jim",
     "text": "You’re not worried I’ll turn the milk?",
     "voiceId": "wg01jRdtEcKaG8ROhVeN",
@@ -673,7 +697,7 @@
   },
   {
     "scene": "meeting",
-    "beat": 27,
+    "beat": 30,
     "speaker": "Melvin",
     "text": "I’m dead, Jim. I take it black.",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
