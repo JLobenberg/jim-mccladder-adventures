@@ -1250,7 +1250,7 @@ if (blockedContinue && params.has("skiptitle")) {
 let preview = null;
 const introMode=introductionMode(campaign.id,room.id,chapterRun?.id);
 const introView=introMode ? introductionView(interact,introMode==="preview" ? exitToTitle : null) : null;
-const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js") : null;
+const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js?v=last-stand-delay1") : null;
 const openLastStand=lastStandVideo?.openLastStand;
 lastStandVideo?.prepareLastStand().catch(()=>{});
 const cultistView=duelStory ? (await import("./render/cultistPanels.js")).cultistPanels(stageEl,interact,speech,crossing.shots,room.conversations) : null;

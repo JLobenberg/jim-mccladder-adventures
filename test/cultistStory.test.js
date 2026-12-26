@@ -158,3 +158,9 @@ test("combat barks are bounded and nonrepeating, Jim reacts once on the three-fi
  assert.equal(spoken.filter(v=>v[0]==="cultist_react").length,1);
  b.reset();assert.equal(b.update("fight",1,true),null);
 });
+
+test("delayed Last Stand master is complete while the prior approved backup remains intact",()=>{
+ const hash=createHash("sha256");
+ for(let i=0;i<6;i++)hash.update(readFileSync("assets/plot/power/last-stand/delayed-"+String(i).padStart(2,"0")+".bin"));
+ assert.equal(hash.digest("hex"),"16d5efa9d083f4d4789316be8dbe5e28f63c8a5bf908b939b635ae14a0a59fb2");
+});

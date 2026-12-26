@@ -1,7 +1,7 @@
-// The user-approved final sound-designed file, played without re-rendering.
+// The delayed-reveal cut uses the approved audio and original sprite render. Prior approved master remains in approved-*.bin.
 let media;
 export function prepareLastStand(){
-  return media??=Promise.all(Array.from({length:6},(_,i)=>fetch("./assets/plot/power/last-stand/approved-"+String(i).padStart(2,"0")+".bin").then(r=>{if(!r.ok)throw Error("Last Stand media unavailable");return r.arrayBuffer();}))).then(parts=>new Blob(parts,{type:"video/mp4"}));
+  return media??=Promise.all(Array.from({length:6},(_,i)=>fetch("./assets/plot/power/last-stand/delayed-"+String(i).padStart(2,"0")+".bin").then(r=>{if(!r.ok)throw Error("Last Stand media unavailable");return r.arrayBuffer();}))).then(parts=>new Blob(parts,{type:"video/mp4"}));
 }
 export function openLastStand(close,music){
   const dialog=document.createElement("dialog");
