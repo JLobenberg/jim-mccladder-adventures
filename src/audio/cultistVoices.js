@@ -4,8 +4,9 @@ export const cultistVoices=[
     "speaker": "Jim",
     "text": "Hey! Aren't you the fella who put me in this place?",
     "voiceId": "wg01jRdtEcKaG8ROhVeN",
-    "path": "assets/audio/voices/cultist/recognition.mp3",
-    "generationId": "GxCO3hiAMcdfrUwVlNYF"
+    "path": "assets/audio/voices/cultist/recognition-v4.mp3",
+    "generationId": "o7h3DYY9pwdaHwdxw1YX",
+    "modelId": "eleven_v4"
   },
   {
     "scene": "cultist_meet",
@@ -20,16 +21,18 @@ export const cultistVoices=[
     "speaker": "Jim",
     "text": "I've a few questions for you, lad. Starting with that pint.",
     "voiceId": "wg01jRdtEcKaG8ROhVeN",
-    "path": "assets/audio/voices/cultist/questions.mp3",
-    "generationId": "lSSeeScuYIDxUaAePfxH"
+    "path": "assets/audio/voices/cultist/questions-v4.mp3",
+    "generationId": "2twKuPlsFNohZZUSvIZP",
+    "modelId": "eleven_v4"
   },
   {
     "scene": "cultist_meet",
     "speaker": "Melvin",
     "text": "Jim, I don't think he's in a conversational mood.",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
-    "path": "assets/audio/voices/cultist/melvin-wary.mp3",
-    "generationId": "3yD2xONXrKz2KXfkVVwI"
+    "path": "assets/audio/voices/cultist/melvin-wary-v4.mp3",
+    "generationId": "bozztPI9KUSLKSktsD4a",
+    "modelId": "eleven_v4"
   },
   {
     "scene": "cultist_meet",
@@ -44,8 +47,9 @@ export const cultistVoices=[
     "speaker": "Jim",
     "text": "Ah, would you look at the state of me tankard.",
     "voiceId": "wg01jRdtEcKaG8ROhVeN",
-    "path": "assets/audio/voices/cultist/battered.mp3",
-    "generationId": "uI7H1ZwHupfrlyYDOK43"
+    "path": "assets/audio/voices/cultist/battered-v4.mp3",
+    "generationId": "Gj5Ad19lmOQcBLueKEOk",
+    "modelId": "eleven_v4"
   },
   {
     "scene": "cultist_escape",
@@ -60,15 +64,17 @@ export const cultistVoices=[
     "speaker": "Melvin",
     "text": "An initiate? Oh. That is particularly worrying.",
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
-    "path": "assets/audio/voices/cultist/vanish.mp3",
-    "generationId": "9clo0jf01etLzUzK01QE"
+    "path": "assets/audio/voices/cultist/vanish-v4.mp3",
+    "generationId": "vWdOmQ6jMCWUNUP0nwQG",
+    "modelId": "eleven_v4"
   },
   {
     "scene": "cultist_escape",
     "speaker": "Jim",
     "text": "Come back here, you miserable coward!",
     "voiceId": "wg01jRdtEcKaG8ROhVeN",
-    "path": "assets/audio/voices/cultist/aftermath.mp3",
-    "generationId": "wrhvjwCBAHGXh9tNxdRw"
+    "path": "assets/audio/voices/cultist/aftermath-v4.mp3",
+    "generationId": "LFsaAlGJxOPGPdgqdrum",
+    "modelId": "eleven_v4"
   }
 ];

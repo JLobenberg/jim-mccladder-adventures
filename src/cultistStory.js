@@ -103,13 +103,18 @@ function maintain(s,firstHit){
   if(m.phase==="escalation"){escalation(s,firstHit);return;}
   if(m.phase==="won"||m.phase==="meeting")return;
   // Cap injury at a genuine survival threshold; damage system never records a kill.
-  if(e.hp<=1 && !p.defeated){
-    e.hp=1;e.disabled=true;e.practiceTarget=true;e.mode="idle";e.mg.move=null;
+  if((!e || e.hp<=1+1e-6) && !p.defeated){
+    if(e){e.hp=1;e.disabled=true;e.practiceTarget=true;e.mode="idle";if(e.mg)e.mg.move=null;}
     m.route=null;m.phase="escape";s.projectiles=[];s.hazards=[];p.attack=null;
     s.events.push({type:"cultistEscape"});return;
   }
   p.y=Math.min(20.65,p.y);
   duelTick(s,firstHit);
+}
+// The presentation is a durable phase, not a one-frame event. The browser
+// can pause, drain cues, or finish multiple simulation ticks in a frame.
+export function pendingPresentation(s){
+  return ({meeting:"cultist_meet",escape:"cultist_escape",handoff:"last_stand"})[s.midgame?.phase]??null;
 }
 export function finishEscape(s){
   if(s.midgame.phase!=="escape")return false;

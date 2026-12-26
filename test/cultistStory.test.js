@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync, existsSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {rooms,start,beginFight,retry,finishEscape,guide,shots,voices} from "../src/cultistStory.js";
+import {rooms,start,beginFight,retry,finishEscape,guide,shots,voices,pendingPresentation} from "../src/cultistStory.js";
 import {campaignById} from "../src/data/campaigns.js";
 import {roomForCombatProfile} from "../src/sim/combatProfile.js";
 import {createState} from "../src/sim/state.js";
@@ -82,4 +82,32 @@ test("the prepared movie is exactly the approved granite closure file",()=>{
  const hash=createHash("sha256");
  for(let i=0;i<6;i++)hash.update(readFileSync("assets/plot/power/last-stand/approved-"+String(i).padStart(2,"0")+".bin"));
  assert.equal(hash.digest("hex"),"d12727e2f81d8208bb1ddd44b257b1efe17accda891db26ffe89a609cfa0035d");
+});
+
+// Browser cue drains must never strand the terminal progression. Exercise
+// ordinary tankard and blast input plus Melvin's real party hit, at realistic
+// near-defeat HP rather than calling the terminal resolver directly.
+test("durable presentation survives drained one-frame events for melee, ranged and companion hits",()=>{
+ for(const hit of ["melee","ranged","companion"]){
+   const s=enter();beginFight(s);const p=s.player,e=s.enemies[0];
+   e.hp=1.15;e.armor=.5;p.x=16;p.y=hit==="ranged"?14.3:13.35;p.prevX=p.x;p.prevY=p.y;p.facing={x:0,y:-1};
+   const m=s.midgame;m.next=1000;m.until=500;
+   if(hit==="companion"){s.party[0].x=e.x;s.party[0].y=e.y+.8;s.party[0].cooldown=0;m.turn=2;}
+   for(let i=0;i<120&&m.phase==="fight";i++){
+     tick(s,hit==="companion"?{}:{moveX:0,moveY:-1,[hit==="melee"?"attack":"ranged"]:i===0});
+     s.events.length=0;
+   }
+   assert.equal(m.phase,"escape",hit);assert.equal(pendingPresentation(s),"cultist_escape",hit);assert.equal(p.defeated,false);
+   assert.equal(e.hp,1);
+   assert.ok(finishEscape(s));assert.equal(pendingPresentation(s),null);
+   for(let i=0;i<125;i++)tick(s);
+   assert.equal(m.phase,"escalation");assert.equal(s.enemies.length,3);
+   m.arrival=m.ticks-270;tick(s);assert.equal(s.enemies.length,5);
+   m.arrival=m.ticks-960;tick(s);s.events.length=0;assert.equal(pendingPresentation(s),"last_stand");
+ }
+});
+test("only the six requested Jim and Melvin clips now use their verified v4 cast",()=>{
+ const fixed=voices.filter(x=>["Jim","Melvin"].includes(x.speaker));assert.equal(fixed.length,6);
+ for(const v of fixed){assert.equal(v.modelId,"eleven_v4");assert.ok(v.path.endsWith("-v4.mp3"));assert.equal(v.voiceId,v.speaker==="Jim"?"wg01jRdtEcKaG8ROhVeN":"ADdNBCZBXFGCRHv3v3UM");}
+ for(const v of voices.filter(x=>x.speaker==="The Hooded Stranger")){assert.equal(v.voiceId,"6EU3dLLLYzGeNKDAlCCs");assert.ok(!v.path.endsWith("-v4.mp3"));}
 });

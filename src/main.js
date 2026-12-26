@@ -950,14 +950,9 @@ function syncMug() {
     if (ev.type==="mgUnlock") { midgameHud.unlock(ev.id); sfx.play("menuselect"); continue; }
     if (ev.type==="mgTell") { combatSfx.play("splash"); continue; }
     if(ev.type==="arcStrike"){arcSfx?.play("arc");continue;}
-    if(duelStory && (ev.type==="cultistMeet"||ev.type==="cultistEscape")){
-      clearActions();dialogue.open(ev.type==="cultistMeet"?"cultist_meet":"cultist_escape");continue;
-    }
-    if(duelStory && ev.type==="cultistHandoff"){
-      clearActions();stopGameFx();
-      preview=openLastStand(()=>{preview=null;exitToTitle();},music);
-      continue;
-    }
+    // The stage transition is reconciled from midgame.phase below, so
+    // draining this transient event queue can never strand the encounter.
+    if(duelStory && ["cultistMeet","cultistEscape","cultistHandoff"].includes(ev.type))continue;
     if(ev.type==="cultistWon"){
       pauseMenu.openSummary(["The man from the pub is down.", "A second hood steps onto the road."],"Encounter won");
       pauseOpen=true;continue;
@@ -1704,7 +1699,7 @@ function checkSmashTips(){
   }
 }
 const menuOpen = () => smashIntro?.open || !started || pauseOpen || journal.open || invOpen || lessons.hasButtons;
-const pausedForUI = () => (crossing && !!preview) || townShot?.active || firstFight.paused() || (fifth && company.active) || !!daybreak || company?.revealing || document.hidden || dialogue.isOpen || leaving || menuOpen();
+const pausedForUI = () => (duelStory && !!crossing.pendingPresentation(state)) || (crossing && !!preview) || townShot?.active || firstFight.paused() || (fifth && company.active) || !!daybreak || company?.revealing || document.hidden || dialogue.isOpen || leaving || menuOpen();
 const restartStress = n => leave(campaignUrl("newgame=1&count="+n),true);
 const stressMeter = stress?.meter(stageEl,state,restartStress,renderer.setStressView);
 const midgameHud = midgame && !stress && !crossing && createMidgameHud(stageEl, room.midgame);
@@ -2118,6 +2113,7 @@ function frame(now) {
   const playSeconds = paused ? 0 : frameSeconds - stopped;
   const simStart = stress && performance.now();
   const alpha = clock.advance(playSeconds, (dt) => {
+    if(duelStory && crossing.pendingPresentation(state))return;
     if (mechanisms && !state.player.defeated) tickMechanisms(state,story);
     if (roads && room.wayroad) roads.updateRoad(state,story);
     if (rivals && room.id === "uw_1") rivals.tendVault(state);
@@ -2147,6 +2143,14 @@ function frame(now) {
   if (started && company && !daybreak) company.update(frameSeconds, firstFight.paused() || menuOpen() || document.hidden || leaving, lessons.visible);
   if (started && !paused) roomFeedback(frameSeconds);
   if (!menuOpen()) syncMug();
+  if(duelStory && started && !menuOpen() && !leaving && !state.player.defeated){
+    const pending=crossing.pendingPresentation(state);
+    if(pending==="last_stand" && !preview && !dialogue.isOpen){
+      clearActions();stopGameFx();preview=openLastStand(()=>{preview=null;exitToTitle();},music);
+    }else if(pending && pending!=="last_stand" && !dialogue.isOpen && !preview){
+      clearActions();dialogue.open(pending);
+    }
+  }
   trialHud?.update(!started || menuOpen() || state.player.defeated);
   if (midgameHud) midgameHud.update(snapshot(state), !started || menuOpen() || state.player.defeated, device);
   if (!menuOpen() && hasEconomy && (!room.plan || room.plan.rootV2) && story.version !== paidVersion) {
