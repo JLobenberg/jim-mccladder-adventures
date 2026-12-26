@@ -4,14 +4,23 @@ import {existsSync,writeFileSync} from "node:fs";
 import {pubLines} from "../src/data/test5/c01.js";
 import {beats} from "../src/render/betrayal.js";
 import {hedge,hand} from "../src/data/goneToIreland/lines.js";
+import {dryTapVoiceScenes,script} from "../src/data/goneToIreland/scenes.js";
+import {sceneBook} from "../src/data/test5/scenes.js";
+import {createStory} from "../src/story/story.js";
 const voices={Jim:"wg01jRdtEcKaG8ROhVeN",Publican:"HGsYp9sNVLQiUcYSTfBy",Stranger:"6EU3dLLLYzGeNKDAlCCs",John:"1cXc44EXBUpeoGH82sY3",Melvin:"ADdNBCZBXFGCRHv3v3UM"};
+// The Dry Tap publican is not the Galway publican. Commissioner Coddington
+// is billed as Gentleman until the script identifies him.
+const dryTapVoices={Jim:voices.Jim,Publican:"dT5SO0OPYGxTs2qJ5Cg2",Trudi:"1OYA2kgM85gF2eGN8HEp",Gentleman:"Qnp3tqhQHIbPOCt45v0T"};
+const story=createStory({}), book=sceneBook(story);
 const rows=[];
-for(const [scene,lines] of [["c01",pubLines],["tragedy",beats.map(b=>b.slice(1))],["meeting",[...hedge,...hand]]]){
+const dryTap=dryTapVoiceScenes.map(id=>[id,script(id,book,story.get).rows]);
+for(const [scene,lines] of [["c01",pubLines],["tragedy",beats.map(b=>b.slice(1))],["meeting",[...hedge,...hand]],...dryTap]){
   lines.forEach(([speaker,text],i)=>{
     if(!speaker)return;
     const key=createHash("sha256").update(JSON.stringify([speaker,text])).digest("hex").slice(0,16);
-    const path="assets/audio/voices/"+scene+"/"+speaker.toLowerCase()+"-"+key+".mp3";
-    rows.push({scene,beat:i+1,speaker,text,voiceId:voices[speaker],path});
+    const dry=dryTapVoiceScenes.includes(scene);
+    const path="assets/audio/voices/"+(dry?"dry-tap":scene)+"/"+speaker.toLowerCase()+"-"+key+".mp3";
+    rows.push({scene,beat:i+1,speaker,text,voiceId:dry?dryTapVoices[speaker]:voices[speaker],path,...(dry?{modelId:"eleven_v4"}:{})});
   });
 }
 writeFileSync("assets/audio/voices/manifest.json",JSON.stringify(rows,null,2)+"\n");

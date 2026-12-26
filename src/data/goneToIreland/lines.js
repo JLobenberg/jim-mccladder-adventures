@@ -39,7 +39,8 @@ export const kindness = [
   ["Peg", "You leave it out, and they leave you alone."],
   ["Peg", "Would you do me the one kindness, sir? If you see my Colm over there, tell him the door’s not locked."],
   ["Melvin", "Two summers now. He went out to work, and ‘Ireland’ took him."],
-  ["Jim", "Melvin. I’m FROM Ireland. I’d have heard."]
+  ["Jim", "Melvin. I’m FROM Ireland. I’d have heard."],
+  ["Melvin", "Jim, we’ve been over this. It’s a story."]
 ];
 export const county = [
   ["Trudi", "They turned me back. My daughter’s getting married tomorrow. Can’t you send her the shoes?"],

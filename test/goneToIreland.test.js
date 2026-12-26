@@ -12,7 +12,7 @@ import {passageOpen,objectiveCue} from "../src/story/ledgerCompass.js";
 import {chapterLaunchUrl,resolveChapter} from "../src/data/test4ChapterRouting.js";
 import {saveKey} from "../src/save/save.js";
 import {walkable} from "./walkable.js";
-import {next,script} from "../src/data/goneToIreland/scenes.js";
+import {next,script,dryTapVoiceScenes} from "../src/data/goneToIreland/scenes.js";
 import {sceneBook} from "../src/data/test5/scenes.js";
 import {hedge,hand} from "../src/data/goneToIreland/lines.js";
 import {introductionStarts,shot} from "../src/render/introductions.js";
@@ -450,6 +450,27 @@ test("Melvin questions Jim's account on the hand panel before recognizing the se
  assert.equal(director.beat,23);
  assert.equal(story.get("t5_intro_version"),2);
  assert.deepEqual(calls,[["meeting",...rows[23]]]);
+});
+test("Dry Tap all three choice paths voice each spoken beat once, stop on advance, and preserve flags",()=>{
+ const story=createStory({}), book=sceneBook(story);
+ const all=dryTapVoiceScenes.flatMap(id=>script(id,book,story.get).rows.filter(r=>r[0]).map(r=>[id,...r]));
+ assert.equal(all.length,30);
+ for(const [scene,speaker,text] of all){
+   const clip=clips.find(c=>c.scene===scene&&c.speaker===speaker&&c.text===text);
+   assert.ok(clip,text);assert.ok(readFileSync(clip.path).length,clip.path);
+ }
+ for(const choice of [0,1,2]){
+   const calls=[];let stops=0;
+   const a=run("tap",{say:(...args)=>calls.push(args),stop:()=>stops++});
+   a.auto("publican",12,8.75,choice);
+   assert.ok(a.g("gi_tap")&&!a.g("gi_brief"));
+   a.enter("dry_tap");a.talk("publican");assert.ok(a.g("gi_brief"));
+   const expected=all.filter(row=>row[0]!=="gi_asking"||choice===2);
+   assert.deepEqual(calls,expected);
+   assert.ok(stops>=calls.length);
+   a.talk("gi_mail",3);assert.ok(a.g("co_publican"));
+   assert.deepEqual(calls,expected,"the parcel interaction is not voiced");
+ }
 });
 test("real Meeting Melvin preview advances each exact spoken beat once and stops at party join",()=>{
  const calls=[];let stops=0;

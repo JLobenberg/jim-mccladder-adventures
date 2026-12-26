@@ -527,5 +527,185 @@ export const clips = [
     "speaker": "Melvin",
     "text": "I’m dead, Jim. I take it black.",
     "path": "assets/audio/voices/meeting/melvin-5a56903f03180f3a.mp3"
+  },
+  {
+    "scene": "publican",
+    "speaker": "Trudi",
+    "text": "They turned me back. My daughter’s getting married tomorrow. Can’t you send her the shoes?",
+    "path": "assets/audio/voices/dry-tap/trudi-5acacb60e77de07e.mp3"
+  },
+  {
+    "scene": "publican",
+    "speaker": "Publican",
+    "text": "Local deliveries only now. I’m sorry.",
+    "path": "assets/audio/voices/dry-tap/publican-ac67086d7802ddf3.mp3"
+  },
+  {
+    "scene": "publican",
+    "speaker": "Jim",
+    "text": "What road’s that barrel taking out, then?",
+    "path": "assets/audio/voices/dry-tap/jim-4288861369bbc9b2.mp3"
+  },
+  {
+    "scene": "publican",
+    "speaker": "Gentleman",
+    "text": "Commercial freight. By warrant.",
+    "path": "assets/audio/voices/dry-tap/gentleman-760d40a89c5c9125.mp3"
+  },
+  {
+    "scene": "publican",
+    "speaker": "Trudi",
+    "text": "Put me down as a small barrel.",
+    "path": "assets/audio/voices/dry-tap/trudi-456e81f0605fa060.mp3"
+  },
+  {
+    "scene": "publican",
+    "speaker": "Gentleman",
+    "text": "There’s no provision for that.",
+    "path": "assets/audio/voices/dry-tap/gentleman-7d22ba88109a461e.mp3"
+  },
+  {
+    "scene": "publican",
+    "speaker": "Jim",
+    "text": "This was on a pint I had in Ireland. Do you know the mark?",
+    "path": "assets/audio/voices/dry-tap/jim-9d26b60c01d8ddb9.mp3"
+  },
+  {
+    "scene": "publican",
+    "speaker": "Publican",
+    "text": "We don’t say that one in here after dark.",
+    "path": "assets/audio/voices/dry-tap/publican-f7e9f3cb369c3d95.mp3"
+  },
+  {
+    "scene": "publican",
+    "speaker": "Jim",
+    "text": "It’s the middle of the day.",
+    "path": "assets/audio/voices/dry-tap/jim-38a977f1d77f57a4.mp3"
+  },
+  {
+    "scene": "publican",
+    "speaker": "Publican",
+    "text": "We’re not mad about it then, either.",
+    "path": "assets/audio/voices/dry-tap/publican-8c3f92c65ac51c97.mp3"
+  },
+  {
+    "scene": "publican",
+    "speaker": "Publican",
+    "text": "Ah yes. I know many people who came from ‘Ireland’. They’re all in the asylum.",
+    "path": "assets/audio/voices/dry-tap/publican-a503e47d18b2c39a.mp3"
+  },
+  {
+    "scene": "publican",
+    "speaker": "Gentleman",
+    "text": "Which county?",
+    "path": "assets/audio/voices/dry-tap/gentleman-f28447e2790d1789.mp3"
+  },
+  {
+    "scene": "gi_asking",
+    "speaker": "Gentleman",
+    "text": "The ledger.",
+    "path": "assets/audio/voices/dry-tap/gentleman-913ce1674a1d7ddc.mp3"
+  },
+  {
+    "scene": "gi_address",
+    "speaker": "Jim",
+    "text": "Jim McCladder. My usual pub in Ireland. Here, I’ll write it down.",
+    "path": "assets/audio/voices/dry-tap/jim-f2b4c50be1c5a26f.mp3"
+  },
+  {
+    "scene": "gi_address",
+    "speaker": "Gentleman",
+    "text": "I haven’t time for fairy-tale talk, sir. And how are you spelling that?",
+    "path": "assets/audio/voices/dry-tap/gentleman-359fe30966156b2c.mp3"
+  },
+  {
+    "scene": "gi_address",
+    "speaker": "Jim",
+    "text": "The way it sounds.",
+    "path": "assets/audio/voices/dry-tap/jim-4eec375f005271e3.mp3"
+  },
+  {
+    "scene": "gi_address",
+    "speaker": "Gentleman",
+    "text": "Thank you. That’s a new one to me.",
+    "path": "assets/audio/voices/dry-tap/gentleman-06695c17c0eeee8b.mp3"
+  },
+  {
+    "scene": "gi_handwriting",
+    "speaker": "Publican",
+    "text": "Do you know who you’ve just given your address to?",
+    "path": "assets/audio/voices/dry-tap/publican-038f4a196aa80118.mp3"
+  },
+  {
+    "scene": "gi_handwriting",
+    "speaker": "Jim",
+    "text": "A fella with lovely handwriting.",
+    "path": "assets/audio/voices/dry-tap/jim-70db8ac1bfffcbb5.mp3"
+  },
+  {
+    "scene": "gi_handwriting",
+    "speaker": "Publican",
+    "text": "Commissioner Sir Reginald B. Coddington.",
+    "path": "assets/audio/voices/dry-tap/publican-16cfa05594a6dabe.mp3"
+  },
+  {
+    "scene": "gi_handwriting",
+    "speaker": "Jim",
+    "text": "I saw two fellas sneaking a barrel round the back of me local. I talked about it. Then a stranger gave me a sample and I woke up in Cell 9.",
+    "path": "assets/audio/voices/dry-tap/jim-e6bd98b5c7e03264.mp3"
+  },
+  {
+    "scene": "gi_handwriting",
+    "speaker": "Jim",
+    "text": "I followed the old road out of the Temporary House. Came out through the stone arch in Barstool Meadow.",
+    "path": "assets/audio/voices/dry-tap/jim-b99b5169e5a384a3.mp3"
+  },
+  {
+    "scene": "gi_handwriting",
+    "speaker": "Publican",
+    "text": "My gran used to send us through that arch to ‘Ireland’. All we ever got was nettled.",
+    "path": "assets/audio/voices/dry-tap/publican-943a5f29d89056ba.mp3"
+  },
+  {
+    "scene": "gi_handwriting",
+    "speaker": "Publican",
+    "text": "But that’s real lead. Here, turn it over.",
+    "path": "assets/audio/voices/dry-tap/publican-1a5bb8d3a1fe0982.mp3"
+  },
+  {
+    "scene": "gi_handwriting",
+    "speaker": "Publican",
+    "text": "The Returning Hare! That’s their brewery seal. They shut before I took this place.",
+    "path": "assets/audio/voices/dry-tap/publican-34254e5e1bfbad33.mp3"
+  },
+  {
+    "scene": "gi_handwriting",
+    "speaker": "Jim",
+    "text": "If that pint brought me here, maybe another could get me home. Who’d know the recipe?",
+    "path": "assets/audio/voices/dry-tap/jim-8aab0c5f4021a48b.mp3"
+  },
+  {
+    "scene": "gi_handwriting",
+    "speaker": "Publican",
+    "text": "Mr. Farty Pants. His family brewed it. Eastern Lane, cottage by the washing.",
+    "path": "assets/audio/voices/dry-tap/publican-236dd435510ed6f6.mp3"
+  },
+  {
+    "scene": "gi_handwriting",
+    "speaker": "Jim",
+    "text": "Come again… Mr. Farty Pants? Is this a joke?",
+    "path": "assets/audio/voices/dry-tap/jim-8931c7ce56adc2f3.mp3"
+  },
+  {
+    "scene": "gi_handwriting",
+    "speaker": "Publican",
+    "text": "(Snickers.) It’s… an endearing nickname. Go talk with him. All things in due time.",
+    "path": "assets/audio/voices/dry-tap/publican-b40d9635e4ff0db8.mp3"
+  },
+  {
+    "scene": "gi_handwriting",
+    "speaker": "Publican",
+    "text": "Somebody left a parcel on the collection shelf. For whoever knows where a stamp goes. Try my sister’s postcard if you’re stuck.",
+    "path": "assets/audio/voices/dry-tap/publican-c148f4c243434df7.mp3"
   }
 ];

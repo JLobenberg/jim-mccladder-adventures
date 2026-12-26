@@ -8,6 +8,8 @@ import { needsTally } from "../test5/emptyRun.js";
 
 const jim=text=>["Jim",text], mel=text=>["Melvin",text], read=text=>["",text];
 const farty=text=>["Mr. Farty Pants",text];
+export const dryTapVoiceScenes=["publican","gi_asking","gi_address","gi_handwriting"];
+export const voiceScene=id=>id==="meeting"||dryTapVoiceScenes.includes(id)?id:null;
 export const letters=["gi_env1","gi_env2","gi_env3","gi_env4","gi_truth","gi_oak"];
 export function script(id,base,g) {
   const book={};
@@ -42,7 +44,7 @@ export function script(id,base,g) {
   add("gi_asking",[["Gentleman","The ledger."]],null,"gi_address");
   add("gi_address",[...when("gi_told_horse",read("He writes HORSE and underlines it.")),
     jim("Jim McCladder. My usual pub in Ireland. Here, I’ll write it down."),
-    ["Gentleman","And how are you spelling that?"],jim("The way it sounds."),
+    ["Gentleman","I haven’t time for fairy-tale talk, sir. And how are you spelling that?"],jim("The way it sounds."),
     ["Gentleman","Thank you. That’s a new one to me."],read("The ledger snaps shut. Nobody breathes till he’s gone.")],{gi_tap:true});
   add("gi_handwriting",[...L.handwriting,["Publican","Somebody left a parcel on the collection shelf. For whoever knows where a stamp goes. Try my sister’s postcard if you’re stuck."]],{gi_brief:true});
   add("gi_parcels",[read("Beside the shelf, a postcard. Stamp in the top right. ‘This is how you do it, you eejit.’")],null,null,
