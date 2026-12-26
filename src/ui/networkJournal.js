@@ -34,7 +34,7 @@ const STYLE = `
 #journal.network svg{display:block;width:100%;height:calc(136 * var(--unit));background:#1c352b;font-family:var(--game-font)}
 `;
 
-export function createNetworkJournal({ stage, story, device, world, room, player, valley, onClose }) {
+export function createNetworkJournal({ townEdition, stage, story, device, world, room, player, valley, onClose }) {
   const doc = stage.ownerDocument, panel = doc.createElement("div"), body = doc.createElement("section"), shade = doc.createElement("div"), style = doc.createElement("style");
   style.textContent = STYLE;
   panel.id = "journal"; panel.className = "network";
@@ -61,10 +61,10 @@ export function createNetworkJournal({ stage, story, device, world, room, player
     },
     people() {
       const now = flags(), has = readStory(story);
-      return Object.entries(CAST).filter(([id]) => known(id, now)).map(([id, p]) => ({ title: p.name, sub: p.trade,
+      return Object.entries(townEdition?.residents ?? CAST).filter(([id]) => known(id, now)).map(([id, p]) => ({ title: p.name, sub: p.trade,
         html: `<h3>${esc(p.name)}</h3><div class="meta">${esc([p.trade, p.guild].filter(Boolean).join(" · "))}</div>${paras(p.about)}<p class="tie">${esc(p.haunt)}</p>
           ${p.ties.filter(([when]) => story.matches(prefix(when))).map(([, text]) => `<p class="tie">· ${esc(text)}</p>`).join("")}
-          ${heard(id, now).map(talk => `<h4>${esc(talk.title)}</h4>${talk.lines.map(l => `<p class="said${l.who === "Jim" ? " jack" : l.who ? "" : " note"}">${l.who && l.who !== "Jim" ? `<b>${esc(l.who)}</b> ` : l.who ? "<b>Jim</b> " : ""}${esc(l.text)}</p>`).join("")}`).join("")}` }));
+          ${heard(id, now, townEdition).map(talk => `<h4>${esc(talk.title)}</h4>${talk.lines.map(l => `<p class="said${l.who === "Jim" ? " jack" : l.who ? "" : " note"}">${l.who && l.who !== "Jim" ? `<b>${esc(l.who)}</b> ` : l.who ? "<b>Jim</b> " : ""}${esc(l.text)}</p>`).join("")}`).join("")}` }));
     },
     clues() {
       const found = curios(flags()), n = found.filter(c => c.found).length;

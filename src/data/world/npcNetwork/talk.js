@@ -632,7 +632,7 @@ export const SCENES = [
         ...(has("ko_done") && has("h_eoin_hello") ? [S("Eoin", "The porridge was very thin, missus."), S("Bríd", "God forgive me, love. I didn’t know."), S("Eoin", "You weren’t to know.")] : []),
         S("Anselm", "The minute mentions three waiting below. The account’s still open. That’s all we know."),
         S("Melvin", "Would you have their names? I’ve a list, you see. Some of it’s missing."),
-        ...(has("td_done") ? [S("Lotte", "I heard them knocking, years ago. I was frightened, and I bolted the door. I’m sorry.")] : [N("Behind the bar, Lotte has gone very white. She doesn’t say why.")]),
+        ...(has("td_done") ? [S("Lotte", has.test6 && has.num("td_truth")===2 ? "It wasn’t frost. I heard knocking and bolted the door myself. I’m sorry." : "I heard them knocking, years ago. I was frightened, and I bolted the door. I’m sorry.")] : [N("Behind the bar, Lotte has gone very white. She doesn’t say why.")]),
         S("Maeve", "Then we stop the orders. Tonight."), S("Bríd", "And if there’s somebody down there now? What do they eat?"),
         { speaker: " ", text: "The whole town looks at Jim.", choices: [
           opt("Stop it all. Not one more sack.", [S("Bríd", "Then I’ll keep one by the back door. Thick. In case anybody comes up hungry."),

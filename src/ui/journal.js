@@ -298,7 +298,7 @@ export function createJournal(
           if (story.get("t5_empty_run")) main.push(outcome("The Empty Run","Nessa got her stool steadied and Odo stamped the party through as empty barrels."));
           if (["complete","north_road","standing_order"].includes(goal.roundStep))
             main.push(outcome("The Last Round", edition.context({...goal,roundStep:"complete",runContext:null},mapState,story)));
-          if (story.get("t5_trade_arrived")) main.push(outcome("The North Road","Jim and Melvin accompanied Farty to Trade Town on Guild of the Flatus business."));
+          if (story.get("t5_trade_arrived")) main.push(outcome("The North Road",edition.test6?"Jim and Melvin went to Trade Town with Farty to trace the freight and seek support for Granny’s brewery.":"Jim and Melvin accompanied Farty to Trade Town on Guild of the Flatus business."));
           if (story.get("nn_so_done")) main.push(outcome("The Standing Order","Jim showed the town its witness bills. The goods arch is still shut."));
           for (const q of sides) if (q.done) side.push(outcome(q.title, edition.context(goal,mapState,story,q)));
           el.innerHTML = questSection("primary", main.join("")) + questSection("secondary", side.join("")) ||

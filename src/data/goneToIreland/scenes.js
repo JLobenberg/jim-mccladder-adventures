@@ -13,7 +13,18 @@ export function script(id,base,g) {
   function add(key,rows,set,next,choices,cancel=false){book[key]={rows,set,next,choices,cancel};}
   function retry(key,row,next){add(key,[row],null,next);}
   const when=(flag,row)=>g(flag)?[row]:[];
-  for(const [id,text] of Object.entries({gi_visitor:"A second place set at the table.",gi_kettle:"The kettle’s on.",gi_recipe:"Gravy. Serves six or one McGuffin.",gi_bark:"Only the nail left.",gi_early:"Check the weights and the oak north of the logging camp. Then talk to Nessa.",gi_visit:"Peg’s at the Meadow Cottage.",gi_supplies:"Hops at the camp. Water at the spring. Best get both."}))add(id,[read(text)]);
+  for(const [id,text] of Object.entries({gi_visitor:"A second place set at the table.",gi_kettle:"The kettle’s on.",gi_recipe:"Gravy. Serves six or one Mr. Pants.",gi_bark:"Only the nail left.",gi_early:"Check the weights and the oak north of the logging camp. Then talk to Nessa.",gi_visit:"Peg’s at the Meadow Cottage.",gi_supplies:"Hops at the camp. Water at the spring. Best get both."}))add(id,[read(text)]);
+  if(id==="entrance"){
+    const rows=base.entrance.rows.slice();
+    rows[0]=farty("Visitors! Come in, come in! Mind the pies!");
+    rows[5]=jim("Do that again and it’ll be Mr. Banjaxed by the time I’m through with ye!");
+    return {...base.entrance,rows};
+  }
+  if(id==="north_road")return {...base.north_road,rows:[
+    farty("I’ve a petition to put to the brewers in Trade Town. For Granny’s sake. Will you come along, Jim?"),
+    jim("Aye. That brew didn’t get me home. But follow the freight and we might find where they took the lads."),
+    ...base.north_road.rows.slice(2)
+  ]};
   add("meeting",[...L.hedge,...L.hand],{...base.meeting.set,gi_hedge:true});
   add("gi_kindness",[read("A saucer of stout on every wall. On the last one, a note. FOR THE IRISH."),...L.kindness],{gi_peg:true});
   add("gi_kitchen",[
@@ -42,7 +53,7 @@ export function script(id,base,g) {
   add("gi_hat",L.hat,null,null,[ask("Give him a cabbage.","gi_coat"),...(g("gi_env3")?[ask("Give him the roofer’s bill.","gi_coat")]:[]),leave],true);
   add("gi_coat",[read("Under the hat, MON. EMPTY 19. (Barked.) DOWN. The hens keep their distance."),
     read("A bus ticket in the coat. Single."),mel("What’s a bus?"),jim("A sort of rumour. That’s Fintan Daly’s coat. He owes me a fiver."),
-    read("Jim checks the other pocket. It’s not in it."),jim("Himself and Small Eamon went missing. I made a joke about the fairies.")],{gi_env4:true,gi_coat:true});
+    read("Jim checks the other pocket. It’s not in it."),jim("First Nora and Dinny. Then himself and Small Eamon. I made a joke about the fairies.")],{gi_env4:true,gi_coat:true});
   add("gi_frame",[read("Six stamps fit the six windows. THEY WRITE IT DOWN BEFORE HAND."),mel("She always said the round only made sense if you did it in order."),
     read("Under the last stamp, in tiny writing. FRIDAY — NEXT WEEK’S LOADS. CHECK THE BOOK BETWEEN THE CHAINS.")],{gi_frame:true});
   add("gi_dermot",[["Dermot","Course I’m home. Same way I went. By barrel."],jim("I’ll have whatever he’s having.")],{gi_dermot:true});
@@ -104,15 +115,15 @@ export function script(id,base,g) {
   add("gi_sums",L.sums,null,null,[ask("Potatoes.","gi_spuds"),ask("A very large cheese.","gi_cheese"),ask("A lad of about twenty.","gi_people")]);
   retry("gi_spuds",mel("I’ve met Mark’s potatoes. They’re quieter."),"gi_sums");
   retry("gi_cheese",farty("Oh, I do hope so."),"gi_sums");
-  add("gi_people",[...when("gi_dermot",jim("By barrel. Dermot TOLD me.")),jim("They never went to Ireland. They were rolled up this road in daylight. Nobody counts an empty."),
+  add("gi_people",[...when("gi_dermot",jim("By barrel. Dermot TOLD me.")),jim("Those barrels could carry a man up this road in daylight. Nobody counts an empty."),
     mel("I didn’t count them either. It was my book, once."),jim("You were dead, Melvin."),mel("That’s no excuse.")],{gi_people:true});
   add("carter",L.nessa,null,null,[ask("To find Colm Halloran.","gi_cart"),ask("Say nothing.","gi_cart",{gi_listened:true})]);
   add("gi_cart",[["Nessa","He rode on my tailboard. Used to wait for me on that stool. He went to lift down an empty and it wouldn’t lift."],
     ["Nessa","‘There’s somebody in this one,’ he said. He thought he was being funny."],["Nessa","I told Peg it was Ireland. She was so good about it, I couldn’t stick it."],
     ...when("gi_listened",["Nessa","You’re the first that didn’t tell me it wasn’t my fault."]),["Nessa","You’d best see her at the Meadow Cottage."]],{t5_carter:true});
   add("gi_truth",[...L.peg,...when("gi_spoon_seen",jim("One’s on a nail at Odo’s gate.")),...when("read_five",jim("Somebody dug a tunnel with a spoon in Room Five.")),
-    jim("He’s not in Ireland. He’s in a locked house the far side of that arch."),["Peg","Is he well?"],jim("He hits like a mule."),["Peg","How would you know that?"],
-    jim("…I’d hit him first."),["Peg","He’d four brothers. He’ll not have minded."]],null,null,
+    jim("I reckon that spoon puts him on the same road as me. There’s a locked house beyond the arch."),["Peg","Is he well?"],jim("I wish I knew."),["Peg","You’ll tell me if you hear?"],
+    jim("I will."),["Peg","Good. Now, the letter."]],null,null,
     [ask("I’ll bring him home.","gi_promise"),ask("I can’t promise you he’ll be home.","gi_honest")]);
   add("gi_promise",[["Peg","Don’t say it unless you mean it."],jim("I mean it. I don’t know that I can. They’re two different things.")],{gi_promise:true},"gi_plate");
   add("gi_honest",[["Peg","No. Thank you for not."]],null,"gi_plate");

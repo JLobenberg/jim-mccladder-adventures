@@ -274,5 +274,5 @@ export const pipeSong = [
   ["", "Jim puts his face to the pipe, and hums him the first."],
   ["", "It stops."],
   ["", "Then it comes back, twice as loud, and just as bad. Then it’s further off. Then it’s gone."],
-  ["Jim", "…Right. Mind the step, lads."]
+  ["Jim", "…Right. Find where that pipe goes. I’m not leaving Eamon’s trail here. Mind the step, lads."]
 ];

@@ -90,7 +90,7 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
     }
     if(halls && id==="wild_wake" && g("t5_c01_first_pending"))return {...entry,rows:[
       ["Jim","Well. This isn't the pub. Where in God's name am I?"],room.plan?.prison?["Jim","Where’s the door?"]:entry.rows[1],
-      ["Jim","Ah, look at the state of me! The publican’s called me a blockhead before, but I don’t think this is what he had in mind! (Jim notices his new, decidedly blocky appearance.)"],room.plan?.prison?["Jim","Ah, shite. A bloody prison! Well, I've still me tankard and a drop left in it. Right so, let's see about getting out of here."]:entry.rows[2]
+      edition ? ["Jim","Stone walls. Iron bars. Somebody’s gone to a fair bit of trouble."] : ["Jim","Ah, look at the state of me! The publican’s called me a blockhead before, but I don’t think this is what he had in mind! (Jim notices his new, decidedly blocky appearance.)"],room.plan?.prison?["Jim","Ah, shite. A bloody prison! Well, I've still me tankard and a drop left in it. Right so, let's see about getting out of here."]:entry.rows[2]
     ]};
     return draft(id) ? {...entry,rows:pubPrelude ? pubLines : openingLines} : entry;
   }

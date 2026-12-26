@@ -120,7 +120,7 @@ export function addPrologue(world, characters = {}) {
     { ...thing("ie_homedoor", 5, 11.45, "Go home", 1.5, .7), door: { room: HOME, x: 12, y: 12.5 } },
     thing("ie_letting", 19.6, 11.5, "Look in the empty shop", 1.5, .7),
     { ...thing("ie_pubshut", 28, 11.5, "Try the pub door", 1.8, .7), hideWhen: "ie_deal" },
-    { ...thing("ie_pubdoor", 28, 11.5, "Go in for a pint", 1.8, .7), revealWhen: "ie_deal", when: { ie_deal: true },
+    { ...thing("ie_pubdoor", 28, 11.5, "Go in for a pint", 1.8, .7), revealWhen: "ie_deal", when: { ie_deal: true, ie_bus: true },
       door: { room: pub.id, x: pub.playerStart.x, y: pub.playerStart.y } },
     thing("ie_notice", 16.6, 12.5, "Read the notice board", 1.8, .7),
     thing("ie_knock", 15, 11.5, "Knock", 1.2, .7),
@@ -482,7 +482,7 @@ export function prologueNext(state, story) {
   if (room.id === HOME && !g("ie_woke")) return "ie_wake";
   if (room.id !== VILLAGE) return;
   if (!g("ie_constable") && p.x > 6.5) return "ie_constable";
-  if (g("ie_deal") && !g("ie_bus") && Math.hypot(p.x - 25.7, p.y - 13) < 3) return "ie_busman";
+  if (g("ie_deal") && !g("ie_bus") && (Math.hypot(p.x - 25.7, p.y - 13) < 3 || Math.hypot(p.x - 28, p.y - 11.5) < 3)) return "ie_busman";
 }
 
 export function prologueMarker(id, story) {
@@ -518,6 +518,7 @@ export function prologueGoal(goal, story, room) {
     return lead("ie_names", "Two good names", "Find two people to vouch for you (" + n + "/2): Aoife the baker, Hegarty the cooper or Mossie in the snug.", VILLAGE, ...target);
   }
   if (!g("ie_deal")) return lead("ie_deal", "Two good names", "Take your two names back to Mrs. Keane.", VILLAGE, "ie_keane", "Mrs. Keane");
+  if (!g("ie_bus")) return lead("ie_bus", "On the way to the pub", "Pass the man at the bus stop beside the pub.", VILLAGE, "ie_stranger", "Bus stop");
   return lead("ie_pint", "A pint to celebrate", "Go to the pub for a pint. Or tell the village your news first.", VILLAGE, "ie_pubdoor", "The pub");
 }
 function clues(g) {

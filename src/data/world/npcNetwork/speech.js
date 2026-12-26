@@ -40,15 +40,16 @@ function playable(lines, id, path = "") {
   });
 }
 
-const person = id => PEOPLE[id] ?? { beats: [], topics: SACK_TOPICS[id] ? [SACK_TOPICS[id]] : [], idle: SMALLTALK[id].map(([when, lines]) => ({ when, lines })) };
+const person = (id,edition) => (edition?.speakers ?? PEOPLE)[id] ?? { beats: [], topics: SACK_TOPICS[id] ? [SACK_TOPICS[id]] : [], idle: SMALLTALK[id].map(([when, lines]) => ({ when, lines })) };
 const scenesFor = id => SCENES.filter(s => s.who.includes(id));
 const matches = (story, when) => story.matches(own(when));
 const waiting = (story, item) => !story.get("nn_" + heardKey(item.id)) && matches(story, item.when);
 const openTopic = (story, t) => (t.keep ? matches(story, t.when) : waiting(story, t));
 
 // What one person would say if Jim spoke to them this second.
-export function resolve(id, story) {
-  const has = readStory(story), who = person(id);
+export function resolve(id, story, edition) {
+  const has = readStory(story), who = person(id,edition);
+  has.test6 = !!edition;
   const beat = scenesFor(id).find(s => waiting(story, s)) ?? who.beats.find(b => waiting(story, b));
   if (beat) return { lines: playable(linesOf(beat, has), beat.id), set: own({ ...setOf(beat, has), [heardKey(beat.id)]: true }) };
   const idle = who.idle.find(i => matches(story, i.when)), turn = story.toJSON().visits["nn_" + id] || 0;
@@ -60,7 +61,7 @@ export function resolve(id, story) {
       lines: playable(linesOf(t, has), t.id), ...(t.end ? { end: true } : { again: true }) })),
     { text: BYE, end: true }] }] };
 }
-export const conversation = (id, storyNow) => ({ choiceScope: "nn_" + id, get variants() { return [resolve(id, storyNow())]; } });
+export const conversation = (id, storyNow, edition) => ({ choiceScope: "nn_" + id, get variants() { return [resolve(id, storyNow(), edition)]; } });
 
 // ---- The mark over somebody's head --------------------------------------------
 // Main marks appear only on people Jim has been pointed at, so the town never
@@ -90,8 +91,9 @@ function spoken(lines, id, name, flags, path = "") {
     return out;
   });
 }
-export function heard(id, flags) {
-  const has = reader(flags), who = person(id), name = CAST[id]?.name ?? "";
+export function heard(id, flags, edition) {
+  const has = reader(flags), who = person(id,edition), name = CAST[id]?.name ?? "";
+  has.test6 = !!edition;
   has.mug = 1;
   return [...who.beats, ...who.topics, ...scenesFor(id)].filter(b => flags["nn_" + heardKey(b.id)])
     .map(b => ({ id: b.id, title: b.title ?? b.ask, lines: [...(b.title && !b.ask ? [] : [{ who: "Jim", text: b.ask, picked: true }]), ...spoken(replay(b, has, flags), b.id, name, flags)] }));

@@ -64,7 +64,8 @@ test("any two names get the shop, and only then does the pub open",()=>{
   }
   const door=world.ie_village.interactables.find(t=>t.id==="ie_pubdoor");
   assert.equal(createStory({}).matches(door.when),false);
-  assert.equal(createStory({ie_deal:true}).matches(door.when),true);
+  assert.equal(createStory({ie_deal:true}).matches(door.when),false);
+  assert.equal(createStory({ie_deal:true,ie_bus:true}).matches(door.when),true);
 });
 
 test("the pub door leads into the unchanged opening",()=>{
@@ -86,4 +87,17 @@ test("Dinny’s walk needs its three clues, and late visitors can still get them
 
 test("existing checkpoints stay outside the village",()=>{
   for(const [id,{save}] of Object.entries(chapters))assert.ok(!save.room.startsWith("ie_"),id);
+});
+
+test("a save approaching the pub from either side gets the bus conversation exactly once", async()=>{
+  const {prologueNext}=await import("../src/data/goneToIreland/prologue.js");
+  const state=createState(world.ie_village,defs);
+  const story=createStory({ie_constable:true,ie_deal:true});
+  for(const x of [25.7,29.5]){
+    Object.assign(state.player,{x,y:12.4});
+    assert.equal(prologueNext(state,story),"ie_busman");
+  }
+  story.apply(script("ie_busman",base,story.get).set);
+  assert.equal(prologueNext(state,story),undefined);
+  assert.ok(story.matches(world.ie_village.interactables.find(i=>i.id==="ie_pubdoor").when));
 });

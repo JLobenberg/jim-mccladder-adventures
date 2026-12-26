@@ -1,5 +1,7 @@
 // One edition of the valley. Annotate only this campaign's new registry.
 export * from "../test5/index.js";
+import * as townEdition from "./townContinuity.js";
+export { townEdition };
 import * as base from "../test5/index.js";
 import * as edition from "./scenes.js";
 import { addPrologue, prologueGoal, prologueMarker } from "./prologue.js";
@@ -9,7 +11,7 @@ export const createPerformance=options=>base.createPerformance({...options,editi
 
 export function buildTrial(save,characters,portraits){
   migrateRoad(save);
-  const w=base.buildTrial(save,characters,portraits,{commerce:true});
+  const w=base.buildTrial(save,characters,portraits,{commerce:true,townEdition});
   w.dry_arrival=dressMeadow(w.dry_arrival);
   w.dry_crossing=dressRoad(w.dry_crossing);
   // The meadow's north gate now lands at the foot of the long road.
@@ -139,6 +141,7 @@ export function syncReturnToSenderStations(state,story){
 
 export function roundGoal(story,room,pad){
   const goal=base.roundGoal(story,room,pad),g=story.get;
+  if(goal.navigation?.id==="north_road")goal.runContext="Farty needs support for Granny’s brewery. Follow the freight and ask the carters about the missing lads.";
   if(room.ireland)return prologueGoal(goal,story,room);
   // Older editions publish leads at story milestones. Only a real start
   // belongs in Six's log, before the picker, archive and town read it.
@@ -208,7 +211,7 @@ export function createNotes(world,story,options){
     if(!g("gi_slate"))return pages;
     const facts=[
       "Who poured it? A hooded man. Lovely manners. The Returning Hare’s been shut for years.",
-      g("co_friends")&&"Farty’s family brewed it. He didn’t send it.",
+      g("co_friends")&&"Farty’s family brewed it. Who’s using their mark now?",
       g("t5_package_declined")&&"Somebody knows where I’d put the fire.",
       "Who signed for me? Coddington had to ask how to spell my name.",
       g("gi_absences")&&"The stamp arrived a week before the first disappearance.",

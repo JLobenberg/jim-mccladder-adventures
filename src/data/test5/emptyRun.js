@@ -32,7 +32,7 @@ export function installRun(world,save,characters,options) {
   const streets=buildTown(characters,options);
   const interior=save?.room!=="trade_square" && Object.hasOwn(streets,save?.room);
   const townFlags=interior && !flags.nn_arrived ? {...flags,nn_arrived:true} : flags;
-  const town=dressTown(streets,townFlags);
+  const town=dressTown(streets,townFlags,options?.townEdition);
   for(const room of Object.values(town)){
     room.test5=true;
     room.cast=townFlags.nn_arrived ? village.cast.map(n=>({...n,joinedWhen:"nn_party"})) : village.cast;
@@ -51,7 +51,7 @@ export function installRun(world,save,characters,options) {
   ]};
   const square=town.trade_square;
   square.exits.push({id:"south",x:56,y:87.4,w:5,h:1.2,to:{room:"dry_forest",x:68,y:3}});
-  square.conversations.trade_square_notice_52_76.lines=["River Quay. South across the bridge for the Rotten Woods. "+(flags.nn_so_choice?"Below, in copperplate: “Mr. O’Body’s donation has been returned.”":"Toll one coin. Loose horses go free.")];
+  square.conversations.trade_square_notice_52_76.lines=["River Quay. South across the bridge for the Rotten Woods. "+(options?.townEdition && flags.nn_so_choice>1 ? "River wall fund held in reserve." : flags.nn_so_choice?"Below, in copperplate: “Mr. O’Body’s donation has been returned.”":"Toll one coin. Loose horses go free.")];
 }
 
 export function runScene(role,g) {

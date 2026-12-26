@@ -515,9 +515,9 @@ function saveNotes() {
   if (!saveProgress()) hud.say("Checkpoint unavailable. Check browser storage.", 3500);
 }
 let reading = null;
-const journal = network ? (await import("./ui/networkJournal.js")).createNetworkJournal({stage:stageEl,story,device:()=>device,world:registry,room,player:state.player,valley:()=>({goal:rivals.roundGoal(story,room,false),context:(goal,side)=>rivals.context(goal,state,story,side),notes:notes.pages()}),onClose:()=>{manualSave();compass?.journalClosed();}}) :
+const journal = network ? (await import("./ui/networkJournal.js")).createNetworkJournal({townEdition:rivals?.townEdition,stage:stageEl,story,device:()=>device,world:registry,room,player:state.player,valley:()=>({goal:rivals.roundGoal(story,room,false),context:(goal,side)=>rivals.context(goal,state,story,side),notes:notes.pages()}),onClose:()=>{manualSave();compass?.journalClosed();}}) :
   createJournal(stageEl, quests, story, resources, objective, fieldGuide, () => device,
-  storyRun || room.plan ? state : null, journalScope, () => compass?.journalClosed(), notes && {notes, context:rivals.context, step:rivals.journalStep}, roads && (()=>roads.roadMap(state,story)));
+  storyRun || room.plan ? state : null, journalScope, () => compass?.journalClosed(), notes && {notes, test6:campaign.id==="test6", context:rivals.context, step:rivals.journalStep}, roads && (()=>roads.roadMap(state,story)));
 let practice = null, skipHeld = null, requiredLesson = false;
 function skipLesson() {
   if (requiredLesson || !fieldGuide.skip()) return false;

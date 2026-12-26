@@ -47,7 +47,7 @@ export function buildTown(characters, options) {
 }
 
 // Trade Town ids kept as they are; only what's in the rooms changes.
-export function dressTown(world, flags = {}) {
+export function dressTown(world, flags = {}, edition) {
   const has = reader(flags), phase = has.phase, town = world[SQUARE], eve = phase !== DAY;
   const glows = [];
   for (const room of Object.values(world)) { room.npcs = []; room.network = { phase }; }
@@ -73,7 +73,7 @@ export function dressTown(world, flags = {}) {
   }
   function settle(room, id, at) {
     room.npcs.push({ id: "nn_" + id, person: id, name: personName(id), character: CAST[id]?.sprite ?? "villager-" + (CAST[id]?.sheet ?? NEIGHBOURS[id][1]), x: at.x, y: at.y, facing: at.facing ?? "south", dialogue: "nn_" + id });
-    say(room, "nn_" + id, conversation(id, storyNow));
+    say(room, "nn_" + id, conversation(id, storyNow, edition));
   }
 
   // ---- Doors: which are open at this hour
@@ -86,7 +86,7 @@ export function dressTown(world, flags = {}) {
   }
   town.exits = [];
   say(town, "trade_arrival", { set: own({ arrived: true }), lines: [J("Wooooow. Would ye look at the size of this place!"),
-    S("Mr. Farty Pants", "I’ll see to my guild business at the Barm House."), S("Melvin", "Carters’ Hall for me. Somebody must remember these names."),
+    S("Mr. Farty Pants", edition ? "I’ll take Granny’s petition to the Barm House." : "I’ll see to my guild business at the Barm House."), S("Melvin", "Carters’ Hall for me. Somebody must remember these names."),
     J("And who’s moving Granny’s beer?"), S("Mr. Farty Pants", "Ask Lotte in the Taproom, west side of the square. We’ll meet you there."), J("Right. The pub it is.")] });
   const board = (x, y, text) => say(town, "trade_square_notice_" + x + "_" + y, [text]);
   board(53, 49, "Market Square. Scales, straight ahead. Taproom, west. Bakehouse, east. ");
