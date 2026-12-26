@@ -105,3 +105,11 @@ Player physically recognizes the Irish knot, ties freight to Trade Town, quietly
 - No recorded pub or John's Tragedy line changes. Verify current actor presence, scene props (scarecrow, six casks) and current actual layout before implementing. Reuse props or reword descriptions to match art.
 - Claude did not play the game or test changes; these are writing/programming proposals.
 - Claude's recommendation: allow Halls before hops/water, because rescue should be primary. This is the riskiest change, and needs independent regression checks. Other subproposals work if this one is deferred.
+
+
+## Test 6 implementation notes
+
+- The drayman is optional, with two state-aware visits; no quest, currency or reward is attached.
+- Fintan's coat is discovered while searching the nest and adjacent existing fence in the Common Fields (the fence substitutes for a new scarecrow prop). The separate hat/envelope remains optional, including for prior saves.
+- The office notice remains readable but no longer blocks the clerk. Odo accepts three different casks; old saves already at three also advance. Halls rescue takes precedence over gathering the ingredients, which remain required for the brew afterward.
+- Lotte now sends Jim to Róisín first. Her existing cask and a narrated rope demonstration supply the recognizable knot; the choice changes Jim’s approach, not whether he learns the clue. Both choices unlock the surrounding supplier leads. No new art, voices, or Test 5 dialogue were added.

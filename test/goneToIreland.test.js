@@ -84,14 +84,15 @@ test("Melvin and Peg unlock the north road, pub post is retryable",()=>{
   b.enter("dry_workshop_ne");b.talk("villager-tradesman");assert.ok(b.g("gi_env2"));
 });
 const scene=(a,id)=>game.stationScene([...a.room.npcs,...a.room.interactables].find(t=>t.id===id),a.story);
-test("shortcut plays the investigation: two pages, the notice, then evidence in either order",()=>{
+test("shortcut plays the investigation: two pages, optional notice, then evidence in either order",()=>{
   for(const flip of [false,true]){
     const a=run("investigation");
     assert.equal(a.g("t5_leaf"),0);a.goal("gi_register");
     a.talk("search",0,0,2); // inward, outward, close
-    assert.equal(a.g("t5_leaf"),2);a.goal("gi_notice");
-    assert.equal(scene(a,"search"),"gi_pointNotice");
-    a.talk("gi_notice");a.goal("gi_clerk");a.talk("search");assert.ok(a.g("gi_inspect"));
+    assert.equal(a.g("t5_leaf"),2);a.goal("gi_clerk");
+    assert.equal(scene(a,"search"),"gi_clerk");
+    if(flip)a.talk("gi_notice"); else assert.ok(!a.g("gi_finding"));
+    a.goal("gi_clerk");a.talk("search");assert.ok(a.g("gi_inspect"));
     a.talk("search");assert.ok(!a.g("co_route"),"nothing to show yet");
     for(const id of flip?["gi_stampbox","gi_absbook"]:["gi_absbook","gi_stampbox"])a.talk(id);
     a.talk("gi_hook");
@@ -125,10 +126,10 @@ test("a load is counted once, the oak in either order, Peg, tally and wrong stam
     const a=run("woods");a.goal("gi_weigh");
     function oak(){a.talk("gi_tree",0,1,early?0:1);}
     if(early)oak();
-    a.talk("odo");a.talk("odo",0,0,1,2,3,0);assert.equal(a.g("gi_knocks"),3);
+    a.talk("odo");a.talk("odo",0,0,1,2);assert.equal(a.g("gi_knocks"),3);
     if(!early){a.goal("gi_oak");oak();}
     a.auto("gi_sums",40,55,0,1,2);
-    a.story.apply({forest_camp:true});a.talk("forest-load");a.talk("forest-shrine");
+    if(early){a.story.apply({forest_camp:true});a.talk("forest-load");a.talk("forest-shrine");}
     a.enter("dry_arrival");a.goal("carter");a.talk("nessa",1);a.goal("gi_truth");
     a.talk("dry-stool");assert.ok(!a.g("t5_brass"));
     a.enter("dry_meadow_cottage");a.talk("villager-elder-woman",+early);
@@ -136,6 +137,7 @@ test("a load is counted once, the oak in either order, Peg, tally and wrong stam
     assert.equal(game.stationScene(a.room.npcs.find(n=>n.run==="nessa"),a.story),"ride");
     a.enter("dry_forest");a.talk("odo",0,1);
     assert.ok(a.g("t5_empty_run"));a.auto("offer",78,18);assert.ok(passageOpen(a.room.exits.find(e=>e.id==="east"),a.story));
+    if(!early){assert.ok(!a.g("round_hops")&&!a.g("round_water"));a.enter("uw_1");assert.ok(a.g("co_route"));}
   }
 });
 test("both counterweights, all three Thursday choices and onward passage",()=>{
@@ -415,4 +417,25 @@ test("real Meeting Melvin preview advances each exact spoken beat once and stops
  assert.ok(a.g("co_seal"));
  assert.deepEqual(calls,[...hedge,...hand].map(row=>["meeting",...row]));
  assert.equal(stops,calls.length);
+});
+
+test("Drayman gives two optional conversations and no reward or compulsory quest",()=>{
+ const a=run("woods");a.enter("dry_crossing");
+ a.story.apply({co_affliction:true,co_friends:true,gi_people:false});
+ a.talk("gi_way_drayman");assert.ok(a.g("gi_way_drayman_met"));assert.ok(!a.g("gi_way_drayman_told"));
+ a.talk("gi_way_drayman");assert.ok(!a.g("gi_way_drayman_told"));
+ a.story.apply({gi_people:true});a.talk("gi_way_drayman");assert.ok(a.g("gi_way_drayman_told"));
+ const b=run("woods");b.enter("dry_crossing");b.story.apply({co_affliction:false});b.talk("gi_way_drayman");assert.ok(!b.g("gi_way_drayman_met"));
+});
+test("three measured loads unblock a legacy save without counting again",()=>{
+ const a=run("woods");a.story.apply({gi_odo:true,gi_knocks:3,gi_test0:true,gi_test1:true,gi_test2:true,gi_bank:true});
+ a.talk("odo",0);assert.equal(a.g("gi_knocks"),3);assert.ok(a.g("gi_trudi"));
+});
+
+test("mandatory field nest reveals Fintan’s coat; legacy recipe can still find it",()=>{
+ const a=run("investigation");a.story.apply({co_recipe:false,gi_coat:false,co_fields_clear:true});a.enter("dry_fields");
+ a.talk("nest");assert.ok(a.g("co_recipe")&&a.g("gi_coat"));assert.ok(!a.g("gi_env4"));
+ a.talk("nest",0);assert.ok(a.g("gi_env4"));
+ const old=run("investigation");old.story.apply({co_recipe:true,gi_coat:false});old.enter("dry_fields");
+ old.talk("nest",0);assert.ok(old.g("gi_coat"));
 });

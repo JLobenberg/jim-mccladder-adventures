@@ -74,6 +74,9 @@ export function marker(id, story, showOffers=false) {
   if (!CAST[id]) return null;
   if (!get("so_start")) return id === "lotte" ? "main" : null;
   const items = [...scenesFor(id).filter(s => waiting(story, s)), ...person(id).beats.filter(b => waiting(story, b)), ...person(id).topics.filter(t => !t.quiet && openTopic(story, t))].filter(i => i.q);
+  // Test 6's showOffers mode must not advertise supplier topics before
+  // Róisín even when an independent side job names them.
+  if(showOffers&&!get("so_casks")&&id!=="roisin")for(let i=items.length-1;i>=0;i--)if(items[i].q==="so"&&LEAD.test(items[i].id))items.splice(i,1);
   if (items.some(i => i.q === "so" && (!LEAD.test(i.id) || (get("ld_" + id) && !get("so_four"))))) return "main";
   if (showOffers && items.some(i => i.q !== "so" && i.set?.[i.q+"_start"] &&
       !get(i.q+"_start") && !get(i.q+"_done"))) return "offer";

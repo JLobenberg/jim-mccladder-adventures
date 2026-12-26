@@ -10,18 +10,20 @@ function target(room, id, label) {
   return {room, id, label, target:id};
 }
 
-function taste(story, main) {
+function taste(story, main, goal) {
   const {get} = story;
   if (!get("tc3_bitter_accepted")) return;
   if (get("tc3_bitter_book")) return target("dry_tap", "mike-mcgurk", "Brewers’ table");
-  // The road needs both ingredients, in either order. Never point at
-  // the closed freight entrance or reveal later steps of the investigation.
-  if (!story.matches(freightAccess)) {
+  // Test 6 follows the rescue before collecting brewing ingredients. The
+  // older routes still require both, and keep the same early side-quest help.
+  if(goal?.ingredientsOptional&&!get("co_route"))return main;
+  if(goal?.ingredientsOptional&&!get("t5_empty_run")&&!get("visited_underworks")&&!get("co_manifest"))return main;
+  if (!goal?.ingredientsOptional&&!story.matches(freightAccess)) {
     if (!get("co_route")) return main;
     if (!get("round_hops")) return target("dry_forest", "forest-load", get("forest_camp") ? "Logging cart" : "Logging camp");
     return target("dry_forest", "forest-shrine", "Woodland spring");
   }
-  if (main?.emptyRun || main?.id === "t5_freight_road") return main;
+  if ((!goal?.ingredientsOptional && main?.emptyRun) || main?.id === "t5_freight_road") return main;
   if (get("tc3_bitter_fight")) return target("uw_1", "tc3_bitter_locker", "Tasting locker");
   if (get("tc3_bitter_calibrated")) return target("uw_1", "tc3_bitter_steward", "Gallery steward");
   if (get("tc3_bitter_clue")) return target("uw_1", "tc3_bitter_cask", "Tasting cask");
@@ -114,7 +116,7 @@ export function questSelection(goal, story) {
   const sides = (goal.sides || []).map(q => {
     const route = routes[q.id];
     if (!route || q.done) return q;
-    const navigation = route.next(story, goal.navigation);
+    const navigation = route.next(story, goal.navigation, goal);
     if (!navigation) return q; // A lead, not an accepted quest.
     return { ...q, trackingId:route.trackingId, navigation };
   });

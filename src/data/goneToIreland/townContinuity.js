@@ -1,6 +1,6 @@
 // Test 6 shares topic IDs, choices and receipts with the older town. Keep
 // alternate wording on the same records for live speech and People rereads.
-import { PEOPLE, J } from "../world/npcNetwork/talk.js";
+import { PEOPLE, J, N } from "../world/npcNetwork/talk.js";
 import { CAST } from "../world/npcNetwork/cast.js";
 
 export const residents = {
@@ -13,8 +13,25 @@ export const residents = {
 const changes = {
   greta_seal: {lines:["The Returning Hare! Only a small house, but LOVELY beer! I cried when they shut!",
     J("Their brewer’s grandson came in with me."), "I know he did! I heard him from here!"]},
-  roisin_seal: {lines:["The Returning Hare! Gran made the casks for that brewery. Said it meant they’d come home.",
-    ...PEOPLE.roisin.topics.find(t=>t.id==="roisin_seal").lines.slice(1)]},
+  lotte_hello: {set:{so_start:true,ld_roisin:true},lines:[
+    ...PEOPLE.lotte.beats.find(t=>t.id==="lotte_hello").lines.slice(0,-1),
+    "Try Róisín first. She makes the barrels, down in Coopers’ Court. Then Bríd at the grocer’s, or Ida at the toll. Did you eat yet?"]},
+  roisin_seal: {when:{so_start:true},set:{so_casks:true,ld_brid:true,ld_ida:true,ld_fritz:true},lines:[
+    "The Returning Hare! Gran made the casks for that brewery. Said it meant they’d come home.",
+    J("Who’s paying for them now?"),"Mr. O’Body! Six small ones a month! Here, I’ll show you how he has us rope them together.",
+    // Use her existing cooper’s cask and a narrated demonstration, which
+    // works even when she is talking at the Taproom instead of her shop.
+    N("She makes a small ring in a length of rope. One loose end, the same knot around every cask."),
+    {text:"Mind the loose end!",choices:[
+      {text:"Pull it.",lines:[N("One pull. The whole knot comes free.")],set:{qm_knot:true}},
+      {text:"What happens if you pull it?",lines:["This!",N("One pull. The whole knot comes free.")],set:{qm_knot:true}}
+    ]},
+    J("I know that knot. I saw it round a barrel behind my local."),"In IRELAND?",
+    J("I told the whole bar about it. Then I woke up here."),
+    "It only came this spring! He sent a drawing! Gran said never tie up a hare, but he pays in advance.",
+    "So they DO get there! And not one’s ever come home?",J("No. I came instead."),
+    N("She looks him over, the way she’d look at a cask."),"…You’ve held up very well.",
+    J("Who comes for them?"),"Fritz’s porters. After dark. I never look. It’s bad luck."]},
   farty_hello: {title:"Granny’s petition",lines:["Jim! I’ve filed my petition for Granny’s brewery.", J("In triplicate?"), "Downwind."]},
   farty_business: {ask:"How’s the petition going?"}
 };
@@ -30,7 +47,11 @@ const aftermath = {
   fritz:["I read it this time, all of it, and I didn’t sign!","I signed for the usual weight. There’s no column for a note.","I signed at the usual hour. Maeve’s got the time to the minute."],
   niamh:["No loading tonight. We’re watching the gate instead.","We loaded the one with the threads last. First off the cart.","Usual load, usual hour. This time we’ve got eyes on the road."]
 };
-const revise = t => changes[t.id] ? {...t,...changes[t.id]} : t;
+const suppliers=new Set(["brid_seal","ida_seal","gert_seal","elsa_seal","fritz_seal","niamh_seal"]);
+const revise = t => changes[t.id] ? {...t,...changes[t.id]} :
+  // Only Test 6's first lead is ordered. Side jobs, and all supplier choices
+  // after the knot, are unchanged.
+  suppliers.has(t.id)?{...t,when:{...t.when,so_casks:true}}:t;
 export const speakers = Object.fromEntries(Object.entries(PEOPLE).map(([id,p])=>[id,{
   ...p, beats:p.beats.map(revise), topics:p.topics.map(revise),
   idle:[...(aftermath[id]??[]).map((text,i)=>({when:{so_done:true,so_choice:i+1},lines:[text]})),...p.idle]

@@ -3,6 +3,8 @@ export * from "../test5/index.js";
 import * as townEdition from "./townContinuity.js";
 export { townEdition };
 import * as base from "../test5/index.js";
+import { needsTally } from "../test5/emptyRun.js";
+import { townJob } from "../world/npcNetwork/town.js";
 import * as edition from "./scenes.js";
 import { addPrologue, prologueGoal, prologueMarker } from "./prologue.js";
 import { dressMeadow, dressRoad, migrateRoad } from "./countryRoad.js";
@@ -18,6 +20,12 @@ export function buildTrial(save,characters,portraits){
   const up=w.dry_arrival.exits.find(e=>e.id==="north");
   up.to={...up.to,y:w.dry_crossing.spawns.south.y};
   const {dry_arrival:meadow,dry_forest:woods,uw_1:hall}=w;
+  // These are brew ingredients, not the price of admission to the prison.
+  // The mayor’s route, return-empty tally and representative still gate the road.
+  const east=woods.exits.find(e=>e.id==="east");
+  delete east.when.round_hops;
+  delete east.when.round_water;
+  east.lockedMessage="Empty runs only. Check the slate for Odo’s terms.";
   function lock(room,id,flag,lockedMessage){
     const exit=room.exits.find(e=>e.id===id);
     exit.when={...exit.when,[flag]:true};
@@ -36,6 +44,9 @@ export function buildTrial(save,characters,portraits){
   const tap=w.dry_tap;
   tap.props.find(p=>p.art==="barrel-pair"&&p.x===20).y=13.5;
   station(tap,"gi_mail",19.5,4.3,"Sort the post");
+  // The recipe is mandatory; its coat clue has no extra lock. Preserve the
+  // original station and collision rather than inventing a new scarecrow.
+  w.dry_fields.interactables.find(t=>t.id==="nest").prompt="Search the nest and fence";
   const {dry_office:office}=w;
   for(const [id,art,x,y,prompt] of [
     ["gi_records","office-register",8,9,"Read the freight register"],
@@ -53,8 +64,6 @@ export function buildTrial(save,characters,portraits){
   return addPrologue(w,characters);
 }
 
-// Saves from before the notice had already read the finding as the fourth paper.
-const noticeSeen=g=>g("gi_finding")||g("t5_leaf")>=4;
 export function stationScene(t,story){
   const g=story.get,key=t.dialogue??t.id;
   if(t.door)return null;
@@ -82,19 +91,19 @@ export function stationScene(t,story){
   // The counter (where the mayor is reachable) moves the case on once the two
   // pages are read. The register on its stand always opens the records.
   if(!g("co_route")&&g("co_recipe")&&g("t5_search")&&(key==="search"||key==="mayor"))
-    return g("t5_leaf")<2?"desk_menu":!noticeSeen(g)?"gi_pointNotice":!g("gi_inspect")?"gi_clerk":"gi_compare";
-  if(!g("t5_empty_run")){
+    return g("t5_leaf")<2?"desk_menu":!g("gi_inspect")?"gi_clerk":"gi_compare";
+  if(needsTally(g)){
     if(t.run==="stool"&&g("co_seal")&&!g("t5_brass"))return g("gi_truth")?"take_brass":"gi_stool";
     if(t.run==="nessa")return !g("gi_people")?"gi_early":!g("t5_carter")?"carter":!g("gi_truth")?"gi_visit":
       !g("t5_brass")?"stool_hint":!g("gi_ride")?"gi_road":"ride";
     if(t.run==="odo")return !g("gi_odo")?"gi_weigh":!g("gi_trudi")?"gi_dial":
-      !g("gi_ride")?"gi_early":!g("round_hops")||!g("round_water")?"gi_supplies":"stamp";
+      !g("gi_ride")?"gi_early":"stamp";
   }
   return base.stationScene(t,story);
 }
 
 const prompts={gi_handwriting:"Ask about the stranger",gi_parcels:"Sort the post",gi_weigh:"Ask about empties",
-  gi_clerk:"Ask about the clerk",gi_compare:"Show the evidence",desk_menu:"Read the freight register",gi_pointNotice:"Ask about the lift",
+  gi_clerk:"Ask about the clerk",gi_compare:"Show the evidence",desk_menu:"Read the freight register",
   gi_coatCheck:"Look at the coat",gi_absences:"Read the absence book",gi_docket:"Open the stamp box",gi_notice:"Read the Commission notice",gi_truth:"Show Peg the letter",
   gi_dial:"Weigh the casks",gi_road:"Bring Nessa the tally",gi_frame:"Fit the stamps",gi_ledger:"Check Odo’s book",
   gi_toast:"Raise a toast",gi_hat:"Inspect the paper hat",gi_pipe:"Ask about the washer",gi_board:"Check the board"};
@@ -115,7 +124,7 @@ export function sideOffer(t,s){
 export function questMarker(t,s,state){
   const id=stationScene(t,s);
   if(id?.startsWith("ie_"))return prologueMarker(id,s);
-  if(["gi_handwriting","gi_parcels","gi_clerk","gi_pointNotice","gi_compare","gi_truth","gi_weigh","gi_dial","gi_road","carter","stamp"].includes(id))return "main";
+  if(["gi_handwriting","gi_parcels","gi_clerk","gi_compare","gi_truth","gi_weigh","gi_dial","gi_road","carter","stamp"].includes(id))return "main";
   // The toast can occupy Mike's conversation. Mark still offers the dispute.
   if(t.id==="mark-mcflurp" && id==="dispute" && s.get("gi_slate")&&!s.get("gi_env1"))return "side";
   if(id==="laundry" || id==="hare")return "side";
@@ -135,12 +144,20 @@ export function syncReturnToSenderStations(state,story){
     const mail=state.room.interactables.find(t=>t.id==="gi_mail");
     if(mail&&stationScene(mail,story))state.interactables.push(mail);
   }
-  if(state.room.id==="dry_forest"&&!story.get("t5_empty_run"))
-    state.room.exits.find(e=>e.id==="east").lockedMessage="Empty runs only. Check the slate for Odo’s terms.";
+  if(state.room.id==="dry_forest"){
+    const g=story.get,east=state.room.exits.find(e=>e.id==="east");
+    east.lockedMessage=!g("co_route")?"Speak to the mayor at the Village Office first.":needsTally(g)?
+      "Empty runs only. Check the slate for Odo’s terms.":"The representative is waiting by the freight road.";
+  }
 }
 
 export function roundGoal(story,room,pad){
   const goal=base.roundGoal(story,room,pad),g=story.get;
+  goal.ingredientsOptional=true;
+  if(goal.roundStep==="standing_order"){
+    const job=townJob(story,true);
+    Object.assign(goal,{title:job.title,task:job.task,runContext:job.summary,text:(room.tradeVisit?"":"Back up the north road to Trade Town. ")+job.task});
+  }
   if(goal.navigation?.id==="north_road")goal.runContext="Farty needs support for Granny’s brewery. Follow the freight and ask the carters about the missing lads.";
   if(room.ireland)return prologueGoal(goal,story,room);
   // Older editions publish leads at story milestones. Only a real start
@@ -162,6 +179,12 @@ export function roundGoal(story,room,pad){
     goal.clues.push("Jim’s slate · Who poured it? Who signed for me? Who else?",
       g("gi_frame")?"THEY WRITE IT DOWN BEFORE HAND":count===6?"Fit the six stamps at the Dry Tap shelf.":count+"/6 backs · Tap, workshop, cottage, fields, meadow, oak.");
   }
+  if(g("co_recipe")&&!g("co_manifest")&&(!g("round_hops")||!g("round_water"))){
+    goal.clues.push("Granny’s list (optional for now) · "+[!g("round_hops")&&"wild hops at the logging camp",!g("round_water")&&"spring water at the shrine"].filter(Boolean).join(" and ")+". Before the Halls or after.");
+  }
+  const taste=goal.sides?.find(q=>q.id==="taste");
+  if(taste&&g("tc3_bitter_accepted")&&!g("tc3_bitter_book")&&g("co_route"))
+    taste.text=needsTally(g)?"Open the freight road with Odo before looking for the tasting locker.":g("tc3_bitter_calibrated")&&!g("tc3_bitter_fight")?"Get past the tasting steward.":g("tc3_bitter_fight")?"Inspect the tasting locker at the west end of the gallery.":g("tc3_bitter_seen_gauge")?"Find the tasting docket and reach the west gallery.":"Receiving Halls · inspect the tasting sign on Survey’s south wall.";
   if(g("co_seal")&&!g("gi_peg"))return lead("gi_peg","The saucers","Follow the north road in Barstool Meadow.","Melvin thinks Ireland takes people.","dry_arrival","dry-north-sign","North road");
   if(g("gi_tap")&&!g("co_publican"))return g("gi_brief")?
     lead("gi_post","The last post","Check the right-hand shelf at the Dry Tap. Match the stamp to the postcard.","A parcel for anyone who knows how to post one.","dry_tap","gi_mail","Shelf"):
@@ -170,24 +193,45 @@ export function roundGoal(story,room,pad){
     const at=(id,text,target,label,heading="Gone to Ireland")=>lead(id,heading,text,
       "Granny’s jug is in the register. The office clerk isn’t anywhere.","dry_office",target,label);
     if(g("t5_leaf")<2)return at("gi_register",g("t5_leaf")?"Check the outward book at the register desk.":"Match Granny’s number at the register desk.","search","Register","The missing jug");
-    if(!noticeSeen(g))return at("gi_notice","Read the Commission’s notice on the office wall.","gi_notice","Notice","The missing jug");
     if(!g("gi_inspect"))return at("gi_clerk","Ask the mayor about the missing clerk.","search","Mayor");
     if(!g("gi_names")&&!g("gi_clerk"))return at("gi_clerk","Look through what the clerk left behind.","gi_absbook","Absence book");
     if(!g("gi_date")&&!g("gi_clerk"))return at("gi_clerk","Find out where the mayor’s stamp came from.","gi_stampbox","Stamp box");
     return at("gi_clerk","Show the mayor two things that can’t both make sense.","search","Mayor");
   }
-  if(g("co_route")&&!g("t5_empty_run")){
+  if(needsTally(g)){
     const woods="dry_forest", meadow="dry_arrival";
-    if(!g("gi_trudi"))return lead("gi_weigh","Return empty",g("gi_odo")?"Weigh four different casks at Odo’s scales.":"Ask Odo about empties at the southern fork in the Rotten Woods.",
-      "Granny’s jug is below the freight gate. Empties pass free.","dry_forest","odo","Odo");
+    if(!g("gi_trudi"))return lead("gi_weigh","Return empty",g("gi_odo")?"Weigh three different casks at Odo’s scales.":"Ask Odo about empties at the southern fork in the Rotten Woods.",
+      g("gi_coat")?"Fintan’s coat is on a fence. Fintan isn’t. Everything on this road goes past Odo.":"Granny’s jug is below the freight gate. Empties pass free.","dry_forest","odo","Odo");
     if(!g("gi_oak"))return lead("gi_oak","M. · Dry side","Search the oak north of the logging camp in the Rotten Woods.","Trudi proved that an empty can answer back.",woods,"gi_tree","Dry oak");
-    if(!g("round_hops")||!g("round_water"))return lead("gi_supplies","Granny’s list",!g("round_hops")?"Collect wild hops at the logging camp.":"Fill the bottle at the northern spring.",
-      "Bring the ingredients back while we’re in the Woods.",woods,!g("round_hops")?"forest-load":"forest-shrine","Ingredients");
     if(!g("t5_carter"))return lead("carter","The tailboard","Ask Nessa about Colm in northern Barstool Meadow.","The empties weigh too much. Who drove the cart?",meadow,"nessa","Nessa");
     if(!g("gi_truth"))return lead("gi_truth","Two spoons","Visit Peg in the Meadow Cottage.","Nessa told Peg it was Ireland. The letters say otherwise.","dry_meadow_cottage","villager-elder-woman","Peg");
     if(!g("t5_brass"))return lead("take_brass","A wobble","Lift the stool in southern Barstool Meadow.","Peg knows where the brass tally is.",meadow,"dry-stool","Stool");
     if(!g("gi_ride"))return lead("gi_road","The one road","Return the tally to Nessa in the Meadow.","Tell her Peg’s put the kettle on.",meadow,"nessa","Nessa");
-    return lead("stamp","Return empty","Ride with Nessa or walk to Odo. Stamp the tally at the southern fork.","Notch down for empties.",woods,"odo","Odo");
+    return lead("stamp","Return empty","Ride with Nessa or walk to Odo. Stamp the tally at the southern fork.","Colm went in as an empty. So will we. Notch down.",woods,"odo","Odo");
+  }
+  // The base brewery objective normally orders ingredients before the lift.
+  // Keep its real facts and side quests, but direct Test 6 to the prison first.
+  if(g("co_route")&&!g("co_manifest")&&(!g("round_hops")||!g("round_water"))){
+    goal.roundStep="co_manifest";
+    goal.runHeading="The Great Freight Lift";
+    goal.runContext="People went down as empty loads. Follow the freight and recover the serving jug.";
+    goal.navigation=!g("t5_package_declined")&&!g("visited_underworks")&&!g("uw_complete")?
+      {id:"t5_freight_road",room:"dry_forest",label:"Eastern freight road"}:
+      {id:"co_manifest",room:g("uw_seal")?"uw_1":g("uw_regulator")?"uw_3":g("uw_twin")?"uw_2":"uw_1"};
+    goal.text=g("uw_complete")?(g("t5_examined")?"Unfold the slip at the freight lift.":"Inspect the jug on the platform."):
+      g("uw_seal")?"Return to the Great Freight Lift with the Seal.":
+      g("uw_regulator")?(g("uw_oath")?"Claim the Freight Warden’s Seal.":"Read the dispatch reliefs. Open the Warden’s Vault."):
+      g("uw_pressure")?"Get past the Shift Foreman.":g("uw_twin")?"Restore the safe return. Check the pump circuit and freight scales.":
+      g("visited_underworks")?"Inspect the lift socket and the Twin Gate.":"Follow the eastern freight road in the Woods. Restore the lift to recover Granny’s jug.";
+    goal.task=goal.text;
+    goal.local=room.id==="uw_1"&&!g("uw_twin")?(g("uw_hook")?"Twin Gate • Wheel":g("uw_wheel")?"Twin Gate • Hook":"Two marks. Two catches."):
+      room.id==="uw_2"&&!g("uw_pressure")?(g("uw_drain")?"Return clear. The pointer won’t hold. Check the east freight scales.":g("uw_feed")?"Turn the drain crank by the wheel.":g("uw_balance")?"Pointer steady. Return still flooded. Trace the west supply.":"Check the pump circuit and freight scales."):undefined;
+  }
+  if(g("co_manifest")&&!g("co_brew")&&(!g("round_hops")||!g("round_water"))){
+    const hops=!g("round_hops");
+    return lead(hops?"round_hops":"round_water","Granny’s list",hops?"Collect wild hops at the logging camp in the Rotten Woods.":"Fill the bottle at the shrine north of the logging camp.",
+      "The jug is recovered. Before we brew, Granny’s list still needs "+[hops&&"wild hops",!g("round_water")&&"spring water"].filter(Boolean).join(" and ")+".",
+      "dry_forest",hops?"forest-load":"forest-shrine",hops?"Logging cart":"Woodland spring");
   }
   if(room.id==="uw_1"&&g("uw_twin")&&!g("gi_moved"))return lead("gi_book","Thursday",
     g("gi_book")?"Follow the pipes to the northeast stairs.":"Read the hanging book under the Twin Gate in the north.",
@@ -196,10 +240,10 @@ export function roundGoal(story,room,pad){
 }
 export function puzzleHelp(room,g,p){
   if(room.id==="dry_tap"&&g("gi_brief")&&!g("gi_post"))return ["Post","Check the sister’s postcard.","The stamp belongs at the top right."];
-  if(room.id==="dry_forest"&&g("gi_ride")&&!g("t5_empty_run"))return ["Odo’s stamp","Think of how an empty gets in.","Slide it in notch down."];
+  if(room.id==="dry_forest"&&g("gi_ride")&&needsTally(g))return ["Odo’s stamp","Think of how an empty gets in.","Slide it in notch down."];
   if(room.id==="dry_forest"&&g("gi_trudi")&&!g("gi_oak"))return ["Dry oak","Look north of the logging camp.","Try the bare roots, away from the mushrooms."];
   if(room.id==="dry_office"&&g("gi_inspect")&&!g("co_route"))return ["Missing clerk","Two things the clerk left have dates on them.","Put the absence book beside the stamp docket and see which came first."];
-  if(room.id==="dry_forest"&&g("gi_odo")&&!g("gi_trudi"))return ["Weighing","Change banks for three more casks.","Try four different numbers."];
+  if(room.id==="dry_forest"&&g("gi_odo")&&!g("gi_trudi"))return ["Weighing","Listen to the rims as you knock.","Try all three different casks."];
   return base.puzzleHelp(room,g,p);
 }
 
@@ -217,6 +261,7 @@ export function createNotes(world,story,options){
       g("gi_absences")&&"The stamp arrived a week before the first disappearance.",
       g("gi_book")&&"Last Thursday. Delivered through the pub floor. Fourteen stone of me.",
       "Who else? Two lads missing by the old road.",
+      g("gi_coat")&&"Fintan Daly’s coat was at the Common Fields. Bus ticket, single. Where is Fintan?",
       g("gi_truth")&&"Colm Halloran. His mother’s keeping his supper warm.",
       g("gi_caps")&&"Fintan and Small Eamon. Both caps on the Hook.",
       g("gi_moved")&&"Small Eamon’s alive. I know that voice.",

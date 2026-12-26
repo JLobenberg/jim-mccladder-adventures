@@ -207,7 +207,27 @@ export function wayScenes(add, g) {
     add(id, [say("", first)], { [flag]: true, schnitzel_coin: { add: 3 } });
   one("gi_way_waller", "Waller", "One stone a day. Any faster and it thinks you’re in a hurry.");
   one("gi_way_picker", "Hop Picker", "These go up to the Dry Tap. Mind the hens at the old toll.");
-  one("gi_way_drayman", "Old Drayman", "Carted beer up this road thirty years. It was all uphill, both ways.");
+  // Melvin joins before the north road opens; old starts without him retain the bark.
+  if(g("co_manifest")||!g("co_affliction"))one("gi_way_drayman","Old Drayman","Carted beer up this road thirty years. It was all uphill, both ways.");
+  else if(!g("gi_way_drayman_met"))add("gi_way_drayman",[
+    say("Old Drayman","Carted beer up this road thirty years. It was all uphill, both ways."),
+    say("Jim","And who carts it now?"),
+    say("Old Drayman","The company. Empties, mostly. You’ll have crossed the ruts by the old cart."),
+    say("Jim","I nearly lost a boot in one. That’s a fierce weight of nothing."),
+    say("Old Drayman","We’d a checker, in my day. Two knocks on every full one. Waved the empties by. We all did."),
+    say("","Melvin has just knocked twice on the pie table. He looks at his hand."),
+    say("Melvin","What became of him?"),
+    say("Old Drayman","Stopped coming. I supposed he’d found something better."),
+    say("Melvin","…I do hope so.")
+  ],{gi_way_drayman_met:true});
+  else if(g("gi_people")&&g("co_friends")&&!g("gi_ride")&&!g("gi_way_drayman_told"))add("gi_way_drayman",[
+    say("Melvin","That checker. Did he ever look inside an empty?"),
+    say("Old Drayman","Never. None of us did. Grand fella, though. Never took a drink. Tea. Black."),
+    say("","Melvin straightens what’s left of his collar."),
+    say("Mr. Farty Pants","I’d have given that man a pie."),
+    say("Melvin","He’d have enjoyed that.")
+  ],{gi_way_drayman_told:true});
+  else one("gi_way_drayman","Old Drayman","Two knocks. You’d set your watch by him.");
   one("gi_way_stones", "", "Old stones, facing the arch. Somebody wanted to see who came out.");
   one("gi_way_picnic", "Melvin", "Laid for four. Nobody’s sat down in a while.");
   one("gi_way_hops", "", "HOPS FOR THE VILLAGE. Over the bridge, past the toll, keep the barrels upright.");
