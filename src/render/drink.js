@@ -184,7 +184,7 @@ function paintGrip(ctx,art,p){
   ctx.drawImage(art,880,0,656,565,-242,-164,656,565);
 }
 
-export function openDrink(close,scene){
+export function openDrink(close,scene,soundtrack){
   const dialog=document.createElement("dialog");
   dialog.setAttribute("aria-label",scene?.label??"Jim drinks a beer");
   dialog.style.cssText="border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;background:#241508";
@@ -198,7 +198,7 @@ export function openDrink(close,scene){
   if(scene?.duration){
     const skip=document.createElement("button");
     skip.textContent="Skip";
-    skip.onclick=()=>{if(ready)start=performance.now()-scene.duration*1000;};
+    skip.onclick=()=>{if(ready){soundtrack?.skip();start=performance.now()-scene.duration*1000;}};
     back.before(skip);
     buttons.splice(1,0,skip);
   }
@@ -214,7 +214,7 @@ export function openDrink(close,scene){
     images[key].src=new URL(path,import.meta.url);
   }
   const {art,pub,extra}=images;
-  function play(){start=performance.now();}
+  function play(){soundtrack?.play();start=performance.now();}
   function animate(now){
     if(!dialog.open)return;
     const ratio=scene?.sources
@@ -227,6 +227,7 @@ export function openDrink(close,scene){
       controls.style.top=w/h<1.55?"3%":"auto";
     }
     const t=(now-start)/1000;
+    soundtrack?.tick(t);
     if(scene?.duration && t>=scene.duration && canvas.dataset.finished===w+"x"+h){
       frame=requestAnimationFrame(animate);
       return;
@@ -238,7 +239,7 @@ export function openDrink(close,scene){
     frame=requestAnimationFrame(animate);
   }
   function exit(){
-    cancelAnimationFrame(frame);dialog.close();dialog.remove();close();
+    soundtrack?.stop();cancelAnimationFrame(frame);dialog.close();dialog.remove();close();
   }
   dialog.oncancel=e=>{e.preventDefault();exit();};
   replay.onclick=play;back.onclick=exit;
@@ -248,7 +249,8 @@ export function openDrink(close,scene){
     if(pub)dialog.style.background=`center / cover url("${pub.src}")`;
     ready=true;play();frame=requestAnimationFrame(animate);
   }).catch(()=>{replay.textContent="Art unavailable";replay.disabled=true;back.focus();});
-  return {input(code){
+  return {stopSounds:soundtrack?.stop,input(code){
+    if(code==="KeyO"&&soundtrack)return soundtrack.mute();
     if(["Escape","b","back"].includes(code))exit();
     else if(["left","right","up","down","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Tab"].includes(code))
     {
