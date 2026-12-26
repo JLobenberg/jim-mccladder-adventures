@@ -1077,6 +1077,7 @@ if (arrival) { // we arrived through a fade-out: fade back in
 function leave(url, stayFaded, to) {
   if (leaving) return;
   leaving = true;
+  speech.stop();
   if (to?.hoist) fadeEl.textContent = "Old hoist · " + to.hoist + " to " + places[to.room];
   if (stayFaded) {
     const back = to && returnDirection(registry[to.room],to,room.id);

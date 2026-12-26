@@ -347,5 +347,167 @@ export const clips = [
     "speaker": "Melvin",
     "text": "I'm dead, and I swear I could smell that one.",
     "path": "assets/audio/voices/tragedy/melvin-8442ee0e120d10ca.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "No. That’s a leaf.",
+    "path": "assets/audio/voices/meeting/melvin-d9fa4ce61cb166d1.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Jim",
+    "text": "Sweet merciful Jaysus! You’re dead!",
+    "path": "assets/audio/voices/meeting/jim-7038f0e0876c68cc.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "Yes. I was rather upset about it at the time.",
+    "path": "assets/audio/voices/meeting/melvin-0d91d8dbcc830a2e.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Jim",
+    "text": "Jim McCladder. And yourself?",
+    "path": "assets/audio/voices/meeting/jim-364f3b8cd6ee610d.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "Melvin the Zombie. I’ve forgotten my surname. And lost my underwear.",
+    "path": "assets/audio/voices/meeting/melvin-d8ac4803506b694f.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Jim",
+    "text": "Melvin will do. Where are we?",
+    "path": "assets/audio/voices/meeting/jim-72c1442200835196.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "Schnitzelfritz Valley.",
+    "path": "assets/audio/voices/meeting/melvin-f2c1f108b35dbb84.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Jim",
+    "text": "And where in Ireland’s that?",
+    "path": "assets/audio/voices/meeting/jim-533b0939346248d0.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "Where did you say?",
+    "path": "assets/audio/voices/meeting/melvin-6e5dbda5a9dc5d6c.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Jim",
+    "text": "Ireland.",
+    "path": "assets/audio/voices/meeting/jim-84d80547b084dc11.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "Oh, good heavens. You’re one of the Thirsty People.",
+    "path": "assets/audio/voices/meeting/melvin-419ee1523a057645.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "One doesn’t say the name. You turn the milk. You carry people off. You can’t give a straight answer.",
+    "path": "assets/audio/voices/meeting/melvin-81f4fe5e675317b3.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Jim",
+    "text": "Well, that last one’s fair.",
+    "path": "assets/audio/voices/meeting/jim-c201d7720473ce93.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Jim",
+    "text": "There’s no such thing as zombies!",
+    "path": "assets/audio/voices/meeting/jim-c80306a6a48a7e7f.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "There’s no such thing as Ireland!",
+    "path": "assets/audio/voices/meeting/melvin-930f5cd46d5e3a98.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "I’d always hoped that if I ever met one, I’d be wearing underwear.",
+    "path": "assets/audio/voices/meeting/melvin-940dd628708ea7ef.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "You’re warm. The books all say damp.",
+    "path": "assets/audio/voices/meeting/melvin-901c00906b44b479.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Jim",
+    "text": "That’ll be Galway you’re thinking of.",
+    "path": "assets/audio/voices/meeting/jim-feddcd24923eda7a.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Jim",
+    "text": "I walked out through that stone arch down there. It sealed itself up behind me.",
+    "path": "assets/audio/voices/meeting/jim-80e445ce9dff8cc8.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "Through it? Those old gates only work in nursery rhymes. Did you bump your head?",
+    "path": "assets/audio/voices/meeting/melvin-ae88910d9047ff61.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Jim",
+    "text": "Only on the way out. I had to shift the bloody walls first. There was an old road running right through the house.",
+    "path": "assets/audio/voices/meeting/jim-01281b3deb26ce36.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "Hold still. That lead seal under your tankard handle. The Returning Hare!",
+    "path": "assets/audio/voices/meeting/melvin-a6042336a6d69dcd.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "We checked the brewer’s mark against the freight book. How on earth do I know that?",
+    "path": "assets/audio/voices/meeting/melvin-aa57e70212e50d44.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Jim",
+    "text": "I kept it off a sample a stranger gave me in Ireland. Who’d know the brew?",
+    "path": "assets/audio/voices/meeting/jim-54889a70cc138ca3.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "The publican at the Dry Tap. North across the bridge. I’ll take you. I was going that way.",
+    "path": "assets/audio/voices/meeting/melvin-dcadc5948e3045b2.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Jim",
+    "text": "You’re not worried I’ll turn the milk?",
+    "path": "assets/audio/voices/meeting/jim-463505b0111267f7.mp3"
+  },
+  {
+    "scene": "meeting",
+    "speaker": "Melvin",
+    "text": "I’m dead, Jim. I take it black.",
+    "path": "assets/audio/voices/meeting/melvin-5a56903f03180f3a.mp3"
   }
 ];
