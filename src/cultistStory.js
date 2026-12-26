@@ -2,6 +2,7 @@
 import { rooms as old, start as oldStart, maintain as duelTick } from "./firstCultist.js";
 import { initMidgame, retryWave, spawn } from "./sim/midgame.js";
 import { hurtPlayer } from "./sim/damage.js";
+import { playlists } from "./data/music.js";
 import { roadGate } from "./render/roadMedallion.js";
 export {cultistVoices as voices} from "./audio/cultistVoices.js";
 import { setGateOpen } from "./sim/gates.js";
@@ -33,7 +34,7 @@ for(const x of [9.5,11.5,20.5,22.5])art("props/wall-stone-a",x,10.05,[32,32]);
 for(let y=22;y<34;y+=2)for(const x of [11,20.5])art("props/bush-woodland-a",x,y,[16,16],.65);
 barriers.push({x:3,y:17,w:6,h:34},{x:29,y:17,w:6,h:34},{x:16,y:5,w:32,h:10});
 export const rooms={first_cultist_story:{
-  ...base,id:"first_cultist_story",name:"Old Wayroad · The Stranger",
+  ...base,id:"first_cultist_story",name:"Old Wayroad · The Stranger",musicPlaylist:playlists.woods,
   terrain:{legend:{g:"grass",p:"path",s:"stone"},rows},standing,barriers,
   bounds:{minX:0,minY:0,maxX:w,maxY:h},playerStart:{x:16,y:30},
   cast:[{...base.cast[0],x:14.5,y:31}],gates:[{id:"duel-exit",x:16,y:21.3,w:20,h:1,customSurface:true}],

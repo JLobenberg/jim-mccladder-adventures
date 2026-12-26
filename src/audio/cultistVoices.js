@@ -76,5 +76,50 @@ export const cultistVoices=[
     "path": "assets/audio/voices/cultist/aftermath-v4.mp3",
     "generationId": "LFsaAlGJxOPGPdgqdrum",
     "modelId": "eleven_v4"
+  },
+  {
+    "scene": "cultist_bark",
+    "speaker": "The Hooded Stranger",
+    "text": "Still asking questions, are you?",
+    "voiceId": "6EU3dLLLYzGeNKDAlCCs",
+    "path": "assets/audio/voices/cultist/bark-questions.mp3",
+    "generationId": "yA5D0TcZY1p76FaNw6of",
+    "modelId": "eleven_multilingual_v2"
+  },
+  {
+    "scene": "cultist_bark",
+    "speaker": "The Hooded Stranger",
+    "text": "You saw what you weren't meant to see.",
+    "voiceId": "6EU3dLLLYzGeNKDAlCCs",
+    "path": "assets/audio/voices/cultist/bark-witness.mp3",
+    "generationId": "cVYlMhB2LyxxdEMy6lm3",
+    "modelId": "eleven_multilingual_v2"
+  },
+  {
+    "scene": "cultist_bark",
+    "speaker": "The Hooded Stranger",
+    "text": "That tankard won't save you.",
+    "voiceId": "6EU3dLLLYzGeNKDAlCCs",
+    "path": "assets/audio/voices/cultist/bark-tankard.mp3",
+    "generationId": "qjNYk7tiQEsLEbOQIHcv",
+    "modelId": "eleven_multilingual_v2"
+  },
+  {
+    "scene": "cultist_bark",
+    "speaker": "The Hooded Stranger",
+    "text": "You should have let it go.",
+    "voiceId": "6EU3dLLLYzGeNKDAlCCs",
+    "path": "assets/audio/voices/cultist/bark-let-go.mp3",
+    "generationId": "I620dCWJcFpgcRGRW2NP",
+    "modelId": "eleven_multilingual_v2"
+  },
+  {
+    "scene": "cultist_react",
+    "speaker": "Jim",
+    "text": "Ah shite, the bastard wasn’t jokin’.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/cultist/bark-reaction.mp3",
+    "generationId": "EYmdb4Evyb4GVqhEUxo5",
+    "modelId": "eleven_v4"
   }
 ];

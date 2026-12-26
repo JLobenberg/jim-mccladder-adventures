@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createDungeonPlayer, createMusic, startRegionMusic } from "../src/audio/music.js";
-import { createCultistScore, CULTIST_SCORE } from "../src/audio/cultistScore.js";
+import { createCultistScore, CULTIST_SCORE,CULTIST_ROAD } from "../src/audio/cultistScore.js";
 import { ROOMS } from "../src/data/rooms.js";
 import { TITLE_MUSIC, PUB_MUSIC, openingMusic } from "../src/data/music.js";
 
@@ -595,20 +595,20 @@ test("Test 6 plays the dedicated waking and Ireland village themes without leaki
 
 test("connected Stranger score starts on first meeting, plays one track through fight and stops before approved film",()=>{
  const made=[];let muted=false;
- const music=createMusic({tracks:[{id:CULTIST_SCORE,file:"boss.mp3",volume:.66,loop:true}],storage:null,
+ const music=createMusic({tracks:[...CULTIST_ROAD.map(id=>({id,file:id+".mp3",volume:.66,loop:true})),{id:CULTIST_SCORE,file:"boss.mp3",volume:.66,loop:true}],storage:null,
  audioFactory(url){const a={url,paused:true,play(){this.paused=false;},pause(){this.paused=true;}};made.push(a);return a;}});
  const score=createCultistScore(music);
  function tick(phase, seconds=2) {for(let i=0;i<seconds*10;i++)music.update(.1,score.update(phase,.1));}
- tick("road");tick("approach");assert.equal(made.length,0);
- tick("meeting");assert.equal(made.length,1);assert.equal(music.currentId,CULTIST_SCORE);
- assert.ok(made[0].loop);assert.ok(Math.abs(made[0].volume-.66*.4)<1e-8);
- tick("fight");assert.equal(made.length,1);assert.equal(made[0].volume,.66);
+ tick("road");tick("approach");assert.equal(made.length,1);assert.equal(music.currentId,CULTIST_ROAD[0]);assert.equal(made[0].volume,.66);
+ tick("meeting");assert.equal(made.length,2);assert.equal(music.currentId,CULTIST_SCORE);
+ assert.ok(made[0].paused);assert.ok(made[1].loop);assert.ok(Math.abs(made[1].volume-.66*.4)<1e-8);
+ tick("fight");assert.equal(made.length,2);assert.equal(made[1].volume,.66);
  // Retry in fight and mute/unmute may not duplicate the loop.
- tick("fight");music.setMuted(true);assert.ok(made[0].paused);
- music.setMuted(false);assert.equal(made[0].paused,false);assert.equal(made.length,1);
- tick("escape");assert.ok(Math.abs(made[0].volume-.66*.28)<1e-8);
- tick("quiet");assert.ok(made[0].paused);assert.equal(music.currentId,null);
- tick("escalation");assert.equal(made.length,2);assert.equal(made[1].volume,.66);
+ tick("fight");music.setMuted(true);assert.ok(made[1].paused);
+ music.setMuted(false);assert.equal(made[1].paused,false);assert.equal(made.length,2);
+ tick("escape");assert.ok(Math.abs(made[1].volume-.66*.4)<1e-8);
+ tick("quiet");assert.ok(made[1].paused);assert.equal(music.currentId,null);
+ tick("escalation");assert.equal(made.length,3);assert.equal(made[2].volume,.66);
  assert.equal(made.filter(a=>!a.paused).length,1);
  score.stop();tick("handoff");music.unlock();music.setHidden(false);music.setMuted(false);
  assert.equal(music.currentId,null);assert.ok(made.every(a=>a.paused));

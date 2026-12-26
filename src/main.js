@@ -61,6 +61,7 @@ import { createRenderer } from "./render/renderer.js";
 import { loadAssetDefs } from "./loader.js";
 import { TITLE_MUSIC, openingMusic } from "./data/music.js";
 import { createMusic, startRegionMusic } from "./audio/music.js";
+import { createCultistBarks } from "./audio/cultistBarks.js";
 import { createCultistScore,CULTIST_SCORE } from "./audio/cultistScore.js";
 import { installTitleArt } from "./ui/titleArt.js";
 import { createRumble } from "./input/rumble.js";
@@ -309,6 +310,7 @@ const music = dungeonAudio?.music ?? createMusic({ tracks: musicTracks });
 const cultistScore=duelStory&&musicTracks.some(t=>t.id===CULTIST_SCORE)?createCultistScore(music):null;
 music.setHidden(document.hidden);
 const speech=createSpeech(music,duelStory ? crossing.voices : undefined);
+const cultistBarks=duelStory ? createCultistBarks(createSpeech(music,crossing.voices),crossing.voices) : null;
 window.addEventListener("pagehide",speech.stop);
 const zones = createZoneTracker({ defaultTrack: room.music || null, zones: room.musicZones || [] });
 // Dialogue open / close chimes: preloaded now, muted together with the music, one voice at a time.
@@ -521,7 +523,7 @@ const firstFight=createFirstFight(state,story,openingPractice,loaded?.enemies?.w
 // touch Use and menu buttons, stays available.
 const unarmed=["attack","ranged","splash","dodge","block","Brew","Backpack","Drink","Check"];
 const allowed=room.ireland ? action=>!unarmed.includes(action) && firstFight.allowed(action) :
-  midgame ? action=>!["Brew","Backpack","Drink","Check","Journal"].includes(action) && firstFight.allowed(action) : firstFight.allowed;
+  midgame && !duelStory ? action=>!["Brew","Backpack","Drink","Check","Journal"].includes(action) && firstFight.allowed(action) : firstFight.allowed;
 if (openingPractice && isAwakening(room.id) && (firstFight.enabled() || !story.get("co_pint"))) stageEl.classList.add("first-lessons");
 const fieldGuide = createFieldGuide(state, story, { quietAdventure });
 const touchScreen = matchMedia("(pointer:coarse)");
@@ -1117,7 +1119,7 @@ if (arrival) { // we arrived through a fade-out: fade back in
 function leave(url, stayFaded, to) {
   if (leaving) return;
   leaving = true;
-  speech.stop();cultistScore?.stop();
+  speech.stop();cultistScore?.stop();cultistBarks?.stop();
   if (to?.hoist) fadeEl.textContent = "Old hoist · " + to.hoist + " to " + places[to.room];
   if (stayFaded) {
     const back = to && returnDirection(registry[to.room],to,room.id);
@@ -1505,7 +1507,7 @@ function pauseAction(action) {
     restartStress(room.midgame.count);
   } else if (midgame && action === "retry") {
     if (state.player.defeated) {
-      if (duel || expanse) crossing.retry(state);
+      if (duel || expanse) {crossing.retry(state);cultistBarks?.reset();}
       else retryWave(state);
       midgameRetries++; closePause(); state.events.length = 0; hud.say("Again!", 1500);
     }
@@ -1828,7 +1830,7 @@ window.addEventListener("keydown", (e) => {
 // visibility should pause a shared dungeon track.
 const musicDoc = dungeonAudio?.music ? fsDoc : document;
 function stopGameFx(){arcSfx?.stop();sfx.stop();combatSfx.stop();itemSfx.stop();wardenSfx?.stop();machinerySfx?.stop?.();innSfx?.stop?.();stage?.stopSounds?.();preview?.stopSounds?.();}
-window.addEventListener("pagehide",()=>{stopGameFx();cultistScore?.stop();});
+window.addEventListener("pagehide",()=>{stopGameFx();cultistScore?.stop();cultistBarks?.stop();});
 const onVisibility = () => {
   if (musicDoc !== document && musicDoc.hidden) stopGameFx();
   music.setHidden(musicDoc.hidden);
@@ -2230,6 +2232,10 @@ function frame(now) {
   if (music.muted && !fxWasMuted) { speech.stop(); stopGameFx(); }
   fxWasMuted=music.muted;
   const inPub = started && c01Pending && company.scene === "wild_pint";
+  if(cultistBarks){
+    const bark=cultistBarks.update(state.midgame.phase,playSeconds,!pausedForUI()&&!speech.active&&!music.muted&&!document.hidden&&!state.player.defeated&&!leaving);
+    if(bark)hud.say(bark.speaker+": "+bark.text,bark.scene==="cultist_react"?3400:2100);
+  }
   const scoreMix=cultistScore&&started&&!leaving?cultistScore.update(state.midgame.phase,frameSeconds):1;
   music.update(frameSeconds, (preview?.mix ?? (pauseOpen ? 0.5 : inPub ? 0.75 : 1))*scoreMix);
   // The pub owns the full frame. Keep input, dialogue and music above

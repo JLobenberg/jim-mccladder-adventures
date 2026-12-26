@@ -27,7 +27,11 @@ export const CAMPAIGNS = [
     initial: { mug_tier: 3, drink_stout: true, drink_ipa: true, hops: 3, water: 3 } },
   // Midgame combat prototype (docs/MIDGAME_COMBAT.md). Disposable: never writes a save slot.
   { id: "first-cultist", development:true, dungeon:true, sessionOnly:true, label:"Hooded Stranger Duel · Original", start:"first_cultist" },
-  { id: "first-cultist-story", development:true, dungeon:true, sessionOnly:true, label:"First Hooded Stranger Encounter", start:"first_cultist_story" },
+  { id: "first-cultist-story", development:true, dungeon:true, sessionOnly:true, label:"First Hooded Stranger Encounter", start:"first_cultist_story",
+    // Match the ordinary Trade Town checkpoint vessel and add a small packed
+    // road supply. No earned later powers, optional upgrades or currency.
+    initial:{mug_tier:2,t5_pack_open:true,t5_brew_open:true,t5_notes_known:true,tankard_checked:true},
+    kit:{pub_pretzel:2,fresh_foam_refill:1,hops:2,water:2} },
   { id: "expanse-region", development:true, dungeon:true, sessionOnly:true, label:"Realm Study", start:"expanse_region" },
   { id: "lost-crossing", development:true, dungeon:true, sessionOnly:true, label:"Lost Roads · Playable Reveal (Original View)", start:"lost_crossing" },
   { id: "stress", development: true, dungeon: true, sessionOnly: true, label: "Engine Stress Test", start: "stress_arena" },

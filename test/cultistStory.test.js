@@ -9,6 +9,10 @@ import {createState} from "../src/sim/state.js";
 import {step} from "../src/sim/step.js";
 import {initMidgame} from "../src/sim/midgame.js";
 import {createDialogue} from "../src/dialogue/dialogue.js";
+import {addItem,countOf,useItem} from "../src/sim/inventory.js";
+import {topUp} from "../src/sim/loadout.js";
+import {createCultistBarks} from "../src/audio/cultistBarks.js";
+import {chapters} from "../src/data/goneToIreland/checkpoints.js";
 const room=rooms.first_cultist_story;
 const tick=(s,i={})=>step(s,i,1/60);
 function enter(){const s=createState(roomForCombatProfile(room));initMidgame(s);start(s);return s;}
@@ -107,7 +111,7 @@ test("durable presentation survives drained one-frame events for melee, ranged a
  }
 });
 test("only the six requested Jim and Melvin clips now use their verified v4 cast",()=>{
- const fixed=voices.filter(x=>["Jim","Melvin"].includes(x.speaker));assert.equal(fixed.length,6);
+ const fixed=voices.filter(x=>["cultist_meet","cultist_escape"].includes(x.scene)&&["Jim","Melvin"].includes(x.speaker));assert.equal(fixed.length,6);
  for(const v of fixed){assert.equal(v.modelId,"eleven_v4");assert.ok(v.path.endsWith("-v4.mp3"));assert.equal(v.voiceId,v.speaker==="Jim"?"wg01jRdtEcKaG8ROhVeN":"ADdNBCZBXFGCRHv3v3UM");}
  for(const v of voices.filter(x=>x.speaker==="The Hooded Stranger")){assert.equal(v.voiceId,"6EU3dLLLYzGeNKDAlCCs");assert.ok(!v.path.endsWith("-v4.mp3"));}
 });
@@ -119,4 +123,38 @@ test("major Road Gate is the open Last Stand standard, centered on the old road,
  assert.ok(room.barriers.some(x=>x.x===16&&x.y===5&&x.w===32&&x.h===10),"northern threshold remains impassable in this review");
  assert.notEqual(room.terrain.rows[11][15],"g");
  assert.notEqual(room.terrain.rows[11][16],"g");
+});
+
+test("pre-guild review kit uses normal Trade Town weapon and finite ordinary consumables, with no future skills",()=>{
+ const c=campaignById("first-cultist-story"),s=enter(),p=s.player;
+ assert.equal(chapters.town.save.inventory.equippedWeapon,p.loadout.mug);
+ assert.equal(chapters.town.save.player.hp,p.maxHp);
+ assert.deepEqual(c.kit,{pub_pretzel:2,fresh_foam_refill:1,hops:2,water:2});
+ for(const [id,n] of Object.entries(c.kit))addItem(p.inventory,id,n);
+ p.hp=3;p.loadout.fill=4;
+ const ctx={heal:n=>{const x=Math.min(n,p.maxHp-p.hp);p.hp+=x;return x},mugFull:()=>p.loadout.fill===8,topUp:n=>topUp(p.loadout,n)};
+ assert.ok(useItem(p.inventory,"pub_pretzel",ctx).ok);assert.equal(p.hp,5);assert.equal(countOf(p.inventory,"pub_pretzel"),1);
+ assert.ok(useItem(p.inventory,"fresh_foam_refill",ctx).ok);assert.equal(p.loadout.fill,6);assert.equal(countOf(p.inventory,"fresh_foam_refill"),0);
+ assert.deepEqual(s.midgame.unlocked,[]);assert.equal(p.loadout.mug,"wooden_tankard");
+ assert.ok(c.sessionOnly);
+});
+test("combat barks are bounded and nonrepeating, Jim reacts once on the three-figure arrival",()=>{
+ const bark=voices.filter(v=>v.scene==="cultist_bark");assert.equal(bark.length,4);
+ for(const v of bark){assert.equal(v.voiceId,"6EU3dLLLYzGeNKDAlCCs");assert.equal(v.modelId,"eleven_multilingual_v2");assert.ok(existsSync(v.path));}
+ const reaction=voices.find(v=>v.scene==="cultist_react");assert.equal(reaction.text,"Ah shite, the bastard wasn’t jokin’.");assert.equal(reaction.voiceId,"wg01jRdtEcKaG8ROhVeN");assert.equal(reaction.modelId,"eleven_v4");assert.ok(existsSync(reaction.path));
+ let spoken=[],stops=0;const voice={active:false,say(scene,speaker,text){spoken.push([scene,speaker,text])},stop(){stops++}};
+ const b=createCultistBarks(voice,voices,()=>0);
+ assert.equal(b.update("meeting",30,true),null);
+ assert.equal(b.update("fight",7.9,true),null);
+ const first=b.update("fight",.2,true);assert.ok(first);
+ assert.equal(b.update("fight",30,false),null);assert.ok(stops);
+ assert.equal(b.update("fight",7.9,true),null);
+ const second=b.update("fight",.2,true);assert.ok(second);assert.notEqual(first.text,second.text);
+ assert.equal(b.update("escape",30,true),null);assert.equal(b.update("quiet",30,true),null);
+ assert.equal(b.update("escalation",.1,false),null);
+ assert.equal(b.update("escalation",.1,true).text,reaction.text);
+ assert.equal(b.update("escalation",30,true),null);
+ assert.equal(b.update("handoff",30,true),null);
+ assert.equal(spoken.filter(v=>v[0]==="cultist_react").length,1);
+ b.reset();assert.equal(b.update("fight",1,true),null);
 });
