@@ -77,6 +77,7 @@ import { ends as introEnds, introductionMode, introductionStarts, introductionVi
 import { openBetrayal } from "./render/betrayal.js";
 import { openDrink } from "./render/drink.js";
 import { strangerScene } from "./render/stranger.js";
+import { powerReveal } from "./render/powerReveal.js";
 import { originalScene } from "./render/originalMotion.js";
 import { createTitleMenu } from "./ui/titleMenu.js";
 import { createTitleView } from "./ui/titleView.js";
@@ -1208,6 +1209,10 @@ function titleAction(action) {
   if (leaving) return;
   if(action==="controller"){preview=controllerTest(gamepad,()=>{preview=null;});return;}
   if(introId(action)) action="chapter:test6:"+action;
+  if(action==="powerReveal"){
+    preview=openDrink(()=>{preview=null;},powerReveal);
+    return;
+  }
   if(action==="betrayal"){
     preview=openBetrayal(()=>{preview=null;},music,speech);
     return;

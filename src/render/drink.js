@@ -194,7 +194,15 @@ export function openDrink(close,scene){
   const canvas=dialog.querySelector("canvas"),ctx=canvas.getContext("2d");
   const [replay,back]=dialog.querySelectorAll("button");
   const controls=replay.parentElement;
-  for(const b of [replay,back]) b.style.cssText="background:#211106dd;color:#ffe7b0;font:bold clamp(16px,2.1vh,24px) Georgia;padding:10px 20px;border:1px solid #dfa453;border-radius:7px;cursor:pointer";
+  const buttons=[replay,back];
+  if(scene?.duration){
+    const skip=document.createElement("button");
+    skip.textContent="Skip";
+    skip.onclick=()=>{if(ready)start=performance.now()-scene.duration*1000;};
+    back.before(skip);
+    buttons.splice(1,0,skip);
+  }
+  for(const b of buttons) b.style.cssText="background:#211106dd;color:#ffe7b0;font:bold clamp(16px,2.1vh,24px) Georgia;padding:10px 20px;border:1px solid #dfa453;border-radius:7px;cursor:pointer";
   let frame,start,ready=false;
   const images={};
   const sources=scene?.sources??{
@@ -219,6 +227,11 @@ export function openDrink(close,scene){
       controls.style.top=w/h<1.55?"3%":"auto";
     }
     const t=(now-start)/1000;
+    if(scene?.duration && t>=scene.duration && canvas.dataset.finished===w+"x"+h){
+      frame=requestAnimationFrame(animate);
+      return;
+    }
+    if(scene?.duration)canvas.dataset.finished=t>=scene.duration?w+"x"+h:"";
     if(scene?.sources)scene.render(ctx,images,t);
     else if(scene)scene.paint(ctx,art,extra,pub,t);
     else paintDrink(ctx,art,t);
@@ -238,9 +251,13 @@ export function openDrink(close,scene){
   return {input(code){
     if(["Escape","b","back"].includes(code))exit();
     else if(["left","right","up","down","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Tab"].includes(code))
-      (document.activeElement===replay?back:replay).focus();
+    {
+      const pos=buttons.indexOf(document.activeElement);
+      const step=["left","up","ArrowLeft","ArrowUp"].includes(code)?-1:1;
+      buttons[pos<0?0:(pos+step+buttons.length)%buttons.length].focus();
+    }
     else if(["Enter","Space","KeyE","a"].includes(code)){
-      if(document.activeElement===back)exit();else if(ready)play();
+      if(buttons.includes(document.activeElement))document.activeElement.click();else if(ready)play();
     }
   }};
 }
