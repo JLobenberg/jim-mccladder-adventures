@@ -106,3 +106,25 @@ test("Farty and Receiving Halls use current Test6 spoken captions, never legacy 
   assert.equal(shot("gi_casks",4),"casks-realisation");
   assert.equal(shot("gi_casks",5),"casks-airholes");
 });
+
+
+test("Common Fields and the Oak use distinct cels without hiding either timed field animation",()=>{
+ assert.equal(introductionMode("test6","dry_fields"),"campaign");
+ assert.equal(introductionMode("test6","dry_forest"),"campaign");
+ assert.equal(introductionMode("test5","dry_fields"),null);
+ assert.equal(introductionMode("test5","dry_forest"),null);
+ for(const i of [1,3])assert.equal(shot("nest",i),undefined);
+ assert.equal(shot("nest",0),"fields-nest");assert.equal(shot("nest",2),"fields-nest");
+ assert.equal(shot("nest",4),"fields-recipe");
+ for(const [i,name] of [[8,"fields-coat"],[10,"fields-ticket"],[11,"fields-missing"]]){
+   assert.equal(shot("nest",i),name);assert.equal(shot("gi_coat",i-7),name);
+ }
+ assert.equal(shot("gi_hat",0),"fields-hat");
+ assert.equal(shot("gi_coat",0),"fields-hat");
+ const names=["oak-tree","oak-wet","oak-box","oak-reading","oak-minute","oak-wait","oak-remembered","oak-list","oak-trace","oak-realisation"];
+ const cues=[["gi_tree",0],["gi_wet",0],["gi_oak",0],["gi_oak",2],["gi_minute",0],["gi_wait",0],["gi_letter",0],["gi_letter",1],["gi_letter",3],["gi_letter",5]];
+ for(const [i,name] of names.entries())assert.equal(shot(...cues[i]),name);
+ for(const name of [...names,"fields-nest","fields-recipe","fields-coat","fields-ticket","fields-missing","fields-hat"]){
+   assert.equal(readFileSync(new URL("../assets/plot/introductions/"+name+".webp",import.meta.url)).toString("ascii",8,12),"WEBP");
+ }
+});

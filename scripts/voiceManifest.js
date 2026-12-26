@@ -4,7 +4,7 @@ import {existsSync,writeFileSync} from "node:fs";
 import {pubLines} from "../src/data/test5/c01.js";
 import {beats} from "../src/render/betrayal.js";
 import {hedge,hand} from "../src/data/goneToIreland/lines.js";
-import {dryTapVoiceScenes,dryTapFollowupScenes,fartyVoiceScenes,script} from "../src/data/goneToIreland/scenes.js";
+import {dryTapVoiceScenes,dryTapFollowupScenes,fartyVoiceScenes,memoryVoiceScenes,script} from "../src/data/goneToIreland/scenes.js";
 import {sceneBook} from "../src/data/test5/scenes.js";
 import {createStory} from "../src/story/story.js";
 const voices={Jim:"wg01jRdtEcKaG8ROhVeN",Publican:"HGsYp9sNVLQiUcYSTfBy",Stranger:"6EU3dLLLYzGeNKDAlCCs",John:"1cXc44EXBUpeoGH82sY3",Melvin:"ADdNBCZBXFGCRHv3v3UM"};
@@ -26,18 +26,22 @@ const fartyVoices={...voices,"Mr. Farty Pants":voices.John};
 // The rota clue adds one possible spoken beat to Receiving Halls.
 const heardRota=createStory({ev_rota:true}), heardBook=sceneBook(heardRota);
 const farty=fartyVoiceScenes.map(id=>[id,script(id,heardBook,heardRota.get)?.rows??heardBook[id].rows]);
+// Coat lines can be discovered through the nest OR the optional hat,
+// never twice. Both scene lookups intentionally share the same exact take.
+const memories=memoryVoiceScenes.map(id=>[id,script(id,book,story.get).rows]);
 const seen=new Set();
-for(const [scene,lines] of [["c01",pubLines],["tragedy",beats.map(b=>b.slice(1))],["meeting",[...hedge,...hand]],...dryTap,...farty]){
+for(const [scene,lines] of [["c01",pubLines],["tragedy",beats.map(b=>b.slice(1))],["meeting",[...hedge,...hand]],...dryTap,...farty,...memories]){
   lines.forEach(([speaker,text],i)=>{
+    const memory=memoryVoiceScenes.includes(scene);
     const party=fartyVoiceScenes.includes(scene);
-    if(!speaker||(party&&!text))return;
+    if(!speaker||((party||memory)&&!text))return;
     const key=createHash("sha256").update(JSON.stringify([speaker,text])).digest("hex").slice(0,16);
     const dry=dryTapVoiceScenes.includes(scene)||dryTapFollowupScenes.includes(scene);
     const identity=JSON.stringify([scene,speaker,text]);
     if(dry && seen.has(identity))return;
     seen.add(identity);
-    const path="assets/audio/voices/"+(dry?"dry-tap":party?(scene==="gi_casks"?"receiving-casks":"farty-intro"):scene)+"/"+(party?speaker.toLowerCase().replace(/[^a-z0-9]+/g,"-"):speaker.toLowerCase())+"-"+key+".mp3";
-    rows.push({scene,beat:i+1,speaker,text,voiceId:dry?dryTapVoices[speaker]:party?fartyVoices[speaker]:voices[speaker],path,...(dry||party?{modelId:"eleven_v4"}:{})});
+    const path="assets/audio/voices/"+(memory?"character-memories":dry?"dry-tap":party?(scene==="gi_casks"?"receiving-casks":"farty-intro"):scene)+"/"+(memory&&speaker==="Mr. Farty Pants"?"farty":party?speaker.toLowerCase().replace(/[^a-z0-9]+/g,"-"):speaker.toLowerCase())+"-"+key+".mp3";
+    rows.push({scene,beat:i+1,speaker,text,voiceId:dry?dryTapVoices[speaker]:party||memory?fartyVoices[speaker]:voices[speaker],path,...(dry||party||memory?{modelId:"eleven_v4"}:{})});
   });
 }
 writeFileSync("assets/audio/voices/manifest.json",JSON.stringify(rows,null,2)+"\n");

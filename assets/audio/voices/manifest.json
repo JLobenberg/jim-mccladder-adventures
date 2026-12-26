@@ -1521,5 +1521,203 @@
     "voiceId": "wg01jRdtEcKaG8ROhVeN",
     "path": "assets/audio/voices/receiving-casks/jim-bab21a1457d2f87f.mp3",
     "modelId": "eleven_v4"
+  },
+  {
+    "scene": "nest",
+    "beat": 1,
+    "speaker": "Mr. Farty Pants",
+    "text": "I’d have blamed the hens if it weren’t for the boots.",
+    "voiceId": "1cXc44EXBUpeoGH82sY3",
+    "path": "assets/audio/voices/character-memories/farty-a94959a8d1f00008.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "nest",
+    "beat": 3,
+    "speaker": "Jim",
+    "text": "There. Twelve again.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/character-memories/jim-185ad2b4a7a6512d.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "nest",
+    "beat": 5,
+    "speaker": "Mr. Farty Pants",
+    "text": "Bless her. She’s been sitting on the book. Wild hops, spring water and the old serving jug.",
+    "voiceId": "1cXc44EXBUpeoGH82sY3",
+    "path": "assets/audio/voices/character-memories/farty-13bbf6d79e443c57.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "nest",
+    "beat": 6,
+    "speaker": "Melvin",
+    "text": "That’s a consignment number. We used to copy it into the inward book at the Village Office.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/character-memories/melvin-4908f4f06ff4eda3.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "nest",
+    "beat": 7,
+    "speaker": "Jim",
+    "text": "We, is it? You worked there?",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/character-memories/jim-5947bb6347a6c544.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "nest",
+    "beat": 8,
+    "speaker": "Melvin",
+    "text": "I remember the book. I’d rather like to find out if the book remembers me.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/character-memories/melvin-7b39e246c0d595f7.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "nest",
+    "beat": 10,
+    "speaker": "Melvin",
+    "text": "What’s a bus?",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/character-memories/melvin-bf8125b147a3e901.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "nest",
+    "beat": 11,
+    "speaker": "Jim",
+    "text": "A sort of rumour. That’s Fintan Daly’s coat. He owes me a fiver.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/character-memories/jim-ab894896f70f24a8.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "nest",
+    "beat": 13,
+    "speaker": "Jim",
+    "text": "First Nora and Dinny. Then himself and Small Eamon. I made a joke about the fairies.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/character-memories/jim-54a1b7311f8737a5.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "nest",
+    "beat": 14,
+    "speaker": "Melvin",
+    "text": "Perhaps the book remembers him as well.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/character-memories/melvin-95f26510e3f9da30.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "gi_coat",
+    "beat": 3,
+    "speaker": "Melvin",
+    "text": "What’s a bus?",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/character-memories/melvin-bf8125b147a3e901.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "gi_coat",
+    "beat": 4,
+    "speaker": "Jim",
+    "text": "A sort of rumour. That’s Fintan Daly’s coat. He owes me a fiver.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/character-memories/jim-ab894896f70f24a8.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "gi_coat",
+    "beat": 6,
+    "speaker": "Jim",
+    "text": "First Nora and Dinny. Then himself and Small Eamon. I made a joke about the fairies.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/character-memories/jim-54a1b7311f8737a5.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "gi_coat",
+    "beat": 7,
+    "speaker": "Melvin",
+    "text": "Perhaps the book remembers him as well.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/character-memories/melvin-95f26510e3f9da30.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "gi_wet",
+    "beat": 1,
+    "speaker": "Melvin",
+    "text": "You’d need a boat to sit there.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/character-memories/melvin-837b0eb52783c995.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "gi_oak",
+    "beat": 3,
+    "speaker": "Melvin",
+    "text": "These are for me.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/character-memories/melvin-c9f46e23853eabf6.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "gi_oak",
+    "beat": 5,
+    "speaker": "Melvin",
+    "text": "“Dear Melvin. The oak’s in leaf. They’ve made a hames of the filing. You’d have had it done by now. Yours, B. Tansey.”",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/character-memories/melvin-8f8515fd61ff5d14.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "gi_wait",
+    "beat": 1,
+    "speaker": "Melvin",
+    "text": "I will be. I’d like to do it over here, if that’s all right.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/character-memories/melvin-48f6ed7fe927ea73.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "gi_letter",
+    "beat": 1,
+    "speaker": "Melvin",
+    "text": "I’d thought, you see, that perhaps nobody had noticed.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/character-memories/melvin-098d63d1ce7d1c88.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "gi_letter",
+    "beat": 4,
+    "speaker": "Melvin",
+    "text": "She’s added it perfectly.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/character-memories/melvin-170aedeff17edc6f.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "gi_letter",
+    "beat": 5,
+    "speaker": "Jim",
+    "text": "So what’s wrong with it?",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/character-memories/jim-3cf4eb9bebded4ec.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "gi_letter",
+    "beat": 6,
+    "speaker": "Melvin",
+    "text": "Nothing’s wrong with the sum, Jim. It’s the empties that are wrong.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/character-memories/melvin-43fbb4e3899952ff.mp3",
+    "modelId": "eleven_v4"
   }
 ]

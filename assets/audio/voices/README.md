@@ -16,3 +16,7 @@ Test Development → Test Campaigns → Test Campaign 6 → The Pub · A Strange
 All four use eleven_v4, default actor settings, one reviewed take per spoken box (MP3, 44.1 kHz/128 kbps). The caption “(Snickers.)” was rendered as `[chuckles]` performance direction, not spoken text. Scene assets live in `dry-tap/`; the manifest’s scene IDs match the actual game events. Dry Tap speech was level-matched against the existing Meeting Melvin scene (median −18.8 dBFS) with peak-safe gain only; music volume is unchanged. Choice buttons and narration remain silent. The chapter preview and campaign director share these clips.
 
 The early Dry Tap follow-up expansion adds 29 distinct exact-caption variants (lunch retry, slate, repeat bar, Bottomless Cask quest offer/decline/directions, all sample combinations, member and minutes). Existing first-visit and referral recordings are preserved without replacement. Jim and Melvin retain their established voices; Sean continues as Dry Tap publican. Narration, menu choice text and later jug/supper scenes are unchanged.
+
+## Common Fields and the Oak (Test 6)
+
+The Fintan coat and Melvin’s letter scenes retain the same existing Jim, Melvin and John voices. The 18 distinct exact-caption takes are in `character-memories/`. The alternate hat route uses the same coat takes because it is the same, mutually exclusive discovery. The nest repair and hen choreography remain timed and unvoiced. All text, branch and quest effects are unchanged.

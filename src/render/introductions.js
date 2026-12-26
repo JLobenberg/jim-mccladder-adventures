@@ -25,8 +25,10 @@ export const ends={intro_melvin:"co_seal",intro_tap:"gi_brief",intro_farty:"co_f
 export function introductionMode(campaign,room,chapter){
   if(campaign!=="test6")return null;
   if(Object.hasOwn(ends,chapter))return "preview";
-  return ["dry_arrival","dry_tap","dry_village","uw_1"].includes(room)?"campaign":null;
+  return ["dry_arrival","dry_tap","dry_village","dry_fields","dry_forest","uw_1"].includes(room)?"campaign":null;
 }
+const memoryFields=["nest","gi_hat","gi_coat"];
+const memoryWoods=["gi_tree","gi_wet","gi_oak","gi_minute","gi_wait","gi_letter"];
 const shots={
   meeting:[[0,"hedge"],[2,"bow"],[17,"hand"],[23,"seal"]],
   publican:[[0,"shoes"],[7,"mark"],[8,"tap-county-reaction"],[13,"ledger"]],
@@ -48,9 +50,20 @@ const shots={
   entrance:[[0,"farty-entrance-doorway"],[1,"farty-entrance-boast"],[2,"farty-entrance-blast1"],[3,"farty-entrance-deadpan"],[5,"farty-entrance-retort"],[7,"farty-entrance-blast2"]],
   pies:[[0,"farty-pies-offer"],[3,"farty-pies-seal"],[5,"farty-pies-table"],[6,"farty-pies-adjust"],[8,"farty-pies-chair"]],
   friends:[[0,"farty-friends-bills"],[2,"farty-friends-worry"],[5,"farty-friends-hen"],[6,"farty-friends-decision"]],
+  nest:[[0,"fields-nest"],[4,"fields-recipe"],[8,"fields-coat"],[10,"fields-ticket"],[11,"fields-missing"]],
+  gi_hat:[[0,"fields-hat"]],
+  gi_coat:[[0,"fields-hat"],[1,"fields-coat"],[3,"fields-ticket"],[4,"fields-missing"]],
+  gi_tree:[[0,"oak-tree"]],
+  gi_wet:[[0,"oak-wet"]],
+  gi_oak:[[0,"oak-box"],[2,"oak-reading"]],
+  gi_minute:[[0,"oak-minute"]],
+  gi_wait:[[0,"oak-wait"]],
+  gi_letter:[[0,"oak-remembered"],[1,"oak-list"],[3,"oak-trace"],[5,"oak-realisation"]],
   gi_casks:[[0,"casks-reveal"],[2,"casks-amused"],[4,"casks-realisation"],[5,"casks-airholes"]]
 };
 export function shot(scene,beat,page) {
+  // Don't cover the actual timed repair and broody-hen animations with a still.
+  if(scene==="nest"&&(beat===1||beat===3))return undefined;
   // The horse choice inserts one silent beat before the address. Use the
   // actual final narration page rather than guessing its shifted index.
   if(scene==="gi_address" && beat>=4 && page && !page.speaker)return "tap-address-close";
@@ -94,7 +107,8 @@ export function introductionView(advance,exit) {
       last=id;
       image.src=new URL("../../assets/plot/introductions/"+id+".webp",import.meta.url).href;
       el.querySelector("header").textContent=director.scene==="meeting"?"Barstool Meadow":
-        ["entrance","pies","friends"].includes(director.scene)?"Eastern Lane":director.scene==="gi_casks"?"Receiving Halls · Goods Inward":"The Dry Tap";
+        ["entrance","pies","friends"].includes(director.scene)?"Eastern Lane":director.scene==="gi_casks"?"Receiving Halls · Goods Inward":
+        memoryFields.includes(director.scene)?"Common Fields":memoryWoods.includes(director.scene)?"Rotten Woods · The Oak":"The Dry Tap";
     }
     const signature=JSON.stringify(page.choices);
     if(menu!==signature){

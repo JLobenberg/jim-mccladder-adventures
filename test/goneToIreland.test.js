@@ -12,7 +12,7 @@ import {passageOpen,objectiveCue} from "../src/story/ledgerCompass.js";
 import {chapterLaunchUrl,resolveChapter} from "../src/data/test4ChapterRouting.js";
 import {saveKey} from "../src/save/save.js";
 import {walkable} from "./walkable.js";
-import {next,script,dryTapVoiceScenes,dryTapFollowupScenes,voiceScene} from "../src/data/goneToIreland/scenes.js";
+import {next,script,dryTapVoiceScenes,dryTapFollowupScenes,memoryVoiceScenes,voiceScene} from "../src/data/goneToIreland/scenes.js";
 import {sceneBook} from "../src/data/test5/scenes.js";
 import {hedge,hand} from "../src/data/goneToIreland/lines.js";
 import {introductionStarts,shot} from "../src/render/introductions.js";
@@ -598,4 +598,52 @@ test("Farty recruitment and both receiving casks variants play exact dialogue on
     assert.ok(b.g("gi_casks"));
     assert.deepEqual(heard,expect);
   }
+});
+
+
+test("Fintan’s coat and Melvin’s oak use exact existing captions, one take per distinct spoken line",()=>{
+ const variants=new Set();
+ for(const coatSeen of [false,true]){
+  const story=createStory({gi_coat:coatSeen}),book=sceneBook(story);
+  for(const id of memoryVoiceScenes){
+    for(const [i,[speaker,text]] of script(id,book,story.get).rows.entries()){
+      if(!speaker||!text)continue;
+      const clip=clips.find(c=>c.scene===id&&c.speaker===speaker&&c.text===text);
+      assert.ok(clip,text);assert.ok(readFileSync(clip.path).length>1000,clip.path);
+      assert.ok(shot(id,i),id);variants.add(clip.path);
+    }
+  }
+ }
+ assert.equal(variants.size,18);
+ assert.equal(voiceScene("fields"),null);
+});
+test("normal and legacy coat discovery voice the same evidence once without skipping the recipe or optional hat",()=>{
+ const cases=[false,true];
+ for(const legacy of cases){
+   const calls=[];let stops=0;
+   const a=run("investigation",{say:(...args)=>calls.push(args),stop:()=>stops++});
+   a.story.apply({co_recipe:legacy,gi_coat:false,co_fields_clear:true,gi_env4:false});a.enter("dry_fields");
+   const id=legacy?"gi_coat":"nest";
+   const expected=script(id,sceneBook(a.story),a.story.get).rows.filter(([speaker,text])=>speaker&&text).map(row=>[id,...row]);
+   if(legacy)a.talk("nest",0);else a.talk("nest");
+   assert.ok(a.g("co_recipe")&&a.g("gi_coat"));
+   assert.deepEqual(calls,expected);
+   assert.ok(stops>=expected.length);
+   if(!legacy){
+     assert.ok(!a.g("gi_env4"));calls.length=0;a.talk("nest",0);assert.ok(a.g("gi_env4"));
+     assert.deepEqual(calls,[],"coat does not repeat when the optional paper hat is found");
+   }
+ }
+});
+test("Melvin’s oak search preserves both emotional choices, exact playback and clue flags",()=>{
+ for(const choice of [0,1]){
+   const calls=[];let stops=0;
+   const a=run("woods",{say:(...args)=>calls.push(args),stop:()=>stops++});
+   a.enter("dry_forest");a.story.apply({gi_oak:false});
+   const ids=["gi_wet","gi_oak",...(choice===1?["gi_wait"]:[]),"gi_letter"];
+   const expected=ids.flatMap(id=>script(id,sceneBook(a.story),a.story.get).rows.filter(([speaker,text])=>speaker&&text).map(row=>[id,...row]));
+   a.talk("gi_tree",0,1,choice);
+   assert.deepEqual(calls,expected);assert.ok(stops>=calls.length);assert.ok(a.g("gi_oak"));
+   calls.length=0;a.talk("gi_tree");assert.deepEqual(calls,[]);
+ }
 });
