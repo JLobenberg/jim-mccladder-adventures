@@ -1,6 +1,6 @@
 // Keep the controls outside the scaled canvas. Each simultaneous contact owns
 // just its own action, and cannot click through to a newly opened dialogue.
-export function createTouch({stick,cluster,intent,press,allowed,blocked,command,skill,cancel}){
+export function createTouch({stick,cluster,intent,press,allowed,blocked,command,skill,cancel,extra=[]}){
   const coarse=matchMedia("(pointer:coarse)");
   const root=document.createElement("div");
   root.id="thumbs";root.hidden=true;
@@ -33,6 +33,12 @@ export function createTouch({stick,cluster,intent,press,allowed,blocked,command,
   for(const [id,cmd] of [["Pause","start"],["Backpack","pack"],["Journal","back"],["Brew","lt"],["Drink","y"],["Check","check"]]){
     button(drawer,id,id).onclick=()=>{close();if(!blocked()&&allowed(id))command(cmd);};
   }
+  // Extra abilities (the midgame prototype): shown only once `ready()`, in the cluster's top row.
+  for(const x of extra){
+    const b=button(cluster,x.label,x.id);
+    b.onpointerdown=e=>{if(e.button===0&&!blocked()){e.preventDefault();x.press();}};
+  }
+  const isReady=id=>extra.find(x=>x.id===id)?.ready();
   button(cluster,"Use","use").onclick=()=>{if(!blocked())command("a");};
   root.append(stick,cluster,drawer);document.body.append(root);
   stick.hidden=cluster.hidden=false;
@@ -46,12 +52,12 @@ export function createTouch({stick,cluster,intent,press,allowed,blocked,command,
   let mode="";
   return {get enabled(){return coarse.matches;},clear,update(paused,pad,aiming){
     const active=coarse.matches&&!pad&&!paused;
-    const next=active?controls.map(([,id])=>+!!allowed(id)).join("")+allowed("ranged")+aiming:"";
+    const next=active?controls.map(([,id])=>+!!allowed(id)+2*!!isReady(id)).join("")+allowed("ranged")+aiming:"";
     if(mode===next)return;
     mode=next;root.hidden=!active;
     document.body.classList.toggle("thumb-play",active);
     if(!active){cancel();return;}
-    for(const [b,id] of controls)b.hidden=!allowed(id);
+    for(const [b,id] of controls)b.hidden=extra.some(x=>x.id===id)?!isReady(id)||aiming:!allowed(id);
     fire.hidden=!allowed("ranged");
     for(const b of cluster.querySelectorAll("[data-turn]"))b.hidden=!aiming;
   }};

@@ -27,6 +27,13 @@ export function hurtPlayer(state, damage, fromX, fromY, opts = {}) {
     if (opts.sourceId) state.events.push({type:"evade", id:opts.sourceId});
     return false;
   }
+  const wind = state.midgame?.shield; // midgame prototype: the Wind Shield turns any hit
+  if (wind && wind.hits > 0) {
+    wind.hits -= 1; p.invuln = 24;
+    addFx(state, "impact", p.x, p.y);
+    state.events.push({ type: "block", broke: false });
+    return false;
+  }
   if (opts.blockable !== false && guardUp(p) && guardFacing(p, fromX, fromY)) {
     const cost = opts.guardCost ?? damage;
     const dx = p.x - fromX, dy = p.y - fromY, len = Math.hypot(dx, dy) || 1;

@@ -6,6 +6,7 @@ import { capacity } from "./loadout.js";
 import { ATTACKS, DODGE, GUARD, guardCapacity, attackTotal, phaseAt, phaseProgress, hitboxAt } from "./attacks.js";
 import { ENEMIES } from "./enemies.js";
 import { wavesCleared } from "./waves.js";
+import { snapMidgame, snapFoe } from "./midgame.js";
 import { snapCasks } from "./casks.js";
 import { snapBrawl } from "./kegmaster.js";
 import { snapInn } from "./inn.js";
@@ -26,6 +27,7 @@ export function snapshot(state) {
   const attackTick = p.attack ? Math.max(0, p.attack.t - 1) : 0;
   return {
     tick: state.tick,
+    ...(state.midgame && { midgame: snapMidgame(state) }),
     bounds: state.room.bounds,
     plates: state.plates?.map(p=>({...p})), blocks: state.blocks?.map(b=>({...b})), opened: state.opened, casks: snapCasks(state), brawl, inn: snapInn(state), ...(state.house && { house: snapHouse(state) }), ...(state.porter && { porter: snapPorter(state) }), ...(state.village && { village: { ...state.village } }), ...(state.nightCart && { nightCart: { ...state.nightCart } }),
     colliders: state.colliders, // static, read-only (used by the debug overlay)
@@ -50,7 +52,8 @@ export function snapshot(state) {
         phase:e.seal ? e.broken+1 : 0,call:e.seal ? (e.broken ? "East ring" : "West ring") : ""}),
       attack: enemyPhase(e), // { phase, progress } while attacking, else null
       scale: e.trialRole ? (e.trialRole==="golem"?1.28:1) : e.guildRole ? (e.guildRole==="ma"?1.45:1) : e.boss==="foreman" ? 1.65 : ENEMIES[e.kind].scale || 1, hitTick: e.hitTick, sprite: ENEMIES[e.kind].sprite === undefined ? e.kind : ENEMIES[e.kind].sprite, // which sheet to draw (null = a box)
-      tint: e.trialRole || e.guildRole ? 0xffffff : ENEMIES[e.kind].tint || 0xffffff, color: ENEMIES[e.kind].color || 0x6a8f3a // sheet tint / box colour
+      tint: e.trialRole || e.guildRole ? 0xffffff : ENEMIES[e.kind].tint || 0xffffff, color: ENEMIES[e.kind].color || 0x6a8f3a, // sheet tint / box colour
+      ...snapFoe(e)
     })),
     hazards: state.hazards.map((h) => ({ x: h.x, y: h.y, r: h.r, kind: h.source?.kind,
       ...(h.source?.kind==="steam" && state.room.emitters?.includes(h.source) && {pipe:true}),

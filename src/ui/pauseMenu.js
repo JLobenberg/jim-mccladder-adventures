@@ -31,7 +31,7 @@ export function defeatPresentation(line) {
 const onOff = (v) => (v ? "On" : "Off");
 
 // `getOptions()` -> { music, fullscreen, display } supplies the live settings for the Music / Fullscreen / Screen lines.
-export function createPauseMenu({ allowed = () => true, smash = false, sessionOnly = false, panel = null, party = null, retry = false, getOptions = () => ({ music: true, fullscreen: false, display: "auto" }) } = {}) {
+export function createPauseMenu({ allowed = () => true, smash = false, sessionOnly = false, panel = null, party = null, retry = false, defeatRetry = "Retry Room", getOptions = () => ({ music: true, fullscreen: false, display: "auto" }) } = {}) {
   let screen = "main", returnScreen = "main";
   let selected = 0;
   let notice = "", epitaph="", retreatLabel="";
@@ -57,7 +57,7 @@ export function createPauseMenu({ allowed = () => true, smash = false, sessionOn
       ? [{ id: "exit-now", label: "Exit to Main Menu" }, { id: "back", label: "Cancel" }]
       : [{ id: "save-exit", label: "Save and exit" }, { id: "exit-now", label: "Exit without saving" }, { id: "back", label: "Cancel" }],
     summary: [{ id: "resume", label: "Keep exploring" }, ...(smash ? [{id:"retry",label:"New Dungeon"}] : []), { id: "exit", label: "Exit to Main Menu" }],
-    defeat: [{ id: "retry", label: smash ? "Return to "+retreatLabel : "Retry Room" }, { id: "exit", label: "Return to Main Menu" }]
+    defeat: [{ id: "retry", label: smash ? "Return to "+retreatLabel : defeatRetry }, { id: "exit", label: "Return to Main Menu" }]
   })[screen];
   const go = (s, sel = 0) => { screen = s; selected = sel; notice = ""; };
   const api = {

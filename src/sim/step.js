@@ -19,6 +19,7 @@ import { spawnProjectile, stepProjectiles } from "./projectiles.js";
 import { stepHazards } from "./hazards.js";
 import { stepWaves } from "./waves.js";
 import { shrugOff } from "./kegmaster.js";
+import { midgameAct, stepMidgame } from "./midgame.js";
 
 const STILL = { moveX: 0, moveY: 0 };
 
@@ -77,6 +78,7 @@ export function step(state, intent, dt) {
 
   if (state.room.eightWayTankard) sampleTankardSteering(p,intent,state.tick);
   stepActions(state, intent);
+  if (state.midgame) midgameAct(state);
   for (const k in p.cooldowns) if (p.cooldowns[k] > 0) p.cooldowns[k] -= 1;
 
   // An aimed Decanter shot creates its own straight projectile. It still
@@ -159,6 +161,8 @@ export function step(state, intent, dt) {
   if (state.progression && state.events.length>firstHit) for (const hit of state.events.slice(firstHit)) {
     if (hit.type==="hit" && hit.kill && !hit.dummy) awardXP(state,hit.id);
   }
+
+  if (state.midgame) stepMidgame(state, dt, firstHit);
 
   if (p.invuln > 0) p.invuln -= 1; // before enemies act, so a fresh hit keeps its full window
   stepParty(state, dt);

@@ -25,6 +25,8 @@ export const CAMPAIGNS = [
   { id:"malt-trials", label:"Malt Trials", development:true, start:"malt_floor", initial:{mug_tier:2,malt_map:true} },
   { id: "combat", development: true, dungeon: true, label: "Combat Test", start: "brewery_dungeon_01",
     initial: { mug_tier: 3, drink_stout: true, drink_ipa: true, hops: 3, water: 3 } },
+  // Midgame combat prototype (docs/MIDGAME_COMBAT.md). Disposable: never writes a save slot.
+  { id: "midgame", development: true, dungeon: true, sessionOnly: true, label: "Combat Test · Midgame Trial", start: "midgame_arena" },
   { id: "sandbox", development: true, dungeon: true, label: "Dungeon Sandbox", start: "lab_prep",
     initial: { mug_tier: 3, drink_stout: true, drink_ipa: true, drink_shandy: true } },
   { id: "labyrinth", development: true, dungeon: true, sessionOnly: true, label: "Wild Labyrinth", start: PROLOGUE_START,

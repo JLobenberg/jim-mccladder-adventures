@@ -34,6 +34,10 @@ import { createTutorialView } from "./ui/tutorialView.js";
 import { adventureSlot, adventureQuery, validLaunch, SLOT_IDS, CURRENT_ROUND, EXPANDED_ROUND, LAST_ROUND, ORIGINAL, adventureRoute } from "./save/slots.js";
 import { createSlotMenu } from "./ui/slotMenu.js";
 // Wires input -> sim -> render. The only file that imports all three layers.
+import { midgameRooms } from "./data/midgame.js";
+import { initMidgame, requestSkill, retryWave, unlocked, SKILLS } from "./sim/midgame.js";
+import { createMidgameView } from "./render/midgame.js";
+import { createMidgameHud, midgameSummary, skillLabel, SKILL_KEYS, SKILL_PAD } from "./ui/midgameHud.js";
 import { MUG_ICON_FOR, DRINK_ICON_FOR, iconCell } from "./data/inventory_icons.js";
 import { PROLOGUE_START } from "./data/world/prologue.js";
 import { createLockLines, passageRemarks } from "./story/passageRemarks.js";
@@ -144,6 +148,7 @@ const dungeonTemplate = !!campaign.template;
 // Long enough to want its own durable save, written as Jim goes along.
 const keepsItself = !!trials || !!campaign.autosave;
 const shootTest = campaign.id === RANGED_AIM_TEST;
+const midgame = campaign.id === "midgame";
 const combatPilot = campaign.id === BREWHAND_PILOT || forkPilot;
 const canShowCombatOutlines = shootTest || campaign.id === BREWHAND_PILOT;
 let showCombatOutlines = false;
@@ -156,7 +161,7 @@ const townModule = roads || campaign.id === "trade-town" ? await import("./data/
   campaign.id === "claude-town-1" ? await import("./data/world/kilderkin.js") : null;
 const town = townModule?.buildTown(characters, { commerce: campaign.id === "trade-town" });
 const routed = adventure || devStory;
-const storyRun = routed || cellarTest || (!!campaign.sessionOnly && !combatPilot && !dungeonTemplate && !shootTest);
+const storyRun = routed || cellarTest || (!!campaign.sessionOnly && !combatPilot && !dungeonTemplate && !shootTest && !midgame);
 const newGame = !chapterRun && !adventure && params.get("newgame") === "1";
 const saves = chapterRun || tasting || campaign.sessionOnly ? null :
   adventure ? adventureSlot(SLOT_IDS.includes(slotId) ? slotId : 1, undefined, params.get("bank") === "v3") :
@@ -195,7 +200,7 @@ function prepareRun(rawSave) {
     trial ? rivals.buildTrial(seed,characters,portraits) :
     rivals ? rivals.buildWorld(seed,characters,portraits) :
     routed ? storyRooms(route, rawSave) : cellarTest ? cellarPreview : companyRooms;
-  const registry = trials ?? town ?? (smash ? smashRegistry(smashSeed,fighter,rawSave) : routed || cellarTest ? world : shootTest ? rangedAimRooms : dungeonTemplate ? templateRegistry(campaign.id) : forkPilot ? brewhandForkRooms : combatPilot ? brewhandPilotRooms : sandbox ? sandboxRooms : campaign.sessionOnly ? companyRooms : ROOMS);
+  const registry = (midgame ? midgameRooms : null) ?? trials ?? town ?? (smash ? smashRegistry(smashSeed,fighter,rawSave) : routed || cellarTest ? world : shootTest ? rangedAimRooms : dungeonTemplate ? templateRegistry(campaign.id) : forkPilot ? brewhandForkRooms : combatPilot ? brewhandPilotRooms : sandbox ? sandboxRooms : campaign.sessionOnly ? companyRooms : ROOMS);
   const debugRoom = !devStory && !round && Object.hasOwn(registry, params.get("room")) && registry[params.get("room")];
   const candidate = debugRoom || (Object.hasOwn(registry, rawSave?.room) && registry[rawSave.room]);
   const maxHp=candidate?.progression ? rank(candidate.progression,k=>rawSave?.story?.flags?.[k]).maxHp : fighter?.hearts ?? PLAYER_MAX_HP;
@@ -239,6 +244,7 @@ const room = roomForCombatProfile(loaded || debugRoom ? candidate : registry[tas
 const network = room.network ? await import("./data/world/npcNetwork/town.js") : null; // Trade Town’s people and quests, inside Test 5
 const layout = townModule ?? network;
 const state = createState(room, propDefs);
+let midgameRetries = 0;
 if (fighter) {
   equipFighter(state.player,fighter);
   characters.jack="./assets/sprites/"+fighter.sprite+".png";
@@ -262,7 +268,7 @@ const valleyArt = fifth && ["dry_fields", "dry_forest"].includes(room.id)
   : null;
 const renderer = createRenderer(canvas, room, {
   valleyArt,
-  createWorldDetails:fifth ? rivals.createWorldDetails : null,
+  createWorldDetails:midgame ? createMidgameView : fifth ? rivals.createWorldDetails : null,
   createLetterProps: room.returnToSender ? (await import("./render/returnToSenderVisual.js")).createLetterProps : null,
   companyArt, view, propDefs, scenery, environment, terrainDef, atlasUrl, debug, sheet, characters,
   jackEightWay: room.eightWayTankard && (!fighter || fighter.id==="jack") ? "./assets/sprites/jack-eight-way.png" : null
@@ -423,6 +429,7 @@ if (loaded) {
   if (!sandbox && highest > (Number(story.get("mug_tier")) || 1)) story.apply({ mug_tier:highest });
 }
 if(room.progression) installProgression(state,story);
+if (midgame) initMidgame(state);
 if (fighter) {
   applySmashFittings();
   state.player.guard=guardCapacity(state.player);
@@ -465,7 +472,8 @@ const testGoalKind = shootTest ? "aim" : combatPilot ? "pilot" : sandbox ? "sand
 // Keep legacy slots on their original journal and recovery behavior.
 const updatedGameplay = !!campaign.development || fifth || route === EXPANDED_ROUND;
 const pilot = campaign.id === "test" && !testGoalKind;
-const storyGoal = roads ? () => roads.investigation(story) : layout?.goal ? () => layout.goal(room,story) : town ? () => ({test:true,title:"Trade Town · "+room.name,
+const storyGoal = midgame ? () => ({test:true,title:"Midgame Trial",text:"Six waves in the Tasting Pit.",task:"Beat the Head Brewer."}) :
+  roads ? () => roads.investigation(story) : layout?.goal ? () => layout.goal(room,story) : town ? () => ({test:true,title:"Trade Town · "+room.name,
     text:"Explore the market. Read the board in the square for directions.",
     task:"Use a shop bench to buy or sell. This prototype has its own save."}) :
   pilot ? () => pilotGoal(quests, story) :
@@ -488,7 +496,8 @@ const firstFight=createFirstFight(state,story,openingPractice,loaded?.enemies?.w
 // The village has nothing to fight or carry. Everything else, including the
 // touch Use and menu buttons, stays available.
 const unarmed=["attack","ranged","splash","dodge","block","Brew","Backpack","Drink","Check"];
-const allowed=room.ireland ? action=>!unarmed.includes(action) && firstFight.allowed(action) : firstFight.allowed;
+const allowed=room.ireland ? action=>!unarmed.includes(action) && firstFight.allowed(action) :
+  midgame ? action=>!["Brew","Backpack","Drink","Check","Journal"].includes(action) && firstFight.allowed(action) : firstFight.allowed;
 if (openingPractice && isAwakening(room.id) && (firstFight.enabled() || !story.get("co_pint"))) stageEl.classList.add("first-lessons");
 const fieldGuide = createFieldGuide(state, story, { quietAdventure });
 const touchScreen = matchMedia("(pointer:coarse)");
@@ -687,7 +696,7 @@ const c01Pending = fifth && rivals.needsC01(campaign.id,room,story);
 const showPub = started && c01Pending;
 if (showPub) stageEl.classList.add("c01-active");
 const openingView = showPub ? await (await import("./render/c01.js")).loadC01(stageEl) : null;
-const stage = roads ? null : room.cast && createCompanyStage(stageEl,state,story,music,renderer,companyArt,c01Pending);
+const stage = roads || midgame ? null : room.cast && createCompanyStage(stageEl,state,story,music,renderer,companyArt,c01Pending);
 const company = fifth ? rivals.createPerformance({
   openingLessons:true, pubPrelude:trial, notes,
   deferOpening:c01Pending && !started,
@@ -896,6 +905,13 @@ function syncMug() {
   }
   if (events.length) for (const cue of combatCues(events)) combatSfx.play(cue);
   for (const ev of events) {
+    if (ev.type==="mgWave") { midgameHud.wave(ev, state.tick); continue; }
+    if (ev.type==="mgUnlock") { midgameHud.unlock(ev.id); sfx.play("menuselect"); continue; }
+    if (ev.type==="mgTell") { combatSfx.play("splash"); continue; }
+    if (ev.type==="mgWon") {
+      pauseMenu.openSummary(midgameSummary(ev.ticks, state.player.hp, state.player.maxHp, midgameRetries), "Trial Complete");
+      pauseOpen = true; continue;
+    }
     if (ev.type==="earned") { trialHud?.earned(ev); continue; }
     if (ev.type === "guildSound") {
       if (ev.sound==="clunk" || ev.sound==="chain") machinerySfx.play(ev.sound);
@@ -1239,7 +1255,7 @@ const partyRoster = () => [
   `${fighter?.name || "Jim"} · ${state.player.hp}/${state.player.maxHp} hearts`,
   ...partyCast.filter(n => state.party?.some(c => c.id === n.id)).map(n => n.name)
 ];
-const pauseMenu = createPauseMenu({ allowed, getOptions, party: partyRoster, sessionOnly: !!chapterRun || tasting || campaign.sessionOnly, smash, retry:smash ? "New Dungeon" : room.plan?.keep ? "Restart Blackthorn Keep" : room.guild ? "Restart Guild" : cellarTest ? "Restart Root Cellar V2" : room.dungeon?.id === "dungeon-2-0" ? "Restart Dungeon2.0" : room.dungeon?.id === "long_way_down" ? "Restart Claude Dungeon 2" : room.house && !fifth ? "Restart Claude Dungeon 3" : dungeonTemplate && room.plan && !room.plan.wild ? "Restart Underworks" : dungeonTemplate ? "Restart Template" : shootTest ? "Reset " + room.name : combatPilot, panel: sandbox ? labPanel(state,story) : null });
+const pauseMenu = createPauseMenu({ allowed, getOptions, party: partyRoster, defeatRetry: midgame ? "Retry Wave" : "Retry Room", sessionOnly: !!chapterRun || tasting || campaign.sessionOnly, smash, retry:midgame ? "Restart Trial" : smash ? "New Dungeon" : room.plan?.keep ? "Restart Blackthorn Keep" : room.guild ? "Restart Guild" : cellarTest ? "Restart Root Cellar V2" : room.dungeon?.id === "dungeon-2-0" ? "Restart Dungeon2.0" : room.dungeon?.id === "long_way_down" ? "Restart Claude Dungeon 2" : room.house && !fifth ? "Restart Claude Dungeon 3" : dungeonTemplate && room.plan && !room.plan.wild ? "Restart Underworks" : dungeonTemplate ? "Restart Template" : shootTest ? "Reset " + room.name : combatPilot, panel: sandbox ? labPanel(state,story) : null });
 const pauseView = createTitleView(stageEl, { onScroll: () => sfx.play("move"), id: "pause", onPick: (i) => { sfx.play("menuselect"); pauseAction(pauseMenu.pick(i)); }, onHover: (i) => { if (pauseMenu.view().selected !== i) { pauseMenu.select(i); sfx.play("menumove"); } } });
 function manualSave() {
   if (!saves) return "Temporary session · Saving disabled";
@@ -1405,6 +1421,9 @@ function pauseAction(action) {
     leave(campaignUrl("newgame=1"),true);
   } else if (sandbox && action === "reset") {
     goToRoom(chamberReset(room));
+  } else if (midgame && action === "retry") {
+    if (state.player.defeated) { retryWave(state); midgameRetries++; closePause(); state.events.length = 0; hud.say("Again!", 1500); }
+    else { session.clear(); leave(campaignUrl("newgame=1"),true); }
   } else if (action === "hitboxes" && canShowCombatOutlines) showCombatOutlines = !showCombatOutlines;
   else if (action === "resume") closePause();
   else if (action === "tutorials") journal.help();
@@ -1597,7 +1616,10 @@ function checkSmashTips(){
 }
 const menuOpen = () => smashIntro?.open || !started || pauseOpen || journal.open || invOpen || lessons.hasButtons;
 const pausedForUI = () => townShot?.active || firstFight.paused() || (fifth && company.active) || !!daybreak || company?.revealing || document.hidden || dialogue.isOpen || leaving || menuOpen();
+const midgameHud = midgame && createMidgameHud(stageEl, room.midgame);
+const castSkill = id => { if (!pausedForUI() && !state.player.defeated) requestSkill(state, id); };
 const touchControls=createTouch({stick:shootMove,cluster:shootControls,intent:touchMove,
+  extra: midgame ? SKILLS.map(id=>({id,label:room.midgame.abilities[id].name,ready:()=>unlocked(state,id),press:()=>castSkill(id)})) : [],
   allowed:id=>id==="Drink"&&!room.ireland?DRINKS.some(d=>d.id!=="lager"&&drinkUnlocked(d.id)):allowed(id),
   blocked:pausedForUI,command:padPress,skill:fighter?.skill,cancel:clearTouch,
   press(action){
@@ -1706,6 +1728,7 @@ window.addEventListener("keydown", (e) => {
   // E / Enter talk; Space only advances a conversation that is already open (in play it is the dodge, see keyboard.js)
   if (e.code === "Enter" || e.code === "KeyE" || (e.code === "Space" && dialogue.isOpen)) { e.preventDefault(); interact(undefined, e.code === "Space"); }
   if (e.code === "KeyT") checkTankard();
+  if (midgame && SKILL_KEYS[e.code]) { e.preventDefault(); castSkill(SKILL_KEYS[e.code]); }
   if (e.code === "Tab") { e.preventDefault(); if (!dialogue.isOpen && !company?.active && allowed("Journal")) journal.toggle(); }
   if (e.code === "KeyR" && !dialogue.isOpen && !state.player.defeated) brew();
   if (e.code === "KeyQ" && !dialogue.isOpen && !state.player.defeated) cycleDrink(1);
@@ -1770,6 +1793,7 @@ function padPress(b) {
     else if(b==="lt" && firstFight.supply==="refill"){ resumeLesson(); brew(); }
     return;
   }
+  if (midgame && SKILL_PAD[b]) { castSkill(SKILL_PAD[b]); return; }
   if (b === "pack") {
     if (invOpen) closeInventory();
     else if (!company?.active) openInventory();
@@ -2022,6 +2046,7 @@ function frame(now) {
   if (started && !paused) roomFeedback(frameSeconds);
   if (!menuOpen()) syncMug();
   trialHud?.update(!started || menuOpen() || state.player.defeated);
+  if (midgame) midgameHud.update(snapshot(state), !started || menuOpen() || state.player.defeated, device);
   if (!menuOpen() && hasEconomy && (!room.plan || room.plan.rootV2) && story.version !== paidVersion) {
     const earned = settlePayments(story);
     paidVersion = story.version;
@@ -2052,7 +2077,7 @@ function frame(now) {
     const bag = state.player.inventory.backpack;
     const picked = invOpen && !market ? bag[invMenu.picked]?.itemId : null;
     const canSwitch = DRINKS.some(d => d.id !== "lager" && drinkUnlocked(d.id));
-    const lesson = (!blocked && !invOpen && !state.player.defeated && firstFight.hint(padMode,device === "touch")) || fieldGuide.tick({ blocked, elapsed:frameSeconds,
+    const lesson = midgame ? null : (!blocked && !invOpen && !state.player.defeated && firstFight.hint(padMode,device === "touch")) || fieldGuide.tick({ blocked, elapsed:frameSeconds,
       deferThreat:fifth && story.get("t5_c01_first_pending"),
       afterTankard:fifth && story.get("t5_c01_first_spoken"), hasAimTarget, pack: invOpen && !market, picked, device,
       modes: loadout.drink !== "lager", canSwitch, aiming: shoot.active, busy: hud.speaking || hud.showingNotice });
@@ -2128,6 +2153,7 @@ function frame(now) {
   if (townShot?.active) snap.company = {...snap.company,focus:townShot.focus};
   if (roaming) roaming(snap,playSeconds,pausedForUI() || wasPaused || company.active ||
     lessons.visible || !!near || !!freeze || !!rumbleTime);
+  if (midgame) snap.company = { actors: state.party };
   if (snap.inn?.leave && !leaving) goToRoom(snap.inn.leave);
   if (snap.nightCart?.leave && !leaving) goToRoom(snap.nightCart.leave);
   const ma = room.guild && snap.enemies.find(e=>e.guildRole==="ma");
@@ -2160,7 +2186,9 @@ function frame(now) {
     { key: padMode ? caption("RT") : "C", name: fighter?.skill || "Foam", frac: snap.player.cooldowns.splash, note: loadout.fill < ATTACKS.splash.cost ? "refill" : "" },
     { key: padMode ? (lessons.visible && !lessons.field && !practice ? "–" : caption("B")) : "Space", name: "Dodge", frac: snap.player.cooldowns.dodge },
     { key: padMode ? caption("LB") : "Shift", name: "Block", frac: 1 - snap.player.guard.value / snap.player.guard.max, note: snap.player.guard.broken > 0 ? "BROKEN" : "" }
-  ].filter((_,i)=>firstFight.visible(i)).map(a=>device==="touch"?{...a,key:""}:a));
+  ].filter((_,i)=>firstFight.visible(i)).concat(midgame ? SKILLS.filter(id=>unlocked(state,id)).map(id=>({
+      key: skillLabel(room.midgame.abilities[id], device), name: room.midgame.abilities[id].name,
+      frac: snap.midgame.cooldowns[id], note: id==="slam" && loadout.fill < room.midgame.abilities.slam.cost ? "refill" : "" })) : []).map(a=>device==="touch"?{...a,key:""}:a));
   hud.renderLoadout({ showBlast:allowed("ranged"),showPack:allowed("Backpack"),name: fighter?.id === "farty" ? "Wind Staff" : mugDef(loadout.mug).name, fill: loadout.fill, capacity: capacity(loadout) }, resources(),
     DRINKS.map((d, i) => ({ key: device==="touch"||padMode ? "" : i + 1, name: d.name, unlocked: drinkUnlocked(d.id), selected: loadout.drink === d.id })));
   renderer.draw(snap, alpha, menuOpen() || (paused && !company?.active) ? 0 : frameSeconds);

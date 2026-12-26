@@ -3,6 +3,7 @@
 // a fair, readable telegraph and damage only happens in the active ticks.
 import { moves, interruptTrial } from "./maltMoves.js";
 import { stepTrial } from "./malt.js";
+import { stepBrain } from "./midgame.js";
 import { phaseAt, hitboxAt, phaseProgress, attackTotal } from "./attacks.js";
 import { smashSeals } from "./smashSeals.js";
 import { test5Pattern } from "./test5Bosses.js";
@@ -73,6 +74,21 @@ export const ENEMIES = {
     attack: { windup: 1, active: 1, recovery: 1, reach: 0, radius: 0, damage: 0 },
     tags: [], drops: [], sprite: "keg-lobber", scale: 1.9
   },
+  // Midgame prototype roles (sim/midgame.js). The warder uses this ordinary brain;
+  // the caller and the Head Brewer bring their own, so their `attack` is never used.
+  warder: {
+    hp: 7, radius: 0.45, speed: 1.9, sight: 40, trigger: 1.4, stun: 8, knockSpeed: 4,
+    attack: { windup: 30, active: 6, recovery: 44, reach: 0.8, radius: 0.65, damage: 1, guardCost: 2 },
+    tags: ["cursed"], drops: []
+  },
+  caller: {
+    hp: 5, radius: 0.4, speed: 1.7, sight: 40, trigger: 0, stun: 14, knockSpeed: 6,
+    attack: { windup: 1, active: 1, recovery: 1, reach: 0, radius: 0, damage: 0 }, tags: ["cursed"], drops: []
+  },
+  headbrewer: {
+    hp: 125, radius: 0.8, speed: 1.9, sight: 60, trigger: 0, stun: 0, knockSpeed: 0,
+    attack: { windup: 1, active: 1, recovery: 1, reach: 0, radius: 0, damage: 0 }, tags: ["cursed"], drops: []
+  },
   // The Night Porter of the Temporary House. His whole brain is sim/porter.js.
   porter: {
     hp: 76, radius: 0.62, speed: 2, sight: 30, trigger: 0, stun: 0, knockSpeed: 0,
@@ -129,6 +145,7 @@ export function hurtEnemy(e, fromX, fromY, opts = {}) {
   if (e.practiceTarget) return;
   if (e.hp <= 0) { e.mode = "dead"; return; }
   if (e.trialRole) return interruptTrial(e);
+  if (e.poise) return; // midgame boss: staggers only through his own openings
   if (e.kind === "kegmaster" || e.kind === "porter" || e.guildRole==="ma") return; // only their own mechanics stagger these bosses
   const def = ENEMIES[e.kind];
   // Once the Warden has signalled a heavy strike, contact still damages
@@ -304,6 +321,7 @@ function lunge(state, e, stride) {
 // encounters still wait for their own region and unlock conditions.
 const NOTICE_RANGE = 9;
 function seesPlayer(state, e, range, dx, dy, dist) {
+  if (e.relentless) return true; // arena foes never lose Jim behind a pillar
   if (e.guildRole && !insideRect(state.player,e.zone)) return false;
   if (!e.provoked) {
     if (dist > range) return false;
@@ -338,6 +356,7 @@ export function stepEnemies(state, dt) {
     e.prevX = e.x; e.prevY = e.y;
     if (e.hp <= 0) { e.mode = "dead"; continue; }
     if (e.trialRole) { stepTrial(state,e,dt); continue; }
+    if (e.brain) { stepBrain(state,e,dt); continue; }
     if (e.practiceTarget || e.guildRole==="ma") continue;
     const def = ENEMIES[e.kind];
     const toX = p.x - e.x, toY = p.y - e.y;
