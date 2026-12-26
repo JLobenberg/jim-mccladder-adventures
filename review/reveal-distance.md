@@ -6,3 +6,11 @@ Planned only — keep normal gameplay and weapon controls south of the gate whil
 
 ## Gate standard
 Jeremy approved this 24-enemy render’s Lost Roads gate as the future standard. Keep the front-facing ancient masonry from John’s Tragedy, a readable opening, physical closure and a visible magical ward. This direction does not change existing game gates.
+
+## Density comparison only
+
+[48-enemy pass](Lost-Roads-48.mp4) keeps the original framing, shield, gate geometry, timing and ward. The doors themselves must be heavy stone slabs, including in future versions. The approved 24-enemy video above remains untouched.
+
+This offline comparison stages eight staggered ranks. The crowd compresses into six lanes on the far bridge. Fallen sprites scale down by up to 22% in the distance for readability. The render does not measure live combat performance.
+
+To reproduce with Chromium and Playwright, serve this branch on localhost port 50639, create review/frames48 and run `node review/render48.cjs`. Encode its numbered PNG frames at 30 fps.
