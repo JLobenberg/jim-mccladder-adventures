@@ -10,6 +10,19 @@ export const residents = {
     "Burns the Returning Hare on Mr. O’Body’s casks. Her gran made them for the brewery." : text])}
 };
 
+// Only the authored knot demonstration is illustrated/voiced. Other topics
+// and their option identities are left untouched.
+function illustrateKnot(lines, parent = null) {
+  return lines.map((line, i) => {
+    const beat = parent === null ? i : parent + (i + 1) / 10;
+    const row = typeof line === "string" ? {text:line} : {...line};
+    const speaker = row.speaker ?? "Róisín";
+    const narrative = {scene:"roisin_seal",beat,speaker:speaker.trim(),text:row.text};
+    return {...row,narrative,...(row.choices ? {choices:row.choices.map(choice => ({
+      ...choice,...(choice.lines ? {lines:illustrateKnot(choice.lines,beat)} : {})
+    }))} : {})};
+  });
+}
 const changes = {
   dieter_hello: {lines:PEOPLE.dieter.beats.find(t=>t.id==="dieter_hello").lines.map(line=>
     typeof line==="string" ? line.replace(/Ireland!/g,"‘Ireland’!") : line)},
@@ -18,7 +31,7 @@ const changes = {
   lotte_hello: {set:{so_start:true,ld_roisin:true},lines:[
     ...PEOPLE.lotte.beats.find(t=>t.id==="lotte_hello").lines.slice(0,-1),
     "Try Róisín first. She makes the barrels, down in Coopers’ Court. Then Bríd at the grocer’s, or Ida at the toll. Did you eat yet?"]},
-  roisin_seal: {when:{so_start:true},set:{so_casks:true,ld_brid:true,ld_ida:true,ld_fritz:true},lines:[
+  roisin_seal: {when:{so_start:true},set:{so_casks:true,ld_brid:true,ld_ida:true,ld_fritz:true},lines:illustrateKnot([
     "The Returning Hare! Gran made the casks for that brewery. Said it meant they’d come home.",
     J("Who’s paying for them now?"),"Mr. O’Body! Six small ones a month! Here, I’ll show you how he has us rope them together.",
     // Use her existing cooper’s cask and a narrated demonstration, which
@@ -33,10 +46,25 @@ const changes = {
     "It only came this spring! He sent a drawing! Gran said never tie up a hare, but he pays in advance.",
     "So they DO get there! And not one’s ever come home?",J("No. I came instead."),
     N("She looks him over, the way she’d look at a cask."),"…You’ve held up very well.",
-    J("Who comes for them?"),"Fritz’s porters. After dark. I never look. It’s bad luck."]},
+    J("Who comes for them?"),"Fritz’s porters. After dark. I never look. It’s bad luck."])},
+
   farty_hello: {title:"Granny’s petition",lines:["Jim! I’ve filed my petition for Granny’s brewery.", J("In triplicate?"), "Downwind."]},
   farty_business: {ask:"How’s the petition going?"}
 };
+
+// Flatten the reachable spoken lines of the actual topic for the voice manifest.
+export function roisinNarrativeLines() {
+  const seen = new Set(), rows=[];
+  const visit=lines=>lines.forEach(line=>{
+    const cue=line.narrative;
+    if(cue.speaker && cue.text && !seen.has(JSON.stringify([cue.speaker,cue.text]))){
+      seen.add(JSON.stringify([cue.speaker,cue.text])); rows.push([cue.speaker,cue.text]);
+    }
+    for(const option of line.choices??[]) if(option.lines)visit(option.lines);
+  });
+  visit(changes.roisin_seal.lines);
+  return rows;
+}
 
 // Stop, covert relief, or follow a normal-looking load. No result assumes
 // that the shipment arrived or that the party has found the prisoners.

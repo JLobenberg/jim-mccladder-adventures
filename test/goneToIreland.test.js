@@ -493,7 +493,7 @@ test("early Dry Tap follow-up variants all have exact reviewed speech and visibl
    }
  }
  assert.equal(variants.size,29);
- assert.equal(voiceScene("supper"),null);
+ assert.equal(voiceScene("register"),null);
 });
 test("actual Dry Tap retry, slate, optional guild and repeat counter can advance and cancel voiced interactions",()=>{
  const calls=[];let stops=0;

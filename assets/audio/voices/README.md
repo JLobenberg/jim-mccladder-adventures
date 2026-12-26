@@ -20,3 +20,7 @@ The early Dry Tap follow-up expansion adds 29 distinct exact-caption variants (l
 ## Common Fields and the Oak (Test 6)
 
 The Fintan coat and Melvin’s letter scenes retain the same existing Jim, Melvin and John voices. The 18 distinct exact-caption takes are in `character-memories/`. The alternate hat route uses the same coat takes because it is the same, mutually exclusive discovery. The nest repair and hen choreography remain timed and unvoiced. All text, branch and quest effects are unchanged.
+
+### Cottage brewing, the failed return pint, and Róisín’s freight knot (Test 6)
+
+30 exact authored spoken lines, ElevenLabs v4, matched to the current captions and aligned before integration. Existing Jim, Farty, Melvin and Dry Tap Publican voices reused. Róisín: Jordan — Young Irish Woman (`cMnMwhoOlFYOQDBWBwU1`). No extra takes; 715.9284 credits for all 30. Narrative-only beats and original timed animations remain silent. The two rope choice branches preserve their original effects.

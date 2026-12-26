@@ -47,7 +47,7 @@ test("only Plot Devices exits after a meeting, ordinary chapters continue",()=>{
     }
   }
   assert.equal(introductionMode("test6","wild_halls"),null);
-  for(const scene of ["wild_pint","tap","supper"])assert.equal(shot(scene,0),undefined);
+  for(const scene of ["wild_pint","tap","register"])assert.equal(shot(scene,0),undefined);
   assert.equal(shot("gi_asking",0),"tap-asking");
   assert.equal(shot("gi_address",0),"tap-address");
 });

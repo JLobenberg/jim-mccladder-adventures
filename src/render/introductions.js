@@ -25,7 +25,7 @@ export const ends={intro_melvin:"co_seal",intro_tap:"gi_brief",intro_farty:"co_f
 export function introductionMode(campaign,room,chapter){
   if(campaign!=="test6")return null;
   if(Object.hasOwn(ends,chapter))return "preview";
-  return ["dry_arrival","dry_tap","dry_village","dry_fields","dry_forest","uw_1"].includes(room)?"campaign":null;
+  return room?.startsWith("trade_")?"campaign":["dry_arrival","dry_tap","dry_village","dry_fields","dry_forest","uw_1"].includes(room)?"campaign":null;
 }
 const memoryFields=["nest","gi_hat","gi_coat"];
 const memoryWoods=["gi_tree","gi_wet","gi_oak","gi_minute","gi_wait","gi_letter"];
@@ -59,10 +59,14 @@ const shots={
   gi_minute:[[0,"oak-minute"]],
   gi_wait:[[0,"oak-wait"]],
   gi_letter:[[0,"oak-remembered"],[1,"oak-list"],[3,"oak-trace"],[5,"oak-realisation"]],
+  brew:[[0,"brew-ladle"],[1,"brew-place-card"],[5,"brew-ready"],[6,"brew-homesick"],[9,"brew-jug"]],
+  supper:[[0,"supper-chair"],[7,"supper-failed-pint"],[9,"supper-saved-seat"]],
+  roisin_seal:[[0,"roisin-hare"],[2,"roisin-rope"],[3,"roisin-loop"],[4.1,"roisin-release"],[5,"roisin-recognize"],[6,"roisin-ireland"],[11,"roisin-inspect"],[13,"roisin-porters"]],
   gi_casks:[[0,"casks-reveal"],[2,"casks-amused"],[4,"casks-realisation"],[5,"casks-airholes"]]
 };
 export function shot(scene,beat,page) {
   // Don't cover the actual timed repair and broody-hen animations with a still.
+  if(scene==="brew"&&[4,10].includes(beat)||scene==="supper"&&[4,5,6,8,11].includes(beat))return undefined;
   if(scene==="nest"&&(beat===1||beat===3))return undefined;
   // The horse choice inserts one silent beat before the address. Use the
   // actual final narration page rather than guessing its shifted index.
@@ -100,15 +104,15 @@ export function introductionView(advance,exit) {
   const choices=el.querySelector("aside");
   let last,menu;
   return (director,page,paused)=>{
-    const id=shot(director.scene,director.beat,page);
+    const id=shot(director?.scene,director?.beat,page);
     el.hidden=!id||paused;
     if(el.hidden)return;
     if(id!==last){
       last=id;
       image.src=new URL("../../assets/plot/introductions/"+id+".webp",import.meta.url).href;
       el.querySelector("header").textContent=director.scene==="meeting"?"Barstool Meadow":
-        ["entrance","pies","friends"].includes(director.scene)?"Eastern Lane":director.scene==="gi_casks"?"Receiving Halls · Goods Inward":
-        memoryFields.includes(director.scene)?"Common Fields":memoryWoods.includes(director.scene)?"Rotten Woods · The Oak":"The Dry Tap";
+        ["entrance","pies","friends","brew"].includes(director.scene)?"Eastern Lane":director.scene==="gi_casks"?"Receiving Halls · Goods Inward":
+        director.scene==="roisin_seal"?"Trade Town · Róisín’s casks":memoryFields.includes(director.scene)?"Common Fields":memoryWoods.includes(director.scene)?"Rotten Woods · The Oak":"The Dry Tap";
     }
     const signature=JSON.stringify(page.choices);
     if(menu!==signature){

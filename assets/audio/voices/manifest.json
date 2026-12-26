@@ -1719,5 +1719,275 @@
     "voiceId": "ADdNBCZBXFGCRHv3v3UM",
     "path": "assets/audio/voices/character-memories/melvin-43fbb4e3899952ff.mp3",
     "modelId": "eleven_v4"
+  },
+  {
+    "scene": "brew",
+    "beat": 1,
+    "speaker": "Mr. Farty Pants",
+    "text": "Spring water. Wild hops. Easy with that ladle, Jim.",
+    "voiceId": "1cXc44EXBUpeoGH82sY3",
+    "path": "assets/audio/voices/late-narrative/mr-farty-pants-6acf842851387678.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "brew",
+    "beat": 2,
+    "speaker": "Mr. Farty Pants",
+    "text": "Would you do me a great kindness and keep Melvin company?",
+    "voiceId": "1cXc44EXBUpeoGH82sY3",
+    "path": "assets/audio/voices/late-narrative/mr-farty-pants-1c4de1f9ecb3a5b8.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "brew",
+    "beat": 3,
+    "speaker": "Melvin",
+    "text": "You’ve put my name on a place card.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/late-narrative/melvin-0a6432757f4628fb.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "brew",
+    "beat": 4,
+    "speaker": "Jim",
+    "text": "In pencil. In case you’re sitting beside a bore and need to shift.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/late-narrative/jim-b2526026f0a4f971.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "brew",
+    "beat": 6,
+    "speaker": "Mr. Farty Pants",
+    "text": "Are you ready to go home, Jim?",
+    "voiceId": "1cXc44EXBUpeoGH82sY3",
+    "path": "assets/audio/voices/late-narrative/mr-farty-pants-71c4e3bdfa02bb10.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "brew",
+    "beat": 7,
+    "speaker": "Jim",
+    "text": "I am. I’d give a week’s wages to hear him tell me to get me wet coat off that settle.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/late-narrative/jim-01c79255fc303e29.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "brew",
+    "beat": 8,
+    "speaker": "Jim",
+    "text": "They’ll be wondering what became of me.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/late-narrative/jim-ccbeba7381ddeda2.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "brew",
+    "beat": 9,
+    "speaker": "Jim",
+    "text": "But the spring gets the first pour. And I promised you two supper.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/late-narrative/jim-082b03d454ffa897.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "brew",
+    "beat": 10,
+    "speaker": "Mr. Farty Pants",
+    "text": "Then this is the Hare’s delivery for the Dry Tap. First serving owed to the spring. The rest for the house.",
+    "voiceId": "1cXc44EXBUpeoGH82sY3",
+    "path": "assets/audio/voices/late-narrative/mr-farty-pants-58f1ac43b8616cf9.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "supper",
+    "beat": 1,
+    "speaker": "Mr. Farty Pants",
+    "text": "Every chair in Granny’s set. And I’ve had to borrow one for you, Melvin.",
+    "voiceId": "1cXc44EXBUpeoGH82sY3",
+    "path": "assets/audio/voices/late-narrative/mr-farty-pants-38587bf285d605a6.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "supper",
+    "beat": 2,
+    "speaker": "Melvin",
+    "text": "You needn’t have. I can’t manage a bite.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/late-narrative/melvin-a15f139d5ff17ec7.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "supper",
+    "beat": 3,
+    "speaker": "Publican",
+    "text": "It’s a chair, Melvin. You needn’t eat it.",
+    "voiceId": "dT5SO0OPYGxTs2qJ5Cg2",
+    "path": "assets/audio/voices/late-narrative/publican-2bc2eee15d7282d4.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "supper",
+    "beat": 4,
+    "speaker": "Mr. Farty Pants",
+    "text": "Then you’re in charge of late arrivals.",
+    "voiceId": "1cXc44EXBUpeoGH82sY3",
+    "path": "assets/audio/voices/late-narrative/mr-farty-pants-7cc9506fdc4ba99d.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "supper",
+    "beat": 8,
+    "speaker": "Jim",
+    "text": "Same colour. Same taste. What did I miss?",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/late-narrative/jim-0b065eb5372f968e.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "supper",
+    "beat": 10,
+    "speaker": "Jim",
+    "text": "Shift over, will you?",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/late-narrative/jim-59b3eb79c99368fb.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "supper",
+    "beat": 11,
+    "speaker": "Melvin",
+    "text": "I’ve saved you a place.",
+    "voiceId": "ADdNBCZBXFGCRHv3v3UM",
+    "path": "assets/audio/voices/late-narrative/melvin-66a45f6573303218.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "roisin_seal",
+    "beat": 1,
+    "speaker": "Róisín",
+    "text": "The Returning Hare! Gran made the casks for that brewery. Said it meant they’d come home.",
+    "voiceId": "cMnMwhoOlFYOQDBWBwU1",
+    "path": "assets/audio/voices/late-narrative/roisin-ca315fa257e2f44b.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "roisin_seal",
+    "beat": 2,
+    "speaker": "Jim",
+    "text": "Who’s paying for them now?",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/late-narrative/jim-f649fe43863b7fca.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "roisin_seal",
+    "beat": 3,
+    "speaker": "Róisín",
+    "text": "Mr. O’Body! Six small ones a month! Here, I’ll show you how he has us rope them together.",
+    "voiceId": "cMnMwhoOlFYOQDBWBwU1",
+    "path": "assets/audio/voices/late-narrative/roisin-459447ee7c62261b.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "roisin_seal",
+    "beat": 4,
+    "speaker": "Róisín",
+    "text": "Mind the loose end!",
+    "voiceId": "cMnMwhoOlFYOQDBWBwU1",
+    "path": "assets/audio/voices/late-narrative/roisin-83fab6379e93716f.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "roisin_seal",
+    "beat": 5,
+    "speaker": "Róisín",
+    "text": "This!",
+    "voiceId": "cMnMwhoOlFYOQDBWBwU1",
+    "path": "assets/audio/voices/late-narrative/roisin-e8c8cd3810cd81bf.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "roisin_seal",
+    "beat": 6,
+    "speaker": "Jim",
+    "text": "I know that knot. I saw it round a barrel behind my local.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/late-narrative/jim-66595e719af7906b.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "roisin_seal",
+    "beat": 7,
+    "speaker": "Róisín",
+    "text": "In IRELAND?",
+    "voiceId": "cMnMwhoOlFYOQDBWBwU1",
+    "path": "assets/audio/voices/late-narrative/roisin-cc160c2cac482c99.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "roisin_seal",
+    "beat": 8,
+    "speaker": "Jim",
+    "text": "I told the whole bar about it. Then I woke up here.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/late-narrative/jim-4886c5a114fbb196.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "roisin_seal",
+    "beat": 9,
+    "speaker": "Róisín",
+    "text": "It only came this spring! He sent a drawing! Gran said never tie up a hare, but he pays in advance.",
+    "voiceId": "cMnMwhoOlFYOQDBWBwU1",
+    "path": "assets/audio/voices/late-narrative/roisin-c9110067cf70132f.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "roisin_seal",
+    "beat": 10,
+    "speaker": "Róisín",
+    "text": "So they DO get there! And not one’s ever come home?",
+    "voiceId": "cMnMwhoOlFYOQDBWBwU1",
+    "path": "assets/audio/voices/late-narrative/roisin-a26e52d881fe01cf.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "roisin_seal",
+    "beat": 11,
+    "speaker": "Jim",
+    "text": "No. I came instead.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/late-narrative/jim-fb9fe8d88f44752d.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "roisin_seal",
+    "beat": 12,
+    "speaker": "Róisín",
+    "text": "…You’ve held up very well.",
+    "voiceId": "cMnMwhoOlFYOQDBWBwU1",
+    "path": "assets/audio/voices/late-narrative/roisin-4fb401ff618b025f.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "roisin_seal",
+    "beat": 13,
+    "speaker": "Jim",
+    "text": "Who comes for them?",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/late-narrative/jim-e7a8f38312c5bf24.mp3",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "roisin_seal",
+    "beat": 14,
+    "speaker": "Róisín",
+    "text": "Fritz’s porters. After dark. I never look. It’s bad luck.",
+    "voiceId": "cMnMwhoOlFYOQDBWBwU1",
+    "path": "assets/audio/voices/late-narrative/roisin-f1627c1aaae51b38.mp3",
+    "modelId": "eleven_v4"
   }
 ]

@@ -457,7 +457,11 @@ Object.assign(conversations, room.conversations);
 roads?.refreshParty(state,story);
 if(room.wayroad && state.player.y===56)state.player.facing={x:0,y:-1};
 if(roads && room.tradePlaza && state.player.y===4)state.player.facing={x:0,y:1};
-const baseDialogue = createDialogue({ conversations, paginate: paginateText, story });
+const baseDialogue = createDialogue({ conversations, paginate: paginateText, story,
+  onNarrative:campaign.id==="test6"&&network?cue=>{
+    if(cue)speech.say(cue.scene,cue.speaker,cue.text);else speech.stop();
+  }:null
+});
 const spoken = round && !fifth && musicOn ? round.roundDialogue(baseDialogue,story,room,music) : baseDialogue;
 let stationVersion;
 function refreshStations() {
@@ -2212,7 +2216,7 @@ function frame(now) {
   const page = stage?.visual.memory?.page ?? dialogue.view();
   dialogueView.render(page, promptFor(near));
   if (introMode==="preview" && !leaving && story.get(introEnds[chapterRun.id])) exitToTitle();
-  introView?.(company,page,!started||pauseOpen||leaving);
+  introView?.(dialogue.narrative??company,page,!started||pauseOpen||leaving);
   cultistView?.(state.midgame.phase,page,!started||pauseOpen||leaving);
   dialogueInput.rendered(page.choices);
   if (writingCue(page, now) && !pauseOpen && !speech.active) sfx.play("write");

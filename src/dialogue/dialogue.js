@@ -58,10 +58,10 @@ export function normalizeNodes(rawLines, defaultSpeaker = "") {
   rawLines.forEach((l, i) => {
     if (typeof l === "string") out.push({ speaker: defaultSpeaker, text: l });
     else if (l && Array.isArray(l.choices)) {
-      if (typeof l.text === "string") out.push({ speaker: l.speaker || defaultSpeaker, text: l.text, options: l.choices });
+      if (typeof l.text === "string") out.push({ speaker: l.speaker || defaultSpeaker, text: l.text, options: l.choices, ...(l.narrative?{narrative:l.narrative}:{}) });
       else if (out.length && !out[out.length - 1].options) out[out.length - 1].options = l.choices;
       else throw new Error(`line ${i}: a choices node needs text or a line before it`);
-    } else if (l && typeof l.text === "string") out.push({ speaker: l.speaker || defaultSpeaker, text: l.text });
+    } else if (l && typeof l.text === "string") out.push({ speaker: l.speaker || defaultSpeaker, text: l.text, ...(l.narrative?{narrative:l.narrative}:{}) });
     else throw new Error(`line ${i} must be a string or { text, speaker? }`);
   });
   return out;
@@ -71,19 +71,26 @@ export function normalizeNodes(rawLines, defaultSpeaker = "") {
 export function expandNodes(nodes, paginate) {
   if (!paginate) return nodes;
   return nodes.flatMap((n) => {
-    const pages = paginate(n.text, n.speaker).map((text) => ({ speaker: n.speaker, text }));
+    const pages = paginate(n.text, n.speaker).map((text) => ({ speaker: n.speaker, text, ...(n.narrative?{narrative:n.narrative}:{}) }));
     if (n.options) pages[pages.length - 1].options = n.options;
     return pages;
   });
 }
 
-export function createDialogue({ conversations = {}, charsPerSecond = 45, paginate = null, story = null } = {}) {
+export function createDialogue({ conversations = {}, charsPerSecond = 45, paginate = null, story = null, onNarrative = null } = {}) {
   let onFinish = null;  // story effects to apply when this conversation is completed
   let lines = null;     // nodes of the open conversation
   let index = 0;
   let elapsed = 0;      // seconds since the current line started
   let menu = null;      // { options: [raw option...], selected } for the current node, or null
   let speakerName = "";
+  let narrative = null;
+  function selectNarrative(cue) {
+    cue = cue??null;
+    if(narrative===cue)return;
+    narrative=cue;
+    onNarrative?.(cue);
+  }
 
   // A checkpoint in a single authored beat must survive a different line
   // width (or missing portrait). Ignore spaces and inserted line breaks.
@@ -115,6 +122,7 @@ export function createDialogue({ conversations = {}, charsPerSecond = 45, pagina
   // Entering a node: work out which options are visible right now (their `when` is read here).
   const enter = (i, instant = false) => {
     index = i;
+    selectNarrative(lines[i].narrative);
     elapsed = instant ? lines[i].text.length / charsPerSecond + 1 : 0;
     const opts = (lines[i].options || []).filter((o) => !o.when || (story && story.matches(o.when)));
     menu = opts.length ? { options: opts, selected: 0 } : null;
@@ -158,7 +166,8 @@ export function createDialogue({ conversations = {}, charsPerSecond = 45, pagina
       enter(0);
       return true;
     },
-    close() { lines = null; onFinish = null; index = 0; elapsed = 0; menu = null; },
+    close() { selectNarrative(null); lines = null; onFinish = null; index = 0; elapsed = 0; menu = null; },
+    get narrative(){return narrative;},
     get pageOffset() {
       return lines ? lines.slice(0, index).reduce((total, page) => total + lengthOf(page), 0) : 0;
     },
