@@ -9,9 +9,29 @@ import { resolveWorld, rayHitsBox } from "./collision.js";
 import { activeColliders } from "./gates.js";
 import { capacity, setMugTier } from "./loadout.js";
 import { addFx, splashAt } from "./fx.js";
+import { awardXP } from "./progression.js";
 
 export const SKILLS = ["gust", "shield", "slam"];
 const BUFFER = 9;
+const wavesOf = (state) => state.room.midgame.waves ?? WAVES;
+// An ability's numbers, with any level perk applied.
+export const abilityDef = (state, id) => ({ ...state.room.midgame.abilities[id], ...state.progression?.current.perks?.[id] });
+
+// XP is a one-off receipt per source (sim/progression.js), so retries never pay twice.
+// Rooms without a curve ignore this.
+export function earn(state, source) {
+  if (!state.progression) return;
+  awardXP(state, source);
+  syncLevel(state);
+}
+function syncLevel(state) {
+  const m = state.midgame, now = state.progression.current;
+  for (const id of [...(now.unlocked ?? []), ...Object.keys(now.perks ?? {}).map(id => "perk:" + id)]) {
+    if (m.unlocked.includes(id)) continue;
+    m.unlocked.push(id);
+    state.events.push({ type: "mgUnlock", id, level: now.level });
+  }
+}
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const unit = (dx, dy) => { const d = Math.hypot(dx, dy) || 1; return { x: dx / d, y: dy / d }; };
 
@@ -48,7 +68,7 @@ export function midgameAct(state) {
   if (!q) return;
   if (state.tick > q.expires) { m.queued = null; return; }
   if (m.cooldowns[q.id] > 0 || p.knockTicks > 0 || p.dodge) return;
-  const def = cfg.abilities[q.id];
+  const def = abilityDef(state, q.id);
   if (q.id === "slam") {
     if (p.attack) return;
     if (p.loadout.fill < def.cost) { m.queued = null; state.events.push({ type: "dry", what: "splash" }); return; }
@@ -129,7 +149,7 @@ function gust(state, def) {
     if (slammed) damage(state, e, def.wallDamage, true);
     shove(state, e, p, def.knock, def.stun + (soaked ? def.froth.stun : 0));
   }
-  if (froth) state.events.push({ type: "mechanism", message: "FROTH BURST!" });
+  if (froth) { state.events.push({ type: "mechanism", message: "FROTH BURST!" }); earn(state, "feat_froth"); }
   // Kegs still in the air are blown off course.
   state.hazards = state.hazards.filter(h => h.t > h.delay || !inCone(p, { x: h.x, y: h.y, radius: h.r }, def));
 }
@@ -181,7 +201,7 @@ const spawnable = (state, x, y, radius) => {
   return probe;
 };
 
-export function spawn(state, kind, x, y) {
+export function spawn(state, kind, x, y, elite) {
   const at = spawnable(state, x, y, 0.45);
   const e = buildEnemy({ id: `mg-${++state.midgame.seq}`, kind, x: at.x, y: at.y, noDrops: true });
   e.relentless = true;
@@ -191,6 +211,10 @@ export function spawn(state, kind, x, y) {
   if (kind === "warder") e.mg = { art: "shield", open: 0, guard: true };
   if (kind === "caller") { e.brain = "caller"; e.mg = { art: "witch", t: 150, move: null }; }
   if (kind === "headbrewer") { e.brain = "boss"; e.poise = true; e.mg = { art: "golem", t: 90, move: null, cycle: 0, open: 0, scale: 1.9 }; }
+  if (elite) { // a fixed, named tougher version; nothing scales with Jim's level
+    e.hp = e.maxHp = elite.hp;
+    e.mg = { open: 0, ...e.mg, scale: elite.scale };
+  }
   state.enemies.push(e);
   addFx(state, "splash", e.x, e.y);
   return e;
@@ -198,10 +222,10 @@ export function spawn(state, kind, x, y) {
 
 function spawnGroup(state) {
   const m = state.midgame, p = state.player;
-  for (const [kind, x, y] of WAVES[m.wave].groups[m.group]) {
+  for (const [kind, x, y, elite] of wavesOf(state)[m.wave].groups[m.group]) {
     // Never on top of Jim: take the mirrored post instead.
     const near = Math.hypot(x - p.x, y - p.y) < 4;
-    spawn(state, kind, near ? state.room.bounds.maxX - x : x, near ? state.room.bounds.maxY - y + 1 : y);
+    spawn(state, kind, near ? state.room.bounds.maxX - x : x, near ? state.room.bounds.maxY - y + 1 : y, elite);
   }
   m.group += 1;
 }
@@ -213,15 +237,16 @@ function stepRoster(state) {
     if (--m.wait > 0) return;
     m.phase = "fight"; m.group = 0; state.enemies = [];
     spawnGroup(state);
-    state.events.push({ type: "mgWave", n: m.wave + 1, total: WAVES.length, name: WAVES[m.wave].name, hint: WAVES[m.wave].hint });
+    state.events.push({ type: "mgWave", n: m.wave + 1, total: wavesOf(state).length, name: wavesOf(state)[m.wave].name, hint: wavesOf(state)[m.wave].hint });
     return;
   }
   const left = state.enemies.filter(e => e.hp > 0).length;
-  if (m.group < WAVES[m.wave].groups.length && left <= cfg.reinforceAt) { spawnGroup(state); return; }
+  if (m.group < wavesOf(state)[m.wave].groups.length && left <= cfg.reinforceAt) { spawnGroup(state); return; }
   if (left) return;
   state.hazards = [];
   const cleared = m.wave + 1;
-  if (cleared >= WAVES.length) { m.phase = "won"; state.events.push({ type: "mgWon", ticks: m.ticks }); return; }
+  earn(state, "wave_" + cleared);
+  if (cleared >= wavesOf(state).length) { m.phase = "won"; state.events.push({ type: "mgWon", ticks: m.ticks }); return; }
   m.wave = cleared; m.phase = "break"; m.wait = cfg.breather;
   p.hp = Math.min(p.maxHp, p.hp + cfg.rest.hearts);
   p.loadout.fill = capacity(p.loadout);
@@ -336,6 +361,7 @@ export function staggerBoss(state, e, ticks) {
   e.mg.open = Math.max(e.mg.open, ticks);
   e.mg.move = null; e.mode = "stun"; e.t = 0;
   state.events.push({ type: "mechanism", message: "The Head Brewer is winded. Hit him!" });
+  earn(state, "feat_stagger");
 }
 function stepBoss(state, e, dt) {
   const p = state.player, m = e.mg;
@@ -405,10 +431,11 @@ export function retryWave(state) {
 export function snapMidgame(state) {
   const m = state.midgame, cfg = state.room.midgame;
   return {
-    wave: m.wave + 1, total: WAVES.length, phase: m.phase, wait: m.wait,
+    wave: m.wave + 1, total: wavesOf(state).length, phase: m.phase, wait: m.wait,
     unlocked: [...m.unlocked],
-    cooldowns: Object.fromEntries(SKILLS.map(id => [id, (m.cooldowns[id] || 0) / cfg.abilities[id].cooldown])),
+    cooldowns: Object.fromEntries(SKILLS.map(id => [id, (m.cooldowns[id] || 0) / abilityDef(state, id).cooldown])),
     shield: m.shield && { ...m.shield }, combo: m.combo,
+    ...(state.progression && { rank: { ...state.progression.current } }),
     gusts: m.gusts.map(g => ({ ...g })), rings: m.rings.map(r => ({ ...r })),
     marks: state.enemies.filter(e => e.hp > 0).map(e => ({
       id: e.id, x: e.x, y: e.y, r: e.radius, soaked: e.soak > 0, guard: !!e.mg?.guard, facing: { ...e.facing },
@@ -430,7 +457,7 @@ export function snapFoe(e) {
   if (e.brain === "boss") {
     const a = m.move && BOSS[m.move];
     out.attack = a ? { phase: e.t < a.windup ? "windup" : e.t < a.windup + a.active ? "active" : "recovery", progress: Math.min(1, e.t / a.windup) } : null;
-    out.scale = m.scale;
   }
+  if (m.scale) out.scale = m.scale; // the boss and the elites are drawn bigger
   return out;
 }

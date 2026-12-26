@@ -51,3 +51,43 @@ help; opens up when he charges into something solid, or is soaked and then guste
 - Companions crowd Jim when he stands still, which can hide small foes.
 - Balance was tuned with a scripted player and browser checks, not by a person playing it through.
 - Controller and touch were simulated in Chrome; no physical pad or phone was used.
+
+## Leveling Trial (XP pilot)
+
+**Play it:** Development -> Combat -> "Combat Test · Leveling Trial". Same arena, waves and abilities,
+but abilities are earned by level. The Midgame Trial itself is unchanged. Nothing is saved.
+
+| Level | Total XP | Reached after | Hearts | Smack bonus | New |
+|---:|---:|---|---:|---:|---|
+| 1 | 0 | start | 6 | - | ordinary moves |
+| 2 | 30 | wave 1 | 6 | - | Gale Gust |
+| 3 | 70 | wave 2 | 7 | - | Keg Slam |
+| 4 | 120 | wave 3 | 7 | +0.25 | Wind Shield |
+| 5 | 180 | wave 4 | 8 | +0.25 | Last Orders |
+| 6 | 250 | wave 5 | 8 | +0.25 | Second Wind (Gale Gust cooldown 7 s -> 5.5 s) |
+
+XP: waves pay 30 / 40 / 50 / 60 / 70 / 100. Two one-time feats pay 10 each (first Froth Burst, first
+time the boss is staggered). Kills pay nothing, so there is nothing to grind. Feats are too small to
+bring a level forward before its wave.
+
+Waves 4 and 5 each add one fixed tougher foe: the Foreman (16 HP Brewhand) and the Iron Warder
+(14 HP Warder), drawn bigger. Enemies never scale with Jim's level.
+
+Each reward is a one-off receipt (`xp_wave_1` ...) in the story flags, so Retry Wave cannot pay twice.
+Level, hearts and unlocks are derived from the receipts, never stored. Restart Trial starts at level 1.
+
+**Shared with Malt Trials:** `src/sim/progression.js` (`rank`, `installProgression`, `awardXP`). Its curve
+gained three optional fields: `baseHearts`, and per row `unlock` and `perk`. Malt's curve uses none of them.
+Curve and tougher foes: `LEVELS`, `ELITES`, `LEVEL_WAVES` in `src/data/midgame.js`.
+
+**Character skills later:** each ability already names its owner (`who`). A new one needs the steps under
+"Adding to it safely", then its id in a row's `unlock`. A `perk` only changes numbers the sim reads
+through `abilityDef` (today: cooldowns and ability values).
+
+### Turning it on in a campaign (not done)
+Intended trigger: a story flag set at Farty's power reveal, or at a first guild training hall. Work needed:
+1. Give the room `progression` only once that flag is set, so earlier play has no XP or level display.
+2. Move ability install, input and HUD out from behind the `midgame` room flag; today they only exist there.
+3. Decide the save contract. Receipts are ordinary story flags, so a new save schema may not be needed,
+   but save, reload and old-save behaviour are untested. Published reward ids and values must never change.
+4. Set campaign hearts and attack against the campaign's own foes; these numbers were tuned for this arena.

@@ -58,6 +58,28 @@ const pillar = (x, y) => ({ id: `pillar-${x}-${y}`, kind: "pillar", x, y, w: 1, 
 const barrel = (x, y) => ({ id: `barrel-${x}-${y}`, kind: "barrel", x, y, w: 0.9, h: 0.9 });
 const actor = (id, name, character, x, y) => ({ id, name, character, x, y, facing: "north" });
 
+// LEVELING TRIAL: the same arena and abilities, earned by level instead of by wave.
+// Curve format is the Malt Trials one (sim/progression.js). Keep source ids stable.
+export const LEVELS = {
+  baseHearts: 6,
+  rewards: { wave_1: 30, wave_2: 40, wave_3: 50, wave_4: 60, wave_5: 70, wave_6: 100, feat_froth: 10, feat_stagger: 10 },
+  levels: [
+    { xp: 0,   hearts: 0, attack: 0 },
+    { xp: 30,  hearts: 0, attack: 0,    unlock: ["gust"] },
+    { xp: 70,  hearts: 1, attack: 0,    unlock: ["slam"] },
+    { xp: 120, hearts: 1, attack: 0.25, unlock: ["shield"] },
+    { xp: 180, hearts: 2, attack: 0.25, unlock: ["finisher"] },
+    { xp: 250, hearts: 2, attack: 0.25, perk: { id: "gust", cooldown: 330, name: "Second Wind", who: "Mr. Farty Pants", tip: "Gale Gust is ready again sooner: 5.5 s instead of 7." } }
+  ]
+};
+// Fixed tougher versions of two foes, met once the kit to answer them is in hand.
+export const ELITES = { ironwarder: { hp: 14, scale: 1.35 }, foreman: { hp: 16, scale: 1.35 } };
+const elite = (name, kind, x, y) => [kind, x, y, ELITES[name]];
+const withElites = (wave, group, ...extra) => ({ ...wave, groups: wave.groups.map((g, i) => i === group ? [...g, ...extra] : g) });
+export const LEVEL_WAVES = WAVES.map((wave, i) =>
+  i === 3 ? { ...withElites(wave, 2, elite("foreman", "brewhand", 14, 15)), hint: wave.hint + " Mind the big Foreman." } :
+  i === 4 ? { ...withElites(wave, 2, elite("ironwarder", "warder", 14, 3)), hint: wave.hint + " Flank the Iron Warder." } : wave);
+
 export const midgameRooms = {
   midgame_arena: {
     id: "midgame_arena", name: "The Tasting Pit",
@@ -72,4 +94,9 @@ export const midgameRooms = {
     cast: [actor("melvin", "Melvin", "melvin", 12.5, 14), actor("pants", "Mr. Farty Pants", "mr-farty-pants", 15.5, 14)],
     enemies: [], targets: []
   }
+};
+midgameRooms.midgame_levels = {
+  ...midgameRooms.midgame_arena, id: "midgame_levels",
+  progression: LEVELS,
+  midgame: { ...MIDGAME, hearts: LEVELS.baseHearts, unlocks: {}, waves: LEVEL_WAVES, levelFloors: LEVELS.levels.map(l => l.xp) }
 };

@@ -150,7 +150,7 @@ const dungeonTemplate = !!campaign.template;
 const keepsItself = !!trials || !!campaign.autosave;
 const shootTest = campaign.id === RANGED_AIM_TEST;
 const stress = campaign.id === "stress" ? await import("./stress.js") : null;
-const midgame = !!stress || campaign.id === "midgame";
+const midgame = !!stress || campaign.id === "midgame" || campaign.id === "midgame-levels";
 const combatPilot = campaign.id === BREWHAND_PILOT || forkPilot;
 const canShowCombatOutlines = shootTest || campaign.id === BREWHAND_PILOT;
 let showCombatOutlines = false;
@@ -428,8 +428,8 @@ if (loaded) {
   const highest = Math.max(...loadout.ownedWeapons.map(id => mugDef(id).tier));
   if (!sandbox && highest > (Number(story.get("mug_tier")) || 1)) story.apply({ mug_tier:highest });
 }
-if(room.progression) installProgression(state,story);
 if (midgame) initMidgame(state);
+if(room.progression) installProgression(state,story); // after the midgame kit: the curve owns hearts
 if (stress) stress.startStress(state);
 if (fighter) {
   applySmashFittings();
@@ -473,7 +473,7 @@ const testGoalKind = shootTest ? "aim" : combatPilot ? "pilot" : sandbox ? "sand
 // Keep legacy slots on their original journal and recovery behavior.
 const updatedGameplay = !!campaign.development || fifth || route === EXPANDED_ROUND;
 const pilot = campaign.id === "test" && !testGoalKind;
-const storyGoal = stress ? () => ({test:true,title:"Engine Stress Test",text:"Endurance mode",task:"Choose a crowd size above."}) : midgame ? () => ({test:true,title:"Midgame Trial",text:"Six waves in the Tasting Pit.",task:"Beat the Head Brewer."}) :
+const storyGoal = stress ? () => ({test:true,title:"Engine Stress Test",text:"Endurance mode",task:"Choose a crowd size above."}) : midgame ? () => ({test:true,title:campaign.id === "midgame-levels" ? "Leveling Trial" : "Midgame Trial",text:"Six waves in the Tasting Pit.",task:"Beat the Head Brewer."}) :
   roads ? () => roads.investigation(story) : layout?.goal ? () => layout.goal(room,story) : town ? () => ({test:true,title:"Trade Town · "+room.name,
     text:"Explore the market. Read the board in the square for directions.",
     task:"Use a shop bench to buy or sell. This prototype has its own save."}) :
@@ -918,10 +918,10 @@ function syncMug() {
     if (ev.type==="mgUnlock") { midgameHud.unlock(ev.id); sfx.play("menuselect"); continue; }
     if (ev.type==="mgTell") { combatSfx.play("splash"); continue; }
     if (ev.type==="mgWon") {
-      pauseMenu.openSummary(midgameSummary(ev.ticks, state.player.hp, state.player.maxHp, midgameRetries), "Trial Complete");
+      pauseMenu.openSummary(midgameSummary(ev.ticks, state.player.hp, state.player.maxHp, midgameRetries, state.progression?.current), "Trial Complete");
       pauseOpen = true; continue;
     }
-    if (ev.type==="earned") { trialHud?.earned(ev); continue; }
+    if (ev.type==="earned") { trialHud?.earned(ev); midgameHud?.earned(ev, state.tick); continue; }
     if (ev.type === "guildSound") {
       if (ev.sound==="clunk" || ev.sound==="chain") machinerySfx.play(ev.sound);
       else combatSfx.play(ev.sound);
