@@ -71,6 +71,22 @@
       "title": "Mr. Farty Pants’ Magnificent Entrance (Take 2)",
       "loop": true,
       "volume": 0.72
+    },
+    {
+      "id": "ireland-in-the-morning",
+      "file": "ireland-in-the-morning.mp3",
+      "title": "Ireland in the Morning",
+      "loop": true,
+      "volume": 0.57,
+      "use": "Test 6: Kilnabrack / starting Ireland village"
+    },
+    {
+      "id": "a-drunken-morning",
+      "file": "a-drunken-morning.mp3",
+      "title": "A Drunken Morning",
+      "loop": true,
+      "volume": 0.6,
+      "use": "Test 6: Jim’s Cottage / waking up"
     }
   ]
 }

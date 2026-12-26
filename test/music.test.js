@@ -210,7 +210,10 @@ test("regional rotations avoid adjacent takes and reserve the title and tavern t
       used.add(id);
     }
   }
-  assert.deepEqual(used, new Set(tracks.filter(t => t !== theme && t.id !== "mr-farty-pants-magnificent-entrance-take-1").map(t => t.id)));
+  // The Test 6 Ireland prologue uses dedicated one-track regional loops,
+  // verified separately below, rather than the older overworld rotations.
+  const irelandThemes = ["ireland-in-the-morning", "a-drunken-morning"];
+  assert.deepEqual(used, new Set(tracks.filter(t => t !== theme && t.id !== "mr-farty-pants-magnificent-entrance-take-1" && !irelandThemes.includes(t.id)).map(t => t.id)));
 });
 
 test("starting gameplay before the audio gesture discards the pending title loop", () => {
@@ -555,4 +558,35 @@ test("Test 6 carries the Valley mix through doors, rotates on returns and drops 
   assert.equal(visit("trade_pub").currentId,PUB_MUSIC);
   assert.equal(visit("trade_square").currentId,w.trade_square.musicPlaylist[1]);
   assert.equal(visit("dry_arrival",false).currentId,w.dry_arrival.musicPlaylist[0]);
+});
+
+test("Test 6 plays the dedicated waking and Ireland village themes without leaking into the pub or earlier editions", async () => {
+  const { buildTrial } = await import("../src/data/goneToIreland/index.js");
+  const { buildTrial: oldCampaign } = await import("../src/data/test5/index.js");
+  const w = buildTrial(), old = oldCampaign();
+  assert.deepEqual(w.ie_home.musicPlaylist, ["a-drunken-morning"]);
+  assert.deepEqual(w.ie_village.musicPlaylist, ["ireland-in-the-morning"]);
+  for (const room of Object.values(old)) {
+    for (const id of ["a-drunken-morning", "ireland-in-the-morning"]) assert.ok(!room.musicPlaylist?.includes(id));
+  }
+  const { tracks } = JSON.parse(readFileSync("assets/audio/music/manifest.json", "utf8"));
+  for (const id of [...w.ie_home.musicPlaylist, ...w.ie_village.musicPlaylist]) {
+    const t = tracks.find(t => t.id === id);
+    assert.ok(t.loop);
+    assert.ok(readFileSync("assets/audio/music/" + t.file).length > 100000);
+  }
+  const audio = [];
+  const shell = createDungeonPlayer(options => createMusic({...options, storage: null, audioFactory(url) {
+    const a = { url, paused: true, play(){this.paused=false;}, pause(){this.paused=true;} };
+    audio.push(a); return a;
+  }}));
+  for (const room of [w.ie_home, w.ie_village, w.ie_home, w.ie_village, w.prison_block]) {
+    const ids = room.musicPlaylist;
+    const entry = shell("test6:" + ids.join(","), tracks, true, ids);
+    if (!entry.continuing) startRegionMusic(entry.music, room, openingMusic(room, {}), entry.previous);
+    const expected = room.id === "prison_block" ? PUB_MUSIC : ids[0];
+    assert.equal(entry.music.currentId, expected, room.id);
+    assert.equal(audio.filter(a => !a.paused).length, 1);
+    assert.equal(audio.at(-1).loop, room.id !== "prison_block");
+  }
 });

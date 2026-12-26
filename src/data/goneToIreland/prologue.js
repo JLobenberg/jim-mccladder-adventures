@@ -1,7 +1,6 @@
 // Test 6 only: one ordinary day in Kilnabrack, ending at the pub door.
 // The pub, the stranger and the fall are the existing opening, untouched.
 // Art is borrowed from the Kilderkin kit. All words are a first draft.
-import { playlists } from "../music.js";
 import { furnishedRoom } from "../test5/cottages.js";
 import { safe } from "../test5/scenes.js";
 import { places } from "../company.js";
@@ -29,7 +28,7 @@ export function addPrologue(world, characters = {}) {
       ["cottage-bed-teal", 6.5, 7], ["cottage-kitchen-dresser", 16, 4.6], ["home-bookcase", 9.5, 4.6],
       ["cottage-recipe-table", 12, 9], ["cottage-wooden-chair", 10, 9.2], ["cottage-storage-chest", 18, 9],
       ["home-copper-kettle", 19.5, 8.6], ["home-knot-rug", 12, 12.5]
-    ] }, playlists.valley),
+    ] }, ["a-drunken-morning"]),
     ...shared
   };
   home.playerStart = { x: 7.5, y: 8.5 };
@@ -52,7 +51,7 @@ export function addPrologue(world, characters = {}) {
 
   const room = world[VILLAGE] = {
     ...shared, id: VILLAGE, name: "Kilnabrack", quiet: true, mechanisms: true,
-    musicPlaylist: playlists.kilderkin, bounds: { minX: 0, minY: 0, maxX: W, maxY: H }, playerStart: { x: 5, y: 12.5 },
+    musicPlaylist: ["ireland-in-the-morning"], bounds: { minX: 0, minY: 0, maxX: W, maxY: H }, playerStart: { x: 5, y: 12.5 },
     spawns: {}, portalZones: {}, terrain: { rows: rows.map(r => r.join("")), legend: { g: "grass", p: "path", s: "stone" } },
     enemies: [], props: [], obstacles: [], standing: [], npcs: [], interactables: [], conversations: {},
     triggers: [], gates: [], targets: [], exits: [],
