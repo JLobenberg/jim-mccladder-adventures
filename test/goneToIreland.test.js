@@ -12,7 +12,8 @@ import {passageOpen,objectiveCue} from "../src/story/ledgerCompass.js";
 import {chapterLaunchUrl,resolveChapter} from "../src/data/test4ChapterRouting.js";
 import {saveKey} from "../src/save/save.js";
 import {walkable} from "./walkable.js";
-import {next} from "../src/data/goneToIreland/scenes.js";
+import {next,script} from "../src/data/goneToIreland/scenes.js";
+import {sceneBook} from "../src/data/test5/scenes.js";
 import {hedge,hand} from "../src/data/goneToIreland/lines.js";
 import {introductionStarts} from "../src/render/introductions.js";
 import {chapters as checkpoints} from "../src/data/goneToIreland/checkpoints.js";
@@ -410,6 +411,17 @@ for(const choice of [0,1,2])test("Dry Tap answer "+choice+" preserves the separa
   assert.ok(a.g("co_pies")&&a.g("co_friends"));
 });
 
+test("only the Test 6 cottage recognizes the Irish sample, on the original table beats",()=>{
+ const story=createStory({}), book=sceneBook(story), original=structuredClone(book.pies);
+ const {rows,...flow}=script("pies",book,story.get);
+ assert.deepEqual(flow, {set:original.set,next:original.next,choices:original.choices,cancel:original.cancel});
+ assert.deepEqual(rows.slice(0,3),original.rows.slice(0,3));
+ assert.deepEqual(rows.slice(5),original.rows.slice(5));
+ assert.equal(rows[3][0],"Jim");assert.match(rows[3][1],/hooded fella.*Ireland.*cell/);
+ assert.equal(rows[4][0],"Mr. Farty Pants");assert.match(rows[4][1],/Granny’s hare.*Ireland.*short leg/);
+ assert.deepEqual(book.pies,original);
+ assert.equal(book.pies.rows[4][1],"Short leg. Try it now.");
+});
 test("real Meeting Melvin preview advances each exact spoken beat once and stops at party join",()=>{
  const calls=[];let stops=0;
  const a=run("intro_melvin",{say:(...args)=>calls.push(args),stop:()=>stops++});

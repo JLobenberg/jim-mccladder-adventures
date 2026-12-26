@@ -21,6 +21,12 @@ export function script(id,base,g) {
     rows[5]=jim("Do that again and it’ll be Mr. Banjaxed by the time I’m through with ye!");
     return {...base.entrance,rows};
   }
+  if(id==="pies"){
+    const rows=base.pies.rows.slice();
+    rows[3]=jim("See this seal? Kept it off a pint a hooded fella gave me in Ireland. Next I knew, I was in a cell.");
+    rows[4]=farty("Granny’s hare. In Ireland, you say? Here, lad, mind the short leg.");
+    return {...base.pies,rows};
+  }
   if(id==="north_road")return {...base.north_road,rows:[
     farty("I’ve a petition to put to the brewers in Trade Town. For Granny’s sake. Will you come along, Jim?"),
     jim("Aye. That brew didn’t get me home. But follow the freight and we might find where they took the lads."),

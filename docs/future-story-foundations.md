@@ -87,3 +87,9 @@ The [December 26 Lost Roads additions](lost-roads-lore.md#december-26--connected
 - **Next implementation constraint:** preserve all three ends of The Standing Order. Use the common sealed goods arch and knocks as the bridge into an Old Wayroad freight-relay investigation; vary the clue according to the chosen ending, not the availability of the new chapter. Preserve the Returning Hare's existing meaning.
 
 No campaign changes in this documentation pass.
+
+### Open continuity notes (not campaign reveals)
+
+- **Beer trade.** A public beer exchange in Trade Town could give legitimate brewers, coopers and carters a livelihood alongside a corrupt minority. The Returning Hare is Granny’s brewery mark, not a cult insignia or the road-gate medallion. Marked stock could be genuine old beer or a later imitation; possessing a stamp is not possessing her recipe. Jim saw the hooded stranger and remembers the cell, not what caused the crossing.
+- **Jim’s first proper weapon.** Consider a personal handoff after the difficult first hooded opponent, not a purchase or a prerequisite to win that fight. The same enemy should feel different afterward. Giver, weapon, timing relative to the rescue and the tankard’s later role are open.
+- **Early enemies.** Give local creatures local reasons to be troublesome. The hens and the picnic basket already have history; don’t make the cult the secret cause of every peck.
