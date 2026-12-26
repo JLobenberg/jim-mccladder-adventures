@@ -150,7 +150,8 @@ const dungeonTemplate = !!campaign.template;
 const keepsItself = !!trials || !!campaign.autosave;
 const shootTest = campaign.id === RANGED_AIM_TEST;
 const stress = campaign.id === "stress" ? await import("./stress.js") : null;
-const midgame = !!stress || campaign.id === "midgame" || campaign.id === "midgame-levels";
+const crossing = campaign.id==="lost-crossing" ? await import("./nativeCrossing.js") : null;
+const midgame = !!crossing || !!stress || campaign.id === "midgame" || campaign.id === "midgame-levels";
 const combatPilot = campaign.id === BREWHAND_PILOT || forkPilot;
 const canShowCombatOutlines = shootTest || campaign.id === BREWHAND_PILOT;
 let showCombatOutlines = false;
@@ -202,7 +203,7 @@ function prepareRun(rawSave) {
     trial ? rivals.buildTrial(seed,characters,portraits) :
     rivals ? rivals.buildWorld(seed,characters,portraits) :
     routed ? storyRooms(route, rawSave) : cellarTest ? cellarPreview : companyRooms;
-  const registry = (stress ? {stress_arena:stress.stressRoom(Number(params.get("count")))} : midgame ? midgameRooms : null) ?? trials ?? town ?? (smash ? smashRegistry(smashSeed,fighter,rawSave) : routed || cellarTest ? world : shootTest ? rangedAimRooms : dungeonTemplate ? templateRegistry(campaign.id) : forkPilot ? brewhandForkRooms : combatPilot ? brewhandPilotRooms : sandbox ? sandboxRooms : campaign.sessionOnly ? companyRooms : ROOMS);
+  const registry = crossing?.rooms ?? (stress ? {stress_arena:stress.stressRoom(Number(params.get("count")))} : midgame ? midgameRooms : null) ?? trials ?? town ?? (smash ? smashRegistry(smashSeed,fighter,rawSave) : routed || cellarTest ? world : shootTest ? rangedAimRooms : dungeonTemplate ? templateRegistry(campaign.id) : forkPilot ? brewhandForkRooms : combatPilot ? brewhandPilotRooms : sandbox ? sandboxRooms : campaign.sessionOnly ? companyRooms : ROOMS);
   const debugRoom = !devStory && !round && Object.hasOwn(registry, params.get("room")) && registry[params.get("room")];
   const candidate = debugRoom || (Object.hasOwn(registry, rawSave?.room) && registry[rawSave.room]);
   const maxHp=candidate?.progression ? rank(candidate.progression,k=>rawSave?.story?.flags?.[k]).maxHp : fighter?.hearts ?? PLAYER_MAX_HP;
@@ -269,7 +270,7 @@ const valleyArt = fifth && ["dry_fields", "dry_forest"].includes(room.id)
   ? await import("./render/valleyArt.js?v=valley-bearing-1").then(m => m.createValleyArt(room)).catch(() => null)
   : null;
 const renderer = createRenderer(canvas, room, {
-  valleyArt,
+  valleyArt, crossingArt:await crossing?.prepare(),
   createWorldDetails:midgame ? createMidgameView : fifth ? rivals.createWorldDetails : null,
   createLetterProps: room.returnToSender ? (await import("./render/returnToSenderVisual.js")).createLetterProps : null,
   companyArt, view, propDefs, scenery, environment, terrainDef, atlasUrl, debug, sheet, characters,
@@ -431,6 +432,7 @@ if (loaded) {
 if (midgame) initMidgame(state);
 if(room.progression) installProgression(state,story); // after the midgame kit: the curve owns hearts
 if (stress) stress.startStress(state);
+if (crossing) crossing.start(state);
 if (fighter) {
   applySmashFittings();
   state.player.guard=guardCapacity(state.player);
@@ -473,7 +475,7 @@ const testGoalKind = shootTest ? "aim" : combatPilot ? "pilot" : sandbox ? "sand
 // Keep legacy slots on their original journal and recovery behavior.
 const updatedGameplay = !!campaign.development || fifth || route === EXPANDED_ROUND;
 const pilot = campaign.id === "test" && !testGoalKind;
-const storyGoal = stress ? () => ({test:true,title:"Engine Stress Test",text:"Endurance mode",task:"Choose a crowd size above."}) : midgame ? () => ({test:true,title:campaign.id === "midgame-levels" ? "Leveling Trial" : "Midgame Trial",text:"Six waves in the Tasting Pit.",task:"Beat the Head Brewer."}) :
+const storyGoal = crossing ? ()=>({test:true,title:"The Lost Road",text:"Hold the crossing",task:"Fight alongside Melvin."}) : stress ? () => ({test:true,title:"Engine Stress Test",text:"Endurance mode",task:"Choose a crowd size above."}) : midgame ? () => ({test:true,title:campaign.id === "midgame-levels" ? "Leveling Trial" : "Midgame Trial",text:"Six waves in the Tasting Pit.",task:"Beat the Head Brewer."}) :
   roads ? () => roads.investigation(story) : layout?.goal ? () => layout.goal(room,story) : town ? () => ({test:true,title:"Trade Town · "+room.name,
     text:"Explore the market. Read the board in the square for directions.",
     task:"Use a shop bench to buy or sell. This prototype has its own save."}) :
@@ -1640,13 +1642,13 @@ function checkSmashTips(){
   }
 }
 const menuOpen = () => smashIntro?.open || !started || pauseOpen || journal.open || invOpen || lessons.hasButtons;
-const pausedForUI = () => townShot?.active || firstFight.paused() || (fifth && company.active) || !!daybreak || company?.revealing || document.hidden || dialogue.isOpen || leaving || menuOpen();
+const pausedForUI = () => (crossing && !!preview) || townShot?.active || firstFight.paused() || (fifth && company.active) || !!daybreak || company?.revealing || document.hidden || dialogue.isOpen || leaving || menuOpen();
 const restartStress = n => leave(campaignUrl("newgame=1&count="+n),true);
 const stressMeter = stress?.meter(stageEl,state,restartStress,renderer.setStressView);
-const midgameHud = midgame && !stress && createMidgameHud(stageEl, room.midgame);
+const midgameHud = midgame && !stress && !crossing && createMidgameHud(stageEl, room.midgame);
 const castSkill = id => { if (!pausedForUI() && !state.player.defeated) requestSkill(state, id); };
 const touchControls=createTouch({stick:shootMove,cluster:shootControls,intent:touchMove,
-  extra: midgame ? SKILLS.map(id=>({id,label:room.midgame.abilities[id].name,ready:()=>unlocked(state,id),press:()=>castSkill(id)})) : [],
+  extra: midgame && !crossing ? SKILLS.map(id=>({id,label:room.midgame.abilities[id].name,ready:()=>unlocked(state,id),press:()=>castSkill(id)})) : [],
   allowed:id=>id==="Drink"&&!room.ireland?DRINKS.some(d=>d.id!=="lager"&&drinkUnlocked(d.id)):allowed(id),
   blocked:pausedForUI,command:padPress,skill:fighter?.skill,cancel:clearTouch,
   press(action){
@@ -1755,7 +1757,7 @@ window.addEventListener("keydown", (e) => {
   // E / Enter talk; Space only advances a conversation that is already open (in play it is the dodge, see keyboard.js)
   if (e.code === "Enter" || e.code === "KeyE" || (e.code === "Space" && dialogue.isOpen)) { e.preventDefault(); interact(undefined, e.code === "Space"); }
   if (e.code === "KeyT") checkTankard();
-  if (midgame && SKILL_KEYS[e.code]) { e.preventDefault(); castSkill(SKILL_KEYS[e.code]); }
+  if (midgame && !crossing && SKILL_KEYS[e.code]) { e.preventDefault(); castSkill(SKILL_KEYS[e.code]); }
   if (e.code === "Tab") { e.preventDefault(); if (!dialogue.isOpen && !company?.active && allowed("Journal")) journal.toggle(); }
   if (e.code === "KeyR" && !dialogue.isOpen && !state.player.defeated) brew();
   if (e.code === "KeyQ" && !dialogue.isOpen && !state.player.defeated) cycleDrink(1);
@@ -1822,7 +1824,7 @@ function padPress(b) {
     else if(b==="lt" && firstFight.supply==="refill"){ resumeLesson(); brew(); }
     return;
   }
-  if (midgame && SKILL_PAD[b]) { castSkill(SKILL_PAD[b]); return; }
+  if (midgame && !crossing && SKILL_PAD[b]) { castSkill(SKILL_PAD[b]); return; }
   if (b === "pack") {
     if (invOpen) closeInventory();
     else if (!company?.active) openInventory();
@@ -2066,6 +2068,12 @@ function frame(now) {
     if(smash)trackChamber(state,story);
   });
 
+  if(crossing && !paused && state.midgame.reveal && !preview){
+    clearActions();stopGameFx();
+    const restart=()=>leave(campaignUrl("newgame=1"),true);
+    const {scene,audio}=crossing.rescue(state,music,combatSfx.volume,restart);
+    preview=openDrink(()=>{preview=null;exitToTitle();},scene,audio);
+  }
   const simTime = stress && performance.now()-simStart;
   if (started && musicOn && !playlistMode) { const track = zones.update(state.player.x, state.player.y); if (track) music.play(track); }
   if (!menuOpen()) dialogue.update(frameSeconds);
@@ -2153,7 +2161,7 @@ function frame(now) {
   music.update(frameSeconds, preview?.mix ?? (pauseOpen ? 0.5 : inPub ? 0.75 : 1));
   // The pub owns the full frame. Keep input, dialogue and music above
   // running, but don't render a hidden dungeon or repaint its HUD.
-  if (inPub) {
+  if (inPub || (crossing && preview)) {
     requestAnimationFrame(frame);
     return;
   }

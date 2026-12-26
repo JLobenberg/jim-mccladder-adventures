@@ -218,7 +218,7 @@ export function openDrink(close,scene,soundtrack){
   function animate(now){
     if(!dialog.open)return;
     const ratio=scene?.sources
-      ? Math.min(2560/Math.max(dialog.clientWidth,dialog.clientHeight),Math.max(1920/dialog.clientWidth,devicePixelRatio))
+      ? scene.restart ? 1 : Math.min(2560/Math.max(dialog.clientWidth,dialog.clientHeight),Math.max(1920/dialog.clientWidth,devicePixelRatio))
       : Math.min(2,devicePixelRatio,1920/dialog.clientWidth);
     const w=Math.round(dialog.clientWidth*ratio),h=Math.round(dialog.clientHeight*ratio);
     if(canvas.width!==w||canvas.height!==h){
@@ -242,7 +242,7 @@ export function openDrink(close,scene,soundtrack){
     soundtrack?.stop();cancelAnimationFrame(frame);dialog.close();dialog.remove();close();
   }
   dialog.oncancel=e=>{e.preventDefault();exit();};
-  replay.onclick=play;back.onclick=exit;
+  replay.onclick=scene?.restart ? ()=>{soundtrack?.stop();scene.restart();} : play;back.onclick=exit;
   document.body.append(dialog);dialog.showModal();
   Promise.all(Object.values(images).map(image=>image.decode())).then(()=>{
     if(!dialog.open)return;
@@ -259,7 +259,7 @@ export function openDrink(close,scene,soundtrack){
       buttons[pos<0?0:(pos+step+buttons.length)%buttons.length].focus();
     }
     else if(["Enter","Space","KeyE","a"].includes(code)){
-      if(buttons.includes(document.activeElement))document.activeElement.click();else if(ready)play();
+      if(buttons.includes(document.activeElement))document.activeElement.click();else if(ready)replay.click();
     }
   }};
 }

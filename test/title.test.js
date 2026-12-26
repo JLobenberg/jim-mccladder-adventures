@@ -106,7 +106,7 @@ const groups = {
   "Boss Design": ["claude-boss-1"],
   "Town Design": ["claude-town-1"],
   Animation: ["drink","stranger","originalMotion"],
-  "Plot Devices": ["betrayal","intro_farty","intro_melvin","intro_tap","powerReveal"],
+  "Plot Devices": ["betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","lost-crossing"],
   "Isometric Testing": ["isoReveal"],
   "Quest & Systems": ["taste", "trade-town", "roads-remember"]
 };

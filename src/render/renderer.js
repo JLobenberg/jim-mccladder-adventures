@@ -63,6 +63,11 @@ export function createRenderer(canvas, room, opts = {}) {
   scene.add(sun);
 
   const ground = createGround(room, terrainDef, atlasUrl, propDefs, environment, opts.valleyArt);
+  if(opts.crossingArt){
+    const map=ground.mesh.material.map;
+    map.image.getContext("2d").drawImage(opts.crossingArt.floor,0,0,map.image.width,map.image.height);
+    map.needsUpdate=true;
+  }
   scene.add(ground.mesh);
   const ambient = tilted && createAmbient(scene, room, environment.loops);
   const kit=environment.underworks?.defs;
@@ -799,7 +804,7 @@ export function createRenderer(canvas, room, opts = {}) {
       for (const e of snap.enemies) {
         let m = enemyMeshes.get(e.id);
         if (!m) {
-          const hand = e.porter ? {file:"./assets/temporary-house/porter.png",frameW:32,frameH:40,cols:8,rows:4} : e.blackthorn ? {file:"./assets/sprites/opening-stranger.png",frameW:40,frameH:40,cols:2,rows:1} :
+          const hand = opts.crossingArt ? {file:opts.crossingArt.hood,frameW:40,frameH:40,cols:2,rows:1} : e.porter ? {file:"./assets/temporary-house/porter.png",frameW:32,frameH:40,cols:8,rows:4} : e.blackthorn ? {file:"./assets/sprites/opening-stranger.png",frameW:40,frameH:40,cols:2,rows:1} :
             e.trialRole ? {file:"./assets/sprites/malt/"+e.trialRole+".png",frameW:32,frameH:40,cols:8,rows:4} :
             e.guildRole ? {file:"./assets/sprites/guild/"+e.guildRole+".png",frameW:32,frameH:40,cols:8,rows:4} :
             e.kind === "brewhand" ? actionSheets.brewhand : null;
@@ -863,7 +868,8 @@ export function createRenderer(canvas, room, opts = {}) {
           const action = pose.sheet === "brewhand" ? m : m.poses[pose.sheet];
           const useAction = !!action?.loaded;
           const spr = useAction ? action : m;
-          if(e.blackthorn) spr.setFrame(e.casting?1:0,0);
+          if(opts.crossingArt) spr.setFrame(e.attack?1:0,0);
+          else if(e.blackthorn) spr.setFrame(e.casting?1:0,0);
           else if (!useAction && pose.sheet) spr.setFrame(0, m.row);
           else spr.setFrame(pose.col, pose.row);
           const mesh = m.current = spr.mesh;
@@ -876,7 +882,11 @@ export function createRenderer(canvas, room, opts = {}) {
           // Keep the same pixels per unit and foot anchor, even before it loads.
           const heightScale = useAction || m.directional || e.brawl ? 1 : 1 + lift * 0.4;
           mesh.scale.set(pose.flip && useAction ? -1 : 1, dead && !fallen ? 0.2 : heightScale, 1);
-          mesh.scale.multiplyScalar(e.blackthorn?1.36:e.scale);
+          if(opts.crossingArt){
+            mesh.scale.x=e.facing.x>0?-1:1;
+            mesh.material.color.setHex(flash?0xff5555:tint);
+          }
+          mesh.scale.multiplyScalar(opts.crossingArt?.hood ? .8 : e.blackthorn?1.36:e.scale);
           if(e.blackthorn){
             if(e.facing.x>0) mesh.scale.x*=-1;
             mesh.material.color.setHex(e.seal!==null ? 0xffc666 : flash ? 0xff5247 : 0xffffff);
@@ -1291,7 +1301,7 @@ export function createRenderer(canvas, room, opts = {}) {
         }
       });
       // A boss room is one screen. Hold it still while the fight is on.
-      const still = room.blackthorn && snap.enemies.some(e=>e.blackthorn && e.awake)
+      const still = opts.crossingArt ? [x,Math.max(12,y-1.6)] : room.blackthorn && snap.enemies.some(e=>e.blackthorn && e.awake)
         ? room.blackthorn.view : snap.porter?.awake ? room.porter.view : snap.brawl?.awake && room.brawl.view;
       follow.update(still ? still[0] : x + (pose.panX || 0), still ? still[1] : y + (pose.panY || 0), snap.bounds, frameDt, pose.focus);
       if (shakeLeft > 0) { // jolt the camera by whole internal pixels so the picture stays crisp
