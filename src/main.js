@@ -1209,6 +1209,13 @@ function titleAction(action) {
   if (leaving) return;
   if(action==="controller"){preview=controllerTest(gamepad,()=>{preview=null;});return;}
   if(introId(action)) action="chapter:test6:"+action;
+  if(action==="isoReveal"){
+    const ticket=preview={input(code){if(["Escape","b","back"].includes(code))preview=null;}};
+    import("./render/isoReveal.js").then(({openCrossing})=>{
+      if(preview===ticket)preview=openCrossing(()=>{preview=null;},()=>travelInput,music,combatSfx.volume);
+    }).catch(()=>{if(preview===ticket){preview=null;flash("Could not load crossing",3000);}});
+    return;
+  }
   if(action==="powerReveal"){
     preview=openDrink(()=>{preview=null;},powerReveal,revealAudio(music,combatSfx.volume));
     return;
