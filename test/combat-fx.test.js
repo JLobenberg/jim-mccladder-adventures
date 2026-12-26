@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createState, step, snapshot } from "../src/sim/index.js";
-import { createSfx, combatCues, COMBAT_SFX } from "../src/audio/sfx.js";
+import { createSfx, combatCues, COMBAT_SFX, FARTY_COMBAT_SFX } from "../src/audio/sfx.js";
 import { FX } from "../src/sim/fx.js";
 
 const arena = (enemies = [], targets = []) => ({ id: "arena", bounds: { minX: 0, minY: 0, maxX: 30, maxY: 30 }, playerStart: { x: 15, y: 15 }, props: [], enemies, targets });
@@ -93,9 +93,12 @@ test("combat sounds preload at moderate volume and use generated beer files", ()
     const revision = createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 8);
     assert.equal(clip.url, path);
   }
-  assert.equal(made[1].url,"./assets/audio/sfx/elevenlabs-v1/tankard-light-hit.wav");
+  assert.equal(made[1].url,"./assets/audio/sfx/elevenlabs-v1/tankard-light-thump.wav");
   for (const clip of made) assert.ok(existsSync(clip.url.split("?")[0]),clip.url);
-  assert.ok(made.every((a) => a.preload === "auto" && a.volume >= 0.45 && a.volume <= 0.6));
+  assert.ok(made.every(a => a.preload === "auto"));
+  assert.equal(made[1].volume, 0.825);
+  assert.equal(made[2].volume, 0.9);
+  assert.ok(made.filter((a,i)=>i!==1&&i!==2).every(a=>a.volume>=0.45&&a.volume<=0.6));
 });
 
 test("the hit sound doesn't cut off the swing; the same sound restarts instead of stacking", () => {
@@ -137,4 +140,22 @@ test("multiple targets share a melee cue without silencing a simultaneous projec
   const hits = [{type:"hit"}, {type:"hit",heavy:true}, {type:"hit"}, {type:"hit",ranged:true}];
   assert.deepEqual(combatCues([...hits,{type:"block"},{type:"block",broke:true}]), ["heavy","impact","broke"]);
   assert.deepEqual(combatCues([]), []);
+});
+
+
+test("confirmed melee thump is distinct from swing, ranged and splash sounds, including staff strikes", () => {
+  assert.deepEqual(combatCues([{type:"swing"}]), ["swing"]);
+  assert.deepEqual(combatCues([{type:"hit"},{type:"hit"},{type:"hit"}]), ["hit"]);
+  assert.deepEqual(combatCues([{type:"hit",splash:true}]), []);
+  assert.deepEqual(combatCues([{type:"hit",ranged:true}]), ["impact"]);
+  for(const set of [COMBAT_SFX,FARTY_COMBAT_SFX]) {
+    assert.match(set.hit.file,/thump\.wav$/);
+    assert.equal(set.hit.group,"melee");
+    assert.equal(set.heavy.group,"melee");
+    assert.ok(set.hit.gain>set.swing.gain);
+    const {sfx,made}=sfxRig({sounds:set,isMuted:()=>true});
+    assert.equal(sfx.play("hit"),false);
+    assert.equal(made[1].plays,0);
+  }
+  assert.match(FARTY_COMBAT_SFX.hit.file,/wind-staff-thump/);
 });

@@ -26,8 +26,8 @@ export const DIALOGUE_SFX = {
 const combat = (name, group = name, gain = 1) => fx(name,group,gain);
 export const COMBAT_SFX = {
   swing: combat("tankard-swing"),
-  hit: combat("tankard-light-hit", "melee", 1.1),
-  heavy: combat("tankard-heavy-hit", "melee"),
+  hit: combat("tankard-light-thump", "melee", 1.65),
+  heavy: combat("tankard-heavy-thump", "melee", 1.8),
   launch: combat("beer-blast-launch", "launch", 1.0),
   impact: combat("beer-blast-impact", "impact", 0.9), splash: combat("foam-splash", "splash", 0.9),
   dodge: combat("dodge"), block: combat("block", "guard"), broke: combat("guard-break", "guard"),
@@ -37,7 +37,7 @@ export const COMBAT_SFX = {
 // Fighter-specific samples retain the same combat cue names and voice groups.
 export const FARTY_COMBAT_SFX = {...COMBAT_SFX,
   swing: combat("wind-staff-swing","swing"),
-  hit: combat("wind-staff-hit","melee"), heavy: combat("wind-staff-hit","melee",1.2),
+  hit: combat("wind-staff-thump","melee",1.65), heavy: combat("wind-staff-thump","melee",1.8),
   launch: combat("wind-blast-launch","launch"), impact: combat("wind-blast-impact","impact"),
   splash: fx("fart-raspberry","poot",1.05)
 };
