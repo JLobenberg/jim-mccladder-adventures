@@ -599,7 +599,7 @@ test("connected Stranger score starts on first meeting, plays one track through 
  audioFactory(url){const a={url,paused:true,play(){this.paused=false;},pause(){this.paused=true;}};made.push(a);return a;}});
  const score=createCultistScore(music);
  function tick(phase, seconds=2) {for(let i=0;i<seconds*10;i++)music.update(.1,score.update(phase,.1));}
- tick("road");tick("approach");assert.equal(made.length,1);assert.equal(music.currentId,CULTIST_ROAD[0]);assert.equal(made[0].volume,.66);
+ tick("road");tick("road_clear");assert.equal(music.currentId,CULTIST_ROAD[0]);assert.ok(Math.abs(made[0].volume-.66*.4)<1e-8);tick("approach");assert.equal(made.length,1);assert.equal(music.currentId,CULTIST_ROAD[0]);assert.equal(made[0].volume,.66);
  tick("meeting");assert.equal(made.length,2);assert.equal(music.currentId,CULTIST_SCORE);
  assert.ok(made[0].paused);assert.ok(made[1].loop);assert.ok(Math.abs(made[1].volume-.66*.4)<1e-8);
  tick("fight");assert.equal(made.length,2);assert.equal(made[1].volume,.66);

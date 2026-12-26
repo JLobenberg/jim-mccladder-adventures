@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync, existsSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {rooms,start,beginFight,retry,finishEscape,guide,shots,voices,pendingPresentation} from "../src/cultistStory.js";
+import {rooms,start,beginFight,retry,finishRoad,finishEscape,guide,shots,voices,pendingPresentation} from "../src/cultistStory.js";
 import {campaignById} from "../src/data/campaigns.js";
 import {roomForCombatProfile} from "../src/sim/combatProfile.js";
 import {createState} from "../src/sim/state.js";
@@ -21,6 +21,7 @@ function aim(s,e,attack=true){
  return {moveX:dx/d,moveY:dy/d,attack:attack&&d<1.55&&!p.attack};
 }
 function walk(s){const p=s.player;for(let i=0;i<2400&&s.midgame.phase!=="meeting"&&!p.defeated;i++){
+ if(s.midgame.phase==="road_clear"){assert.equal(pendingPresentation(s),"cultist_road_clear");assert.ok(finishRoad(s));assert.ok(!finishRoad(s));}
  const e=s.enemies.find(e=>e.id.startsWith("road-vermin")&&e.hp>0);
  tick(s,e?{...aim(s,e),attack:i%9===0&&Math.hypot(e.x-p.x,e.y-p.y)<1.6,ranged:i%40===0&&Math.hypot(e.x-p.x,e.y-p.y)>1.6}:{moveX:Math.max(-1,Math.min(1,(16-p.x))),moveY:-1});
  }return s;
@@ -157,10 +158,33 @@ test("combat barks are bounded and nonrepeating, Jim reacts once on the three-fi
  assert.equal(b.update("handoff",30,true),null);
  assert.equal(spoken.filter(v=>v[0]==="cultist_react").length,1);
  b.reset();assert.equal(b.update("fight",1,true),null);
+ assert.ok(b.update("escalation",.1,true));
+ const double=b.update("escalation",.1,true,{reinforced:true,safe:true});
+ assert.equal(double.text,"Double Schite, even more of them!");
+ assert.equal(b.update("escalation",.1,true,{reinforced:true,safe:true}),null);
+ b.reset();b.update("escalation",.1,true);
+ assert.equal(b.update("escalation",.1,true,{reinforced:true,safe:false}),null);
+ assert.equal(b.update("escalation",.1,true,{reinforced:true,safe:true}),null);
+ for(const scene of ["cultist_road_clear","cultist_reinforce","cultist_horde"]){
+   const clip=voices.find(v=>v.scene===scene);assert.equal(clip.voiceId,"wg01jRdtEcKaG8ROhVeN");assert.equal(clip.modelId,"eleven_v4");assert.ok(existsSync(clip.path));
+ }
 });
 
 test("delayed Last Stand master is complete while the prior approved backup remains intact",()=>{
  const hash=createHash("sha256");
  for(let i=0;i<6;i++)hash.update(readFileSync("assets/plot/power/last-stand/delayed-"+String(i).padStart(2,"0")+".bin"));
  assert.equal(hash.digest("hex"),"16d5efa9d083f4d4789316be8dbe5e28f63c8a5bf908b939b635ae14a0a59fb2");
+});
+
+import {hordeOffset,HORDE_LINE} from "../src/render/lastStandVideo.js";
+test("cinematic cue is synchronized only inside the exact speech window",()=>{assert.equal(hordeOffset(3.09),null);assert.equal(hordeOffset(3.1),0);assert.ok(Math.abs(hordeOffset(4.1)-1)<1e-8);assert.equal(hordeOffset(5.7),null);assert.equal(HORDE_LINE.text,"Great Mercivul Jayyzus!");});
+
+test("a failed prefetch is not cached; restored network refetches all six parts",async()=>{
+ const {prepareLastStand}=await import("../src/render/lastStandVideo.js?retry-test");
+ const old=globalThis.fetch;let calls=0,fault=true;
+ globalThis.fetch=async url=>{calls++;return {ok:!(fault&&url.endsWith("03.bin")),arrayBuffer:async()=>new Uint8Array([1,2,3]).buffer};};
+ try {await assert.rejects(prepareLastStand());assert.equal(calls,6);fault=false;
+   const restored=await prepareLastStand();assert.equal(restored.size,18);assert.equal(calls,12);
+   assert.equal(await prepareLastStand(),restored);assert.equal(calls,12);
+ }finally{globalThis.fetch=old;}
 });

@@ -3,15 +3,23 @@
 export function createCultistBarks(speech,library,random=Math.random){
   const lines=library.filter(v=>v.scene==="cultist_bark");
   const reaction=library.find(v=>v.scene==="cultist_react");
+  const reinforcement=library.find(v=>v.scene==="cultist_reinforce");
+  let reinforced=false;
   let elapsed=0,last=-1,delay=8+random()*4,wasFight=false,playing=false,reacted=false;
   function stop(){if(playing)speech.stop();playing=false;}
-  function reset(){stop();elapsed=0;last=-1;delay=8+random()*4;wasFight=false;reacted=false;}
+  function reset(){stop();elapsed=0;last=-1;delay=8+random()*4;wasFight=false;reacted=false;reinforced=false;}
   return {
-    update(phase,dt,enabled){
+    update(phase,dt,enabled,arrival={}){
       if(phase!=="fight"){
         if(wasFight)reset();
         if(phase==="escalation"){
           if(enabled&&!reacted&&reaction){reacted=true;speech.say(reaction.scene,reaction.speaker,reaction.text);playing=true;return reaction;}
+          if(arrival.reinforced&&!reinforced){
+            reinforced=true;
+            if(enabled&&arrival.safe&&!speech.active&&reinforcement){
+              speech.say(reinforcement.scene,reinforcement.speaker,reinforcement.text);playing=true;return reinforcement;
+            }
+          }
           if(!enabled)stop();
         }else stop();
         return null;

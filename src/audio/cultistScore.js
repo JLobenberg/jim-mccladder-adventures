@@ -4,7 +4,7 @@
 import { playlists } from "../data/music.js";
 export const CULTIST_ROAD=playlists.woods;
 export const CULTIST_SCORE = "the-hooded-stranger";
-const levels = {road:1,approach:1,meeting:.40,fight:1,escape:.40,quiet:.18,escalation:1,handoff:.6};
+const levels = {road:1,road_clear:.40,approach:1,meeting:.40,fight:1,escape:.40,quiet:.18,escalation:1,handoff:.6};
 const active = new Set(["meeting","fight","escape","quiet","escalation","handoff"]);
 export function createCultistScore(music) {
   let phase = null, gain = 0, stopped = false;

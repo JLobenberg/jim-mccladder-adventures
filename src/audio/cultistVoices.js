@@ -121,5 +121,32 @@ export const cultistVoices=[
     "path": "assets/audio/voices/cultist/bark-reaction.mp3",
     "generationId": "EYmdb4Evyb4GVqhEUxo5",
     "modelId": "eleven_v4"
+  },
+  {
+    "scene": "cultist_reinforce",
+    "speaker": "Jim",
+    "text": "Double Schite, even more of them!",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/cultist/bark-double.mp3",
+    "generationId": "hcOn9bs2XKqBMlwaFNMH",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "cultist_horde",
+    "speaker": "Jim",
+    "text": "Great Mercivul Jayyzus!",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/cultist/bark-horde.mp3",
+    "generationId": "qZYLPtH82zXFDjwA47q0",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "cultist_road_clear",
+    "speaker": "Jim",
+    "text": "Well that's the last of those miserable bastards. What a pain in the ass that was.",
+    "voiceId": "wg01jRdtEcKaG8ROhVeN",
+    "path": "assets/audio/voices/cultist/road-clear.mp3",
+    "generationId": "9lGH5AXkdN9dqxJq9acV",
+    "modelId": "eleven_v4"
   }
 ];

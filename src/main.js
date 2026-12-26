@@ -370,7 +370,7 @@ window.addEventListener("keydown", unlockAudio);
 window.addEventListener("pointerdown", unlockAudio);
 // Dialogue: E / Space / Enter talks to the NPC you are facing, then skips / advances.
 const stageEl = document.getElementById("stage");
-const arcSfx = duel || expanse ? createSfx({sounds:{arc:{file:"Electrical_arc_zap_a_%231-1798262035731.wav",gain:.7}},volume:combatSfx.volume,isMuted:()=>music.muted,isHidden:()=>document.hidden}) : null;
+const arcSfx = duel || expanse ? createSfx({sounds:{arc:{file:"Electrical_arc_zap_a_%231-1798262035731.wav",gain:.7},panelArc:{file:"Electrical_arc_zap_a_%231-1798262035731.wav",gain:.28}},volume:combatSfx.volume,isMuted:()=>music.muted,isHidden:()=>document.hidden}) : null;
 if (fifth) stageEl.classList.add("t5");
 if (room.ireland) stageEl.classList.add("ireland");
 const collisionLegend = document.getElementById("combat-collision-legend");
@@ -766,7 +766,8 @@ function interact(choice, space = false) {
     if (r === "closed") {
       if(duelStory){
         speech.stop();clearActions();
-        if(state.midgame.phase==="meeting")crossing.beginFight(state);
+        if(state.midgame.phase==="road_clear")crossing.finishRoad(state);
+        else if(state.midgame.phase==="meeting")crossing.beginFight(state);
         else if(state.midgame.phase==="escape"){arcSfx?.play("arc");crossing.finishEscape(state);}
       }
       if (reading && notes.finish(reading) && !story.get("t5_notes_pending")) saveNotes();
@@ -1250,10 +1251,10 @@ if (blockedContinue && params.has("skiptitle")) {
 let preview = null;
 const introMode=introductionMode(campaign.id,room.id,chapterRun?.id);
 const introView=introMode ? introductionView(interact,introMode==="preview" ? exitToTitle : null) : null;
-const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js?v=last-stand-delay1") : null;
+const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js?v=hooded-reactions1") : null;
 const openLastStand=lastStandVideo?.openLastStand;
 lastStandVideo?.prepareLastStand().catch(()=>{});
-const cultistView=duelStory ? (await import("./render/cultistPanels.js")).cultistPanels(stageEl,interact,speech,crossing.shots,room.conversations) : null;
+const cultistView=duelStory ? (await import("./render/cultistPanels.js?v=hooded-reactions1")).cultistPanels(stageEl,interact,speech,crossing.shots,room.conversations,(scene,i)=>{if(scene==="cultist_escape"&&i===2)arcSfx?.play("panelArc");}) : null;
 function titleAction(action) {
   if (leaving) return;
   if(action==="controller"){preview=controllerTest(gamepad,()=>{preview=null;});return;}
@@ -2233,8 +2234,10 @@ function frame(now) {
   fxWasMuted=music.muted;
   const inPub = started && c01Pending && company.scene === "wild_pint";
   if(cultistBarks){
-    const bark=cultistBarks.update(state.midgame.phase,playSeconds,!pausedForUI()&&!speech.active&&!music.muted&&!document.hidden&&!state.player.defeated&&!leaving);
-    if(bark)hud.say(bark.speaker+": "+bark.text,bark.scene==="cultist_react"?3400:2100);
+    const m=state.midgame,p=state.player;
+    const safe=p.hp>1 && m.ticks-m.arrival<795 && (p.hp>2 || (m.route?.fire??m.nextCast+54)-m.ticks>=165);
+    const bark=cultistBarks.update(m.phase,playSeconds,!pausedForUI()&&!speech.active&&!music.muted&&!document.hidden&&!p.defeated&&!leaving,{reinforced:!!m.waveIndex,safe});
+    if(bark)hud.say(bark.speaker+": "+bark.text,bark.scene==="cultist_react"?3400:bark.scene==="cultist_reinforce"?2750:2100);
   }
   const scoreMix=cultistScore&&started&&!leaving?cultistScore.update(state.midgame.phase,frameSeconds):1;
   music.update(frameSeconds, (cultistScore && state.midgame.phase==="handoff" ? 1 : preview?.mix ?? (pauseOpen ? 0.5 : inPub ? 0.75 : 1))*scoreMix);

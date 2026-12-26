@@ -37,6 +37,7 @@ export const rooms={first_cultist_story:{
   cast:[{...base.cast[0],x:14.5,y:31}],gates:[{id:"duel-exit",x:16,y:21.3,w:20,h:1,customSurface:true}],
   midgame:{...base.midgame,hearts:5,mugTier:2,maintain,unlocks:{}},
   conversations:{
+    cultist_road_clear:{lines:[{speaker:"Jim",text:"Well that's the last of those miserable bastards. What a pain in the ass that was."}]},
     cultist_meet:{lines:[
       {speaker:"Jim",text:"Hey! Aren't you the fella who put me in this place?"},
       {speaker:"The Hooded Stranger",text:"You should have stayed where you were sent."},
@@ -118,10 +119,11 @@ function maintain(s,firstHit){
   if(m.phase==="road"){
     for(const a of s.enemies.filter(a=>a.id.startsWith("road-vermin")&&a.hp>0)){a.x=Math.max(8,Math.min(24,a.x));a.y=Math.max(22,Math.min(30,a.y));}
     if(s.enemies.filter(a=>a.id.startsWith("road-vermin")).every(a=>a.hp<=0)){
-      m.phase="approach";s.events.push({type:"mechanism",message:"Road clear · Investigate the gate",ms:3000});
+      m.phase="road_clear";
     }
     return;
   }
+  if(m.phase==="road_clear")return;
   if(m.phase==="approach"){
     if(Math.hypot(p.x-e.x,p.y-e.y)<=4.7){
       m.phase="meeting";
@@ -148,7 +150,13 @@ function maintain(s,firstHit){
 // The presentation is a durable phase, not a one-frame event. The browser
 // can pause, drain cues, or finish multiple simulation ticks in a frame.
 export function pendingPresentation(s){
-  return ({meeting:"cultist_meet",escape:"cultist_escape",handoff:"last_stand"})[s.midgame?.phase]??null;
+  return ({road_clear:"cultist_road_clear",meeting:"cultist_meet",escape:"cultist_escape",handoff:"last_stand"})[s.midgame?.phase]??null;
+}
+export function finishRoad(s){
+  if(s.midgame.phase!=="road_clear")return false;
+  s.midgame.phase="approach";
+  s.events.push({type:"mechanism",message:"Road clear · Investigate the gate",ms:3000});
+  return true;
 }
 export function finishEscape(s){
   if(s.midgame.phase!=="escape")return false;
@@ -171,7 +179,7 @@ export function guide(s){
   if(m.phase==="approach")return {stage:"gate",key:"gate",room:s.room.id,x:16,y:12,label:"Investigate the gate"};
   return null;
 }
-export const shots={cultist_meet:["recognition","warning","questions","melvin-wary","sparks"],cultist_escape:["battered","initiate","vanish","aftermath"]};
+export const shots={cultist_road_clear:["road-clear"],cultist_meet:["recognition","warning","questions","melvin-wary","sparks"],cultist_escape:["battered","initiate","vanish","aftermath"]};
 
 function addHood(s,x,y,hp){
   const e=spawn(s,"swarmer",x,y);
