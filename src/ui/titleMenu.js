@@ -17,6 +17,7 @@ const DEV_GROUPS = [
   { id: "town-design", label: "Town Design", tip: "Walk around experimental towns and hubs.", launches: ["claude-town-1"] },
   { id: "animation", label: "Animation", tip: "Preview illustrated cutscenes.", launches: ["drink","stranger","originalMotion"] },
   { id: "plot-devices", label: "Plot Devices", tip: "Review draft story scenes.", launches: ["betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","lost-crossing"] },
+  { id: "expanse", label: "The Expanse", tip: "Walk the roads beyond the gate.", launches: ["realmStudy"] },
   { id: "isometric", label: "Isometric Testing", tip: "Play the Lost Roads crossing.", launches: ["isoReveal"] },
   { id: "systems", label: "Quest & Systems", tip: "Test various game systems.", launches: ["taste", "trade-town", "roads-remember"] }
 ];
@@ -55,6 +56,7 @@ export function createTitleMenu({ campaigns = [{ id: "test", label: "Test Campai
     tools.set("intro_melvin",{id:"intro_melvin",label:"Meeting Melvin"});
     tools.set("intro_tap",{id:"intro_tap",label:"The Dry Tap Publican"});
     tools.set("powerReveal",{id:"powerReveal",label:"Farty’s Power Reveal"});
+    tools.set("realmStudy",{id:"realmStudy",label:"Realm Study"});
     tools.set("isoReveal",{id:"isoReveal",label:"Lost Roads · Isometric Reveal Test"});
     tools.set("intro_farty",{id:"intro_farty",label:"Meeting Mr. Farty Pants"});
   }
@@ -84,7 +86,7 @@ export function createTitleMenu({ campaigns = [{ id: "test", label: "Test Campai
       return [{ id: "music", label: `Music: ${onOff(o.music)}` }, { id: "fullscreen", label: `Fullscreen: ${onOff(o.fullscreen)}` }, { id: "display", label: `Screen: ${o.display === "stretch" ? "Stretch to fill" : "Auto"}` }, { id: "vibration", label: `Vibration: ${onOff(o.vibration !== false)}` }, {id:"controller",label:"Controller Test"}, { id: "back", label: "Back" }];
     }
     return [...(resume ? [{ id: "continue", label: campaigns.length > 1 ? "Continue · " + (resume.id === "adventure" ? "Adventure" : resume.label) : "Continue", campaign: resume.id }] : []),
-      ...campaigns.filter(c => !c.development).map(campaignItem),
+      ...campaigns.filter(c => !c.development).flatMap(c => c.id==="adventure" && tools.has("test6") ? [campaignItem(c),tools.get("test6")] : [campaignItem(c)]),
       ...(folders.length ? [{ id: "development", label: "Development" }] : []),
       { id: "options", label: "Options" }, { id: "controls", label: "How to Play" }];
   };

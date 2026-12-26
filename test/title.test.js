@@ -107,6 +107,7 @@ const groups = {
   "Town Design": ["claude-town-1"],
   Animation: ["drink","stranger","originalMotion"],
   "Plot Devices": ["betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","lost-crossing"],
+  "The Expanse": ["realmStudy"],
   "Isometric Testing": ["isoReveal"],
   "Quest & Systems": ["taste", "trade-town", "roads-remember"]
 };
@@ -130,9 +131,9 @@ test("every Development launch has one category and its original action", async 
   const { CAMPAIGNS } = await import("../src/data/campaigns.js");
   const { listSaves } = await import("../src/save/save.js");
   const menu = createTitleMenu({ campaigns: listSaves(CAMPAIGNS, null), slotCampaign: "adventure" });
-  assert.deepEqual(menu.view().items, ["Start the Adventure", "Dungeon Smash", "Development", "Options", "How to Play"]);
+  assert.deepEqual(menu.view().items, ["Start the Adventure", "Test Campaign 6", "Dungeon Smash", "Development", "Options", "How to Play"]);
   assert.equal(menu.pick(0), "new:test6");
-  assert.equal(menu.pick(1), "new:smash");
+  assert.equal(menu.pick(2), "new:smash");
   pickLabel(menu, "Development");
   assert.deepEqual(menu.view().items, [...Object.keys(groups), "Back"]);
   const launches = [];
@@ -142,7 +143,7 @@ test("every Development launch has one category and its original action", async 
     assert.equal(v.big, folder);
     assert.ok(v.scrollItems);
     assert.equal(v.selected, 0);
-    const labels = ids.map(id => id === "isoReveal" ? "Lost Roads · Isometric Reveal Test" : id === "intro_melvin" ? "Meeting Melvin" : id === "powerReveal" ? "Farty’s Power Reveal" : id === "intro_tap" ? "The Dry Tap Publican" : id === "intro_farty" ? "Meeting Mr. Farty Pants" : id === "betrayal" ? "John’s Tragedy" : id === "originalMotion" ? "Original Art · High-Res Motion" : id === "stranger" ? "The hooded stranger" : id === "drink" ? "Jim drinks a beer" : id === "taste" ? "Tasting Vault · Practice" : CAMPAIGNS.find(c => c.id === id).label);
+    const labels = ids.map(id => id === "realmStudy" ? "Realm Study" : id === "isoReveal" ? "Lost Roads · Isometric Reveal Test" : id === "intro_melvin" ? "Meeting Melvin" : id === "powerReveal" ? "Farty’s Power Reveal" : id === "intro_tap" ? "The Dry Tap Publican" : id === "intro_farty" ? "Meeting Mr. Farty Pants" : id === "betrayal" ? "John’s Tragedy" : id === "originalMotion" ? "Original Art · High-Res Motion" : id === "stranger" ? "The hooded stranger" : id === "drink" ? "Jim drinks a beer" : id === "taste" ? "Tasting Vault · Practice" : CAMPAIGNS.find(c => c.id === id).label);
     if (folder === "Test Campaigns") labels.push("Original Adventure · Save Slots");
     assert.deepEqual(v.items, [...labels, "Back"]);
     ids.forEach((id, row) => {
@@ -152,7 +153,7 @@ test("every Development launch has one category and its original action", async 
         action = pickLabel(menu,"Play Full Campaign");
         menu.back();
       }
-      assert.equal(action, ["drink","stranger","originalMotion","betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","isoReveal","taste"].includes(id) ? id : "new:" + id);
+      assert.equal(action, ["drink","stranger","originalMotion","betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","isoReveal","realmStudy","taste"].includes(id) ? id : "new:" + id);
       launches.push(action);
     });
     if (folder === "Test Campaigns") assert.equal(pickLabel(menu,"Original Adventure · Save Slots"),"slots");
@@ -162,7 +163,7 @@ test("every Development launch has one category and its original action", async 
     assert.equal(menu.view().items[menu.view().selected], folder);
   }
   const expected = CAMPAIGNS.filter(c => c.development).map(c => "new:" + c.id);
-  assert.deepEqual(launches.sort(), [...expected, "taste","drink","stranger","originalMotion","betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","isoReveal"].sort());
+  assert.deepEqual(launches.sort(), [...expected, "taste","drink","stranger","originalMotion","betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","isoReveal","realmStudy"].sort());
   menu.back();
   assert.equal(menu.view().items[menu.view().selected], "Development");
 });
@@ -175,12 +176,12 @@ test("saved tests retain Continue, protected reset and focus while temporary lau
   assert.equal(menu.pick(), null);
   assert.equal(menu.pick(), "continue:test6");
   menu.back();
-  assert.equal(menu.pick(1), "new:smash");
+  assert.equal(menu.pick(2), "new:smash");
   pickLabel(menu, "Development");
   for (const [folder, ids] of Object.entries(groups)) {
     pickLabel(menu, folder);
     ids.forEach((id, row) => {
-      if (["drink","stranger","originalMotion","betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","isoReveal","taste"].includes(id)) return assert.equal(menu.pick(row), id);
+      if (["drink","stranger","originalMotion","betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","isoReveal","realmStudy","taste"].includes(id)) return assert.equal(menu.pick(row), id);
       if (CAMPAIGNS.find(c => c.id === id).sessionOnly) return assert.equal(menu.pick(row), "new:" + id);
       menu.pick(row);
       if (id === "test4" || id === "test5" || id === "test6") pickLabel(menu,"Play Full Campaign");
@@ -327,6 +328,7 @@ test("Development popups follow the selected category and clear on Back and insi
     "Town Design": "Walk around experimental towns and hubs.",
     Animation: "Preview illustrated cutscenes.",
     "Plot Devices": "Review draft story scenes.",
+    "The Expanse": "Walk the roads beyond the gate.",
     "Isometric Testing": "Play the Lost Roads crossing.",
     "Quest & Systems": "Test various game systems."
   };
@@ -428,4 +430,12 @@ test("Start the Adventure shares the full Test 6 save and safe restart prompt", 
     assert.equal(menu.pick(1),"erase:test6");
     menu.back();
   }
+});
+
+test("Test 6 shortcut reuses chapter menu and returns to its launching row",async()=>{
+ const {CAMPAIGNS}=await import("../src/data/campaigns.js");
+ const m=createTitleMenu({campaigns:CAMPAIGNS,test6Chapters:[{id:"sample",label:"Sample start"}]});
+ m.move(1);m.pick();const rows=m.view().items;assert.equal(m.view().screen,"test6-chapters");m.back();
+ assert.equal(m.view().items[m.view().selected],"Test Campaign 6");pickLabel(m,"Development");pickLabel(m,"Test Campaigns");pickLabel(m,"Test Campaign 6");
+ assert.deepEqual(m.view().items,rows);assert.equal(pickLabel(m,"Sample start"),"chapter:test6:sample");
 });

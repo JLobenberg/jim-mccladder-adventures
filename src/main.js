@@ -1219,6 +1219,13 @@ function titleAction(action) {
   if (leaving) return;
   if(action==="controller"){preview=controllerTest(gamepad,()=>{preview=null;});return;}
   if(introId(action)) action="chapter:test6:"+action;
+  if(action==="realmStudy"){
+    const ticket=preview={input(code){if(["Escape","b","back"].includes(code))preview=null;}};
+    import("./render/expanseStudy.js").then(({openStudy})=>{
+      if(preview===ticket)preview=openStudy(()=>{preview=null;},()=>travelInput);
+    }).catch(()=>{if(preview===ticket){preview=null;flash("Could not load realm study",3000);}});
+    return;
+  }
   if(action==="isoReveal"){
     const ticket=preview={input(code){if(["Escape","b","back"].includes(code))preview=null;}};
     import("./render/isoReveal.js?v=arch1").then(({openCrossing})=>{
