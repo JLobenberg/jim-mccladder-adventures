@@ -1,3 +1,5 @@
+import {folklorePlacements,attachFolklore,stepFolklore,folklorePoses,folkloreConversations} from "./sim/folklore.js";
+import {folkloreSheets} from "./render/folkloreSprites.js";
 import { isAwakening } from "./data/world/awakening.js";
 import { createFirstFight } from "./story/firstFight.js";
 import { smashHint } from "./data/smashLessons.js";
@@ -247,7 +249,16 @@ let started = newGame || (!blockedContinue && params.get("skiptitle") === "1" &&
 const room = roomForCombatProfile(loaded || debugRoom ? candidate : registry[tasting ? "dry_tap" : round && !trial ? PROLOGUE_START : campaign.start]);
 const network = room.network ? await import("./data/world/npcNetwork/town.js") : null; // Trade Town’s people and quests, inside Test 5
 const layout = townModule ?? network;
+const folkloreActors=folklorePlacements(campaign.id,room.id);
+if(folkloreActors.length){
+  Object.assign(characters,folkloreSheets());
+  room.extraCast=[...(room.extraCast||[]),...folkloreActors];
+  // Register conversations before the dialogue controller is constructed.
+  room.conversations={...room.conversations,...folkloreConversations};
+}
 const state = createState(room, propDefs);
+const folklore=attachFolklore(state,folkloreActors);
+let folkloreTime=0;
 let midgameRetries = 0;
 if (fighter) {
   equipFighter(state.player,fighter);
@@ -869,6 +880,11 @@ function interact(choice, space = false) {
     return goToRoom(hit.target.door);
   }
   if (!hit || !hit.target.dialogue) return;
+  if(hit.target.dialogue==="folklore_gold"){
+    const speaker=state.party?.some(c=>c.id==="melvin")?"Melvin":"Local knowledge";
+    const conv=folkloreConversations.folklore_gold;
+    conversations.folklore_gold={...conv,variants:conv.variants.map((v,i)=>i?v:{...v,lines:v.lines.map(l=>l.speaker==="Local knowledge"?{...l,speaker}:l)})};
+  }
   if (!dialogue.open(hit.target.dialogue, hit.target.name || "")) return;
   if (notes) reading = hit.target.dialogue;
   if (hit.kind === "npc") { // the NPC turns to look at Jim
@@ -2163,6 +2179,9 @@ function frame(now) {
     pauseView.show(menu);
   } else if (autoDefeat) pauseView.show(autoDefeat);
   refreshStations();
+  if(started && folklore.length && !pausedForUI() && !invOpen && !journal.open && !state.player.defeated){
+    folkloreTime+=playSeconds;stepFolklore(state,folklore,folkloreTime,playSeconds);
+  }
   const near = townShot?.active || daybreak || journal.open || invOpen || company?.active || dialogue.isOpen || pauseOpen ? null : findInteractable(state);
   // In the isolated preview, follow the ledger choice with the actual bar follow-up.
   if (chapterRun?.id==="intro_tap" && !company.active && !pausedForUI() &&
@@ -2214,6 +2233,7 @@ function frame(now) {
   if (roaming) roaming(snap,playSeconds,pausedForUI() || wasPaused || company.active ||
     lessons.visible || !!near || !!freeze || !!rumbleTime);
   if (midgame) snap.company = { actors: state.party };
+  if(folklore.length)snap.company={...snap.company,actors:[...(snap.company?.actors||[]),...folklorePoses(folklore,folkloreTime)]};
   if (snap.inn?.leave && !leaving) goToRoom(snap.inn.leave);
   if (snap.nightCart?.leave && !leaving) goToRoom(snap.nightCart.leave);
   const ma = room.guild && snap.enemies.find(e=>e.guildRole==="ma");

@@ -501,3 +501,31 @@ test("mandatory field nest reveals Fintan’s coat; legacy recipe can still find
  const old=run("investigation");old.story.apply({co_recipe:true,gi_coat:false});old.enter("dry_fields");
  old.talk("nest",0);assert.ok(old.g("gi_coat"));
 });
+
+test("folklore wildlife is Test Six valley-only, passable, talkable, and persists discovery as story flags",async()=>{
+ const {folklorePlacements,attachFolklore,stepFolklore,folkloreConversations}=await import("../src/sim/folklore.js");
+ const {findInteractable}=await import("../src/sim/interact.js");
+ const {resolveConversation}=await import("../src/dialogue/dialogue.js");
+ assert.deepEqual(folklorePlacements("test5","dry_arrival"),[]);
+ assert.deepEqual(folklorePlacements("test6","ie_village"),[]);
+ const w=game.buildTrial(chapters.meadow.save);
+ for(const room of ["dry_arrival","dry_crossing"]){
+  const state=createState(w[room],defs),colliders=state.colliders.length,enemies=state.enemies.length;
+  const actors=attachFolklore(state,folklorePlacements("test6",room));
+  assert.equal(state.colliders.length,colliders);assert.equal(state.enemies.length,enemies);
+  assert.ok(actors.length>=2);
+  for(let i=0;i<600;i++)stepFolklore(state,actors,i/60,1/60);
+  for(const n of actors){
+   assert.ok(Math.hypot(n.x-n.homeX,n.y-n.homeY)<2.6,n.id+" remains near its home");
+   state.player.x=n.x;state.player.y=n.y-.2;
+   assert.equal(findInteractable(state)?.target.id,n.id);
+  }
+ }
+ const story=createStory(),conv=folkloreConversations.leprechaun;
+ assert.match(resolveConversation(conv,story).lines[0].text,/only in stories/);
+ const d=createDialogue({story,conversations:folkloreConversations});
+ d.open("leprechaun","Leprechaun");while(d.isOpen)d.advance();
+ const restored=createStory();restored.load(story.toJSON());
+ assert.equal(restored.get("gi_met_leprechaun"),true);assert.equal(typeof resolveConversation(conv,restored).lines[0],"string");
+ assert.match(folkloreConversations.folklore_gold.variants[0].lines[1].text,/Schnitzel Coins/);
+});

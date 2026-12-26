@@ -1262,7 +1262,7 @@ export function createRenderer(canvas, room, opts = {}) {
         const ax = c.x + c.facing.x * lunge * 0.35, ay = c.y + c.facing.y * lunge * 0.35;
         const h = c.height || 1;
         spr.mesh.scale.y = h;
-        spr.mesh.position.set(ax, worldH * h / 2 + lunge * 0.17, ay);
+        spr.mesh.position.set(ax, worldH * h / 2 + lunge * 0.17 + (c.lift||0), ay);
         spr.mesh.rotation.z = -c.facing.x * lunge * 0.28;
         if (c.trip) {
           const tilt = side * c.trip * (c.moving ? .75 : 1.38);
