@@ -50,15 +50,23 @@ export function createMidgameView({ THREE, scene, sortOrder }) {
     for (const q of gusts) q.mesh.visible = false;
     if (m) {
       const p = snap.player, t = snap.tick;
-      for (const h of snap.hazards) if (h.kind==="arc") {
-        if (!h.active) { ring(0xcb93ff,h.x,h.y,h.r,{fill:h.t,size:.13,step:.38}); continue; }
-        const caster=m.marks[0];
-        if(!caster) continue;
-        let x=caster.x,y=caster.y-1.2;
-        for(let i=1;i<=7;i++){
-          const u=i/7, nx=caster.x+(h.x-caster.x)*u+(i===7?0:.27*Math.sin(t*7+i*3)), ny=(caster.y-1.2)*(1-u)+h.y*u;
-          line(0x9447ff,x,y,nx,ny,.25,90000);line(0xfffaff,x,y,nx,ny,.09,90001);
-          x=nx;y=ny;
+      if (m.route) {
+        const {age,lines} = m.route, caster=m.marks[0];
+        if(caster) dot(t%6<3?0xffffff:0xb777ff,caster.x+.36,caster.y,.29,90000,1.05);
+        for(const l of lines){
+          const a=age-l.delay;
+          if(a<0){
+            const color=l.delay?GOLD:age<=-20?0xc78cff:0xffffff;
+            for(let d=0;d<=l.len;d+=.32)dot(color,l.x+d*l.dx,l.y+d*l.dy,.15,90000);
+          }else if(a<6){
+            let x=l.x,y=l.y;
+            for(let i=1;i<=14;i++){
+              const d=l.len*i/14, wobble=i===14?0:.18*Math.sin(t*7+i*3);
+              const nx=l.x+d*l.dx-wobble*l.dy, ny=l.y+d*l.dy+wobble*l.dx;
+              line(0x9447ff,x,y,nx,ny,.25,90000);line(0xfffaff,x,y,nx,ny,.09,90001);
+              x=nx;y=ny;
+            }
+          }
         }
       }
       for (const e of m.marks) {

@@ -290,7 +290,7 @@ export function stepMidgame(state, dt, firstHit) {
       state.events.push({ type: "mechanism", message: "Melvin: Shoulder check!" });
     }
   }
-  if (cfg.maintain) cfg.maintain(state);
+  if (cfg.maintain) cfg.maintain(state,firstHit);
   else stepRoster(state);
 }
 
@@ -408,7 +408,16 @@ function stepBoss(state, e, dt) {
 }
 
 export function stepBrain(state, e, dt) {
-  if (e.brain === "cultist") { e.facing = unit(state.player.x-e.x,state.player.y-e.y); }
+  if (e.brain === "cultist") {
+    const p=state.player, d= Math.hypot(p.x-e.x,p.y-e.y);
+    if (!state.midgame.route || state.midgame.route.age<=-20) e.facing=unit(p.x-e.x,p.y-e.y);
+    if (d < p.radius+e.radius) {
+      const dir=d ? unit(p.x-e.x,p.y-e.y) : {x:0,y:1};
+      p.x=e.x+dir.x*(p.radius+e.radius);p.y=e.y+dir.y*(p.radius+e.radius);
+      resolveWorld(p,state.room.bounds,activeColliders(state));
+    }
+    return;
+  }
   else if (e.brain === "boss") stepBoss(state, e, dt);
   else stepCaller(state, e, dt);
   // Jim is never stood inside.
@@ -433,6 +442,7 @@ export function snapMidgame(state) {
   const m = state.midgame, cfg = state.room.midgame;
   return {
     wave: m.wave + 1, total: wavesOf(state).length, phase: m.phase, wait: m.wait,
+    ...(m.route && {route:{...m.route}}),
     unlocked: [...m.unlocked],
     cooldowns: Object.fromEntries(SKILLS.map(id => [id, (m.cooldowns[id] || 0) / abilityDef(state, id).cooldown])),
     shield: m.shield && { ...m.shield }, combo: m.combo,

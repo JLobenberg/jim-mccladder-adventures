@@ -151,7 +151,7 @@ const keepsItself = !!trials || !!campaign.autosave;
 const shootTest = campaign.id === RANGED_AIM_TEST;
 const stress = campaign.id === "stress" ? await import("./stress.js") : null;
 const duel = campaign.id==="first-cultist";
-const crossing = duel ? await import("./firstCultist.js") : campaign.id==="lost-crossing" ? await import("./nativeCrossing.js") : null;
+const crossing = duel ? await import("./firstCultist.js?v=route2") : campaign.id==="lost-crossing" ? await import("./nativeCrossing.js") : null;
 const midgame = !!crossing || !!stress || campaign.id === "midgame" || campaign.id === "midgame-levels";
 const combatPilot = campaign.id === BREWHAND_PILOT || forkPilot;
 const canShowCombatOutlines = shootTest || campaign.id === BREWHAND_PILOT;
@@ -1457,7 +1457,11 @@ function pauseAction(action) {
   } else if (stress && action === "retry") {
     restartStress(room.midgame.count);
   } else if (midgame && action === "retry") {
-    if (!duel && state.player.defeated) { retryWave(state); midgameRetries++; closePause(); state.events.length = 0; hud.say("Again!", 1500); }
+    if (state.player.defeated) {
+      if (duel) crossing.retry(state);
+      else retryWave(state);
+      midgameRetries++; closePause(); state.events.length = 0; hud.say("Again!", 1500);
+    }
     else { session.clear(); leave(campaignUrl("newgame=1"),true); }
   } else if (action === "hitboxes" && canShowCombatOutlines) showCombatOutlines = !showCombatOutlines;
   else if (action === "resume") closePause();
