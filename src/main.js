@@ -2150,7 +2150,7 @@ function frame(now) {
   if(duelStory && started && !menuOpen() && !leaving && !state.player.defeated){
     const pending=crossing.pendingPresentation(state);
     if(pending==="last_stand" && !preview && !dialogue.isOpen){
-      clearActions();stopGameFx();cultistScore?.stop();preview=openLastStand(()=>{preview=null;exitToTitle();},music);
+      clearActions();stopGameFx();preview=openLastStand(()=>{preview=null;exitToTitle();},music);
     }else if(pending && pending!=="last_stand" && !dialogue.isOpen && !preview){
       clearActions();dialogue.open(pending);
     }
@@ -2237,7 +2237,7 @@ function frame(now) {
     if(bark)hud.say(bark.speaker+": "+bark.text,bark.scene==="cultist_react"?3400:2100);
   }
   const scoreMix=cultistScore&&started&&!leaving?cultistScore.update(state.midgame.phase,frameSeconds):1;
-  music.update(frameSeconds, (preview?.mix ?? (pauseOpen ? 0.5 : inPub ? 0.75 : 1))*scoreMix);
+  music.update(frameSeconds, (cultistScore && state.midgame.phase==="handoff" ? 1 : preview?.mix ?? (pauseOpen ? 0.5 : inPub ? 0.75 : 1))*scoreMix);
   // The pub owns the full frame. Keep input, dialogue and music above
   // running, but don't render a hidden dungeon or repaint its HUD.
   if (inPub || (crossing && preview)) {
@@ -2274,6 +2274,11 @@ function frame(now) {
   if (roaming) roaming(snap,playSeconds,pausedForUI() || wasPaused || company.active ||
     lessons.visible || !!near || !!freeze || !!rumbleTime);
   if (midgame) snap.company = { actors: state.party };
+  // Keep the major gate and the opponents jointly in frame on the native
+  // approach. Follow the player again if they retreat toward the road.
+  if(duelStory&&state.midgame.phase!=="road"&&state.midgame.phase!=="handoff"&&state.player.y<24){
+    snap.company.focus={x:16,y:Math.max(10.8,state.player.y-7),amount:.90,zoom:.84};
+  }
   if(folklore.length)snap.company={...snap.company,actors:[...(snap.company?.actors||[]),...folklorePoses(folklore,folkloreTime)]};
   if (snap.inn?.leave && !leaving) goToRoom(snap.inn.leave);
   if (snap.nightCart?.leave && !leaving) goToRoom(snap.nightCart.leave);

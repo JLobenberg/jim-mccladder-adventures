@@ -593,7 +593,7 @@ test("Test 6 plays the dedicated waking and Ireland village themes without leaki
 });
 
 
-test("connected Stranger score starts on first meeting, plays one track through fight and stops before approved film",()=>{
+test("connected Stranger score starts on first meeting, plays one track through fight and approved film until exit",()=>{
  const made=[];let muted=false;
  const music=createMusic({tracks:[...CULTIST_ROAD.map(id=>({id,file:id+".mp3",volume:.66,loop:true})),{id:CULTIST_SCORE,file:"boss.mp3",volume:.66,loop:true}],storage:null,
  audioFactory(url){const a={url,paused:true,play(){this.paused=false;},pause(){this.paused=true;}};made.push(a);return a;}});
@@ -607,8 +607,8 @@ test("connected Stranger score starts on first meeting, plays one track through 
  tick("fight");music.setMuted(true);assert.ok(made[1].paused);
  music.setMuted(false);assert.equal(made[1].paused,false);assert.equal(made.length,2);
  tick("escape");assert.ok(Math.abs(made[1].volume-.66*.4)<1e-8);
- tick("quiet");assert.ok(made[1].paused);assert.equal(music.currentId,null);
- tick("escalation");assert.equal(made.length,3);assert.equal(made[2].volume,.66);
+ tick("quiet");assert.equal(made[1].paused,false);assert.equal(music.currentId,CULTIST_SCORE);assert.ok(Math.abs(made[1].volume-.66*.18)<1e-8);
+ tick("escalation");assert.equal(made.length,2);assert.equal(made[1].volume,.66); tick("handoff");assert.equal(made.length,2);assert.ok(Math.abs(made[1].volume-.66*.6)<1e-8);
  assert.equal(made.filter(a=>!a.paused).length,1);
  score.stop();tick("handoff");music.unlock();music.setHidden(false);music.setMuted(false);
  assert.equal(music.currentId,null);assert.ok(made.every(a=>a.paused));

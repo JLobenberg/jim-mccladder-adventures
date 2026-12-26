@@ -119,7 +119,7 @@ test("only the six requested Jim and Melvin clips now use their verified v4 cast
 test("major Road Gate is the open Last Stand standard, centered on the old road, collision unchanged",()=>{
  const gate=room.standing.find(x=>x.roadGate==="open");
  assert.ok(gate);assert.equal(gate.id,"last-stand-major-gate-open");
- assert.deepEqual([gate.x,gate.y,gate.size],[16,10.05,[112,96]]);
+ assert.deepEqual([gate.x,gate.y,gate.size],[16,10.05,[512,159]]);
  assert.ok(room.barriers.some(x=>x.x===16&&x.y===5&&x.w===32&&x.h===10),"northern threshold remains impassable in this review");
  assert.notEqual(room.terrain.rows[11][15],"g");
  assert.notEqual(room.terrain.rows[11][16],"g");

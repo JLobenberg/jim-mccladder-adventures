@@ -3,14 +3,13 @@ import { rooms as old, start as oldStart, maintain as duelTick } from "./firstCu
 import { initMidgame, retryWave, spawn } from "./sim/midgame.js";
 import { hurtPlayer } from "./sim/damage.js";
 import { playlists } from "./data/music.js";
-import { roadGate } from "./render/roadMedallion.js";
 export {cultistVoices as voices} from "./audio/cultistVoices.js";
 import { setGateOpen } from "./sim/gates.js";
 
 const base=old.first_cultist;
 const w=32,h=34;
 const rows=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>
-  Math.abs(x-15.5)<(y>21?2.5:8) ? ((x*17+y*13)%7===0?"p":"s"):"g").join(""));
+  Math.abs(x-15.5)<2.5 ? "p":"g").join(""));
 const standing=[],barriers=[];
 function art(path,x,y,size,solid){
   standing.push({id:path+"-"+x+"-"+y,url:"./assets/"+path+".png",x,y,size});
@@ -24,13 +23,11 @@ for(let y=3;y<34;y+=2){
 for(const y of [24,28,32])for(const x of [10,21.5])art("props/rock-moss-large-a",x,y,[32,24],1);
 // The courier encounter faces the same major Road Gate that the approved
 // Last Stand film closes. Keep the existing collision/road anchor.
-const majorGate={id:"last-stand-major-gate-open",x:16,y:10.05,size:[112,96],roadGate:"open"};
+const majorGate={id:"last-stand-major-gate-open",x:16,y:10.05,size:[512,159],roadGate:"open"};
 standing.push(majorGate);
 art("old-wayroad/props/wayroad-milestone",12.4,24,[24,32],.85);
-for(const x of [5.5,7.5,24.5,26.5])art("props/wall-stone-a",x,9,[32,32],1.8);
-// Fill the visible gap to the gate pillars with existing stone segments.
-// Visual-only registration; the original north collision strip is unchanged.
-for(const x of [9.5,11.5,20.5,22.5])art("props/wall-stone-a",x,10.05,[32,32]);
+// Retain every original barrier; only visual wall art is superseded.
+for(const x of [5.5,7.5,24.5,26.5])barriers.push({x,y:8.7,w:1.8,h:.7});
 for(let y=22;y<34;y+=2)for(const x of [11,20.5])art("props/bush-woodland-a",x,y,[16,16],.65);
 barriers.push({x:3,y:17,w:6,h:34},{x:29,y:17,w:6,h:34},{x:16,y:5,w:32,h:10});
 export const rooms={first_cultist_story:{
@@ -56,26 +53,36 @@ export const rooms={first_cultist_story:{
   }
 }};
 export async function prepare(){
-  const hood=new Image(),depth=new Image(),bridge=new Image();
+  const hood=new Image(),depth=new Image(),bridge=new Image(),cliff=new Image(),torches=new Image();
   hood.src="./assets/sprites/opening-stranger.png";
   depth.src="./assets/plot/expanse-void.webp";
   bridge.src="./assets/old-wayroad/tiles/wayroad-bridge-deck.png";
-  await Promise.all([hood.decode(),depth.decode(),bridge.decode()]);
-  // Canonical native open arch plus a small glimpse of the exact established
-  // Expanse background and existing stone bridge tile, clipped to the opening.
-  // No new image generation or change to the shared gate renderer.
-  const gate=majorGate.canvas=roadGate({width:112,height:96},"open");
-  const ctx=gate.getContext("2d");ctx.save();ctx.imageSmoothingEnabled=false;
-  ctx.beginPath();ctx.moveTo(22,77);
-  for(let x=22;x<=90;x++)ctx.lineTo(x,Math.round(61-23*Math.sqrt(Math.max(0,1-((x-56)/39)**2)))+5);
-  ctx.lineTo(90,77);ctx.closePath();ctx.clip();
-  ctx.drawImage(depth,17,38,78,41);
-  for(let row=0;row<4;row++){
-    const y=49+row*7,w=24+row*6;
-    ctx.drawImage(bridge,56-w/2,y,w/2,7);
-    ctx.drawImage(bridge,56,y,w/2,7);
+  cliff.src="./assets/plot/power/last-stand/cliffside-source.jpg";
+  torches.src="./assets/plot/power/last-stand/torch-reference.jpg";
+  await Promise.all([hood.decode(),depth.decode(),bridge.decode(),cliff.decode(),torches.decode()]);
+  // Exact approved Last Stand cliff frame and lit pillar cells from the open
+  // frame. The open doorway is a separate view into the established Expanse.
+  // No character pixels enter the rendered background.
+  const gate=majorGate.canvas=document.createElement("canvas");
+  gate.width=512;gate.height=159;
+  const ctx=gate.getContext("2d");
+  ctx.imageSmoothingEnabled=false;
+  ctx.scale(512/792,159/246);
+  ctx.drawImage(cliff,0,0,792,246);
+  ctx.save();
+  ctx.beginPath();ctx.moveTo(281,232);
+  for(let x=281;x<=511;x++)ctx.lineTo(x,Math.round(137-49*Math.sqrt(Math.max(0,1-((x-396)/115)**2))));
+  ctx.lineTo(511,232);ctx.closePath();ctx.clip();
+  ctx.drawImage(depth,281,86,230,146);
+  for(let row=0;row<8;row++){
+    const y=87+row*19,w=48+row*8;
+    ctx.drawImage(bridge,396-w/2,y,w/2,19);
+    ctx.drawImage(bridge,396,y,w/2,19);
   }
   ctx.restore();
+  // Use narrow pillar interiors, never nearby actor pixels.
+  ctx.drawImage(torches,366,141,23,50,250,141,23,50);
+  ctx.drawImage(torches,635,141,23,50,519,141,23,50);
   return {hood,expanse:true,cultistSelective:true};
 }
 function position(s,x,y){
