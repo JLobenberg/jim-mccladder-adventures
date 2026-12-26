@@ -9,6 +9,16 @@ export const HORDE_LINE={time:3.1,duration:2.51,text:"Great Mercivul Jayyzus!",p
 export function hordeOffset(time,duration=HORDE_LINE.duration){
   const offset=time-HORDE_LINE.time;return offset>=0&&offset<duration?offset:null;
 }
+// These timestamps refer to the exact delayed Last Stand source (30 fps):
+// 9.6s: Farty has reached the friends; shield first appears around 9.9s.
+// 17.4s: full wind dome, immediately before the frontal release.
+export const RESCUE_CUES=[
+  {id:"arrival",time:9.667,speaker:"Mr. Farty Pants",text:"What in God’s name were ye fellas doin’ out here? Right, you lot. Back through that gate. You’ve no claim on this land!",art:"./assets/plot/cultist/farty-rescue-arrival.webp",voice:"./assets/audio/voices/cultist/farty-rescue-arrival.mp3"},
+  {id:"shield",time:17.4,speaker:"Mr. Farty Pants",text:"You’ll not be laying another finger on them.",art:"./assets/plot/cultist/farty-rescue-shield.webp",voice:"./assets/audio/voices/cultist/farty-rescue-shield.mp3"}
+];
+export function nextRescueCue(time,seen){
+  return RESCUE_CUES.find(c=>time>=c.time&&!seen.has(c.id))??null;
+}
 export function openLastStand(close,music){
   const dialog=document.createElement("dialog");
   dialog.setAttribute("aria-label","Farty's power reveal");
@@ -21,11 +31,59 @@ export function openLastStand(close,music){
   const caption=document.createElement("div");
   caption.style.cssText="position:absolute;bottom:12%;left:6%;right:6%;text-align:center;color:#ffe9be;font:bold clamp(16px,2.6vh,30px) Georgia;text-shadow:0 2px 3px #000,1px 0 2px #000;pointer-events:none";caption.hidden=true;
   caption.textContent="Jim: "+HORDE_LINE.text;caption.setAttribute("data-horde-caption","");dialog.append(caption);
+  const seen=new Set();
+  let activeCue=null,activeNarration=null,pendingNarration=false,frameHandle=null;
+  const narrationVoices=new Map(RESCUE_CUES.map(c=>{
+    const a=new Audio(c.voice);a.preload="auto";a.volume=1;const img=new Image();img.src=c.art;
+    return [c.id,a];
+  }));
+  const controls=v.nextElementSibling;
+  const panel=document.createElement("div");
+  panel.setAttribute("data-rescue-panel","");
+  panel.setAttribute("role","group");
+  panel.setAttribute("aria-label","Farty's intervention");
+  panel.style.cssText="position:absolute;inset:0;z-index:3;display:none;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:3%;padding:4%;background:linear-gradient(120deg,#30291c,#161610);color:#ffe9be;text-align:left;box-sizing:border-box";
+  panel.innerHTML='<img alt="" style="width:100%;height:100%;min-height:0;object-fit:contain;cursor:pointer"><section style="min-width:0;min-height:0;display:grid;grid-template-rows:auto 1fr auto"><header style="font:bold clamp(12px,2vh,24px) Georgia;color:#e4ae69;border-bottom:1px solid #846737;padding:.45em 0">Old Wayroad · The Rescue</header><article style="align-self:center;font:clamp(14px,2.5vh,28px)/1.35 Georgia;overflow:auto;max-height:100%"><strong style="display:block;color:#ffc86b;margin-bottom:.5em"></strong><span></span></article><button style="justify-self:end;padding:.5em 1em;color:#2a1d0b;background:#f4c779;border:1px solid #9e7946;border-radius:5px;font:bold clamp(12px,2vh,20px) Georgia">Continue</button></section>';
+  const panelImage=panel.querySelector("img"),advance=panel.querySelector("button");
+  dialog.append(panel);
+  function syncNarration(){
+    const a=activeNarration;
+    if(!a)return;
+    if(closed||music.muted||document.hidden){a.pause();return;}
+    if(a.paused&&!a.ended&&!pendingNarration){
+      pendingNarration=true;a.play().catch(()=>{}).finally(()=>{pendingNarration=false;});
+    }
+  }
+  function showCue(c){
+    if(closed||activeCue||seen.has(c.id))return;
+    seen.add(c.id);activeCue=c;
+    v.pause();v.currentTime=c.time;voice.pause();
+    activeNarration=narrationVoices.get(c.id);activeNarration.currentTime=0;
+    panelImage.src=c.art;panelImage.alt="Farty protects his companions";
+    panel.querySelector("strong").textContent=c.speaker;panel.querySelector("span").textContent=c.text;
+    panel.dataset.cue=c.id;panel.style.display="grid";controls.style.visibility="hidden";caption.hidden=true;
+    advance.focus();syncNarration();
+  }
+  function dismissCue(resume=true){
+    if(!activeCue)return;
+    activeNarration?.pause();activeNarration=null;activeCue=null;
+    panel.style.display="none";delete panel.dataset.cue;controls.style.visibility="visible";
+    if(resume){play.focus();start();}
+  }
+  advance.onclick=panelImage.onclick=()=>dismissCue();
+  function checkCue(){
+    if(closed||activeCue||v.paused||v.seeking)return;
+    const c=nextRescueCue(v.currentTime,seen);if(c)showCue(c);
+  }
+  function frameCue(){checkCue();if(!closed)frameHandle=v.requestVideoFrameCallback(frameCue);}
+  v.addEventListener("timeupdate",checkCue);
+  if(v.requestVideoFrameCallback)frameHandle=v.requestVideoFrameCallback(frameCue);
+  document.addEventListener("visibilitychange",syncNarration);
   let pendingVoice=false;
   function syncVoice(){
     const offset=hordeOffset(v.currentTime,Number.isFinite(voice.duration)?voice.duration:HORDE_LINE.duration);
     caption.hidden=offset===null||v.seeking;
-    if(offset===null||v.paused||v.seeking||v.muted||music.muted||document.hidden||closed){
+    if(activeCue||offset===null||v.paused||v.seeking||v.muted||music.muted||document.hidden||closed){
       voice.pause();return;
     }
     if(!voice.readyState)return;
@@ -37,10 +95,10 @@ export function openLastStand(close,music){
   document.addEventListener("visibilitychange",syncVoice);
   v.muted=music.muted;let objectUrl;
   let closed=false;
-  function start(){v.play().catch(()=>{play.textContent="Play reveal";play.focus();});}
-  function exit(){if(closed)return;closed=true;voice.pause();voice.removeAttribute("src");voice.load();document.removeEventListener("visibilitychange",syncVoice);v.pause();v.removeAttribute("src");v.load();if(objectUrl)URL.revokeObjectURL(objectUrl);dialog.close();dialog.remove();close();}
+  function start(){if(activeCue)return;v.play().catch(()=>{play.textContent="Play reveal";play.focus();});}
+  function exit(){if(closed)return;closed=true;dismissCue(false);for(const a of narrationVoices.values()){a.pause();a.removeAttribute("src");a.load();}document.removeEventListener("visibilitychange",syncNarration);if(frameHandle!==null)v.cancelVideoFrameCallback?.(frameHandle);voice.pause();voice.removeAttribute("src");voice.load();document.removeEventListener("visibilitychange",syncVoice);v.pause();v.removeAttribute("src");v.load();if(objectUrl)URL.revokeObjectURL(objectUrl);dialog.close();dialog.remove();close();}
   play.onclick=()=>{if(!objectUrl){loadReveal();return;}if(v.paused){play.textContent="Play / Pause";start();}else v.pause();};
-  replay.onclick=()=>{voice.pause();voice.currentTime=0;v.currentTime=0;start();};back.onclick=exit;
+  replay.onclick=()=>{dismissCue(false);seen.clear();voice.pause();voice.currentTime=0;v.currentTime=0;back.textContent="Back to menu";start();};back.onclick=exit;
   dialog.oncancel=e=>{e.preventDefault();exit();};
   v.onended=()=>{back.textContent="Finish · Back to menu";back.focus();};
   v.onerror=()=>{play.textContent="Video unavailable";play.disabled=true;replay.disabled=true;back.focus();};
@@ -55,9 +113,10 @@ export function openLastStand(close,music){
     });
   }
   loadReveal();
-  return {mix:0,stopSounds(){v.muted=true;voice.pause();},input(code){
-    if(code==="KeyO"){music.toggleMute();v.muted=music.muted;syncVoice();return;}
+  return {mix:0,get narrating(){return !!activeCue;},stopSounds(){v.muted=true;voice.pause();activeNarration?.pause();},input(code){
+    if(code==="KeyO"){music.toggleMute();v.muted=music.muted;syncVoice();syncNarration();return;}
     if(["Escape","b","back"].includes(code)){exit();return;}
+    if(activeCue){if(["Enter","Space","KeyE","a"].includes(code))dismissCue();return;}
     if(["left","right","up","down","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Tab"].includes(code)){
       const step=["left","up","ArrowLeft","ArrowUp"].includes(code)?-1:1,pos=buttons.indexOf(document.activeElement);
       buttons[pos<0?0:(pos+step+buttons.length)%buttons.length].focus();

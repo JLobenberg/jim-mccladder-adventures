@@ -1251,7 +1251,7 @@ if (blockedContinue && params.has("skiptitle")) {
 let preview = null;
 const introMode=introductionMode(campaign.id,room.id,chapterRun?.id);
 const introView=introMode ? introductionView(interact,introMode==="preview" ? exitToTitle : null) : null;
-const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js?v=hooded-reactions1") : null;
+const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js?v=farty-rescue-panels1") : null;
 const openLastStand=lastStandVideo?.openLastStand;
 lastStandVideo?.prepareLastStand().catch(()=>{});
 const cultistView=duelStory ? (await import("./render/cultistPanels.js?v=hooded-reactions1")).cultistPanels(stageEl,interact,speech,crossing.shots,room.conversations,(scene,i)=>{if(scene==="cultist_escape"&&i===2)arcSfx?.play("panelArc");}) : null;
@@ -2240,7 +2240,7 @@ function frame(now) {
     if(bark)hud.say(bark.speaker+": "+bark.text,bark.scene==="cultist_react"?3400:bark.scene==="cultist_reinforce"?2750:2100);
   }
   const scoreMix=cultistScore&&started&&!leaving?cultistScore.update(state.midgame.phase,frameSeconds):1;
-  music.update(frameSeconds, (cultistScore && state.midgame.phase==="handoff" ? 1 : preview?.mix ?? (pauseOpen ? 0.5 : inPub ? 0.75 : 1))*scoreMix);
+  music.update(frameSeconds, cultistScore && state.midgame.phase==="handoff" ? (preview?.narrating ? .4 : scoreMix) : (preview?.mix ?? (pauseOpen ? 0.5 : inPub ? 0.75 : 1))*scoreMix);
   // The pub owns the full frame. Keep input, dialogue and music above
   // running, but don't render a hidden dungeon or repaint its HUD.
   if (inPub || (crossing && preview)) {

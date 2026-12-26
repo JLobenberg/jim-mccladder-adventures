@@ -148,5 +148,23 @@ export const cultistVoices=[
     "path": "assets/audio/voices/cultist/road-clear.mp3",
     "generationId": "9lGH5AXkdN9dqxJq9acV",
     "modelId": "eleven_v4"
+  },
+  {
+    "scene": "farty_rescue_arrival",
+    "speaker": "Mr. Farty Pants",
+    "text": "What in God’s name were ye fellas doin’ out here? Right, you lot. Back through that gate. You’ve no claim on this land!",
+    "voiceId": "1cXc44EXBUpeoGH82sY3",
+    "path": "assets/audio/voices/cultist/farty-rescue-arrival.mp3",
+    "generationId": "F20PYul7FMVOP0r4xPHI",
+    "modelId": "eleven_v4"
+  },
+  {
+    "scene": "farty_rescue_shield",
+    "speaker": "Mr. Farty Pants",
+    "text": "You’ll not be laying another finger on them.",
+    "voiceId": "1cXc44EXBUpeoGH82sY3",
+    "path": "assets/audio/voices/cultist/farty-rescue-shield.mp3",
+    "generationId": "bmQJ0tfBlPfb6mBCT5I6",
+    "modelId": "eleven_v4"
   }
 ];

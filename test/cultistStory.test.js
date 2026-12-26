@@ -188,3 +188,16 @@ test("a failed prefetch is not cached; restored network refetches all six parts"
    assert.equal(await prepareLastStand(),restored);assert.equal(calls,12);
  }finally{globalThis.fetch=old;}
 });
+
+import {RESCUE_CUES,nextRescueCue} from "../src/render/lastStandVideo.js";
+test("two original-voice rescue panels trigger once per playback at verified film beats",()=>{
+ const seen=new Set();assert.equal(nextRescueCue(9.5,seen),null);
+ for(const [i,t] of [9.667,17.4].entries()){
+   const cue=nextRescueCue(t,seen);assert.equal(cue.id,RESCUE_CUES[i].id);
+   assert.ok(existsSync(cue.art.slice(2)));assert.ok(existsSync(cue.voice.slice(2)));
+   const clip=voices.find(v=>v.text===cue.text);assert.equal(clip.voiceId,"1cXc44EXBUpeoGH82sY3");assert.equal(clip.modelId,"eleven_v4");
+   seen.add(cue.id);assert.equal(nextRescueCue(t,seen),null);
+ }
+ assert.equal(nextRescueCue(29,seen),null);seen.clear();assert.equal(nextRescueCue(9.667,seen).id,"arrival");
+ assert.equal(new Set(RESCUE_CUES.map(c=>c.art)).size,2);
+});
