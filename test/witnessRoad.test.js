@@ -1,3 +1,4 @@
+import {createPerformance as sixthPerformance} from "../src/data/goneToIreland/index.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createPerformance, buildTrial, buildWorld, roundGoal, needsC01 } from "../src/data/test5/index.js";
@@ -17,10 +18,10 @@ import { begin, walk, use, follow, reload, win, route, weigh, state as say, room
 import { play } from "./porterBot.js";
 
 const campaign=campaignById("test5"), registry=buildTrial();
-function performance({state,story}){
-  const conversations={},dialogue=createDialogue({story,conversations});
-  const show=createPerformance({state,story,conversations,dialogue,openingLessons:true,
-    commit:()=>true,notify(){},stage:{cue(){},pose(){},end(){},sound(){},reveal(){}}});
+function performance({state,story},create=createPerformance){
+  const sounds=[],conversations={},dialogue=createDialogue({story,conversations});
+  const show=create({state,story,conversations,dialogue,openingLessons:true,
+    commit:()=>true,notify(){},stage:{cue(){},pose(){},end(){},sound(id){sounds.push(id)},reveal(){}}});
   function read(key){
     show.update(.016,false);
     assert.equal(show.scene,key);
@@ -30,7 +31,7 @@ function performance({state,story}){
     }
     assert.ok(!show.active);
   }
-  return {read,show,dialogue};
+  return {read,show,dialogue,sounds};
 }
 
 test("Test 5 only: fresh prison, legacy rooms, standalone House and village shortcut stay distinct",()=>{
@@ -147,20 +148,24 @@ test("the clear three-tile doorway lines up with both other grilles",()=>{
 });
 
 
-test("reload during the arch reaction cannot repeat the crossing or seal the original Meadow",()=>{
+for(const [create,close] of [[createPerformance,"slide"],[sixthPerformance,"roadClose"]])
+test("reload during the arch reaction cannot repeat the crossing or seal the original Meadow: "+close,()=>{
   const flags={co_pint:true,co_wake:true,wild_crossed:true,wild_reveal:true,in_threshold:true};
   const local=buildTrial({story:{flags}});
   let g=begin(null,{room:"dry_arrival",registry:local,flags,at:[17.5,17]});
-  const first=performance(g);
+  const first=performance(g,create);
   first.show.update(.2,false);
+  assert.ok(!first.sounds.includes(close));
   assert.ok(!g.story.get("arch_sealed") && !first.dialogue.isOpen);
   first.show.update(1.4,false);
+  assert.equal(first.sounds.filter(s=>s===close).length,1);
   assert.ok(g.story.get("arch_sealed") && first.dialogue.isOpen);
   const y=g.state.player.y;
   g=reload(g);
-  const resumed=performance(g);
+  const resumed=performance(g,create);
   assert.ok(resumed.dialogue.isOpen);
   resumed.read("arch_arrival");
+  assert.ok(!resumed.sounds.includes(close));
   assert.equal(g.state.player.y,y);
   assert.equal(nextScene(g.state,g.story),undefined);
   assert.ok(!buildTrial({story:{flags:{wild_crossed:true}}}).dry_arrival.valleyArch);

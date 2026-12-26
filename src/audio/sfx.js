@@ -57,6 +57,7 @@ export const STAGE_SFX = Object.fromEntries(Object.entries({
   join:"party-join",thought:"thought",clink:"pub-clink",creak:"wood-creak",crash:"object-crash",
   slam:"door-slam",knock:"knock-single",answer:"knock-answer-single",cluck:"chicken-cluck"
 }).map(([key,name])=>[key,fx(name,key==="knock"||key==="answer"?"knock":"stage",key==="thought"?.65:1)]));
+STAGE_SFX.roadClose={file:"road-granite.wav",group:"stage",gain:.9};
 // Reuse the preloaded player, maintain the original rhythm, and cancel stale schedules on hide/mute.
 export function createKnockSequence(player, {setTimer=setTimeout,clearTimer=clearTimeout}={}) {
   let pending=[];

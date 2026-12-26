@@ -1,3 +1,4 @@
+import {roadMedallion} from "./roadMedallion.js";
 import { getJson, decodeFloorImage } from "../areaLoad.js";
 import {cellHash} from "./terrain.js";
 export { decodeFloorImage };
@@ -7,7 +8,7 @@ const root="./assets/art-staging/forgotten-underworks/";
 
 // Only V2 loads the manifests. Static tiles must be decoded before the one-shot
 // ground pass. Nearby props and sheets are requested on their first use.
-export async function loadUnderworksArt(floor,wild=false) {
+export async function loadUnderworksArt(floor,wild=false,chasm=false) {
   const defs={};
   await Promise.all((wild?["A-entrances",...packs]:packs).map(async pack=>{
     const base=root+pack+"/";
@@ -32,9 +33,13 @@ export async function loadUnderworksArt(floor,wild=false) {
     n === "barrel-break-fx" || /^wall-(cap|inner)/.test(n) ||
     (!wild && floor === 2 && n.startsWith("reservoir-")));
   await Promise.all(required.map(n => decodeFloorImage(bitmap(n))));
+  if(chasm)for(const kind of ["closed","activated"]){
+    const def=defs["monumental-gateway-"+kind];
+    def.roadImage=roadMedallion(def.image,kind==="activated");
+  }
   function draw(ctx,name,x,y,ticks=0,opening=0) {
-    const img=bitmap(name);
-    if(!img.naturalWidth) return;
+    const img=defs[name].roadImage || bitmap(name);
+    if(!defs[name].roadImage && !img.naturalWidth) return;
     const def=defs[name], [w,h]=def.frameSize||def.size, [ax,ay]=def.frameAnchor||def.anchor;
     const frame=artFrame(def,ticks);
     if(opening>0) {

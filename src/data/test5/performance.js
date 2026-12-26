@@ -277,9 +277,9 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
       if(key==="arch_arrival" && index===0){
         const p=state.player;
         p.y=p.prevY=room.valleyArch.y+.5+1.5*Math.min(1,age/1.25);
-        if(age>=duration.emerge){
+        if(age>=duration.emerge && !g("arch_sealed")){
           story.apply({arch_sealed:true});
-          stage.sound("slide");
+          stage.sound(edition?"roadClose":"slide");
         }
       }
       const [action,frame]=pose(key,index,row,g("in_threshold"));

@@ -265,13 +265,13 @@ if (started) beginSession();
 // ?view=topdown shows the original straight-down camera for comparison.
 const view = params.get("view") || "tilted";
 const debug = params.get("debug") === "1"; // ?debug=1 shows footprints
-if(room.plan) environment.underworks=await loadUnderworksArt(room.plan.number,room.plan.wild);
+if(room.plan) environment.underworks=await loadUnderworksArt(room.plan.number,room.plan.wild,campaign.id==="test6" && room.plan.chasm);
 const valleyArt = fifth && ["dry_fields", "dry_forest"].includes(room.id)
   ? await import("./render/valleyArt.js?v=valley-bearing-1").then(m => m.createValleyArt(room)).catch(() => null)
   : null;
 const renderer = createRenderer(canvas, room, {
   valleyArt, crossingArt:await crossing?.prepare(),
-  createWorldDetails:midgame ? createMidgameView : fifth ? rivals.createWorldDetails : null,
+  createWorldDetails:midgame ? createMidgameView : fifth ? opts=>rivals.createWorldDetails({...opts,oldRoad:campaign.id==="test6"}) : null,
   createLetterProps: room.returnToSender ? (await import("./render/returnToSenderVisual.js")).createLetterProps : null,
   companyArt, view, propDefs, scenery, environment, terrainDef, atlasUrl, debug, sheet, characters,
   jackEightWay: room.eightWayTankard && (!fighter || fighter.id==="jack") ? "./assets/sprites/jack-eight-way.png" : null
