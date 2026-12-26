@@ -1,3 +1,4 @@
+import { caption } from "../input/controllers.js";
 import { currencyName } from "../data/currency.js";
 import { balance, quote, catalogue, counters, trade } from "../sim/market.js";
 import { BACKPACK_SLOTS, REINFORCED_SLOTS } from "../data/inventory_items.js";
@@ -91,7 +92,7 @@ export function marketHtml(v, device, iconHtml) {
   const preview = `Permanent · ${BACKPACK_SLOTS} → ${REINFORCED_SLOTS} slots · Keeps every item`;
   const pad = device === "pad";
   const hint = device === "mouse" ? "" : (pending ? (sale ? "↑ ↓ Qty · " : "") + "← → Choose" : "← → Tabs · ↑ ↓ Items") +
-    (pad ? " · A Select · B Back" : " · Enter Select · Esc Back");
+    (pad ? caption(" · A Select · B Back") : " · Enter Select · Esc Back");
   const content = pending ? `
     <strong>${current.name}${upgrade ? "" : " ×" + current.qty}</strong>
     ${sale ? `<div class="choice">${button("less","−",false,"Sell one fewer")} Quantity ${current.qty} of ${current.held} ${button("more","+",false,"Sell one more")}</div>` : ""}

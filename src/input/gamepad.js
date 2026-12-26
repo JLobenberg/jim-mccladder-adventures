@@ -1,3 +1,4 @@
+import { normalize, down, selectLabels } from "./controllers.js";
 // Gamepad (Xbox / "standard" mapping) -> the same intent the keyboard gives, plus button presses.
 // Knows nothing about the sim or the renderer. `getPads` is injectable so this runs in Node.
 //
@@ -55,6 +56,7 @@ function tunedStickSector(pad, prior) {
 }
 
 export function createGamepad({ filterSnapback = false, getPads = () => (typeof navigator !== "undefined" && navigator.getGamepads ? navigator.getGamepads() : []) } = {}) {
+  let raw, error, activity=new Map();
   let prev = new Set();
   let repeatAt = { up: 0, down: 0, left: 0, right: 0 };
   let clock = 0;
@@ -65,11 +67,34 @@ export function createGamepad({ filterSnapback = false, getPads = () => (typeof 
   const none = { intent: { moveX: 0, moveY: 0, attack: false, ranged: false, splash: false, dodge: false, block: false }, presses: [] };
 
   return {
+    get raw(){return raw},
+    get error(){return error},
     poll(dt = 1 / 60, tuned = false, aiming = false, journal = false) {
       clock += dt;
       let pads;
-      try { pads = getPads(); } catch { pads = []; } // permissions policy may deny access
-      const pad = Array.from(pads || []).find((p) => p && p.connected !== false);
+      error="";
+      try { pads = getPads(); } catch { pads = []; error="Browser permission denied for gamepads."; }
+      const available=Array.from(pads || []).filter(p=>p&&p.connected!==false);
+      // A new press takes priority over an idle first slot or drifting stick.
+      const now=new Map();
+      let button,stick;
+      for(const p of available){
+        const old=activity.get(p.index);
+        const keys=Array.from(p.buttons||[],down);
+        const moving=Math.hypot(p.axes?.[0]||0,p.axes?.[1]||0)>.5;
+        if(keys.some((v,i)=>v&&!old?.keys[i]))button=p;
+        if(moving&&!old?.moving)stick=p;
+        now.set(p.index,{keys,moving});
+      }
+      activity=now;
+      const chosen=button||stick||available.find(p=>p.index===raw?.index)||available.find(normalize)||available[0];
+      if(raw?.index!==chosen?.index||raw?.id!==chosen?.id){
+        prev.clear();sector=lastStick=null;
+        stickActive=prevDpadLeft=prevDpadRight=prevDpadUp=prevDpadDown=false;
+      }
+      raw=chosen;
+      selectLabels(raw);
+      const pad=raw&&normalize(raw);
       connected = !!pad;
       const filter = filterSnapback && tuned && pad && !aiming && !pressed(pad,BUTTONS.rb);
       if (lastStick && (!filter || lastStick.pad !== pad.index || clock - lastStick.time > .060)) lastStick = null;

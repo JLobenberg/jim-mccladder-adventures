@@ -1,3 +1,4 @@
+import { caption } from "../input/controllers.js";
 import { smashBackstory } from "../data/smashTalk.js";
 import { landingLines } from "../data/smashLessons.js";
 import { portrait } from "../data/smashFighters.js";
@@ -55,9 +56,9 @@ export function createSmashIntro(stage, fighter, job, pad, topic, preference, le
       button.classList.toggle("chosen",button===selected);
       const k=button.querySelector("kbd");
       k.hidden=touch || asking && button!==selected;
-      k.textContent=button===selected?(pad?"A":"Enter"):(pad?"B":"K");
+      k.textContent=button===selected?(pad?caption("A"):"Enter"):(pad?caption("B"):"K");
     }
-    if(disable)disable.querySelector("kbd").textContent=touch?"":pad?"Start":"Esc";
+    if(disable)disable.querySelector("kbd").textContent=touch?"":pad?caption("Start"):"Esc";
   }
   function act(action){
     if(!open || !action)return;

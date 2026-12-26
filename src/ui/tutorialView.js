@@ -1,3 +1,4 @@
+import { caption } from "../input/controllers.js";
 import { iconHtml } from "./inventoryView.js";
 import { ICON_FOR, iconCell } from "../data/inventory_icons.js";
 
@@ -18,7 +19,7 @@ export function createTutorialView(root, { allowed = () => true, upperHud, resum
   ];
   let shortcutMode;
   function showShortcuts(pad, canSwitch) {
-    const mode = pad + ":" + canSwitch + actions.map(a=>+allowed(a[2])).join("");
+    const mode = caption("A") + pad + ":" + canSwitch + actions.map(a=>+allowed(a[2])).join("");
     if (mode === shortcutMode) return;
     shortcutMode = mode;
     shortcuts.replaceChildren();
@@ -26,7 +27,7 @@ export function createTutorialView(root, { allowed = () => true, upperHud, resum
       if (!allowed(label)) return;
       if (label === "Drink" && !canSwitch) return;
       const button = document.createElement("button");
-      button.innerHTML = `<b>${pad ? buttonName : key}</b> ${label}`;
+      button.innerHTML = `<b>${pad ? caption(buttonName) : key}</b> ${label}`;
       button.onclick = () => {
         button.blur();
         action();
@@ -47,7 +48,7 @@ export function createTutorialView(root, { allowed = () => true, upperHud, resum
     card.querySelectorAll("button").forEach((button, i) => {
       button.classList.toggle("pad-selected", i === selected);
       const label = button.hasAttribute("data-skip") ? "Skip" : "Backpack";
-      button.textContent = (i === selected ? "A · " : i === 1 ? "B · " : "") + label;
+      button.textContent = (i === selected ? caption("A · ") : i === 1 ? caption("B · ") : "") + label;
     });
   }
   let last = "",
@@ -85,7 +86,7 @@ export function createTutorialView(root, { allowed = () => true, upperHud, resum
         next?.classList.add("guided");
         target = next;
       }
-      const sig = JSON.stringify([lesson, device, inventory, wrong]);
+      const sig = JSON.stringify([caption("A"),lesson, device, inventory, wrong]);
       if (sig === last) return;
       last = sig;
       card.hidden = !lesson;
@@ -99,11 +100,11 @@ export function createTutorialView(root, { allowed = () => true, upperHud, resum
       card.classList.toggle("field", !!lesson.field);
       card.classList.toggle("brief", !!lesson.brief);
       card.classList.toggle("beside", inventory);
-      const cancel = device === "pad" ? "LB" : (device === "mouse" || device==="touch") ? "Clear pick" : "Esc";
+      const cancel = device === "pad" ? caption("LB") : (device === "mouse" || device==="touch") ? "Clear pick" : "Esc";
       const text =
         wrong && lesson.target === "item" ? "Choose " + cancel + " to clear the current pick first." : lesson.text;
-      const key = device === "pad" ? (lesson.move || lesson.field ? "Hold A · " : "B · ") : (device === "mouse" || device==="touch") ? "" : "K · ";
-      const button = lesson.paused ? `<button data-resume>${device==="pad"?"A":device==="touch"?"Tap":"Enter"} · ${lesson.button}</button>` : lesson.field || lesson.move || lesson.id === "sluice" || inventory || (lesson.id === "refill" && lesson.position === 1)
+      const key = device === "pad" ? (lesson.move || lesson.field ? caption("Hold A · ") : caption("B · ")) : (device === "mouse" || device==="touch") ? "" : "K · ";
+      const button = lesson.paused ? `<button data-resume>${device==="pad"?caption("A"):device==="touch"?"Tap":"Enter"} · ${lesson.button}</button>` : lesson.field || lesson.move || lesson.id === "sluice" || inventory || (lesson.id === "refill" && lesson.position === 1)
         ? ""
         : "<button data-pack>Backpack</button>";
       const counter = lesson.brief ? "" : " · " + lesson.position + "/" + lesson.total;

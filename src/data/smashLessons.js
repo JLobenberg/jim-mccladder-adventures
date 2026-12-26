@@ -1,3 +1,4 @@
+import {caption} from "../input/controllers.js";
 import { tankardTip } from "./tutorials.js";
 // Each pair is a short lesson. The journal reads the same text and bindings.
 const blastName = fighter => fighter.id === "farty" ? "Wind Blast" : "Beer Blast";
@@ -8,7 +9,7 @@ export function smashLessons(fighter, job, device) {
     E:"Use",Tab:"☰ → Journal",I:"☰ → Backpack",Enter:"the item",Esc:"×",M:"☰ → Pause",
     "arrow keys":"thumbstick",arrows:"target arrows",X:"Blast",Shift:"Block",Space:"Dodge",
     R:"☰ → Brew",Q:"☰ → Drink",C:fighter.skill
-  })[keys] : pad ? button : keys;
+  })[keys] : pad ? caption(button) : keys;
   const use = key("E", "A"), journal = key("Tab", "View"), pack = key("I", "RS");
   const confirm = key("Enter", "A"), back = key("Esc", "B");
   const pages = [];
@@ -33,7 +34,7 @@ export function smashLessons(fighter, job, device) {
     "Press " + key("M", "Start") + " for the menu. New Dungeon starts a fresh run. Review any of these lessons under Tutorials in your Journal.");
   add("attack", "combat", "Smack and Blast", "oak_stave",
     (fighter.id==="farty" ? (touch?"Tap Smack":"Press "+key("Z","X"))+" to swing your staff." :
-      touch?"Tap Smack to swing your Tankard.":tankardTip(pad)) + " Let the swing finish before attacking again.",
+      touch?"Tap Smack to swing your Tankard.":(pad?caption(tankardTip(true)):tankardTip(false))) + " Let the swing finish before attacking again.",
     "Press " + key("X", "RB") + " to fire a " + blastName(fighter) + " from a distance. Hold to aim, pick a target with the " + key("arrows","D-pad") + " and release. Shots cost no beer. Watch the Blast bar for your next shot.");
   add("defense", "combat", "Block and dodge", "iron_band",
     "Face the attacker and hold " + key("Shift", "LB") + " to block. Release it between blows to recover guard before it breaks.",
@@ -72,7 +73,7 @@ export function landingLines(ids,fighter,pad,touch=false){
     };
     return ids.map(id=>prompts[id]);
   }
-  const key=(keys,button)=>pad?button:keys;
+  const key=(keys,button)=>pad?caption(button):keys;
   const lines={
     move:key("Arrows","Left stick or D-pad")+" to move. Face someone and press "+key("E","A")+" to talk.",
     attack:key("Z","X")+" swings your "+(fighter.id==="farty"?"staff":"Tankard")+". Tap "+key("X","RB")+" for a free "+blastName(fighter)+" or hold to aim, choose with "+key("arrows","the D-pad")+" and release.",
@@ -89,8 +90,8 @@ export function smashHint(id,pad,touch=false){
   if(touch && id==="job")return "Follow the compass. Tap ☰ → Journal for your job and floor map.";
   if(touch && id==="heal")return "Tap ☰ → Backpack and tap a Pub Pretzel twice.";
   return {
-    job:"Follow the compass to your job. "+(pad?"View":"Tab")+" opens the Journal and floor map.",
-    heal:"Low on hearts? Open the Backpack ("+(pad?"RS":"I")+") and press "+(pad?"A":"Enter")+" twice on a Pub Pretzel.",
+    job:"Follow the compass to your job. "+(pad?caption("View"):"Tab")+" opens the Journal and floor map.",
+    heal:"Low on hearts? Open the Backpack ("+(pad?caption("RS"):"I")+") and press "+(pad?caption("A"):"Enter")+" twice on a Pub Pretzel.",
     gates:"Watch for hissing pipes and check nearby levers.",
     puzzles:"Look for clues nearby. Try reading the signs and notes.",
     upgrade:"Spend eight coins at the Canteen for a Blast or guard upgrade.",

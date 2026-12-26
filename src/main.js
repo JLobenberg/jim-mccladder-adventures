@@ -59,6 +59,7 @@ import { installTitleArt } from "./ui/titleArt.js";
 import { createRumble } from "./input/rumble.js";
 import { createSfx, createWritingCue, dialogueSound, COMBAT_SFX, combatCues, WARDEN_SFX, wardenCue } from "./audio/sfx.js";
 import { createTouch } from "./input/touch.js";
+import { caption, controllerTest } from "./input/controllers.js";
 import { createGamepad, mergeIntent } from "./input/gamepad.js";
 import { setControlsMode, talkKey } from "./ui/controls.js";
 import { createZoneTracker } from "./audio/zones.js";
@@ -299,7 +300,7 @@ const machinerySfx = room.plan && createSfx({sounds:{chain:"freight-chain.wav",c
 const innSfx = room.dungeon?.id === "long_way_down" || room.house || room.hill || room.nightCart ? createSfx({ sounds: { bell: "inn-bell.wav", knock: "inn-knock.wav" }, volume: .42, isMuted: () => music.muted, isHidden: () => document.hidden }) : null;
 if (room.hill && loaded?.story?.flags?.k_rang) innSfx.play("bell"); // still ringing as the light changes
 const gamepad = createGamepad({ filterSnapback: smash || adventure || !!campaign.development });
-const rumble = createRumble(); // controller vibration; the Vibration option in the menus turns it off
+const rumble = createRumble({getPads:()=>[gamepad.raw]}); // controller vibration; the Vibration option in the menus turns it off
 const writingCue = createWritingCue();
 let dialogueWasOpen = false;
 const musicOn = musicTracks.length > 0;
@@ -589,7 +590,7 @@ function updateJournalProgress() {
       testJournalIntro=true;
       pendingJournal=false;
     }
-    const shortcut = device==="touch"?"☰ → Journal":padMode ? "View" : "Tab";
+    const shortcut = device==="touch"?"☰ → Journal":padMode ? caption("View") : "Tab";
     if (storyRun && !endpointShown && story.get("dock_trail")) {
       endpointShown = true;
       pendingJournal = false;
@@ -955,7 +956,7 @@ function syncMug() {
     }
     if (ev.type === "hurt") { renderer.shake(0.16); rumble.play("hurt"); continue; } // Jim was hit
     if (ev.type === "block") { rumble.play(ev.broke ? "broke" : "block"); renderer.shake(ev.broke ? 0.2 : 0.06); freeze = Math.max(freeze, ev.broke ? 0.1 : 0.05); if (ev.broke) hud.say("GUARD BROKEN", 1200); continue; }
-    if (ev.type === "dry") { flash(ev.what === "splash" ? `${fighter?.skill || "Foam Splash"} needs ${ATTACKS.splash.cost} drink charges. Brew (${padMode ? "LT" : "R"}) or find a refill` : "Empty mug"); continue; }
+    if (ev.type === "dry") { flash(ev.what === "splash" ? `${fighter?.skill || "Foam Splash"} needs ${ATTACKS.splash.cost} drink charges. Brew (${padMode ? caption("LT") : "R"}) or find a refill` : "Empty mug"); continue; }
     if (ev.type === "dodge") { rumble.play("dodge"); continue; }
     if (ev.type === "wave") { hud.say(`Wave ${ev.n} / ${ev.total}`); continue; }
     if (ev.type === "backpack_full") { hud.say(BACKPACK_FULL_MESSAGE, 2600); continue; }
@@ -1174,6 +1175,7 @@ if (blockedContinue && params.has("skiptitle")) {
 let preview = null;
 function titleAction(action) {
   if (leaving) return;
+  if(action==="controller"){preview=controllerTest(gamepad,()=>{preview=null;});return;}
   if(action==="betrayal"){
     preview=openBetrayal(()=>{preview=null;},music,speech);
     return;
@@ -1388,7 +1390,7 @@ function drawInventory() {
   };
   if (hasEconomy) header.coins = balance(story);
   if (!v.choice) header.alternate = otherVessel(loadout)?.name;
-  const keys = device==="touch" ? "Tap twice to use · Tap a blue partner to craft" : device === "mouse" ? "Click twice to use · Blue partner to craft" : padMode ? "D-pad: move  \u00b7  A: pick / combine / use  \u00b7  B: back" : "Arrows · Enter to pick, craft or use · Esc back";
+  const keys = device==="touch" ? "Tap twice to use · Tap a blue partner to craft" : device === "mouse" ? "Click twice to use · Blue partner to craft" : padMode ? caption("D-pad: move  \u00b7  A: pick / combine / use  \u00b7  B: back") : "Arrows · Enter to pick, craft or use · Esc back";
   const sig = JSON.stringify([v, header, keys, device]);
   if (sig !== invDrawn) { invDrawn = sig; invView.show(v, header, keys, device==="touch"?"mouse":device); }
 }
@@ -1856,7 +1858,7 @@ function roomFeedback(dt) {
   if (!cleared && !pauseOpen && !leaving) for (const c of room.cues || []) {
     if (!story.matches(c.when)) continue;
     const here = inZone(state.player, c);
-    if (here && !cueInside.has(c.id) && !cueDone.has(c.id)) { cueDone.add(c.id); hud.say(padMode ? c.pad : c.keys, 5200); }
+    if (here && !cueInside.has(c.id) && !cueDone.has(c.id)) { cueDone.add(c.id); hud.say(padMode ? caption(c.pad) : c.keys, 5200); }
     if (here) cueInside.add(c.id); else cueInside.delete(c.id);
   }
   // Automatic respawns keep ticking. Only choice-based defeats pause play.
@@ -2031,8 +2033,8 @@ function frame(now) {
     setHidden(chapter, !aiming);
     if (aiming) {
       const touch = device === "touch";
-      const key = padMode ? "RB" : touch ? "Blast" : "X";
-      const select = padMode ? "D-pad" : touch ? "Target buttons" : "Arrows";
+      const key = padMode ? caption("RB") : touch ? "Blast" : "X";
+      const select = padMode ? caption("D-pad") : touch ? "Target buttons" : "Arrows";
       chapter.textContent = select + " to aim · Release " + key + " to fire";
     }
     setHidden(aimMark, !aiming);
@@ -2064,11 +2066,11 @@ function frame(now) {
   if (!started) {
     const v = titleMenu.view();
     if (padMode && v.nameInput !== undefined) v.padName = true;
-    titleView.show(device==="touch" && v.footer ? {...v,footer:"Tap to select"} : padMode && v.footer ? { ...v, footer: "D-pad  Navigate   \u2022   A  Select   \u2022   B  Back" } : v); }
+    titleView.show(device==="touch" && v.footer ? {...v,footer:"Tap to select"} : padMode && v.footer ? { ...v, footer: caption("D-pad  Navigate   \u2022   A  Select   \u2022   B  Back") } : v); }
   if (pauseOpen) {
     const menu = pauseMenu.view();
     if (adventure && menu.screen === "main") menu.small = `Slot ${saves.id} · ${saves.name}`;
-    if (["main", "settings", "confirm-exit", "summary", "defeat"].includes(menu.screen)) menu.footer = device==="touch"?"Tap to select · Swipe to scroll":padMode ? "D-pad   Navigate\nA   Select\nB   Back" : "Up / Down   Navigate\nEnter   Select\nEsc   Back";
+    if (["main", "settings", "confirm-exit", "summary", "defeat"].includes(menu.screen)) menu.footer = device==="touch"?"Tap to select · Swipe to scroll":padMode ? caption("D-pad   Navigate\nA   Select\nB   Back") : "Up / Down   Navigate\nEnter   Select\nEsc   Back";
     pauseView.show(menu);
   } else if (autoDefeat) pauseView.show(autoDefeat);
   refreshStations();
@@ -2142,11 +2144,11 @@ function frame(now) {
   }
   tradePrompt.classList.toggle("trade", !!near?.target.device?.market);
   hud.renderAbilities([ // every combat button, in the same order as the controller's face / shoulder layout; keys follow the last device used
-    { key: padMode ? "X" : "Z", name: "Smack", frac: fighter?.swingCooldown ? (state.player.cooldowns.tankard || 0)/fighter.swingCooldown : 0 },
-    { key: padMode ? "RB" : "X", name: "Blast", frac: snap.player.cooldowns.spill },
-    { key: padMode ? "RT" : "C", name: fighter?.skill || "Foam", frac: snap.player.cooldowns.splash, note: loadout.fill < ATTACKS.splash.cost ? "refill" : "" },
-    { key: padMode ? (lessons.visible && !lessons.field && !practice ? "–" : "B") : "Space", name: "Dodge", frac: snap.player.cooldowns.dodge },
-    { key: padMode ? "LB" : "Shift", name: "Block", frac: 1 - snap.player.guard.value / snap.player.guard.max, note: snap.player.guard.broken > 0 ? "BROKEN" : "" }
+    { key: padMode ? caption("X") : "Z", name: "Smack", frac: fighter?.swingCooldown ? (state.player.cooldowns.tankard || 0)/fighter.swingCooldown : 0 },
+    { key: padMode ? caption("RB") : "X", name: "Blast", frac: snap.player.cooldowns.spill },
+    { key: padMode ? caption("RT") : "C", name: fighter?.skill || "Foam", frac: snap.player.cooldowns.splash, note: loadout.fill < ATTACKS.splash.cost ? "refill" : "" },
+    { key: padMode ? (lessons.visible && !lessons.field && !practice ? "–" : caption("B")) : "Space", name: "Dodge", frac: snap.player.cooldowns.dodge },
+    { key: padMode ? caption("LB") : "Shift", name: "Block", frac: 1 - snap.player.guard.value / snap.player.guard.max, note: snap.player.guard.broken > 0 ? "BROKEN" : "" }
   ].filter((_,i)=>firstFight.visible(i)).map(a=>device==="touch"?{...a,key:""}:a));
   hud.renderLoadout({ showBlast:allowed("ranged"),showPack:allowed("Backpack"),name: fighter?.id === "farty" ? "Wind Staff" : mugDef(loadout.mug).name, fill: loadout.fill, capacity: capacity(loadout) }, resources(),
     DRINKS.map((d, i) => ({ key: device==="touch"||padMode ? "" : i + 1, name: d.name, unlocked: drinkUnlocked(d.id), selected: loadout.drink === d.id })));

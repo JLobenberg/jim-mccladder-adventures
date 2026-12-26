@@ -1,3 +1,4 @@
+import { caption } from "../input/controllers.js";
 // One list feeds both How to Play and the pause menu. Context matters:
 // C casts in the field but opens recipe help inside the backpack.
 const bindings = [
@@ -70,9 +71,9 @@ export const setControlsMode = (m) => {
   mode = m === "touch" ? "touch" : m === "pad" ? "pad" : "keys";
 };
 // The key to name in prompts: "E" with a keyboard, "A" with a pad.
-export const talkKey = () => mode==="touch"?"Use":(mode === "pad" ? "A" : "E");
+export const talkKey = () => mode==="touch"?"Use":(mode === "pad" ? caption("A") : "E");
 
-export const controlRows = () => mode==="touch"?TOUCH_CONTROLS:(mode === "pad" ? PAD_CONTROLS : CONTROLS);
+export const controlRows = () => mode==="touch"?TOUCH_CONTROLS:(mode === "pad" ? PAD_CONTROLS.map(([a,b,c])=>[a,caption(b),c]) : CONTROLS);
 export const controlsHeading = () =>
   mode==="touch"?"Touch · Swipe to scroll":mode === "pad" ? "Controller · D-pad up / down to scroll" : "Keyboard · Up / Down or mouse wheel to scroll";
 export const controlsLines = () => controlRows().map(([what, keys]) => `${what}: ${keys}`);

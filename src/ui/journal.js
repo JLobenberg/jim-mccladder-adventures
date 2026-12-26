@@ -1,3 +1,4 @@
+import { caption } from "../input/controllers.js";
 import { journalContext } from "../story/journalContext.js";
 import {rootCellarV2} from "../data/world/rootCellarV2.js";
 import {companyRooms} from "../data/company.js";
@@ -149,7 +150,7 @@ export function createJournal(
   }
   function updateFooter(footer, map) {
     if (device()==="pad") {
-      footer.textContent="Left stick Scroll   D-pad Move   A Select   LB/RB Page   B Back";
+      footer.textContent=caption("Left stick Scroll   D-pad Move   A Select   LB/RB Page   B Back");
     } else if (map)
       footer.textContent =
         ((tab === "floor" || tab==="otherFloor") ? ((mapState.room.plan.rootV2 && mapState.room.name) || mapState.room.plan.title || (mapState.room.plan.wild ? "Wild Labyrinth" : "Underworks")) : tab === "cellar" ? "Root Cellar" : tab === "world" ? "Visited places" : tab==="region" ? "North up · Blue dot marks Jim" : "Village plan") +
@@ -312,7 +313,7 @@ export function createJournal(
         const heading = number === 0 ? "Prologue · The Mysterious Pint" :
           mapState?.room.lastRound ? "Act I · The Last Round" : "Act I · The Unlikely Company";
         const tracking = !!story.get("track_nell");
-        const shortcut = device() === "pad" ? "A · " : ["touch","mouse"].includes(device()) ? "" : "T · ";
+        const shortcut = device() === "pad" ? caption("A · ") : ["touch","mouse"].includes(device()) ? "" : "T · ";
         const track = !questPicker && (goal.trackLedger || goal.trackDock)
           ? `<button data-track aria-pressed="${tracking}">${shortcut}${tracking ? "Untrack" : "Track"} ${goal.trackDock ? "dock" : "ledger"}</button>` : "";
         const mainButtons = questButtons(questPicker, questPicker?.choices.filter(q => q.trackingId === 0), true);
@@ -335,7 +336,7 @@ export function createJournal(
             ${detail?.evidence ? `<small class="objective-label">Tasting notes</small><span>${detail.evidence}</span>` : ""}</div>`;
         };
         const help=goal.puzzleHelp;
-        const hint=help?`<div class="q"><button data-hint>${device()==="pad"?"X · ":device()==="keys"?"H · ":""}${["Hint","Show solution","Hide"][hintLevel]} · ${help[0]}</button>${hintLevel?`<span>${help[hintLevel]}</span>`:""}</div>`:"";
+        const hint=help?`<div class="q"><button data-hint>${device()==="pad"?caption("X · "):device()==="keys"?"H · ":""}${["Hint","Show solution","Hide"][hintLevel]} · ${help[0]}</button>${hintLevel?`<span>${help[hintLevel]}</span>`:""}</div>`:"";
         const complete = edition && goal.roundStep === "complete";
         const current = step();
         const main = complete ? `<div class="q"><b>${story.get("t5_trade_arrived")?"Trade Town and the valley":"Explore the valley"}</b><span>${task}</span></div>` :

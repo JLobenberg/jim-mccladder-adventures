@@ -1,3 +1,4 @@
+import {caption} from "../input/controllers.js";
 // The journal inside Trade Town: quests, people, clues and a town map. Test 5’s own
 // jobs and field notes are listed too, so nothing goes missing at the bridge.
 // Same panel, colours and controls as journal.js; everything shown is worked out from
@@ -119,8 +120,8 @@ export function createNetworkJournal({ stage, story, device, world, room, player
   }
   function footer(items) {
     const d = device(), track = tab === "quests" && items[picked.quests]?.quest;
-    if (tab === "town") return hour(story) + "   ·   " + (d === "pad" ? "D-pad ← → Tabs   B Back" : d === "keys" ? "← → Tabs   Esc Back" : "Choose a tab");
-    if (d === "pad") return `↑ ↓ Select   ${track ? "A Track / Untrack   " : ""}LB/RB Scroll   ← → Tabs   B Back`;
+    if (tab === "town") return hour(story) + "   ·   " + (d === "pad" ? caption("D-pad ← → Tabs   B Back") : d === "keys" ? "← → Tabs   Esc Back" : "Choose a tab");
+    if (d === "pad") return caption(`↑ ↓ Select   ${track ? "A Track / Untrack   " : ""}LB/RB Scroll   ← → Tabs   B Back`);
     if (d === "keys") return `↑ ↓ Select   ${track ? "Enter Track / Untrack   " : ""}PgUp/PgDn Scroll   ← → Tabs   Esc Back`;
     return tab === "quests" ? "Choose a quest, then track it. One at a time." : "Choose a name to reread everything they said.";
   }

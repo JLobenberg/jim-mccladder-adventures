@@ -1,3 +1,4 @@
+import { caption } from "../input/controllers.js";
 // One editor for both naming flows. Only the owner of the field can save a name.
 const layout = ["1234567890", "QWERTYUIOP", "ASDFGHJKL'", "ZXCVBNM-.!", "ÁÉÍÓÚ",
   ["Shift", "Space", "Erase", "Cancel", "Done"]];
@@ -53,7 +54,7 @@ export function createNameKeyboard(host, field, { done, cancel, manage }) {
     const [row, col] = keys.position();
     keys.rows().forEach((line,r) => line.forEach((key,c) => {
       const button = lines[r].children[c];
-      button.textContent = labels[key] || key;
+      button.textContent = caption(labels[key]) || key;
       button.classList.toggle("current", r === row && c === col);
     }));
   }
@@ -108,11 +109,11 @@ export function createNameKeyboard(host, field, { done, cancel, manage }) {
     });
     const hints = document.createElement("div");
     hints.className = "name-hints";
-    hints.textContent = "D-pad / LS Move   ·   A Type   ·   X Backspace   ·   RB Shift";
+    hints.textContent = caption("D-pad / LS Move   ·   A Type   ·   X Backspace   ·   RB Shift");
     if (manage) {
       const profiles = document.createElement("button");
       profiles.type = "button";
-      profiles.textContent = "LB Profiles";
+      profiles.textContent = caption("LB Profiles");
       profiles.onclick = manage;
       hints.append(profiles);
     }

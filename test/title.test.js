@@ -60,17 +60,18 @@ test("Options toggles music and fullscreen from live settings; the main screen u
   assert.match(m.view().footer, /Navigate/);
   m.move(1);
   assert.equal(m.pick(), null);
-  assert.deepEqual(m.view().items, ["Music: On", "Fullscreen: Off", "Screen: Auto", "Vibration: On", "Back"]);
+  assert.deepEqual(m.view().items, ["Music: On", "Fullscreen: Off", "Screen: Auto", "Vibration: On", "Controller Test", "Back"]);
   assert.equal(m.view().layout, "center");
   assert.equal(m.pick(0), "music");
   opts.music = false; opts.fullscreen = true;
-  assert.deepEqual(m.view().items, ["Music: Off", "Fullscreen: On", "Screen: Auto", "Vibration: On", "Back"]);
+  assert.deepEqual(m.view().items, ["Music: Off", "Fullscreen: On", "Screen: Auto", "Vibration: On", "Controller Test", "Back"]);
   assert.equal(m.view().screen, "options", "toggling stays on the screen");
   assert.equal(m.pick(2), "display");
   opts.display = "stretch";
   assert.equal(m.view().items[2], "Screen: Stretch to fill");
   assert.equal(m.pick(3), "vibration");
-  assert.equal(m.pick(4), null);
+  assert.equal(m.pick(4), "controller");
+  assert.equal(m.pick(5), null);
   assert.equal(m.view().screen, "main");
 });
 

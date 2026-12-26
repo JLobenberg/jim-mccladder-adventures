@@ -1,3 +1,4 @@
+import { caption } from "../input/controllers.js";
 import { isAwakening } from "../data/world/awakening.js";
 // HUD indices and saves from the original drill use attack-first order.
 const original=["attack","ranged","splash","dodge","block"];
@@ -102,15 +103,15 @@ export function createFirstFight(state, story, current, savedHp) {
       }
     }
     if(supply==="heal")return {...brief,id:supply,paused:true,title:"Low hearts · Backpack",
-      text:touch?"Tap Open Backpack, then tap a Pub Pretzel twice.":(pad?"Click RS":"I")+" opens your Backpack. Select a Pub Pretzel and press "+(pad?"A":"Enter")+" twice to restore up to two hearts.",
+      text:touch?"Tap Open Backpack, then tap a Pub Pretzel twice.":(pad?caption("Click RS"):"I")+" opens your Backpack. Select a Pub Pretzel and press "+(pad?caption("A"):"Enter")+" twice to restore up to two hearts.",
       button:"Open Backpack"};
     if(supply==="refill")return {...brief,id:supply,paused:true,title:"Foam needs two charges",
-      text:(touch?"Tap Continue, then ☰ → Brew":pad?"LT":"R")+" · Brew two charges with one Hops and one Water.",button:"Continue"};
+      text:(touch?"Tap Continue, then ☰ → Brew":pad?caption("LT"):"R")+" · Brew two charges with one Hops and one Water.",button:"Continue"};
     if(!fighting())return null;
     const row=lesson();
     return {...brief,id:"first_"+cursor(),paused:paused(),button:"OK",
       title:row?(paused()? (cursor()+1)+"/5 · ":"")+row[1]:"Finish the fight",
-      text:touch?(row?["Drag the thumbstick and tap Dodge.","Hold Block to raise your guard.","Release Block and tap Smack.","Tap Blast to fire a shot.","Tap Foam to splash around you."][cursor()]:"Tap Smack to hit the zombie."):row ? row[pad?3:2]+" · "+row[4] : (pad?"X":"Z")+" · Smack the zombie."};
+      text:touch?(row?["Drag the thumbstick and tap Dodge.","Hold Block to raise your guard.","Release Block and tap Smack.","Tap Blast to fire a shot.","Tap Foam to splash around you."][cursor()]:"Tap Smack to hit the zombie."):row ? (pad?caption(row[3]):row[2])+" · "+row[4] : (pad?caption("X"):"Z")+" · Smack the zombie."};
   }
   return {allowed,prepare,events,hint,enabled,paused,resume,get supply(){return supply;},visible:i=>allowed(original[i])};
 }

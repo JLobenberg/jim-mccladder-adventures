@@ -1,3 +1,4 @@
+import {caption} from "../input/controllers.js";
 import {tutorialPreference} from "../story/smashProfiles.js";
 import { createGamepad } from "../input/gamepad.js";
 import { createNameKeyboard } from "./nameKeyboard.js";
@@ -51,8 +52,8 @@ export function chooseFighter(){
     <p>We’ll remember your tutorial choices and completed lessons on this device. Use the same name for your next dungeon.</p>
     <small>Type a name or use the controller</small>
     <footer><button type="button">Back</button><button type="submit">Continue　▸</button></footer>
-    <br><button class="manage" type="button">Manage Profiles · F2 / LB</button>
-  </form><article><button id="profile-switch"></button> <button class="manage">Manage Profiles · F2 / LB</button><h1>Choose your fighter</h1>
+    <br><button class="manage" type="button">Manage Profiles · F2 / ${caption("LB")}</button>
+  </form><article><button id="profile-switch"></button> <button class="manage">Manage Profiles · F2 / ${caption("LB")}</button><h1>Choose your fighter</h1>
     <nav>${fighters.map(f=>`<button><img src="${portrait(f)}" alt="">${f.id==="farty"?"Farty":f.name.split(" ")[0]}<small>${f.role}</small></button>`).join("")}</nav>
     <div aria-live="polite"><strong></strong><div class="detail"></div><blockquote></blockquote></div>
     <footer><button id="back-smash">Back</button> ← →　Choose <button id="enter-smash">Enter dungeon　▸</button></footer></article>
@@ -60,7 +61,7 @@ export function chooseFighter(){
     <header>◆　The regulars’ book　◆</header>
     <h1 id="book-title"></h1><p role="status"></p>
     <div class="options"></div>
-    <small>↑ ↓ Choose　 Enter / A Select　 Esc / B Back</small>
+    <small>↑ ↓ Choose　 Enter / ${caption("A")} Select　 Esc / ${caption("B")} Back</small>
   </article>`;
   document.body.append(panel);
   const form=panel.querySelector("form"),field=form.querySelector("input");

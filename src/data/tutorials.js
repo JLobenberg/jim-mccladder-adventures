@@ -1,3 +1,4 @@
+import { caption } from "../input/controllers.js";
 // Live hints and read-only journal pages use exactly the same steps.
 export const categories = {
   movement: "Movement and exploration",
@@ -9,7 +10,7 @@ export const categories = {
 };
 export const textFor = (step, device) => device==="touch"
   ? step.touch || (step.mouse || step.keys).replaceAll("Click Backpack","Tap ☰ → Backpack").replaceAll("Click","Tap").replaceAll("click","tap").replace("Backpack below","Backpack")
-  : step[device] || step.keys;
+  : device==="pad"&&step.pad ? caption(step.pad) : step[device] || step.keys;
 export const tankardTip = pad => "Press " + (pad ? "X" : "Z") + " to smash the enemy with your Tankard.";
 export const defense = {
   touch: "Tap Smack to swing your Tankard. Tap Dodge to evade.",

@@ -285,3 +285,30 @@ test("journal separates continuous analog scroll from repeatable D-pad presses",
   assert.deepEqual(poll().presses,[]);
   assert.deepEqual(g.poll().presses,["up"]);
 });
+
+import {caption, family} from "../src/input/controllers.js";
+test("standard pad positions retain actions across families, including a second slot",()=>{
+  for(const [id,labels] of [
+    ["Xbox Wireless Controller","A B X Y LB RB LT RT View Start"],
+    ["Pro Controller (STANDARD GAMEPAD Vendor: 057e Product: 2009)","B A Y X L R ZL ZR − +"],
+    ["Wireless Controller (Vendor: 054c Product: 09cc)","✕ ○ □ △ L1 R1 L2 R2 Share Options"],
+    ["DualSense Wireless Controller","✕ ○ □ △ L1 R1 L2 R2 Create Options"]
+  ]){
+    const live={...mk([0,2,4,5,7,8,9]),id,mapping:"standard",index:2};
+    const g=createGamepad({getPads:()=>[{...mk(),index:0},null,live]});
+    const p=g.poll();
+    assert.equal(caption("A B X Y LB RB LT RT View Start"),labels);
+    assert.deepEqual(p.presses,["a","x","lb","rb","rt","back","start"]);
+    assert.ok(p.intent.block&&p.intent.attack&&p.intent.ranged&&p.intent.splash);
+    assert.deepEqual(g.poll().presses,[]);
+    live.axes=[0,1]; live.buttons=mk([13]).buttons;
+    assert.equal(g.poll(.01,false,false,true).scrollY,1);
+  }
+});
+test("unregistered raw pads are visible without firing guessed actions",()=>{
+  const p={...mk([0]),id:"Switch Pro",mapping:"",index:0};
+  const g=createGamepad({getPads:()=>[p]});
+  assert.deepEqual(g.poll().presses,[]);
+  assert.equal(g.raw,p);
+  assert.equal(family(p.id),"Nintendo");
+});
