@@ -134,13 +134,15 @@ const introId=id=>Object.hasOwn(introEnds,id);
 const testFiveShortcut = params.get("campaign") === "test5";
 const loadFifth = async () => (await import("./data/test5/chapters.js")).chapters;
 const chapterRun = !shortcut ? null :
-  params.get("campaign")==="test6" ? resolveChapter(params,introId(params.get("chapter"))?introductionStarts(await loadSixth()):await loadSixth(),"test6") :
+  ["test6","test7"].includes(params.get("campaign")) ? resolveChapter(params,introId(params.get("chapter"))?introductionStarts(await loadSixth()):await loadSixth(),params.get("campaign")) :
   testFiveShortcut ? resolveChapter(params, await loadFifth(), "test5") :
   params.get("campaign") === "test4" ? resolveChapter(params, await loadChapters()) : null;
 if (shortcut && !chapterRun?.sessionOnly) await rejectLaunch();
 
 // Which campaign: ?campaign=<id>, else the one played last, else the default. Each campaign has its own save file.
 const campaign = campaignById(params.get("campaign")) || campaignById(lastCampaign()) || campaignById(DEFAULT_CAMPAIGN);
+const sixth = campaign.id==="test6" || campaign.id==="test7";
+const storyEdition = sixth ? "test6" : campaign.id;
 const tasting = campaign.id === "test3" && params.get("slice") === "taste";
 const slotId = Number(params.get("slot"));
 const adventure = campaign.id === "adventure";
@@ -197,7 +199,7 @@ const route = adventure ? saves.route :
 // Script, presentation, combat and hints follow the story edition.
 // Only explicit Development IDs select testing tools or durable autosave.
 const fifth = route === CURRENT_ROUND;
-const rivals = campaign.id==="test6" ? await import("./data/goneToIreland/index.js") : fifth ? await import("./data/test5/index.js") : route === EXPANDED_ROUND ? await import("./data/test4.js") :
+const rivals = campaign.id==="test7" ? await import("./data/goneToIreland/leanEdition.js") : sixth ? await import("./data/goneToIreland/index.js") : fifth ? await import("./data/test5/index.js") : route === EXPANDED_ROUND ? await import("./data/test4.js") :
   campaign.id === "test3" ? await import("./data/bitterRivals.js") : null;
 // A mismatched tab cannot change the named run's story.
 const checkpoint = playback?.checkpoint;
@@ -254,7 +256,7 @@ let started = newGame || (!blockedContinue && params.get("skiptitle") === "1" &&
 const room = roomForCombatProfile(loaded || debugRoom ? candidate : registry[tasting ? "dry_tap" : round && !trial ? PROLOGUE_START : campaign.start]);
 const network = room.network ? await import("./data/world/npcNetwork/town.js") : null; // Trade Town’s people and quests, inside Test 5
 const layout = townModule ?? network;
-const folkloreActors=folklorePlacements(campaign.id,room.id);
+const folkloreActors=folklorePlacements(storyEdition,room.id);
 if(folkloreActors.length){
   Object.assign(characters,folkloreSheets());
   room.extraCast=[...(room.extraCast||[]),...folkloreActors];
@@ -282,13 +284,13 @@ if (started) beginSession();
 // ?view=topdown shows the original straight-down camera for comparison.
 const view = params.get("view") || "tilted";
 const debug = params.get("debug") === "1"; // ?debug=1 shows footprints
-if(room.plan) environment.underworks=await loadUnderworksArt(room.plan.number,room.plan.wild,campaign.id==="test6" && room.plan.chasm);
+if(room.plan) environment.underworks=await loadUnderworksArt(room.plan.number,room.plan.wild,sixth && room.plan.chasm);
 const valleyArt = fifth && ["dry_fields", "dry_forest"].includes(room.id)
   ? await import("./render/valleyArt.js?v=valley-bearing-1").then(m => m.createValleyArt(room)).catch(() => null)
   : null;
 const renderer = createRenderer(canvas, room, {
   valleyArt, crossingArt:await crossing?.prepare(),
-  createWorldDetails:midgame ? createMidgameView : fifth ? opts=>rivals.createWorldDetails({...opts,oldRoad:campaign.id==="test6"}) : null,
+  createWorldDetails:midgame ? createMidgameView : fifth ? opts=>rivals.createWorldDetails({...opts,oldRoad:sixth}) : null,
   createLetterProps: room.returnToSender ? (await import("./render/returnToSenderVisual.js")).createLetterProps : null,
   companyArt, view, propDefs, scenery, environment, terrainDef, atlasUrl, debug, sheet, characters,
   jackEightWay: room.eightWayTankard && (!fighter || fighter.id==="jack") ? "./assets/sprites/jack-eight-way.png" : null
@@ -301,7 +303,7 @@ const shell = (() => { try { return window.parent.dungeonPlayer; } catch { retur
 // Continue can start in this very frame. Let the shell own its player from
 // the title onward, but only carry a playhead between rooms of an active run.
 // Town rooms reload the iframe too. Reuse the player only when the mix matches.
-const regionalMix = campaign.id === "test6" && room.musicPlaylist?.length ? room.musicPlaylist : null;
+const regionalMix = sixth && room.musicPlaylist?.length ? room.musicPlaylist : null;
 const mixKey = (layout || regionalMix) && room.musicPlaylist?.length
   ? campaign.id + ":" + room.musicPlaylist.join(",")
   : null;
@@ -310,7 +312,7 @@ const dungeonAudio = shell?.(musicTracks.length ? mixKey ?? room.dungeon?.id : n
 const music = dungeonAudio?.music ?? createMusic({ tracks: musicTracks });
 const cultistScore=duelStory&&musicTracks.some(t=>t.id===CULTIST_SCORE)?createCultistScore(music):null;
 music.setHidden(document.hidden);
-const speech=createSpeech(music,duelStory ? crossing.voices : undefined);
+const speech=createSpeech(music,duelStory ? crossing.voices : rivals?.voiceClips);
 const cultistBarks=duelStory ? createCultistBarks(createSpeech(music,crossing.voices),crossing.voices) : null;
 window.addEventListener("pagehide",speech.stop);
 const zones = createZoneTracker({ defaultTrack: room.music || null, zones: room.musicZones || [] });
@@ -464,7 +466,7 @@ roads?.refreshParty(state,story);
 if(room.wayroad && state.player.y===56)state.player.facing={x:0,y:-1};
 if(roads && room.tradePlaza && state.player.y===4)state.player.facing={x:0,y:1};
 const baseDialogue = createDialogue({ conversations, paginate: paginateText, story,
-  onNarrative:campaign.id==="test6"&&network?cue=>{
+  onNarrative:sixth&&network?cue=>{
     if(cue)speech.say(cue.scene,cue.speaker,cue.text);else speech.stop();
   }:null
 });
@@ -545,7 +547,7 @@ function saveNotes() {
 let reading = null;
 const journal = network ? (await import("./ui/networkJournal.js")).createNetworkJournal({townEdition:rivals?.townEdition,stage:stageEl,story,device:()=>device,world:registry,room,player:state.player,valley:()=>({goal:rivals.roundGoal(story,room,false),context:(goal,side)=>rivals.context(goal,state,story,side),notes:notes.pages()}),onClose:()=>{manualSave();compass?.journalClosed();}}) :
   createJournal(stageEl, quests, story, resources, objective, fieldGuide, () => device,
-  storyRun || room.plan ? state : null, journalScope, () => compass?.journalClosed(), notes && {notes, test6:campaign.id==="test6", context:rivals.context, step:rivals.journalStep}, roads && (()=>roads.roadMap(state,story)));
+  storyRun || room.plan ? state : null, journalScope, () => compass?.journalClosed(), notes && {notes, test6:sixth, context:rivals.context, step:rivals.journalStep}, roads && (()=>roads.roadMap(state,story)));
 let practice = null, skipHeld = null, requiredLesson = false;
 function skipLesson() {
   if (requiredLesson || !fieldGuide.skip()) return false;
@@ -718,7 +720,7 @@ const puffSheet = companyArt["mr-farty-pants-fart"];
 const roaming = originalStory && puffSheet && room.cast?.some(c => c.id === "pants") &&
   !room.indoor && !room.dungeon && room.id !== "dry_fields" &&
   createRoamingView(stageEl,state,story,puffSheet,music,portraits);
-const c01Pending = fifth && rivals.needsC01(campaign.id,room,story);
+const c01Pending = fifth && rivals.needsC01(storyEdition,room,story);
 // Reserve the frame before importing or decoding the pub. Only attach
 // the shared stage (needed for the wake fade) once its replacement is ready.
 const showPub = started && c01Pending;
@@ -729,7 +731,7 @@ const company = fifth ? rivals.createPerformance({
   openingLessons:true, pubPrelude:trial, notes,
   deferOpening:c01Pending && !started,
   openingThud:()=>machinerySfx?.play("clunk"),
-  openingView, speech:campaign.id==="test6" ? speech : null,
+  openingView, speech:sixth ? speech : null,
   state,story,conversations,dialogue,stage,music,
   commit: saveProgress,
   notify:(text,ms)=>hud.say(text,ms),
@@ -1259,7 +1261,7 @@ if (blockedContinue && params.has("skiptitle")) {
   warnUnreadable();
 }
 let preview = null;
-const introMode=introductionMode(campaign.id,room.id,chapterRun?.id);
+const introMode=introductionMode(storyEdition,room.id,chapterRun?.id);
 const introView=introMode ? introductionView(interact,introMode==="preview" ? exitToTitle : null) : null;
 const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js?v=audio-levels1") : null;
 const openLastStand=lastStandVideo?.openLastStand;
@@ -1301,7 +1303,7 @@ function titleAction(action) {
   if (action?.startsWith("chapter:")) {
     const [,target,id] = action.split(":");
     const run = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
-    const url = chapterLaunchUrl(location.pathname, introId(id) ? introductionStarts(sixthFixtures) : target === "test6" ? sixthFixtures : target === "test5" ? fifthFixtures : chapterFixtures, id, run, target);
+    const url = chapterLaunchUrl(location.pathname, introId(id) ? introductionStarts(sixthFixtures) : ["test6","test7"].includes(target) ? sixthFixtures : target === "test5" ? fifthFixtures : chapterFixtures, id, run, target);
     if (url) { sfx.play("campaignstart"); leave(url, true); }
     return;
   }
@@ -1328,7 +1330,7 @@ function titleAction(action) {
     if (blockedContinue && id === campaign.id && verb !== "erase") return warnUnreadable();
     sfx.play("campaignstart");
     // Even a same-campaign Continue must pass through the C01 decode barrier.
-    const needsBoot = fifth && rivals.needsC01(id,room,story);
+    const needsBoot = fifth && rivals.needsC01(id==="test7"?"test6":id,room,story);
     if (!needsBoot && verb !== "erase" && id === campaign.id && !campaign.sessionOnly && !tasting && !chapterRun) {
       started = true;
       beginSession();
@@ -2380,7 +2382,7 @@ function createSigns(signs) {
   };
 }
 // In Six the laundry and the supper table start conversations with Melvin.
-const sideStations = campaign.id==="test6" ? state.interactables.filter(t=>["laundry","tc4_rts_hare_mark"].includes(t.id)) : [];
+const sideStations = sixth ? state.interactables.filter(t=>["laundry","tc4_rts_hare_mark"].includes(t.id)) : [];
 const questMarkers = roads || network || fifth ? [...state.npcs, ...sideStations, ...(room.cast || []).filter(npc => npc.homeRoom === room.id)]
   .filter(npc => npc.dialogue)
   .map(npc => {
@@ -2396,7 +2398,7 @@ function drawQuestMarkers() {
   if (story.version !== questMarkerVersion) {
     questMarkerVersion = story.version;
     for (const marker of questMarkers) {
-      const kind = network ? network.marker(marker.npc,story,campaign.id==="test6") :
+      const kind = network ? network.marker(marker.npc,story,sixth) :
         roads ? roads.marker(marker.npc,story) : rivals.questMarker(marker.npc,story,state);
       marker.kind = kind==="offer" ? "side" : kind;
       if (marker.kind) {

@@ -55,7 +55,7 @@ function pose(key,i,row,gateStory,edition){
 
 // One node at a time through the normal page layout and choice UI. Story
 // mutations and the next unfinished node share one serialized snapshot.
-export function createPerformance({state,story,conversations,dialogue,stage,music,commit,notify,draw=()=>{},openingView,speech,pubPrelude=false,openingThud,notes,openingLessons=false,deferOpening=false,edition}){
+export function createPerformance({state,story,conversations,dialogue,stage,music,commit,notify,draw=()=>{},openingView,speech,pubPrelude=false,openingThud,notes,openingLessons=false,deferOpening=false,edition,nextBeat=(id,scene,i)=>i,rowFor=(id,row)=>row}){
   const g=story.get, room=state.room;
   const c01=openingView && createC01({
     view:openingView, sound:id=>id==="thud" ? openingThud() : stage.sound(id),
@@ -146,7 +146,7 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
   }
   function renderBeat(resuming){
     confirmed=false;
-    row=scene.rows[index];
+    row=rowFor(key,scene.rows[index]);
     // Restore the held pose without starting a chain, bell or memory twice.
     age=resuming?(row[0]==="memory"?Number(g("t5_memory_ms"))/1000:row.length===1 ? 0.85 : 0):0;
     if(resuming&&row[0]==="memory")stage.resumeMemory?.(age);
@@ -216,6 +216,9 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
     key=next;index=beat;
     if(key){
       if(old!==key||beat===0)scene=script(key);
+      const actual=nextBeat(key,scene,index);
+      // Every playable scene keeps at least one beat. Store the original index.
+      if(actual<scene.rows.length&&actual!==index){index=actual;story.apply({t5_beat:index});}
       renderBeat(false);
     }else draw(null);
     if(!registration)persist();
@@ -223,7 +226,8 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
   }
   function finishBeat(choice){
     if(draft(key)||edition?.voiceScene?.(key))speech?.stop();
-    if(index+1<scene.rows.length)return move(key,index+1);
+    const following=nextBeat(key,scene,index+1);
+    if(following<scene.rows.length)return move(key,following);
     notes?.finish(key);
     const option=scene.choices?.[choice];
     return move(option?option.next:scene.next,0,{...scene.set,...option?.set},option?.next==="deposit");
@@ -318,6 +322,8 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
     scene=script(key);
     index=Number(g("t5_beat"));
     if(scene?.rows[index]){
+      const actual=nextBeat(key,scene,index);
+      if(actual<scene.rows.length&&actual!==index){index=actual;story.apply({t5_beat:index,t5_page:0,t5_read:0});}
       renderBeat(true);
       if(migrated)persist();
       // Older saves have only a page number. Replay that beat from its

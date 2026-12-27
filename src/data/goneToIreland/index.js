@@ -11,9 +11,9 @@ import { dressMeadow, dressRoad, migrateRoad } from "./countryRoad.js";
 
 export const createPerformance=options=>base.createPerformance({...options,edition});
 
-export function buildTrial(save,characters,portraits){
+export function buildTrial(save,characters,portraits,{town=townEdition}={}){
   migrateRoad(save);
-  const w=base.buildTrial(save,characters,portraits,{commerce:true,townEdition});
+  const w=base.buildTrial(save,characters,portraits,{commerce:true,townEdition:town});
   w.dry_arrival=dressMeadow(w.dry_arrival);
   w.dry_crossing=dressRoad(w.dry_crossing);
   // The meadow's north gate now lands at the foot of the long road.

@@ -20,15 +20,15 @@ import {clips} from "../src/audio/voices.js";
 import {chapters as checkpoints} from "../src/data/goneToIreland/checkpoints.js";
 
 const defs=Object.assign({},...["props","buildings"].map(k=>indexDefs(JSON.parse(readFileSync("assets/"+k+"/manifest.json")),k)));
-function run(id,speech){
+function run(id,speech,edition=game){
   const save=(id.startsWith("intro_")?introductionStarts(checkpoints)[id]:chapters[id]).save, story=createStory(save.story.flags),g=story.get;
-  let w=game.buildTrial(save),s,c,d;
+  let w=edition.buildTrial(save),s,c,d;
   function enter(room){
-    if(room==="dry_arrival"&&g("co_route")&&!w.dry_arrival.npcs.some(n=>n.id==="nessa"))w=game.buildTrial({story:{flags:story.snapshot()}});
+    if(room==="dry_arrival"&&g("co_route")&&!w.dry_arrival.npcs.some(n=>n.id==="nessa"))w=edition.buildTrial({story:{flags:story.snapshot()}});
     s=createState(w[room],defs);
     const conversations={...s.room.conversations};
     d=createDialogue({story,conversations});
-    c=game.createPerformance({state:s,story,conversations,dialogue:d,commit:()=>true,notify(){},
+    c=edition.createPerformance({state:s,story,conversations,dialogue:d,commit:()=>true,notify(){},
       speech,stage:{visual:{},cue(){},pose(){},end(){},sound(){},memory:()=>true,reveal(){}}});
     c.skipReveal();
   }
@@ -50,7 +50,7 @@ function run(id,speech){
   function begin(id){
     const t=[...s.room.npcs,...s.room.interactables].find(t=>t.id===id);
     assert.ok(t,id);
-    const key=game.stationScene(t,story);assert.ok(key,id);assert.ok(c.begin(key),key);
+    const key=edition.stationScene(t,story);assert.ok(key,id);assert.ok(c.begin(key),key);
   }
   function talk(id,...choices){begin(id);finish(...choices);}
   function auto(key,x,y,...choices){
@@ -58,7 +58,7 @@ function run(id,speech){
     assert.equal(next(s,story),key);assert.ok(c.begin(key));finish(...choices);
   }
   function goal(id){
-    const a=game.roundGoal(story,s.room,false);assert.equal(a.roundStep,id);
+    const a=edition.roundGoal(story,s.room,false);assert.equal(a.roundStep,id);
     assert.ok(objectiveCue(w,s.room,story,a),id);
   }
   return {g,story,enter,begin,finish,talk,auto,goal,cancel:()=>c.cancel(),get room(){return s.room;}};
@@ -646,4 +646,70 @@ test("Melvin’s oak search preserves both emotional choices, exact playback and
    assert.deepEqual(calls,expected);assert.ok(stops>=calls.length);assert.ok(a.g("gi_oak"));
    calls.length=0;a.talk("gi_tree");assert.deepEqual(calls,[]);
  }
+});
+
+import * as lean from "../src/data/goneToIreland/leanEdition.js";
+import {omissions,townOmissions,nextLeanBeat} from "../src/data/goneToIreland/leanCut.js";
+test("Test 7 uses independent saves and verified Test 6 chapter fixtures",()=>{
+  assert.notEqual(saveKey("test6"),saveKey("test7"));
+  const url=chapterLaunchUrl("/game.html",chapters,"meadow","abcdef","test7");
+  const p=new URL(url,"https://example.org").searchParams;
+  assert.equal(resolveChapter(p,chapters,"test7").seed.room,chapters.meadow.save.room);
+  assert.match(resolveChapter(p,chapters,"test7").sessionId,/^test7\./);
+  assert.equal(resolveChapter(p,chapters,"test6"),null);
+});
+test("Test 7 retains every structural beat and choice while shortening the selected scenes",()=>{
+  const story=createStory({}),base=sceneBook(story);
+  let cut=0;
+  for(const id of Object.keys(omissions)){
+    const scene=script(id,base,story.get)??base[id];assert.ok(scene,id);
+    const indexes=[];
+    for(let i=nextLeanBeat(id,scene,0);i<scene.rows.length;i=nextLeanBeat(id,scene,i+1))indexes.push(i);
+    assert.ok(indexes.length,id+" must remain playable");
+    for(const [i,r] of scene.rows.entries())if(r.length!==2)assert.ok(indexes.includes(i),id+" stage cue "+i);
+    if(scene.choices)assert.equal(indexes.at(-1),scene.rows.length-1,id+" choice anchor");
+    cut+=scene.rows.length-indexes.length;
+  }
+  assert.ok(cut>=60,"substantial hand-edited reduction: "+cut);
+  for(const id of Object.keys(townOmissions)){
+    const find=edition=>Object.values(edition.speakers).flatMap(p=>[...p.beats,...p.topics]).find(t=>t.id===id);
+    const a=find(game.townEdition),b=find(lean.townEdition);
+    assert.ok(b.lines.length<a.lines.length,id);
+    assert.deepEqual(b.set,a.set);assert.deepEqual(b.when,a.when);
+    assert.deepEqual(b.lines.filter(l=>l.choices),a.lines.filter(l=>l.choices));
+  }
+});
+test("lean Melvin, Dry Tap and investigation converge on the exact same story milestones",()=>{
+  const a=run("meadow",undefined,lean);
+  a.story.apply({arch_arrival:true,co_first:true,co_chicken:true,co_gravy:true});
+  a.auto("meeting",19,11);assert.ok(a.g("co_seal"));
+  a.auto("gi_kindness",16,6);assert.ok(passageOpen(a.room.exits[0],a.story));
+  const b=run("tap",undefined,lean);b.talk("publican",2);b.goal("gi_brief");
+  b.talk("publican");b.goal("gi_post");b.talk("tc4_rts_shelf",0,1,2,3);assert.ok(b.g("co_publican"));
+  const c=run("investigation",undefined,lean);
+  c.talk("search",0,0,2);c.talk("search");c.talk("gi_absbook");c.talk("gi_stampbox");c.talk("search",0,0);
+  assert.ok(c.g("co_route")&&c.g("gi_absences"));
+});
+test("lean Test 7 preserves all three book choices, gate locks and the Eamon payoff",()=>{
+  for(const choice of [0,1,2]){
+    const a=run("receiving",undefined,lean),down=a.room.exits.find(e=>e.id==="Down");
+    a.auto("gi_mouth",48,75);
+    a.story.apply({uw_hook:true});a.auto("gi_caps",48,48);
+    a.story.apply({uw_wheel:true});a.auto("gi_casks",48,48);
+    a.story.apply({uw_twin:true});assert.ok(!passageOpen(down,a.story));
+    a.auto("gi_book",48,16,choice);assert.equal(a.g("gi_thursday"),choice+1);
+    a.auto("gi_song",76,8);assert.ok(passageOpen(down,a.story));
+  }
+});
+test("Test 7 Farty introduction keeps his seal recognition, drops table repair, and reaches recruitment",()=>{
+  const calls=[];
+  const a=run("intro_farty",{say:(...args)=>calls.push(args),stop(){}},lean);
+  a.auto("entrance",38,27);
+  assert.ok(a.g("co_friends")&&a.g("co_pies"));
+  const pieLines=calls.filter(([id])=>id==="pies");
+  assert.ok(pieLines.some(([,who,text])=>who==="Mr. Farty Pants"&&text==="Granny’s hare. In Ireland, you say?"));
+  assert.ok(!pieLines.some(([,who,text])=>/short leg|quarter|bloody floor|level ground/.test(text)));
+  const clip=lean.voiceClips.find(c=>c.scene==="pies"&&c.text==="Granny’s hare. In Ireland, you say?");
+  assert.ok(readFileSync(clip.path).length>1000);
+  assert.ok(game.townEdition!==lean.townEdition);
 });
