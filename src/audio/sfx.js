@@ -53,6 +53,11 @@ export const ITEM_SFX = {
   lever: fx("lever-pull","mechanism",.9), gate: fx("gate-open","mechanism",.8),
   barrel: fx("barrel-break","mechanism",1.0)
 };
+// What a cask says back when Jim knocks on it (src/sim/knocks.js).
+export const KNOCK_SFX = {
+  ring:{file:"cask-ring.wav",group:"knock",gain:1}, tied:{file:"cask-ring.wav",group:"knock",gain:1},
+  dull:fx("keg-thump","knock",.8), hare:fx("keg-thump","knock",.8), cough:{file:"cask-cough.wav",group:"knock",gain:1}
+};
 export const STAGE_SFX = Object.fromEntries(Object.entries({
   thump:"keg-thump",belch:"belch",burp:"tiny-burp",echo:"memory-echo",vessel:"memory-vessel",
   flame:"memory-flame",stone:"memory-stone",resonance:"memory-resonance",slide:"stone-slide",

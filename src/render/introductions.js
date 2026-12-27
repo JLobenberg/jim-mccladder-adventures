@@ -25,7 +25,7 @@ export const ends={intro_melvin:"co_seal",intro_tap:"gi_brief",intro_farty:"co_f
 export function introductionMode(campaign,room,chapter){
   if(campaign!=="test6")return null;
   if(Object.hasOwn(ends,chapter))return "preview";
-  return room?.startsWith("trade_")?"campaign":["dry_arrival","dry_tap","dry_village","dry_fields","dry_forest","uw_1"].includes(room)?"campaign":null;
+  return room?.startsWith("trade_")?"campaign":["dry_arrival","dry_tap","dry_village","dry_fields","dry_forest","uw_1","rw_halls"].includes(room)?"campaign":null;
 }
 const memoryFields=["nest","gi_hat","gi_coat"];
 const memoryWoods=["gi_tree","gi_wet","gi_oak","gi_minute","gi_wait","gi_letter"];
@@ -83,7 +83,7 @@ export function shot(scene,beat,page,lean=false) {
   if(scene==="gi_address" && beat>=4 && page && !page.speaker)return "tap-address-close";
   return shots[scene]?.findLast(([start])=>beat>=start)?.[1];
 }
-export function introductionView(advance,exit,lean=false) {
+export function introductionView(advance,exit,lean=false,choose=null) {
   const el=document.createElement("div");
   el.id="intro-preview";
   el.hidden=true;
@@ -114,7 +114,8 @@ export function introductionView(advance,exit,lean=false) {
   const choices=el.querySelector("aside");
   let last,menu;
   return (director,page,paused)=>{
-    const id=shot(director?.scene,director?.beat,page,lean);
+    // An edition with its own cut of a scene picks its own pictures.
+    const id=choose ? choose(director?.scene,director?.beat,page) : shot(director?.scene,director?.beat,page,lean);
     el.hidden=!id||paused;
     if(el.hidden)return;
     if(id!==last){

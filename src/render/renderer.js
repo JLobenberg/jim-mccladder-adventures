@@ -89,8 +89,10 @@ export function createRenderer(canvas, room, opts = {}) {
     scene.add(mesh);
     return mesh;
   }
+  const dressing = []; // scenery that comes and goes with a story flag
   for (const prop of room.cottage?.standing || room.standing || []) {
     const mesh = placeArt(prop,prop.x,prop.y);
+    if (prop.when || prop.until) dressing.push({mesh,when:prop.when,until:prop.until});
     if (prop.order) mesh.renderOrder = sortOrder(prop.order) + .5;
     if(prop.counterweight)counterweight={mesh,rest:mesh.position.y};
     if (prop.alternate) {
@@ -741,6 +743,8 @@ export function createRenderer(canvas, room, opts = {}) {
         const {mesh,rest}=counterweight;
         mesh.position.y=rest+(snap.mechanisms?.t5_p4_loaded?0:.45)+(snap.mechanisms?.t5_p4_brake?0:.25);
       }
+      for (const item of dressing)
+        item.mesh.visible = (!item.when || !!snap.mechanisms?.[item.when]) && !(item.until && snap.mechanisms?.[item.until]);
       for (const item of machinery) {
         item.active.visible = !!snap.mechanisms?.[item.flag];
         item.idle.visible = !item.active.visible;

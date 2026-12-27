@@ -390,9 +390,9 @@ export function stepEnemies(state, dt) {
     // The Guardian marks Jim's last position more often below half health.
     if (smashWarden(state,e) && engaged && dist<=def.sight) {
       smashSeals(state,e);
-    } else if (state.room.test5 && e.kind==="guardian" && engaged && dist<=def.sight) {
+    } else if (state.room.test5 && !state.room.plainBoss && e.kind==="guardian" && engaged && dist<=def.sight) {
       test5Pattern(state,e);
-    } else if (e.kind === "guardian" && engaged && dist <= def.sight) {
+    } else if (e.kind === "guardian" && !state.room.plainBoss && engaged && dist <= def.sight) {
       e.rootTimer = (e.rootTimer ?? 60) - 1;
       if (e.rootTimer <= 0) {
         e.rootTimer = e.hp <= e.maxHp / 2 ? 85 : 135;

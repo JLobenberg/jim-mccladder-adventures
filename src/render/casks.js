@@ -98,7 +98,8 @@ export function createCaskSprites(room, placeArt, kit) {
   const posts = room.casks.posts.map(p => ({ flag: p.flag, mesh: placeArt(brass, p.x + .5, p.y + 1) }));
 
   let upright = null;
-  loaded(kit.defs["barrel-small-intact"].url).then(img => { upright = img; }).catch(() => {});
+  // Outdoors there's no Underworks kit, only the one barrel.
+  loaded(kit?.defs["barrel-small-intact"].url ?? "./assets/art-staging/forgotten-underworks/C-interactives/png/under-barrel-small-intact.png").then(img => { upright = img; }).catch(() => {});
   const casks = room.casks.zones.flatMap(z => z.homes.map(([x, y], i) => {
     const canvas = sheet(size, size);
     return { canvas, ctx: canvas.getContext("2d"), pose: "", mesh: placeArt({ id: "cask-" + z.id + i, canvas, size: [size, size] }, x + .5, y + 1) };

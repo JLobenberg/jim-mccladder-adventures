@@ -105,6 +105,7 @@ movement (diagonals normalised), circle-vs-AABB collision with sliding, smooth f
 **Trade Town in Test Campaign 5 (was the "Claude NPC Network" prototype):** where Test 5 goes after supper (`t5_north`), and a **Trade Town** chapter in its chapter list. 18 people with hours and ties, seven interlinked questlines, a town that changes; Farty and Melvin go about their own errands there. Test 5 only: the named Adventure does not have it. Lore provisional, art placeholder. Attached by `installRun` in `src/data/test5/emptyRun.js`; words in `src/data/world/npcNetwork/talk.js`; map of people, quests and town changes in `docs/NPC_NETWORK.md`.
 
 ## Next ideas (not started; ask first)
+- **Claude’s Rewritten Campaign** (Development > Test Campaigns): the stone arch to Trade Town rebuilt around knocking on casks. `docs/CLAUDES_REWRITTEN_CAMPAIGN.md`.
 - **Proposal, not approved: Gone to Ireland.** A rewrite of Test Campaign 5's stretch from the stone arch to the Twin Gate inside the Receiving Halls: full scripts, journal text, triggers, a build plan and an audit sheet. Read it before writing story for Barstool Meadow, the village, the Rotten Woods or the Receiving Halls. Don't build it or borrow its lore until the director says yes. `docs/gone-to-ireland/README.md`.
 - Real art for tiles, props and buildings (art side), then remove the placeholder flags
 - Room transitions using door triggers

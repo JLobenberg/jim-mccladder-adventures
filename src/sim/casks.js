@@ -5,15 +5,17 @@
 //
 // Data lives in room.casks (see src/data/world/claudeDungeon.js):
 //   zones    { id, homes:[[x,y]], keep?, refill?, tally? }  one bell resets one zone
-//   plates   { flag, x, y }                 held by a resting barrel or by Jim
+//   plates   { flag, x, y, heavy? }         held by a resting barrel or by Jim (heavy: barrels only)
 //   channels [[x,y]]   lips [[x,y]]         lips stop barrels, never Jim
 //   posts    { x, y, flag }                 stones that rise once their flag is set
 //   cracks   { gate, flag, message }        gates a rolling barrel smashes open
+//   A zone may also give each barrel a tone. Smacking it then knocks on it first (src/sim/knocks.js).
 // Cells are whole tiles. Everything is saved as ordinary story numbers when it comes to rest.
 import { activeColliders } from "./gates.js";
 import { hitboxAt, phaseAt, ATTACKS } from "./attacks.js";
 import { hurtEnemy } from "./enemies.js";
 import { addFx, splashAt } from "./fx.js";
+import { knockCask, prizeTaken } from "./knocks.js";
 
 export const CASK = { ticksPerTile: 6, reach: 0.95, damage: 3, bossDamage: 5, refill: 210, idle: 540 };
 const SUNK = 50000, GONE = 99999, ROW = 200;
@@ -32,18 +34,19 @@ export function installCasks(state, story) {
   if (!spec) return;
   state.caskBase = state.colliders;
   state.casks = spec.zones.flatMap(zone => zone.homes.map((home, i) => {
-    const c = { id: caskFlag(zone.id, i), zone, home, dir: null, t: 0, hit: [], idle: 0, kind: "cask", w: 1, h: 1, cx: home[0], cy: home[1], sunk: false, gone: false };
+    const c = { id: caskFlag(zone.id, i), i, zone, home, dir: null, t: 0, hit: [], idle: 0, kind: "cask", w: 1, h: 1, cx: home[0], cy: home[1], sunk: false, gone: false };
     const n = Number(story.get(c.id)) || 0;
     if (n === GONE) c.gone = true;
     else if (n > 0) {
       const at = (n - 1) % SUNK;
       c.sunk = n > SUNK; c.cx = at % ROW; c.cy = Math.floor(at / ROW);
     }
+    if (prizeTaken(story, c)) c.gone = true;
     settle(c);
     return c;
   }));
   state.interactables = [...state.interactables, ...state.casks.map(c => c.use = {
-    id: c.id, x: c.x, y: c.y + .5, w: 1, d: 1, prompt: "shove the barrel", device: { cask: c }
+    id: c.id, x: c.x, y: c.y + .5, w: 1, d: 1, prompt: c.zone.tones ? "knock on the cask" : "shove the barrel", device: { cask: c }
   })];
   refresh(state, story);
   holdPlates(state, story);
@@ -62,7 +65,9 @@ const channelAt = (state, x, y) => state.room.casks.channels.some(([a, b]) => a 
 function refresh(state, story) {
   const { channels, posts } = state.room.casks;
   const tile = (kind, x, y) => ({ kind, x: x + .5, y: y + .5, w: 1, h: 1 });
-  state.colliders = [...state.caskBase,
+  // Somebody who has since joined the party no longer stands at their old post.
+  const base = state.caskBase.filter(b => !b.until || !story.get(b.until));
+  state.colliders = [...base,
     ...channels.filter(([x, y]) => !sunkAt(state, x, y)).map(([x, y]) => tile("channel", x, y)),
     ...posts.filter(p => story.get(p.flag)).map(p => tile("post", p.x, p.y)),
     ...state.casks.filter(c => !c.sunk && !c.gone)];
@@ -80,7 +85,7 @@ export function holdPlates(state, story) {
   const p = state.player, set = {};
   for (const plate of state.room.casks.plates) {
     let held = state.casks.some(c => !c.gone && !c.sunk && !c.dir && c.cx === plate.x && c.cy === plate.y) ||
-      (!p.defeated && Math.hypot(p.x - plate.x - .5, p.y - plate.y - .5) < .62);
+      (!plate.heavy && !p.defeated && Math.hypot(p.x - plate.x - .5, p.y - plate.y - .5) < .62);
     const gates = state.gates.filter(g => g.openWhen === plate.flag);
     if (!held && story.get(plate.flag)) held = gates.some(g => touches(p, g, p.radius) ||
       state.casks.some(c => !c.gone && !c.sunk && touches(c, g, .45)) ||
@@ -104,6 +109,11 @@ function obstacle(state, c, x, y) {
 const DIRS = { east: [1, 0], west: [-1, 0], south: [0, 1], north: [0, -1] };
 export function shoveCask(state, story, c, [dx, dy]) {
   if (c.gone || c.sunk || c.dir) return "";
+  if (c.zone.tones) {
+    const answer = knockCask(state, story, c);
+    if (answer.open) { smash(state, story, c); return ""; }
+    if (!answer.rolls) return "";
+  }
   if (state.casks.some(o => o.dir && o.zone === c.zone)) return "Let the other one settle first.";
   c.dir = [dx, dy];
   // The barrel's own weight leaves its plate before it moves off.
@@ -175,7 +185,7 @@ function roll(state, story, c) {
     if (e.hp <= 0 || c.hit.includes(e.id) || Math.hypot(e.x - c.x, e.y - c.y) > CASK.reach + e.radius * .5) continue;
     c.hit.push(e.id);
     const boss = e.kind === "guardian";
-    e.hp = Math.max(0, e.hp - (boss ? CASK.bossDamage : CASK.damage));
+    e.hp = Math.max(0, e.hp - (boss ? state.room.casks?.bossDamage ?? CASK.bossDamage : CASK.damage));
     e.hitTick = state.tick;
     if (e.hp > 0) e.provoked = true; else c.felled += 1;
     hurtEnemy(e, c.x - dx, c.y - dy, { knockMul: boss ? 1.5 : 2.4, stunBonus: 24 });

@@ -66,7 +66,7 @@ import { createCultistBarks } from "./audio/cultistBarks.js";
 import { createCultistScore,CULTIST_SCORE } from "./audio/cultistScore.js";
 import { installTitleArt } from "./ui/titleArt.js";
 import { createRumble } from "./input/rumble.js";
-import { createSfx, createWritingCue, dialogueSound, COMBAT_SFX, FARTY_COMBAT_SFX, FART_SFX, ITEM_SFX, fx, combatCues, WARDEN_SFX, wardenCue } from "./audio/sfx.js";
+import { createSfx, createWritingCue, dialogueSound, COMBAT_SFX, FARTY_COMBAT_SFX, FART_SFX, ITEM_SFX, KNOCK_SFX, fx, combatCues, WARDEN_SFX, wardenCue } from "./audio/sfx.js";
 import { createTouch } from "./input/touch.js";
 import { caption, controllerTest } from "./input/controllers.js";
 import { createGamepad, mergeIntent } from "./input/gamepad.js";
@@ -130,10 +130,12 @@ const shortcut = params.has("chapter") || params.has("chapterRun");
 const loadChapters = async () => (await import("./data/test4Chapters.js")).chapters;
 // Only the explicit Development campaign may resolve chapter fixtures.
 const loadSixth = async () => (await import("./data/goneToIreland/checkpoints.js")).chapters;
+const loadRewritten = async () => (await import("./data/rewritten/chapters.js")).chapters;
 const introId=id=>Object.hasOwn(introEnds,id);
 const testFiveShortcut = params.get("campaign") === "test5";
 const loadFifth = async () => (await import("./data/test5/chapters.js")).chapters;
 const chapterRun = !shortcut ? null :
+  params.get("campaign")==="rewritten" ? resolveChapter(params, await loadRewritten(), "rewritten") :
   ["test6","test7"].includes(params.get("campaign")) ? resolveChapter(params,introId(params.get("chapter"))?introductionStarts(await loadSixth()):await loadSixth(),params.get("campaign")) :
   testFiveShortcut ? resolveChapter(params, await loadFifth(), "test5") :
   params.get("campaign") === "test4" ? resolveChapter(params, await loadChapters()) : null;
@@ -141,7 +143,8 @@ if (shortcut && !chapterRun?.sessionOnly) await rejectLaunch();
 
 // Which campaign: ?campaign=<id>, else the one played last, else the default. Each campaign has its own save file.
 const campaign = campaignById(params.get("campaign")) || campaignById(lastCampaign()) || campaignById(DEFAULT_CAMPAIGN);
-const sixth = campaign.id==="test6" || campaign.id==="test7";
+const rewritten = campaign.id==="rewritten"; // Claude's Rewritten Campaign keeps Six's Ireland, prison and Trade Town
+const sixth = campaign.id==="test6" || campaign.id==="test7" || rewritten;
 const storyEdition = sixth ? "test6" : campaign.id;
 const tasting = campaign.id === "test3" && params.get("slice") === "taste";
 const slotId = Number(params.get("slot"));
@@ -199,7 +202,7 @@ const route = adventure ? saves.route :
 // Script, presentation, combat and hints follow the story edition.
 // Only explicit Development IDs select testing tools or durable autosave.
 const fifth = route === CURRENT_ROUND;
-const rivals = campaign.id==="test7" ? await import("./data/goneToIreland/leanEdition.js") : sixth ? await import("./data/goneToIreland/index.js") : fifth ? await import("./data/test5/index.js") : route === EXPANDED_ROUND ? await import("./data/test4.js") :
+const rivals = rewritten ? await import("./data/rewritten/index.js") : campaign.id==="test7" ? await import("./data/goneToIreland/leanEdition.js") : sixth ? await import("./data/goneToIreland/index.js") : fifth ? await import("./data/test5/index.js") : route === EXPANDED_ROUND ? await import("./data/test4.js") :
   campaign.id === "test3" ? await import("./data/bitterRivals.js") : null;
 // A mismatched tab cannot change the named run's story.
 const checkpoint = playback?.checkpoint;
@@ -256,7 +259,7 @@ let started = newGame || (!blockedContinue && params.get("skiptitle") === "1" &&
 const room = roomForCombatProfile(loaded || debugRoom ? candidate : registry[tasting ? "dry_tap" : round && !trial ? PROLOGUE_START : campaign.start]);
 const network = room.network ? await import("./data/world/npcNetwork/town.js") : null; // Trade Town’s people and quests, inside Test 5
 const layout = townModule ?? network;
-const folkloreActors=folklorePlacements(storyEdition,room.id,room.leanMeadow);
+const folkloreActors=rewritten ? [] : folklorePlacements(storyEdition,room.id,room.leanMeadow);
 if(folkloreActors.length){
   Object.assign(characters,folkloreSheets());
   room.extraCast=[...(room.extraCast||[]),...folkloreActors];
@@ -326,7 +329,8 @@ const combatSfx = createSfx({ sounds: combatSounds, volume: 0.5, isMuted: () => 
 const wardenSfx = room.blackthorn || room.plan?.trial || room.brawl || room.porter || (smash || fifth) && room.enemies.some(e=>e.boss==="warden")
   ? createSfx({sounds:WARDEN_SFX, volume:combatSfx.volume, isMuted:()=>music.muted, isHidden:()=>document.hidden})
   : null;
-const machinerySfx = room.plan && createSfx({sounds:{chain:fx("freight-chain"),clunk:fx("keg-thump"),...(fifth&&room.id==="uw_2"?{pressure:WARDEN_SFX.wardenSteam}:{})}, volume:.28, isMuted:()=>music.muted, isHidden:()=>document.hidden});
+const knockSfx = rewritten ? createSfx({sounds:KNOCK_SFX,volume:.6,isMuted:()=>music.muted,isHidden:()=>document.hidden}) : null;
+const machinerySfx = (room.plan || room.casks) && createSfx({sounds:{chain:fx("freight-chain"),clunk:fx("keg-thump"),...(fifth&&room.id==="uw_2"?{pressure:WARDEN_SFX.wardenSteam}:{})}, volume:.28, isMuted:()=>music.muted, isHidden:()=>document.hidden});
 const innSfx = room.dungeon?.id === "long_way_down" || room.house || room.hill || room.nightCart ? createSfx({ sounds: { bell:fx("inn-bell"),knock:fx("inn-knock") }, volume: .42, isMuted: () => music.muted, isHidden: () => document.hidden }) : null;
 if (room.hill && loaded?.story?.flags?.k_rang) innSfx.play("bell"); // still ringing as the light changes
 const gamepad = createGamepad({ filterSnapback: smash || adventure || !!campaign.development });
@@ -882,9 +886,9 @@ function interact(choice, space = false) {
       const heavy=scale && state.blocks.reduce((n,b)=>n+(b.n===b.steps?b.weight:0),0)>scale.goal;
       if(room.dungeon?.id==="dungeon-2-0" && (device.flag==="bell_paid" || device.control==="sequence" && !rejected))
         sfx.play("open");
-      else if(room.plan.wild && !room.plan.chasm && device.control==="sequence" && !rejected)
+      else if(room.plan?.wild && !room.plan.chasm && device.control==="sequence" && !rejected)
         stage.sound(device.symbol==="echo"?"resonance":device.symbol);
-      else if(room.plan.wild && ["wl_handle","wl_bound"].includes(device.flag)) stage.sound("slide");
+      else if(room.plan?.wild && ["wl_handle","wl_bound"].includes(device.flag)) stage.sound("slide");
       else machinerySfx.play(rejected || heavy ? "clunk" : "chain");
       if(room.dungeon && device.flag===room.dungeon.completion && story.get(device.flag)) renderer.shake(.5);
     }
@@ -1006,6 +1010,7 @@ function syncMug() {
       if (jolt) renderer.shake(jolt);
       continue;
     }
+    if (ev.type === "knock") { knockSfx?.play(ev.tone); rumble.play("hit"); continue; }
     if (ev.type === "cask") {
       if (ev.sound === "splash" || ev.sound === "smash") combatSfx.play("splash");
       if (["thump","smash","knock"].includes(ev.sound)) machinerySfx.play("clunk");
@@ -1018,6 +1023,7 @@ function syncMug() {
       if (ev.sound==="barrel" || ev.sound==="coin" || ev.sound==="gate") {itemSfx.play(ev.sound); if(ev.message)hud.say(ev.message,ev.ms??2200);continue;}
       if (ev.message) hud.say(ev.message,ev.ms ?? 2200);
       if (ev.sound === "bell") innSfx?.play("bell");
+      if (ev.quiet) continue;
       if(room.plan?.wild && ev.message.startsWith("Echo Custodian")) stage.sound("echo");
       else if(room.plan?.wild && ev.message==="Plate latched") stage.sound("slide");
       else sfx.play("select");
@@ -1246,9 +1252,10 @@ function toggleOption(action) {
 const chapterFixtures = started ? {} : await loadChapters();
 const sixthFixtures = started ? {} : await loadSixth();
 const fifthFixtures = started ? {} : await loadFifth();
+const rewrittenFixtures = started ? {} : await loadRewritten();
 const mainMenu = createTitleMenu({
   campaigns: chapterRun ? [] : listSaves(CAMPAIGNS), slotCampaign: "adventure", getOptions,
-  test4Chapters: verifiedChapterList(chapterFixtures), test5Chapters: verifiedChapterList(fifthFixtures), test6Chapters: verifiedChapterList(sixthFixtures)
+  test4Chapters: verifiedChapterList(chapterFixtures), test5Chapters: verifiedChapterList(fifthFixtures), test6Chapters: verifiedChapterList(sixthFixtures), rewrittenChapters: verifiedChapterList(rewrittenFixtures)
 });
 let titleMenu = mainMenu;
 const titleView = createTitleView(stageEl, { onScroll: () => sfx.play("move"), id: "title", onAdjust:adjustVolume, onPick: (i) => { sfx.play("menuselect"); titleAction(titleMenu.pick(i)); }, onHover: (i) => { if (titleMenu.view().selected !== i) { titleMenu.select(i); sfx.play("menumove"); } } });
@@ -1262,7 +1269,7 @@ if (blockedContinue && params.has("skiptitle")) {
 }
 let preview = null;
 const introMode=introductionMode(storyEdition,room.id,chapterRun?.id);
-const introView=introMode ? introductionView(interact,introMode==="preview" ? exitToTitle : null,campaign.id==="test7") : null;
+const introView=introMode ? introductionView(interact,introMode==="preview" ? exitToTitle : null,campaign.id==="test7",rivals?.panel) : null;
 const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js?v=audio-levels1") : null;
 const openLastStand=lastStandVideo?.openLastStand;
 lastStandVideo?.prepareLastStand().catch(()=>{});
@@ -1303,7 +1310,7 @@ function titleAction(action) {
   if (action?.startsWith("chapter:")) {
     const [,target,id] = action.split(":");
     const run = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
-    const url = chapterLaunchUrl(location.pathname, introId(id) ? introductionStarts(sixthFixtures) : ["test6","test7"].includes(target) ? sixthFixtures : target === "test5" ? fifthFixtures : chapterFixtures, id, run, target);
+    const url = chapterLaunchUrl(location.pathname, target==="rewritten" ? rewrittenFixtures : introId(id) ? introductionStarts(sixthFixtures) : ["test6","test7"].includes(target) ? sixthFixtures : target === "test5" ? fifthFixtures : chapterFixtures, id, run, target);
     if (url) { sfx.play("campaignstart"); leave(url, true); }
     return;
   }
@@ -1330,7 +1337,7 @@ function titleAction(action) {
     if (blockedContinue && id === campaign.id && verb !== "erase") return warnUnreadable();
     sfx.play("campaignstart");
     // Even a same-campaign Continue must pass through the C01 decode barrier.
-    const needsBoot = fifth && rivals.needsC01(id==="test7"?"test6":id,room,story);
+    const needsBoot = fifth && rivals.needsC01(["test7","rewritten"].includes(id)?"test6":id,room,story);
     if (!needsBoot && verb !== "erase" && id === campaign.id && !campaign.sessionOnly && !tasting && !chapterRun) {
       started = true;
       beginSession();

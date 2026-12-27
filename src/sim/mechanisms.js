@@ -2,6 +2,7 @@ import { tickGuild, rewindWind, traceWind, turnWind } from "./guild.js";
 import { freightAction, tickFreight, moveCargo } from "./freight.js";
 import { addItem, BACKPACK_FULL_MESSAGE } from "./inventory.js";
 import { itemDef } from "../data/inventory_items.js";
+import { capacity } from "./loadout.js";
 import { activeColliders } from "./gates.js";
 import { enterPatrolArea } from "./patrols.js";
 import {barrelDrop,initWild} from "./wild.js";
@@ -76,6 +77,14 @@ export function useDevice(state, story, target) {
   if(a.control==="rope") return pullRope(state,story,a);
   if(a.control==="lamp") return lightLamp(state,story,a);
   if(a.control==="steam") return pullValve(state,a.side);
+  if(a.control==="saucer") { // Claude's Rewritten Campaign: left out for the Irish, so Jim drinks it
+    if(story.get(a.flag)) return "Not a drop wasted.";
+    story.apply({[a.flag]:true,rw_saucers:{add:1}});
+    state.player.hp=state.player.maxHp;
+    state.player.loadout.fill=capacity(state.player.loadout);
+    state.events.push({type:"spring"});
+    return a.message;
+  }
   if(a.control==="recall") return recallCasks(state,story,a);
   if(a.control==="chalk") { // each reading gives a little more away
     const key="read_"+a.zone, n=Number(story.get(key))||0;

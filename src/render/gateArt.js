@@ -32,6 +32,7 @@ const fixtures = {
   dry_vault: { north: bolt, east: sideIron },
   dry_root_v2: cellar, dev_root_cellar_v2: cellar,
   claude_dungeon: { cd_bay: narrow, cd_doors: sump, cd_shot: sump, cd_shot_out: narrow, cd_soak_back: narrow, cd_shot_back: narrow },
+  rw_halls: { rw_cooper: narrow, rw_bay: narrow, rw_hookside: sump, rw_wheelside: sump },
   uw_1: { partition: sideIron, tc3_bitter_grille: narrow, tc3_bitter_bars: sump },
   uw_2: { sump, bypass: sideIron, freight: sideIron, east_regulator: sideIron },
   dev_crawl_pipe: { north: iron }, dev_crawl_casks: { north: iron },
