@@ -256,7 +256,7 @@ let started = newGame || (!blockedContinue && params.get("skiptitle") === "1" &&
 const room = roomForCombatProfile(loaded || debugRoom ? candidate : registry[tasting ? "dry_tap" : round && !trial ? PROLOGUE_START : campaign.start]);
 const network = room.network ? await import("./data/world/npcNetwork/town.js") : null; // Trade Town’s people and quests, inside Test 5
 const layout = townModule ?? network;
-const folkloreActors=folklorePlacements(storyEdition,room.id);
+const folkloreActors=folklorePlacements(storyEdition,room.id,room.leanMeadow);
 if(folkloreActors.length){
   Object.assign(characters,folkloreSheets());
   room.extraCast=[...(room.extraCast||[]),...folkloreActors];
@@ -1262,7 +1262,7 @@ if (blockedContinue && params.has("skiptitle")) {
 }
 let preview = null;
 const introMode=introductionMode(storyEdition,room.id,chapterRun?.id);
-const introView=introMode ? introductionView(interact,introMode==="preview" ? exitToTitle : null) : null;
+const introView=introMode ? introductionView(interact,introMode==="preview" ? exitToTitle : null,campaign.id==="test7") : null;
 const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js?v=audio-levels1") : null;
 const openLastStand=lastStandVideo?.openLastStand;
 lastStandVideo?.prepareLastStand().catch(()=>{});

@@ -64,7 +64,17 @@ const shots={
   roisin_seal:[[0,"roisin-hare"],[2,"roisin-rope"],[3,"roisin-loop"],[4.1,"roisin-release"],[5,"roisin-recognize"],[6,"roisin-ireland"],[11,"roisin-inspect"],[13,"roisin-porters"]],
   gi_casks:[[0,"casks-reveal"],[2,"casks-amused"],[4,"casks-realisation"],[5,"casks-airholes"]]
 };
-export function shot(scene,beat,page) {
+const worldDialogue=new Set(["publican","gi_asking","gi_address","gi_handwriting","gi_parcels",
+  "gi_brick","gi_sorry","gi_lunch","gi_slate","bar","guild","later_guild","waters","notes","member","minutes"]);
+export function leanNarrativePanel(scene,beat) {
+  // Preserve artwork and original voice indices, but let everyday conversation
+  // happen in the actual place. The coat reveal, encounters and later lore
+  // payoffs are still presented as distinctive illustrations.
+  return !worldDialogue.has(scene)&&!(scene==="nest"&&beat<8);
+}
+export function shot(scene,beat,page,lean=false) {
+  if(lean&&!leanNarrativePanel(scene,beat))return undefined;
+  if(lean&&scene==="pies")return beat<3?"farty-pies-offer":"farty-pies-seal";
   // Don't cover the actual timed repair and broody-hen animations with a still.
   if(scene==="brew"&&[4,10].includes(beat)||scene==="supper"&&[4,5,6,8,11].includes(beat))return undefined;
   if(scene==="nest"&&(beat===1||beat===3))return undefined;
@@ -73,7 +83,7 @@ export function shot(scene,beat,page) {
   if(scene==="gi_address" && beat>=4 && page && !page.speaker)return "tap-address-close";
   return shots[scene]?.findLast(([start])=>beat>=start)?.[1];
 }
-export function introductionView(advance,exit) {
+export function introductionView(advance,exit,lean=false) {
   const el=document.createElement("div");
   el.id="intro-preview";
   el.hidden=true;
@@ -104,7 +114,7 @@ export function introductionView(advance,exit) {
   const choices=el.querySelector("aside");
   let last,menu;
   return (director,page,paused)=>{
-    const id=shot(director?.scene,director?.beat,page);
+    const id=shot(director?.scene,director?.beat,page,lean);
     el.hidden=!id||paused;
     if(el.hidden)return;
     if(id!==last){

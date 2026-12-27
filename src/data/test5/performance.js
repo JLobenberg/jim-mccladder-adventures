@@ -295,6 +295,12 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
       if(key==="arch_arrival" && index===0){
         const p=state.player;
         p.y=p.prevY=room.valleyArch.y+.5+1.5*Math.min(1,age/1.25);
+        if(room.leanMeadow){
+          // A quick stumble, a tumble onto the grass, then a slow recovery.
+          const u=Math.min(1,age/1.55);
+          p.y=p.prevY=room.valleyArch.y+.5+3.2*Math.min(1,u/.63);
+          if(age>=.65&&age-dt<.65)stage.sound("crash");
+        }
         if(age>=duration.emerge && !g("arch_sealed")){
           story.apply({arch_sealed:true});
           stage.sound(edition?"roadClose":"slide");
@@ -311,6 +317,14 @@ export function createPerformance({state,story,conversations,dialogue,stage,musi
         return;
       }
       stage.pose(action,frame,age,{framePair:key==="meeting"});
+      if(room.leanMeadow&&key==="arch_arrival"&&index===0&&stage.visual){
+        const u=Math.min(1,age/1.55);
+        const fall=u<.42?u/.42:u<.7?1:Math.max(0,1-(u-.7)/.3);
+        stage.visual.trip=globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches?0:fall;
+        stage.visual.facing={x:0,y:1};
+        stage.visual.height=1-.15*fall;
+        stage.visual.dx=stage.visual.trip===0?0:.32*Math.sin(Math.PI*u)*Math.sin(4*Math.PI*u);
+      }
       draw({key,index,age,row});
       if(confirmed&&age>=DROP_SECONDS)api.advance();
       else if(row.length===1&&age>=(duration[row[0]]??1.35))finishBeat();

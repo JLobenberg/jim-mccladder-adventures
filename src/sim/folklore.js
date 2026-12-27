@@ -2,8 +2,9 @@
 import {activeColliders} from "./gates.js";
 import {resolveWorld,rayHitsBox} from "./collision.js";
 const p=(id,name,character,x,y)=>({id,name,character,x,y,facing:"south",dialogue:character,footprint:{w:.55,d:.48}});
-export function folklorePlacements(campaign,room){
+export function folklorePlacements(campaign,room,leanMeadow=false){
  if(campaign!=="test6")return [];
+ if(room==="dry_arrival"&&leanMeadow)return [p("little_cobbler","Leprechaun","leprechaun",54,23),p("meadow_fairy","Fairy","fairy",50,35),p("meadow_gold","Pot of gold","folklore_gold",54.9,24.2)];
  if(room==="dry_arrival")return [p("little_cobbler","Leprechaun","leprechaun",39,14),p("meadow_fairy","Fairy","fairy",25,24),p("meadow_gold","Pot of gold","folklore_gold",40,15.25)];
  if(room==="dry_crossing")return [p("road_fairy","Fairy","fairy",13,60),p("road_cobbler","Leprechaun","leprechaun",17,21)];
  return [];
