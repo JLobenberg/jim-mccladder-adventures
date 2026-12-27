@@ -146,3 +146,34 @@ export function dressLeanWorld(w,save) {
   quietInspection(road,"gi_way_toll","TOLL: ONE PENNY A CASK. Below, newer paint: EMPTIES FREE.");
   return w;
 }
+
+// Bring the actual people into the Dry Tap when its ordinary dialogue no
+// longer covers the room. Reuse native 24x32 villager art, never the shared
+// pub actors or their story/collision definitions.
+export function addLeanTapActors(world,characters){
+  const tap=world.dry_tap;
+  const entries=[
+    {id:"lean_trudi",name:"Trudi",character:"lean-trudi",x:9.15,y:8.2,facing:"north"},
+    {id:"lean_gentleman",name:"Gentleman",character:"lean-gentleman",x:15.7,y:8.2,facing:"south"}
+  ];
+  Object.assign(characters,{
+    "lean-trudi":"./assets/npc-network/villager-nora.png",
+    "lean-gentleman":"./assets/npc-network/villager-klaus.png"
+  });
+  tap.leanTapActors=entries;
+  tap.extraCast=[...(tap.extraCast??[]),...entries];
+  return world;
+}
+export function leanTapPoses(room,story,key,beat,t){
+  return (room.leanTapActors??[]).map(actor=>{
+    const trudi=actor.id==="lean_trudi";
+    const entered=story.get("gi_tap");
+    const leaving=trudi&&key==="publican"&&beat===6;
+    const elapsed=leaving?Math.min(1,t/1.45):0;
+    const hidden=entered||(trudi&&((key==="publican"&&beat>6)||["gi_asking","gi_address"].includes(key)||elapsed===1));
+    return {...actor,hidden,
+      x:actor.x+(leaving?1.9*elapsed:0),y:actor.y+(leaving?5.3*elapsed:0),
+      facing:leaving?{x:0,y:1}:trudi?{x:0,y:-1}:{x:-.6,y:.8},
+      moving:leaving&&elapsed<1,walk:t*3};
+  });
+}

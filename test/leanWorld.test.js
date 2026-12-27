@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
 import * as six from "../src/data/goneToIreland/index.js";
 import * as seven from "../src/data/goneToIreland/leanEdition.js";
-import {ARRIVAL,MEADOW_W,MEADOW_H} from "../src/data/goneToIreland/leanWorld.js";
+import {ARRIVAL,MEADOW_W,MEADOW_H,leanTapPoses} from "../src/data/goneToIreland/leanWorld.js";
 import {chapters} from "../src/data/goneToIreland/chapters.js";
 import {chapters as checkpoints} from "../src/data/goneToIreland/checkpoints.js";
 import {createDialogue} from "../src/dialogue/dialogue.js";
@@ -127,4 +127,18 @@ test("Test7 ordinary tap interactions remain voiced in world; special scenes kee
  assert.equal(shot("pies",6,{},true),"farty-pies-seal");
  assert.equal(shot("nest",0,{},true),undefined);
  assert.equal(shot("nest",8,{},true),"fields-coat");
+});
+
+test("The Dry Tap has two distinct temporary in-world actors synchronized with the original departure",()=>{
+ const characters={},seed=clone(chapters.tap.save),room=seven.buildTrial(seed,characters).dry_tap,story=createStory(seed.story.flags);
+ assert.ok(room.extraCast.some(a=>a.name==="Trudi")&&room.extraCast.some(a=>a.name==="Gentleman"));
+ assert.ok(existsSync(characters["lean-trudi"])&&existsSync(characters["lean-gentleman"]));
+ assert.ok(!room.npcs.some(n=>n.id==="lean_trudi"||n.id==="lean_gentleman"));
+ assert.ok(!six.buildTrial(seed).dry_tap.extraCast?.some(a=>a.id.startsWith("lean_")));
+ let actors=leanTapPoses(room,story,"publican",0,0);
+ assert.ok(actors.every(a=>!a.hidden));
+ actors=leanTapPoses(room,story,"publican",6,.72);assert.ok(actors[0].moving);
+ actors=leanTapPoses(room,story,"publican",7,0);assert.ok(actors[0].hidden&&!actors[1].hidden);
+ actors=leanTapPoses(room,story,"gi_address",2,0);assert.ok(actors[0].hidden&&!actors[1].hidden);
+ story.apply({gi_tap:true});assert.ok(leanTapPoses(room,story,"gi_handwriting",0,0).every(a=>a.hidden));
 });

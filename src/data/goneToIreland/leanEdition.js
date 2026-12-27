@@ -3,7 +3,7 @@ export * from "./index.js";
 import * as base from "./index.js";
 import {nextLeanBeat,cutTownTopic,leanRow,leanHareText} from "./leanCut.js";
 import {leanNarrativePanel} from "../../render/introductions.js";
-import {dressLeanWorld} from "./leanWorld.js";
+import {dressLeanWorld,addLeanTapActors,leanTapPoses} from "./leanWorld.js";
 import {dressLeanVillage} from "./leanVillage.js";
 import {clips} from "../../audio/voices.js";
 export const voiceClips=[{scene:"pies",speaker:"Mr. Farty Pants",text:leanHareText,path:"assets/audio/voices/lean/farty-hare-short.mp3"},...clips];
@@ -13,8 +13,22 @@ export const townEdition = {
     ...p,beats:p.beats.map(cutTownTopic),topics:p.topics.map(cutTownTopic)
   }]))
 };
-export const buildTrial=(save,characters,portraits)=>dressLeanVillage(dressLeanWorld(base.buildTrial(save,characters,portraits,{town:townEdition}),save));
-export const createPerformance=options=>base.createPerformance({...options,nextBeat:nextLeanBeat,rowFor:leanRow});
+export const buildTrial=(save,characters={},portraits)=>addLeanTapActors(
+  dressLeanVillage(dressLeanWorld(base.buildTrial(save,characters,portraits,{town:townEdition}),save)),characters);
+export function createPerformance(options){
+  const {stage,state,story}=options;
+  if(stage&&state.room.leanTapActors){
+    const pose=stage.pose.bind(stage);
+    stage.pose=(key,beat,t,staging)=>{
+      const result=pose(key,beat,t,staging);
+      if(stage.visual){
+        (stage.visual.actors??=[]).push(...leanTapPoses(state.room,story,key,beat,t));
+      }
+      return result;
+    };
+  }
+  return base.createPerformance({...options,nextBeat:nextLeanBeat,rowFor:leanRow});
+}
 
 export function roundGoal(story,room,pad){
   const goal=base.roundGoal(story,room,pad);
