@@ -110,6 +110,20 @@ export function beginFight(s,slack=0){
   const e=s.enemies[0];e.lessonFloor=1;e.id="road-courier";
   setGateOpen(s,"duel-exit",false);
 }
+// Disposable narrative review: seed the same actual escape state as a
+// won duel, without simulating or recording a kill, then play the real sequence.
+function enterEscape(s){
+  const m=s.midgame,e=s.enemies[0],p=s.player;
+  if(e){e.hp=1;e.disabled=true;e.practiceTarget=true;e.mode="idle";if(e.mg)e.mg.move=null;}
+  m.route=null;m.phase="escape";s.projectiles=[];s.hazards=[];p.attack=null;
+  s.events.push({type:"cultistEscape"});
+}
+export function startAfterFight(s){
+  beginFight(s);
+  s.player.hp=Math.min(2,s.player.maxHp);
+  s.player.loadout.fill=Math.floor(s.player.loadout.fill/2);
+  enterEscape(s);
+}
 export function retry(s){
   const slack=Math.min(24,s.midgame.slack+6),road=["road","approach"].includes(s.midgame.phase);
   retryWave(s);if(road){initMidgame(s);start(s);}else beginFight(s,slack);
@@ -140,9 +154,7 @@ function maintain(s,firstHit){
   if(m.phase==="won"||m.phase==="meeting")return;
   // Cap injury at a genuine survival threshold; damage system never records a kill.
   if((!e || e.hp<=1+1e-6) && !p.defeated){
-    if(e){e.hp=1;e.disabled=true;e.practiceTarget=true;e.mode="idle";if(e.mg)e.mg.move=null;}
-    m.route=null;m.phase="escape";s.projectiles=[];s.hazards=[];p.attack=null;
-    s.events.push({type:"cultistEscape"});return;
+    enterEscape(s);return;
   }
   p.y=Math.min(20.65,p.y);
   duelTick(s,firstHit);

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync, existsSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {rooms,start,beginFight,retry,finishRoad,finishEscape,guide,shots,voices,pendingPresentation} from "../src/cultistStory.js";
+import {rooms,start,startAfterFight,beginFight,retry,finishRoad,finishEscape,guide,shots,voices,pendingPresentation} from "../src/cultistStory.js";
 import {campaignById} from "../src/data/campaigns.js";
 import {roomForCombatProfile} from "../src/sim/combatProfile.js";
 import {createState} from "../src/sim/state.js";
@@ -206,4 +206,25 @@ test("grounded Last Stand master is complete, preserving the precise prior audio
  const hash=createHash("sha256");
  for(let i=0;i<6;i++)hash.update(readFileSync("assets/plot/power/last-stand/grounded-"+String(i).padStart(2,"0")+".bin"));
  assert.equal(hash.digest("hex"),"8fb451e5995e0bdd4693b95205629ecfc373520d88a31557e40d993d70fbb0e2");
+});
+
+
+test("post-duel shortcut uses real escape panels and reaches the same three, two, and Last Stand without a fight",()=>{
+ const campaign=campaignById("first-cultist-aftermath");
+ assert.ok(campaign.development&&campaign.sessionOnly&&campaign.postDuel);
+ assert.equal(campaign.start,room.id);
+ assert.deepEqual(campaign.kit,campaignById("first-cultist-story").kit);
+ const s=createState(roomForCombatProfile(room));initMidgame(s);startAfterFight(s);
+ assert.equal(s.player.hp,2);assert.equal(s.player.defeated,false);
+ assert.equal(s.enemies.length,1);assert.equal(s.enemies[0].id,"road-courier");assert.equal(s.enemies[0].hp,1);
+ assert.ok(s.enemies[0].disabled);assert.equal(pendingPresentation(s),"cultist_escape");
+ assert.equal(s.projectiles.length+s.hazards.length,0);assert.deepEqual(s.midgame.unlocked,[]);
+ assert.ok(!s.events.some(e=>e.kill));
+ const dialogue=createDialogue({conversations:room.conversations});assert.ok(dialogue.open(pendingPresentation(s)));
+ const spoken=[];for(const line of room.conversations.cultist_escape.lines){dialogue.update(15);spoken.push(dialogue.view().text);dialogue.advance();}
+ assert.ok(spoken.some(line=>line.includes("only an initiate")));
+ assert.ok(finishEscape(s));assert.equal(s.midgame.phase,"quiet");
+ for(let i=0;i<125;i++)tick(s);assert.equal(s.enemies.length,3);
+ s.midgame.arrival=s.midgame.ticks-270;tick(s);assert.equal(s.enemies.length,5);
+ s.midgame.arrival=s.midgame.ticks-960;tick(s);assert.equal(pendingPresentation(s),"last_stand");
 });

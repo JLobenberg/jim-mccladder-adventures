@@ -154,7 +154,7 @@ const dungeonTemplate = !!campaign.template;
 const keepsItself = !!trials || !!campaign.autosave;
 const shootTest = campaign.id === RANGED_AIM_TEST;
 const stress = campaign.id === "stress" ? await import("./stress.js") : null;
-const duelStory = campaign.id==="first-cultist-story";
+const duelStory = campaign.id==="first-cultist-story" || campaign.id==="first-cultist-aftermath";
 const duel = duelStory || campaign.id==="first-cultist";
 const expanse = campaign.id==="expanse-region";
 const crossing = expanse ? await import("./expanseRealm.js") : duelStory ? await import("./cultistStory.js") : duel ? await import("./firstCultist.js?v=route2") : campaign.id==="lost-crossing" ? await import("./nativeCrossing.js") : null;
@@ -451,7 +451,8 @@ if (loaded) {
 if (midgame) initMidgame(state);
 if(room.progression) installProgression(state,story); // after the midgame kit: the curve owns hearts
 if (stress) stress.startStress(state);
-if (crossing) crossing.start(state);
+if (duelStory && campaign.postDuel) crossing.startAfterFight(state);
+else if (crossing) crossing.start(state);
 if (fighter) {
   applySmashFittings();
   state.player.guard=guardCapacity(state.player);

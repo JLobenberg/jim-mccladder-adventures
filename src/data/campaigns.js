@@ -15,6 +15,12 @@ const farmHandoff = { mug_tier: 2, co_pint: true, co_wake: true, co_chicken: tru
   co_assist: true, co_tap: true, co_publican: true, co_pies: true, co_friends: true,
   co_business: true, co_fields_clear: true, co_knocking: true };
 
+const cultistStoryCampaign = { id: "first-cultist-story", development:true, dungeon:true, sessionOnly:true, label:"First Hooded Stranger Encounter", start:"first_cultist_story",
+    // Match the ordinary Trade Town checkpoint vessel and add a small packed
+    // road supply. No earned later powers, optional upgrades or currency.
+    initial:{mug_tier:2,t5_pack_open:true,t5_brew_open:true,t5_notes_known:true,tankard_checked:true},
+    kit:{pub_pretzel:2,fresh_foam_refill:1,hops:2,water:2} };
+
 export const CAMPAIGNS = [
   // THE REAL GAME (first on the title screen). The title uses the legacy fallback here. New named runs use the current story registry and its prologue.
   { id: "adventure", label: "Start the Adventure", start: "dry_meadow" },
@@ -27,11 +33,8 @@ export const CAMPAIGNS = [
     initial: { mug_tier: 3, drink_stout: true, drink_ipa: true, hops: 3, water: 3 } },
   // Midgame combat prototype (docs/MIDGAME_COMBAT.md). Disposable: never writes a save slot.
   { id: "first-cultist", development:true, dungeon:true, sessionOnly:true, label:"Hooded Stranger Duel · Original", start:"first_cultist" },
-  { id: "first-cultist-story", development:true, dungeon:true, sessionOnly:true, label:"First Hooded Stranger Encounter", start:"first_cultist_story",
-    // Match the ordinary Trade Town checkpoint vessel and add a small packed
-    // road supply. No earned later powers, optional upgrades or currency.
-    initial:{mug_tier:2,t5_pack_open:true,t5_brew_open:true,t5_notes_known:true,tankard_checked:true},
-    kit:{pub_pretzel:2,fresh_foam_refill:1,hops:2,water:2} },
+  cultistStoryCampaign,
+  { ...cultistStoryCampaign, id: "first-cultist-aftermath", label: "Hooded Stranger · After the Fight", postDuel: true },
   { id: "expanse-region", development:true, dungeon:true, sessionOnly:true, label:"Realm Study", start:"expanse_region" },
   { id: "lost-crossing", development:true, dungeon:true, sessionOnly:true, label:"Lost Roads · Playable Reveal (Original View)", start:"lost_crossing" },
   { id: "stress", development: true, dungeon: true, sessionOnly: true, label: "Engine Stress Test", start: "stress_arena" },
