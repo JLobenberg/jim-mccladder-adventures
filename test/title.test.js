@@ -60,18 +60,18 @@ test("Options toggles music and fullscreen from live settings; the main screen u
   assert.match(m.view().footer, /Navigate/);
   m.move(1);
   assert.equal(m.pick(), null);
-  assert.deepEqual(m.view().items, ["Music: On", "Fullscreen: Off", "Screen: Auto", "Vibration: On", "Controller Test", "Back"]);
+  assert.deepEqual(m.view().items, ["Sound: On", "Fullscreen: Off", "Screen: Auto", "Vibration: On", "Controller Test", "Music volume", "Game effects volume", "Back"]);
   assert.equal(m.view().layout, "center");
   assert.equal(m.pick(0), "music");
   opts.music = false; opts.fullscreen = true;
-  assert.deepEqual(m.view().items, ["Music: Off", "Fullscreen: On", "Screen: Auto", "Vibration: On", "Controller Test", "Back"]);
+  assert.deepEqual(m.view().items, ["Sound: Off", "Fullscreen: On", "Screen: Auto", "Vibration: On", "Controller Test", "Music volume", "Game effects volume", "Back"]);
   assert.equal(m.view().screen, "options", "toggling stays on the screen");
   assert.equal(m.pick(2), "display");
   opts.display = "stretch";
   assert.equal(m.view().items[2], "Screen: Stretch to fill");
   assert.equal(m.pick(3), "vibration");
   assert.equal(m.pick(4), "controller");
-  assert.equal(m.pick(5), null);
+  assert.equal(m.pick(7), null);
   assert.equal(m.view().screen, "main");
 });
 
@@ -446,4 +446,13 @@ test("Expanse paths connect the gate and waystation; open chasm and masonry stop
  for(let y=116;y<475;y++)assert.equal(canWalk(404,y),true,'fork '+y);
  for(const [x,y] of [[150,220],[655,238],[280,230],[460,415],[530,486]])
    assert.equal(canWalk(x,y),false);
+});
+
+test("title volume sliders expose separate live values and keep their menu open", () => {
+  const m=createTitleMenu({...WITHOUT,getOptions:()=>({music:true,musicVolume:.25,effectsVolume:.75})});
+  m.pick(m.view().items.indexOf("Options"));
+  const v=m.view();
+  assert.deepEqual(v.sliders.filter(Boolean),[{id:"music-volume",value:.25},{id:"effects-volume",value:.75}]);
+  assert.equal(m.pick(v.items.indexOf("Music volume")),"music-volume");
+  assert.equal(m.view().screen,"options");
 });

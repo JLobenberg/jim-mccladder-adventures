@@ -136,3 +136,18 @@ test("generated cue paths are WAVs with distinct four-fart samples and single-kn
   timers[0].cb();timers[1].cb();assert.deepEqual(heard,["knock","knock","knock"]);
   q.play("answer");q.stop();assert.deepEqual(cleared,[200,720,200,720]);
 });
+
+test("effects master scales authored gains without changing base mix or music", async () => {
+  const {createVolumePreference,EFFECTS_LEVEL_KEY}=await import("../src/audio/levels.js");
+  const saved=new Map(), storage={getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v)};
+  const master=createVolumePreference(EFFECTS_LEVEL_KEY,storage);
+  const {made,sfx}=setup({master});
+  sfx.play("open"); master.set(.25);sfx.refreshVolume();
+  assert.equal(made[0].volume,.4*.75*.25);
+  assert.equal(sfx.volume,.4);
+  master.set(0);sfx.play("advance");
+  assert.equal(made[2].volume,0);
+  assert.equal(createVolumePreference(EFFECTS_LEVEL_KEY,storage).value,0);
+  assert.equal(saved.has("jim-mccladder.musicVolume"),false);
+  master.set(2);assert.equal(master.value,1);
+});

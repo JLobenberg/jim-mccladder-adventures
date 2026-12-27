@@ -1,3 +1,4 @@
+import {effectsLevel} from "../audio/levels.js";
 // Grounded-reveal cut retains the precise delayed timeline and AAC stream. Prior approved and delayed masters remain intact.
 let media;
 export function prepareLastStand(){
@@ -27,14 +28,14 @@ export function openLastStand(close,music){
   const v=dialog.querySelector("video"),buttons=[...dialog.querySelectorAll("button")];
   for(const b of buttons)b.style.cssText="background:#211106dd;color:#ffe7b0;font:bold clamp(14px,2.1vh,22px) Georgia;padding:10px 14px;border:1px solid #dfa453;border-radius:6px;cursor:pointer";
   const [play,replay,back]=buttons;
-  const voice=new Audio(HORDE_LINE.path);voice.preload="auto";voice.volume=.92;
+  const voice=new Audio(HORDE_LINE.path);voice.preload="auto";voice.volume=.92*effectsLevel.value;
   const caption=document.createElement("div");
   caption.style.cssText="position:absolute;bottom:12%;left:6%;right:6%;text-align:center;color:#ffe9be;font:bold clamp(16px,2.6vh,30px) Georgia;text-shadow:0 2px 3px #000,1px 0 2px #000;pointer-events:none";caption.hidden=true;
   caption.textContent="Jim: "+HORDE_LINE.text;caption.setAttribute("data-horde-caption","");dialog.append(caption);
   const seen=new Set();
   let activeCue=null,activeNarration=null,pendingNarration=false,frameHandle=null;
   const narrationVoices=new Map(RESCUE_CUES.map(c=>{
-    const a=new Audio(c.voice);a.preload="auto";a.volume=1;const img=new Image();img.src=c.art;
+    const a=new Audio(c.voice);a.preload="auto";a.volume=effectsLevel.value;const img=new Image();img.src=c.art;
     return [c.id,a];
   }));
   const controls=v.nextElementSibling;
@@ -93,7 +94,7 @@ export function openLastStand(close,music){
   for(const event of ["timeupdate","play","pause","seeking","seeked","volumechange","ended"])v.addEventListener(event,syncVoice);
   voice.addEventListener("loadedmetadata",syncVoice);
   document.addEventListener("visibilitychange",syncVoice);
-  v.muted=music.muted;let objectUrl;
+  v.muted=music.muted;v.volume=effectsLevel.value;let objectUrl;
   let closed=false;
   function start(){if(activeCue)return;v.play().catch(()=>{play.textContent="Play reveal";play.focus();});}
   function exit(){if(closed)return;closed=true;dismissCue(false);for(const a of narrationVoices.values()){a.pause();a.removeAttribute("src");a.load();}document.removeEventListener("visibilitychange",syncNarration);if(frameHandle!==null)v.cancelVideoFrameCallback?.(frameHandle);voice.pause();voice.removeAttribute("src");voice.load();document.removeEventListener("visibilitychange",syncVoice);v.pause();v.removeAttribute("src");v.load();if(objectUrl)URL.revokeObjectURL(objectUrl);dialog.close();dialog.remove();close();}

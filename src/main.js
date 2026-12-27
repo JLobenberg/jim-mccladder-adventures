@@ -60,6 +60,7 @@ import {loadUnderworksArt} from "./render/underworksArt.js";
 import { createRenderer } from "./render/renderer.js";
 import { loadAssetDefs } from "./loader.js";
 import { TITLE_MUSIC, openingMusic } from "./data/music.js";
+import {effectsLevel} from "./audio/levels.js";
 import { createMusic, startRegionMusic } from "./audio/music.js";
 import { createCultistBarks } from "./audio/cultistBarks.js";
 import { createCultistScore,CULTIST_SCORE } from "./audio/cultistScore.js";
@@ -1219,7 +1220,15 @@ function flash(text, ms = 2500) {
 }
 
 function getOptions() {
-  return { tips:!!tips?.enabled, compass: compass?.enabled, compassGuidance: duelStory || routed || pilot, ...(canShowCombatOutlines && {hitboxes:showCombatOutlines}), music: !music.muted, fullscreen: !!fsDoc.fullscreenElement, display: renderer.displayMode, vibration: rumble.enabled };
+  return { tips:!!tips?.enabled, compass: compass?.enabled, compassGuidance: duelStory || routed || pilot, ...(canShowCombatOutlines && {hitboxes:showCombatOutlines}), music: !music.muted, musicVolume:music.volume, effectsVolume:effectsLevel.value, fullscreen: !!fsDoc.fullscreenElement, display: renderer.displayMode, vibration: rumble.enabled };
+}
+function adjustVolume(id, value) {
+  if(id==="music-volume") music.setVolume(value);
+  else if(id==="effects-volume") {
+    effectsLevel.set(value);
+    for (const player of [sfx,combatSfx,itemSfx,wardenSfx,machinerySfx,innSfx,arcSfx]) player?.refreshVolume();
+    speech.refreshVolume();
+  }
 }
 function toggleOption(action) {
   if (action === "tips") {
@@ -1240,7 +1249,7 @@ const mainMenu = createTitleMenu({
   test4Chapters: verifiedChapterList(chapterFixtures), test5Chapters: verifiedChapterList(fifthFixtures), test6Chapters: verifiedChapterList(sixthFixtures)
 });
 let titleMenu = mainMenu;
-const titleView = createTitleView(stageEl, { onScroll: () => sfx.play("move"), id: "title", onPick: (i) => { sfx.play("menuselect"); titleAction(titleMenu.pick(i)); }, onHover: (i) => { if (titleMenu.view().selected !== i) { titleMenu.select(i); sfx.play("menumove"); } } });
+const titleView = createTitleView(stageEl, { onScroll: () => sfx.play("move"), id: "title", onAdjust:adjustVolume, onPick: (i) => { sfx.play("menuselect"); titleAction(titleMenu.pick(i)); }, onHover: (i) => { if (titleMenu.view().selected !== i) { titleMenu.select(i); sfx.play("menumove"); } } });
 function warnUnreadable() {
   hint.style.zIndex = "50";
   flash("Cannot resume this save. Progress left untouched.", 4200);
@@ -1252,7 +1261,7 @@ if (blockedContinue && params.has("skiptitle")) {
 let preview = null;
 const introMode=introductionMode(campaign.id,room.id,chapterRun?.id);
 const introView=introMode ? introductionView(interact,introMode==="preview" ? exitToTitle : null) : null;
-const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js?v=farty-grounded1") : null;
+const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js?v=audio-levels1") : null;
 const openLastStand=lastStandVideo?.openLastStand;
 lastStandVideo?.prepareLastStand().catch(()=>{});
 const cultistView=duelStory ? (await import("./render/cultistPanels.js?v=hooded-reactions1")).cultistPanels(stageEl,interact,speech,crossing.shots,room.conversations,(scene,i)=>{if(scene==="cultist_escape"&&i===2)arcSfx?.play("panelArc");}) : null;
@@ -1340,7 +1349,7 @@ const partyRoster = () => [
   ...partyCast.filter(n => state.party?.some(c => c.id === n.id)).map(n => n.name)
 ];
 const pauseMenu = createPauseMenu({ allowed, getOptions, party: partyRoster, defeatRetry: midgame ? "Retry Wave" : "Retry Room", sessionOnly: !!chapterRun || tasting || campaign.sessionOnly, smash, retry:stress ? "Restart Test" : midgame ? "Restart Trial" : smash ? "New Dungeon" : room.plan?.keep ? "Restart Blackthorn Keep" : room.guild ? "Restart Guild" : cellarTest ? "Restart Root Cellar V2" : room.dungeon?.id === "dungeon-2-0" ? "Restart Dungeon2.0" : room.dungeon?.id === "long_way_down" ? "Restart Claude Dungeon 2" : room.house && !fifth ? "Restart Claude Dungeon 3" : dungeonTemplate && room.plan && !room.plan.wild ? "Restart Underworks" : dungeonTemplate ? "Restart Template" : shootTest ? "Reset " + room.name : combatPilot, panel: sandbox ? labPanel(state,story) : null });
-const pauseView = createTitleView(stageEl, { onScroll: () => sfx.play("move"), id: "pause", onPick: (i) => { sfx.play("menuselect"); pauseAction(pauseMenu.pick(i)); }, onHover: (i) => { if (pauseMenu.view().selected !== i) { pauseMenu.select(i); sfx.play("menumove"); } } });
+const pauseView = createTitleView(stageEl, { onScroll: () => sfx.play("move"), id: "pause", onAdjust:adjustVolume, onPick: (i) => { sfx.play("menuselect"); pauseAction(pauseMenu.pick(i)); }, onHover: (i) => { if (pauseMenu.view().selected !== i) { pauseMenu.select(i); sfx.play("menumove"); } } });
 function manualSave() {
   if (!saves) return "Temporary session · Saving disabled";
   const save = makeSave(state, story) || session.read()?.save;
@@ -1564,7 +1573,11 @@ function openSummary() {
 }
 // One handler for whichever menu is showing. Returns true if the key was a menu key.
 function menuKey(code, menu, act, escape) {
-  const before = menu.view().selected;
+  const v=menu.view(), before=v.selected, slider=v.sliders?.[before];
+  if (slider && (code==="ArrowLeft" || code==="ArrowRight")) {
+    adjustVolume(slider.id, Math.round(Math.max(0, Math.min(1,slider.value+(code==="ArrowLeft"?-.05:.05)))*100)/100);
+    return true;
+  }
   if (code === "ArrowUp") { menu.move(-1); if (menu.view().selected !== before) sfx.play("menumove"); }
   else if (code === "ArrowDown") { menu.move(1); if (menu.view().selected !== before) sfx.play("menumove"); }
   else if (code === "Escape" || code === "Backspace") { sfx.play("menumove"); escape(); }

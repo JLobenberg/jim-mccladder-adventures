@@ -2,6 +2,7 @@
 // "campaign" (a campaign that has a save: Continue / New Game), "confirm" (starting over would erase that campaign's
 // save), "controls" (How to Play) and "options". view() is plain data for the DOM (title layout: the logo on the left
 // over the art). `getOptions()` -> { music: bool, fullscreen: bool, display: "auto" | "stretch", vibration: bool } supplies the current settings for the labels.
+import { volumeRows, sliderRows } from "./audioOptions.js";
 import { controlsHeading, controlRows } from "./controls.js";
 
 // Explicit launch IDs keep menu placement independent of gameplay flags like
@@ -84,7 +85,7 @@ export function createTitleMenu({ campaigns = [{ id: "test", label: "Test Campai
     if (screen === "controls") return [{ id: "back", label: "Back" }];
     if (screen === "options") {
       const o = getOptions();
-      return [{ id: "music", label: `Music: ${onOff(o.music)}` }, { id: "fullscreen", label: `Fullscreen: ${onOff(o.fullscreen)}` }, { id: "display", label: `Screen: ${o.display === "stretch" ? "Stretch to fill" : "Auto"}` }, { id: "vibration", label: `Vibration: ${onOff(o.vibration !== false)}` }, {id:"controller",label:"Controller Test"}, { id: "back", label: "Back" }];
+      return [{ id: "music", label: `Sound: ${onOff(o.music)}` }, { id: "fullscreen", label: `Fullscreen: ${onOff(o.fullscreen)}` }, { id: "display", label: `Screen: ${o.display === "stretch" ? "Stretch to fill" : "Auto"}` }, { id: "vibration", label: `Vibration: ${onOff(o.vibration !== false)}` }, {id:"controller",label:"Controller Test"}, ...volumeRows(o), { id: "back", label: "Back" }];
     }
     return [...(resume ? [{ id: "continue", label: campaigns.length > 1 ? "Continue · " + (resume.id === "adventure" ? "Adventure" : resume.label) : "Continue", campaign: resume.id }] : []),
       ...campaigns.filter(c => !c.development).flatMap(c => c.id==="adventure" && tools.has("test6") ? [campaignItem(c),tools.get("test6")] : [campaignItem(c)]),
@@ -140,7 +141,7 @@ export function createTitleMenu({ campaigns = [{ id: "test", label: "Test Campai
         : screen === "development" ? { layout: "center", small: SMALL, big: "Development", heading: "", lines: [], scrollItems: true }
         : screen.endsWith("-chapters") ? { layout:"center",small:"Test Campaigns",big:byId(screen.split("-")[0]).label,heading:"",lines:[],scrollItems:true }
         : folder ? { layout: "center", small: "Development", big: folder.label, heading: "", lines: [], scrollItems: true }
-        : screen === "options" ? { layout: "center", small: "", big: "Options", heading: "", lines: [] }
+        : screen === "options" ? { layout: "center", small: "", big: "Options", heading: "Drag sliders or use Left / Right.", lines: [] }
         : screen === "campaign" ? { layout: "center", small: SMALL, big: label, heading: "", lines: [] }
         : { layout: "center", small: "", big: "Jim McCladder", heading: `Start over? Your saved progress in ${label} will be erased.`, lines: [] };
       const rows=items(), current=rows[selected];
@@ -149,7 +150,7 @@ export function createTitleMenu({ campaigns = [{ id: "test", label: "Test Campai
         current.id === "campaign" && current.campaign === "adventure" ? "Help Jim find a pint in Schnitzelfritz Valley, where the dead walk and the taps run dry." :
         current.id==="campaign" && current.campaign==="smash" ? "Choose a fighter and brave a randomly generated dungeon to rescue brewers or recover lost treasures." :
         current.id==="development" ? "Try test campaigns, explore dungeons and experiment with game mechanics." : null;
-      return { screen, ...base, ...(tip && {tip}), items: rows.map((x) => x.label), selected };
+      return { screen, ...base, ...(tip && {tip}), items: rows.map((x) => x.label), ...sliderRows(rows), selected };
     }
   };
   return api;

@@ -4,7 +4,7 @@ import { createNameKeyboard } from "./nameKeyboard.js";
 // #stage so it scales with the picture (see index.html). view = { small, big, heading, lines, items,
 // selected } from titleMenu / pauseMenu. onPick(i) is called when a row is clicked. Redraws only
 // when the view data changes.
-export function createTitleView(stage, { id = "title", onScroll, onPick = () => {}, onHover = () => {} } = {}) {
+export function createTitleView(stage, { id = "title", onScroll, onPick = () => {}, onHover = () => {}, onAdjust = () => {} } = {}) {
   const el = document.createElement("div");
   el.id = id;
   el.className = "menu-overlay";
@@ -61,8 +61,17 @@ export function createTitleView(stage, { id = "title", onScroll, onPick = () => 
     },
     get playerName() { return input.value; },
     show(view) {
-      const key = JSON.stringify(view);
-      if (key === last) return;
+      const key = JSON.stringify(view.sliders ? {...view, sliders:view.sliders.map(s=>s?.id ?? null)} : view);
+      if (key === last) {
+        for (const [i, slider] of (view.sliders ?? []).entries()) {
+          if (!slider) continue;
+          const row=menu.children[i], input=row?.querySelector("input"), output=row?.querySelector("output");
+          const value=String(Math.round(slider.value*100));
+          if(input && input.value!==value) input.value=value;
+          if(output && output.textContent!==value+"%") output.textContent=value+"%";
+        }
+        return;
+      }
       const firstDraw = !last;
       el.classList.add("show");
       last = key;
@@ -112,6 +121,7 @@ export function createTitleView(stage, { id = "title", onScroll, onPick = () => 
       const menuTop = view.scrollItems && el.classList.contains("dungeon-menu") ? menu.scrollTop : 0;
       el.classList.toggle("dungeon-menu",!!view.scrollItems);
       el.classList.toggle("development-menu", view.screen === "development");
+      el.classList.toggle("audio-settings", !!view.sliders);
       menu.replaceChildren(...view.items.map((text, i) => {
         const row = document.createElement("div");
         row.className = "opt" + (i === view.selected ? " sel" : "");
@@ -119,6 +129,26 @@ export function createTitleView(stage, { id = "title", onScroll, onPick = () => 
         const label = document.createElement("span");
         label.textContent = text;
         row.append(icon, label);
+        const slider=view.sliders?.[i];
+        if (slider) {
+          row.classList.add("volume-row");
+          const range=document.createElement("input"), output=document.createElement("output");
+          range.type="range"; range.min="0"; range.max="100"; range.step="5";
+          range.value=String(Math.round(slider.value*100));
+          range.setAttribute("aria-label",text);
+          output.textContent=range.value+"%";
+          range.addEventListener("input",()=>{
+            output.textContent=range.value+"%";
+            onAdjust(slider.id, Number(range.value)/100);
+          });
+          // Native keyboard range interaction must not also navigate the menu.
+          range.addEventListener("keydown",e=>{
+            if (["ArrowLeft","ArrowRight","Home","End","PageUp","PageDown"].includes(e.code)) e.stopPropagation();
+          });
+          range.addEventListener("click", e=>e.stopPropagation());
+          row.append(range,output);
+          return row;
+        }
         if (view.summaries?.[i]) {
           const summary = document.createElement("small");
           summary.textContent = view.summaries[i];

@@ -6,6 +6,8 @@
 //   one of its group is still playing, so rapid open/close transitions never stack or overlap.
 // `audioFactory` is injectable so this runs in Node with fakes.
 
+import {effectsLevel} from "./levels.js";
+
 // open / close / advance / choice sounds. Open and close share one voice (so they never overlap); the small
 // UI ticks have their own voices, so a blip never cuts a chime off.
 export const fx = (name, group = "default", gain = 1) => ({file: "elevenlabs-v1/" + name + ".wav", group, gain});
@@ -142,12 +144,13 @@ export function createSfx({
   isMuted = () => false,
   isHidden = () => false,
   preload = "auto",
+  master = effectsLevel,
   audioFactory = (url) => new Audio(url)
 } = {}) {
   const clips = new Map(), groups = new Map(); // groups: name -> clip name
   const playingIn = new Map();
   let vol = Math.min(1, Math.max(0, volume));
-  const level = name => Math.min(1, vol * (sounds[name].gain ?? 1));
+  const level = name => Math.min(1, vol * (sounds[name].gain ?? 1)) * master.value;
   for (const [name, def] of Object.entries(sounds)) {
     const file = typeof def === "string" ? def : def.file;
     groups.set(name, typeof def === "string" ? "default" : def.group || "default");
@@ -177,7 +180,8 @@ export function createSfx({
       for (const clip of playingIn.values()) clip.pause();
       playingIn.clear();
     },
-    setVolume(v) { vol = Math.min(1, Math.max(0, v)); for (const [name, a] of clips) a.volume = level(name); },
+    refreshVolume() { for (const [name, a] of clips) a.volume = level(name); },
+    setVolume(v) { vol = Math.min(1, Math.max(0, v)); api.refreshVolume(); },
     get volume() { return vol; },
     has: (name) => clips.has(name)
   };

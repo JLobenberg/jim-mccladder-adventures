@@ -1,6 +1,7 @@
 // In-game menu logic (pure: no DOM). Screens: "main" (Resume / Save Game / Settings / Controls / Exit to Main
 // Menu), "controls", "confirm-exit" (unsaved changes), "summary" (pilot / dungeon cleared), "defeat" (0 hp: Retry Room / Return to Main Menu).
 // pick() returns an action for main.js: "resume" | "save" | "music" | "fullscreen" | "display" | "vibration" | "compass" | "exit" | "save-exit" | "retry" | null.
+import { volumeRows, sliderRows } from "./audioOptions.js";
 import { controlsHeading, controlRows } from "./controls.js";
 import { deathLine } from "../sim/smashTrail.js";
 import { createStory } from "../story/story.js";
@@ -42,12 +43,12 @@ export function createPauseMenu({ allowed = () => true, smash = false, sessionOn
         { id: "settings", label: "Settings" },
         { id: "controls", label: "Controls" }, ...(allowed("Journal") ? [{ id: "tutorials", label: "Tutorials" }] : []), { id: "exit", label: "Exit to Main Menu" }],
     settings: [
-        { id: "music", label: `Music: ${onOff(o.music)}` }, { id: "fullscreen", label: `Fullscreen: ${onOff(o.fullscreen)}` },
+        { id: "music", label: `Sound: ${onOff(o.music)}` }, { id: "fullscreen", label: `Fullscreen: ${onOff(o.fullscreen)}` },
         { id: "display", label: `Screen: ${o.display === "stretch" ? "Stretch to fill" : "Auto"}` },
         { id: "vibration", label: `Vibration: ${onOff(o.vibration !== false)}` },
         ...(o.compass !== undefined ? [{ id: "compass", label: `${o.compassGuidance ? "Compass guidance" : "Compass"}: ${onOff(o.compass)}` }] : []),
         ...(smash && o.tips !== undefined ? [{id:"tips",label:`In-game tutorials: ${onOff(o.tips)}`}] : []),
-        { id: "back", label: "Back" }],
+        ...volumeRows(o), { id: "back", label: "Back" }],
     party: [{id:"back", label:"Back"}],
     panel: panel?.items(),
     flags: [{id:"back",label:"Back"}],
@@ -101,7 +102,7 @@ export function createPauseMenu({ allowed = () => true, smash = false, sessionOn
     view() {
       const v = {
         main: { small: smash ? "Dungeon Smash" : sessionOnly ? "Temporary session" : "", big: "Paused", heading: notice, lines: [] },
-        settings: { small: "", big: "Settings", heading: "", lines: [] },
+        settings: { small: "", big: "Settings", heading: "Drag sliders or use Left / Right.", lines: [] },
         party: { small:"", big:"Party", lines:screen === "party" ? party() : [] },
         panel: {small:"",big:"Developer",heading:notice,lines:[]},
         flags: {small:"",big:"Dungeon state",heading:"Flags and counters",lines:screen==="flags" ? panel.flags() : [],scroll:true},
@@ -115,7 +116,7 @@ export function createPauseMenu({ allowed = () => true, smash = false, sessionOn
         summary: { small: "", big: summaryTitle, heading: "", lines: summary },
         defeat: smash || epitaph ? defeatPresentation(epitaph) : { small: "", big: "Defeated", heading: "The cellar wins this round.", lines: [] }
       }[screen];
-      return { screen, ...v, items: items().map((x) => x.label), selected };
+      return { screen, ...v, items: items().map((x) => x.label), ...sliderRows(items()), selected };
     }
   };
   return api;

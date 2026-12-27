@@ -174,6 +174,12 @@
     #dialogue .choices .opt.read span { color: #bdbdc0; }
     #dialogue .choices .opt.read.sel span { color: #dadadd; text-decoration: underline; }
     .menu-overlay .opt.sel i::before { content: "\25b6"; font: normal calc(var(--s) * 5px) / calc(var(--s) * 8px) monospace; }
+    #stage .menu-overlay.audio-settings .menu { max-width: 95%; max-height: 68dvh; overflow-y: auto; }
+    #stage .menu-overlay .volume-row { gap: .45em; min-height: 30px; height: auto; cursor: default; }
+    #stage .menu-overlay .volume-row input { width: clamp(70px, 15vw, 190px); min-width: 0; accent-color: #edc77b; cursor: pointer; touch-action: none; }
+    #stage .menu-overlay .volume-row output { min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+    #stage .menu-overlay .volume-row:focus-within { color: #f1d38a; }
+    @media (max-width: 500px) { #stage .menu-overlay .volume-row { font-size: max(12px, .9em); } }
     /* Quest journal (Q). Plain placeholder panel, sized in picture px. */
     #journal { display: none; position: absolute; right: calc(var(--s) * 6px); top: calc(var(--s) * 6px); width: calc(var(--s) * 150px);
                box-sizing: border-box; padding: calc(var(--s) * 4px); background: rgba(16, 24, 16, .88); color: #f2f7f2;
@@ -675,7 +681,7 @@
         "./src/cultistStory.js": "./src/cultistStory.js?v=initiate-shortcut1",
         "./src/audio/cultistBarks.js": "./src/audio/cultistBarks.js?v=farty-grounded1",
         "./src/audio/cultistVoices.js": "./src/audio/cultistVoices.js?v=farty-grounded1",
-        "./src/main.js": "./src/main.js?v=initiate-shortcut1",
+        "./src/main.js": "./src/main.js?v=audio-levels1",
         "./src/data/world/wildHalls.js": "./src/data/world/wildHalls.js?v=lost-roads-drink",
         "./src/data/music.js": "./src/data/music.js?v=lost-roads-drink",
         "./src/data/world/awakening.js": "./src/data/world/awakening.js?v=lost-roads-drink",
@@ -701,10 +707,10 @@
         "./src/data/smashLessons.js": "./src/data/smashLessons.js?v=lost-roads-level1",
         "./src/ui/smashIntro.js": "./src/ui/smashIntro.js?v=lost-roads-level1",
         "./src/input/touch.js": "./src/input/touch.js?v=lost-roads-drink",
-        "./src/audio/sfx.js": "./src/audio/sfx.js?v=melee-thump1",
+        "./src/audio/sfx.js": "./src/audio/sfx.js?v=audio-levels1",
         "./src/audio/fartyPants.js": "./src/audio/fartyPants.js?v=lost-roads-level1",
-        "./src/audio/speech.js": "./src/audio/speech.js?v=farty-grounded1",
-        "./src/audio/music.js": "./src/audio/music.js?v=farty-grounded1",
+        "./src/audio/speech.js": "./src/audio/speech.js?v=audio-levels1",
+        "./src/audio/music.js": "./src/audio/music.js?v=audio-levels1",
         "./src/audio/cultistScore.js": "./src/audio/cultistScore.js?v=farty-grounded1",
         "./src/audio/voices.js": "./src/audio/voices.js?v=farty-grounded1",
         "./src/render/c01Art.js": "./src/render/c01Art.js?v=farty-grounded1",
@@ -725,10 +731,10 @@
         "./src/ui/maps.js": "./src/ui/maps.js?v=lost-roads-drink",
         "./src/data/test5/cottages.js": "./src/data/test5/cottages.js?v=lost-roads-drink",
         "./src/render/meshes.js": "./src/render/meshes.js?v=farty-grounded1",
-        "./src/ui/titleView.js": "./src/ui/titleView.js?v=farty-grounded1",
+        "./src/ui/titleView.js": "./src/ui/titleView.js?v=audio-levels1",
         "./src/ui/smashPicker.js": "./src/ui/smashPicker.js?v=farty-grounded1",
         "./src/ui/nameKeyboard.js": "./src/ui/nameKeyboard.js?v=farty-grounded1",
-        "./src/ui/pauseMenu.js": "./src/ui/pauseMenu.js?v=farty-grounded1",
+        "./src/ui/pauseMenu.js": "./src/ui/pauseMenu.js?v=audio-levels1",
         "./src/input/controllers.js": "./src/input/controllers.js?v=lost-roads-level1",
         "./src/input/gamepad.js": "./src/input/gamepad.js?v=lost-roads-level1",
         "./src/ui/journal.js": "./src/ui/journal.js?v=farty-grounded1",
@@ -751,7 +757,7 @@
         "./src/sim/enemies.js": "./src/sim/enemies.js?v=lost-roads-drink",
         "./src/sim/damage.js": "./src/sim/damage.js?v=lost-roads-drink",
         "./src/ui/titleArt.js": "./src/ui/titleArt.js?v=lost-roads-drink",
-        "./src/ui/titleMenu.js": "./src/ui/titleMenu.js?v=initiate-shortcut1",
+        "./src/ui/titleMenu.js": "./src/ui/titleMenu.js?v=audio-levels1",
         "./src/data/campaigns.js": "./src/data/campaigns.js?v=initiate-shortcut1",
         "./src/ui/market.js": "./src/ui/market.js?v=farty-grounded1",
         "./src/ui/inventoryMenu.js": "./src/ui/inventoryMenu.js?v=farty-grounded1",
@@ -850,7 +856,7 @@
           loading=setTimeout(()=>{panel.hidden=false;},550);
           slow=setTimeout(()=>offerRetry("Loading is taking longer than usual."),18000);
         }
-        await import("./src/main.js?v=initiate-shortcut1");
+        await import("./src/main.js?v=audio-levels1");
         panel.remove();
       } catch (error) {
         console.error("Room startup failed", error);

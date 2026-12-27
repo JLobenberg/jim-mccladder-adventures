@@ -7,6 +7,8 @@
 // a short silence, then the next one fades in (no overlap, so two different tempos never clash).
 // `audioFactory` and `storage` are injectable so this is testable in Node with fakes.
 
+import {createVolumePreference, MUSIC_LEVEL_KEY} from "./levels.js";
+
 const MUTE_KEY = "jim-mccladder.musicMuted";
 
 function browserStorage() {
@@ -62,6 +64,8 @@ export function createMusic({
   let pendingId = null;
   let hiddenPaused = false; // tab hidden
   let muted = storage ? storage.getItem(MUTE_KEY) === "1" : false;
+  const level = createVolumePreference(MUSIC_LEVEL_KEY, storage);
+  let lastMix = 1;
   let current = null;       // { id, audio, gain, target, volume }
   const fading = [];        // outgoing tracks
   let list = null;          // playlist ids (alternating), or null for single-track mode
@@ -74,8 +78,8 @@ export function createMusic({
 
   // gain 0..1 is linear in time; the audible volume follows a quarter sine so two overlapping
   // tracks (one rising, one falling) always add up to about the same loudness.
-  function applyVolume(t, mix = 1) {
-    const volume = clamp01(Math.sin(t.gain * Math.PI / 2) * t.volume * mix);
+  function applyVolume(t, mix = lastMix) {
+    const volume = clamp01(Math.sin(t.gain * Math.PI / 2) * t.volume * mix * level.value);
     if (t.audio.volume !== volume) t.audio.volume = volume;
   }
 
@@ -152,6 +156,11 @@ export function createMusic({
         if (muted) t.audio.pause(); else if (shouldRun()) run(t);
       }
     },
+    setVolume(value) {
+      level.set(value);
+      for (const t of [current, ...fading]) if (t) applyVolume(t);
+    },
+    get volume() { return level.value; },
     toggleMute() { api.setMuted(!muted); return muted; },
     // Pause while the tab is hidden; resume when it returns.
     setHidden(hidden) {
@@ -163,6 +172,7 @@ export function createMusic({
     },
     // Advance fades. Call every frame with real elapsed seconds.
     update(dt, mix = 1) {
+      lastMix = mix;
       for (const t of [current, ...fading]) {
         if (!t) continue;
         const step = dt / (t.fade || fadeSeconds);

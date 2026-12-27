@@ -621,3 +621,21 @@ test("explicit stopping clears pre-gesture and fading tracks so unlock cannot re
  assert.equal(music.currentId,null);assert.ok(made.every(a=>a.paused));
  music.setMuted(false);music.setHidden(false);music.unlock();assert.ok(made.every(a=>a.paused));
 });
+
+test("music slider persists independently and scales fades and dialogue ducking", () => {
+  const {music,made,store}=setup();
+  music.play("a"); music.unlock(); music.update(2,.4);
+  music.setVolume(.25);
+  assert.equal(music.volume,.25);
+  assert.equal(made[0].volume,.05);
+  assert.equal(store.get("jim-mccladder.musicVolume"),"0.25");
+  assert.equal(store.has("jim-mccladder.musicMuted"),false);
+  music.setVolume(0);
+  assert.equal(made[0].volume,0);
+  assert.equal(made[0].paused,false,"zero volume does not restart or mute the game");
+  music.setVolume(.5); music.play("b"); music.update(.5,.4);
+  assert.ok(made.every(a=>a.volume>0 && a.volume<.21));
+  const next=createMusic({storage:{getItem:k=>store.get(k)??null}});
+  assert.equal(next.volume,.5);
+  assert.equal(next.muted,false);
+});
