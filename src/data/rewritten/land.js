@@ -87,7 +87,7 @@ export function land(base, { w, h, portals, shapes, bridge, playerStart, extra =
 export function tools(room) {
   const art = (id, file, x, y, size, seen = {}) => room.standing.push({ id: "rw/" + id, url: "./assets/" + file, x, y, size, ...seen });
   const look = (id, x, y, prompt, message, { w = 1.4, d = .8, ...seen } = {}) =>
-    room.interactables.push({ id, x, y, w, d, prompt, device: { message }, ...seen });
+    room.interactables.push({ id, x, y, w, d, prompt, device: { thought: [message] }, ...seen });
   const scene = (id, x, y, prompt, { w = 1.4, d = .8, key = id, ...seen } = {}) =>
     room.interactables.push({ id, rw: key, dialogue: key, x, y, w, d, prompt, ...seen });
   const person = (id, name, character, x, y, facing = "south", more = {}) =>

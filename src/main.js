@@ -88,6 +88,8 @@ import { createTitleMenu } from "./ui/titleMenu.js";
 import { createTitleView } from "./ui/titleView.js";
 import { skinVars, isSkinned, textBox } from "./ui/skin.js";
 import { paginate } from "./ui/paginate.js";
+import { think } from "./sim/thoughts.js";
+import { createThought } from "./ui/thought.js";
 import { findInteractable, inZone, setGateOpen } from "./sim/index.js";
 import { createStory } from "./story/story.js";
 import { createSaveStore, makeSave, makeTransitionSave, sanitizeSave, lastCampaign, listSaves } from "./save/save.js";
@@ -690,6 +692,7 @@ const dialogueView = createDialogueView(stageEl, {
   }
 });
 const hud = createHud(stageEl);
+const thought = createThought(stageEl), thoughtsSeen = new Map();
 const trialHud = trials && createTrialHud(stageEl,state,story);
 const bossBar = duelStory ? createBossBar(stageEl,"The Hooded Stranger",[.5,1/12]) : room.porter ? createBossBar(stageEl,"Mr Tully, Night Porter",[1/3,2/3]) : room.blackthorn ? createBossBar(stageEl,"Malachy Blackthorn",[1/3,2/3]) : room.guild ? createBossBar(stageEl,"Ma Bríd",[1/3,2/3]) : room.brawl && createBossBar(stageEl, "Bartley McCask", [1 / 3, 2 / 3]);
 const tradePrompt = document.getElementById("prompt");
@@ -816,6 +819,12 @@ function interact(choice, space = false) {
   }
   if (hit?.target.device) {
     const device = hit.target.device;
+    if (device.thought) { // odds and ends: one line over Jim's head, and he can keep walking
+      const { text, coins } = think(story, hit.target, thoughtsSeen);
+      thought.show(text, state.player);
+      if (coins) itemSfx.play("coin"); else sfx.play("select");
+      return;
+    }
     // Static Underworks documents normally use a transient device caption.
     if (notes?.devices.has(hit.target.id)) {
       conversations.t5_document = {lines:[notes.devices.get(hit.target.id)]};
@@ -2346,6 +2355,7 @@ function frame(now) {
     DRINKS.map((d, i) => ({ key: device==="touch"||padMode ? "" : i + 1, name: d.name, unlocked: drinkUnlocked(d.id), selected: loadout.drink === d.id })));
   const drawStart = stress && performance.now();
   renderer.draw(snap, alpha, menuOpen() || (paused && !company?.active) ? 0 : frameSeconds);
+  thought.follow(snap.player, renderer.npcLabelPosition, dialogue.isOpen || !!company?.active || pausedForUI() || state.player.defeated);
   stressMeter?.(now, paused || !started, simTime, performance.now()-drawStart);
   if (!aimMark.hidden) {
     const picked = chooseAim(aimList(),shoot.selected);

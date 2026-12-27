@@ -75,8 +75,8 @@ test("Test 6 keeps its own valley", () => {
 
 test("everything Jim can use, meet, pick up or leave by can be reached", () => {
   const open = { rw_hollow: true, rw_glade: true, rw_verge: true, rw_cart: true, rw_lane: true, rw_names: true, rw_cooper: true, rw_bay: true, rw_hook: true, rw_wheel: true, rw_twin: true, rw_boss: true };
-  for (const [leg, id] of [["meadow", "dry_arrival"], ["road", "dry_crossing"], ["village", "dry_village"], ["village", "dry_tap"], ["village", "dry_cottage_east"], ["village", "dry_meadow_cottage"], ["fields", "dry_fields"], ["woods", "dry_forest"], ["halls", "rw_halls"], ["supper", "dry_tap"]]) {
-    const { state } = play(leg, open, id), walk = walkable(state);
+  for (const [leg, id, more] of [["meadow", "dry_arrival"], ["road", "dry_crossing"], ["village", "dry_village"], ["village", "dry_tap"], ["supper", "dry_tap", { co_brew: true }], ["village", "dry_cottage_east"], ["village", "dry_meadow_cottage"], ["fields", "dry_fields"], ["woods", "dry_forest"], ["halls", "rw_halls"], ["supper", "dry_tap"]]) {
+    const { state } = play(leg, { ...open, ...more }, id), walk = walkable(state);
     const beside = t => {
       for (let dx = -2.5; dx <= 2.5; dx += .5) for (let dy = -2.5; dy <= 2.5; dy += .5) {
         const x = Math.round(t.x * 2) / 2 + dx, y = Math.round(t.y * 2) / 2 + dy;
@@ -270,4 +270,29 @@ test("art and sound on disk", () => {
   for (const url of Object.values(characters)) assert.ok(existsSync(url), url);
   for (const f of ["cask-ring", "cask-cough"]) assert.ok(existsSync("assets/audio/sfx/" + f + ".wav"));
   runStory((id, rows) => rows.forEach((_, i) => { const p = edition.panel(id, i, {}); if (p) assert.ok(existsSync("assets/plot/introductions/" + p + ".webp"), p); }));
+});
+
+test("odds and ends are short, optional, and never crowd out the story", async () => {
+  const { oddments } = await import("../src/data/rewritten/oddments.js");
+  const all = Object.values(oddments).flat(), lines = all.flatMap(([, , , , l, more]) => [...l, ...(more?.later ?? []).flatMap(v => v.lines)]);
+  assert.ok(all.length >= 60);
+  for (const line of lines) {
+    assert.ok(line.length <= 75, line);
+    assert.doesNotMatch(line, /McGuffin|Grandmaster|guild|cult\b|wind mage|Expanse|Lost Road|O.Body|leprechaun/i);
+  }
+  const { state, story } = play("meadow", {}, "dry_arrival");
+  const odd = state.interactables.filter(i => i.id.startsWith("odd_"));
+  assert.equal(odd.length, oddments.dry_arrival.length);
+  const { think } = await import("../src/sim/thoughts.js"), seen = new Map(), at = id => odd.find(i => i.id === "odd_arrival_" + id);
+  assert.equal(think(story, at("gate"), seen).text, "Solid stone. No getting back through there.");
+  assert.equal(think(story, at("gate"), seen).text, "Still solid.");
+  const purse = Number(story.get("schnitzel_coin")) || 0;
+  assert.equal(think(story, at("stump"), seen).coins, 2);
+  assert.equal(think(story, at("stump"), new Map()).coins, 0, "a gift is only given once");
+  assert.equal(Number(story.get("schnitzel_coin")), purse + 2);
+  // A person in reach always beats a thing in reach.
+  const peg = state.npcs.find(n => n.id === "rw_peg");
+  state.interactables = [{ id: "odd", x: peg.x, y: peg.y + .4, w: 1, d: .4, device: { thought: ["…"] } }];
+  Object.assign(state.player, { x: peg.x, y: peg.y + .8, facing: { x: 0, y: -1 } });
+  assert.equal(findInteractable(state).target.id, "rw_peg");
 });

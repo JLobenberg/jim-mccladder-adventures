@@ -43,7 +43,8 @@ export function findInteractable(state, { reach = 0.6, minDot = 0.5 } = {}) {
       w !== t.device?.block && w.id !== "gate:" + t.id &&
       !(w.x === box.x && w.y === box.y) &&
       rayHitsBox(p.x, p.y, dx/dist, dy/dist, w, 0, 0, dist - 1e-6))) continue;
-    if (!best || gap < best.distance) best = { target: t, kind, npc: kind === "npc" ? t : undefined, distance: gap };
+    const rank = gap + (t.device?.thought ? reach + 1 : 0); // idle remarks never crowd out a person or a lever
+    if (!best || rank < best.rank) best = { target: t, kind, npc: kind === "npc" ? t : undefined, distance: gap, rank };
   }
   return best;
 }

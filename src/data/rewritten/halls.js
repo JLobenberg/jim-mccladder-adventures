@@ -28,7 +28,7 @@ export function halls() {
     delete t.device;
     Object.assign(t, { rw: id, dialogue: id, ...more });
   };
-  const caption = (id, x, y, kind, prompt, message) => device(id, x, y, kind, prompt, { flag: null, message });
+  const caption = (id, x, y, kind, prompt, message) => device(id, x, y, kind, prompt, { flag: null, thought: [message] });
 
   const zone = (id, { casks, tones }, more = {}) => ({ id, homes: casks, tones, ...more });
   r.casks = {

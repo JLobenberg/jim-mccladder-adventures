@@ -3,6 +3,7 @@
 // few minutes and opens from the far side much later. Trade Town is untouched.
 import { land, tools } from "./land.js";
 import { halls } from "./halls.js";
+import { scatter } from "./oddments.js";
 import { playlists } from "../music.js";
 import { battle } from "../world/sites.js";
 
@@ -283,6 +284,7 @@ export function rewrite(w, save, characters) {
     dry_cottage_east: fartys(w.dry_cottage_east), dry_meadow_cottage: pegs(w.dry_meadow_cottage, flags),
     dry_fields: fields(w.dry_fields), dry_forest: woods(w.dry_forest), rw_halls: halls()
   });
+  scatter(w);
   for (const id of ["dry_arrival", "dry_crossing", "dry_village", "dry_tap", "dry_cottage_east", "dry_meadow_cottage", "dry_fields", "dry_forest", "rw_halls"]) {
     const room = w[id];
     Object.assign(room, { cast: structuredClone(cast), test5: true, lastRound: true, quiet: true, emptyRun: false, townExits: w.dry_village.exits,

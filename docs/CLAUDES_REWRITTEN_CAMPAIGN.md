@@ -47,6 +47,12 @@ Nobody explains the crime. The player has been taught to tell an empty cask from
 
 Held back entirely: McGuffin, the Grandmaster, the guild, the cult, the wind mages, the Expanse, how the Lost Roads work, O'Body and the leprechauns. A test fails if any of them is named before Trade Town.
 
+## Odds and ends
+
+78 things to poke at, in `oddments.js`. Press `E` and one line appears in a small box over Jim's head. He can keep walking; nothing pauses. Some have a second line for a second look, four hide a few coins, and a few change with the story. One cat is always ahead of him.
+
+To add one, add a row: `[id, x, y, width, [lines], { art or prop, solid, gift, later }]`. Keep it to 75 characters (a test checks). None of it is ever needed, and a person or a lever in reach always wins over an oddment.
+
 ## Words
 
 The required scenes run to about 1,900 words in 187 boxes. Test 7's equivalents are about 3,960 words in 370. No scene is longer than 18 boxes.

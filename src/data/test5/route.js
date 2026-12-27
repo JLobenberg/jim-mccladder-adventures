@@ -258,7 +258,7 @@ export function createTest5Route(rooms,state,story,objective,defs,stats={}) {
       const adjusted=total-(last===c.id ? .75 : 0);
       if (adjusted<score) { best=c; index=i; score=adjusted; }
     }
-    if (!best) return null;
+    if (!best) return room.rw ? base : null; // something is in the way: still point past it
     last=best.id;
     const next=best.path.steer(player,index);
     return next ? {...best.cue,x:next.x,y:next.y} : {stage:best.cue.stage,label:best.cue.label,search:true};
