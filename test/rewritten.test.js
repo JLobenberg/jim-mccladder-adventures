@@ -276,6 +276,7 @@ test("shared voiced Dry Tap scenes restore their original approved narrative pic
     ["rw_bar", 0, {speaker: "Publican"}, "tap-bar"],
     ["meeting", 23, {speaker: "Melvin"}, "seal"],
     ["pies", 4, {speaker: "Mr. Farty Pants"}, "farty-pies-seal"],
+    ["friends", 6, {speaker: "Mr. Farty Pants"}, "farty-friends-decision-rw-v2"],
   ];
   for (const [id, beat, page, expected] of beats) {
     assert.equal(edition.panel(id, beat, page), expected, id + ":" + beat);

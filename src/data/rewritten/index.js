@@ -21,6 +21,7 @@ export const buildTrial = (save, characters = {}, portraits) =>
 // own beat map and the shortened pie exchange. New world-only scenes stay in-world.
 const pictures = {
   rw_bar: [[0, "tap-bar"]],
+  friends: [[0, "farty-friends-bills"], [2, "farty-friends-worry"], [5, "farty-friends-hen"], [6, "farty-friends-decision-rw-v2"]],
   supper: [[0, "supper-chair"], [3, null], [8, "supper-failed-pint"], [9, null], [10, "supper-saved-seat"]],
   brew: [[0, "brew-ladle"], [2, "brew-place-card"], [4, "brew-ready"], [5, "brew-homesick"]],
   rw_oak: [[0, "oak-box"], [1, "oak-reading"]], rw_minute: [[0, "oak-minute"]], gi_wait: [[0, "oak-wait"]], gi_letter: [[0, "oak-remembered"]],
