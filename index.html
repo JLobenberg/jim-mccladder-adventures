@@ -57,7 +57,7 @@
       else offerRetry();
     });
     // A failure to start shared music must not prevent the frame from loading.
-    import("./src/audio/music.js?v=stranger2").then(({createDungeonPlayer}) => {
+    import("./src/audio/music.js?v=rewritten-farty-art2").then(({createDungeonPlayer}) => {
       window.dungeonPlayer = createDungeonPlayer();
     }).catch(error => console.warn("Shared music unavailable", error));
     window.prepareRoom("./game.html" + location.search);
