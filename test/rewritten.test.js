@@ -261,6 +261,33 @@ test("every scene a person or object can start exists, at every stage", () => {
   }
 });
 
+test("shared voiced Dry Tap scenes restore their original approved narrative pictures", () => {
+  const beats = [
+    ["publican", 0, {speaker: "Trudi"}, "shoes"],
+    ["publican", 1, {speaker: "Publican"}, "shoes"],
+    ["publican", 4, {speaker: "Trudi"}, "shoes"],
+    ["publican", 7, {speaker: "Jim"}, "mark"],
+    ["publican", 12, {speaker: "Publican"}, "tap-county-reaction"],
+    ["publican", 13, {speaker: "Gentleman"}, "ledger"],
+    ["gi_address", 4, {speaker: ""}, "tap-address-close"],
+    ["gi_handwriting", 0, {speaker: "Publican"}, "tap-commissioner"],
+    ["gi_handwriting", 7, {speaker: "Publican"}, "tap-seal"],
+    ["gi_handwriting", 9, {speaker: "Publican"}, "referral"],
+    ["rw_bar", 0, {speaker: "Publican"}, "tap-bar"],
+    ["meeting", 23, {speaker: "Melvin"}, "seal"],
+    ["pies", 4, {speaker: "Mr. Farty Pants"}, "farty-pies-seal"],
+  ];
+  for (const [id, beat, page, expected] of beats) {
+    assert.equal(edition.panel(id, beat, page), expected, id + ":" + beat);
+    assert.ok(existsSync("assets/plot/introductions/" + expected + ".webp"), expected);
+  }
+  // The rewrite retains gameplay choreography and does not illustrate ordinary
+  // object inspections or the distinct outdoor barrel rescue with a pub image.
+  assert.equal(edition.panel("supper", 6, {}), undefined);
+  assert.equal(edition.panel("dry-stool", 0, {}), undefined);
+  assert.equal(edition.panel("rw_trudi", 4, {}), undefined);
+});
+
 test("art and sound on disk", () => {
   const { world, characters } = play("supper");
   for (const id of REWRITTEN) {
@@ -295,4 +322,23 @@ test("odds and ends are short, optional, and never crowd out the story", async (
   state.interactables = [{ id: "odd", x: peg.x, y: peg.y + .4, w: 1, d: .4, device: { thought: ["…"] } }];
   Object.assign(state.player, { x: peg.x, y: peg.y + .8, facing: { x: 0, y: -1 } });
   assert.equal(findInteractable(state).target.id, "rw_peg");
+});
+
+test("the rewritten campaign selects clearer recordings for the Dry Tap cast only", async () => {
+  const { clips } = await import("../src/audio/voices.js");
+  const { clearVoices } = await import("../src/data/rewritten/clearVoices.js");
+  assert.equal(clearVoices.length, 37);
+  for (const row of clearVoices) {
+    const match = c => c.scene === row.scene && c.speaker === row.speaker && c.text === row.text;
+    assert.ok(["Publican", "Trudi"].includes(row.speaker));
+    assert.notEqual(row.scene, "c01");
+    assert.ok(clips.find(match));
+    assert.notEqual(clips.find(match).path, row.path);
+    assert.equal(edition.voiceClips.find(match).path, row.path);
+    assert.ok(readFileSync(row.path).length > 1000);
+  }
+  for (const row of clips.filter(c => c.scene === "c01" || !["Publican", "Trudi"].includes(c.speaker))) {
+    const match = c => c.scene === row.scene && c.speaker === row.speaker && c.text === row.text;
+    assert.equal(edition.voiceClips.find(match).path, row.path);
+  }
 });

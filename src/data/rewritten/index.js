@@ -8,16 +8,19 @@ import { createWorldDetails as details } from "../../render/test5.js";
 import { shot } from "../../render/introductions.js";
 import { addLeanTapActors, leanTapPoses } from "../goneToIreland/leanWorld.js";
 import { clips } from "../../audio/voices.js";
+import { clearVoices } from "./clearVoices.js";
 import { rewrite, at } from "./world.js";
 import * as edition from "./script.js";
 
-export const voiceClips = [{ scene: "pies", speaker: "Mr. Farty Pants", text: edition.leanHareText, path: "assets/audio/voices/lean/farty-hare-short.mp3" }, ...clips];
+export const voiceClips = [{ scene: "pies", speaker: "Mr. Farty Pants", text: edition.leanHareText, path: "assets/audio/voices/lean/farty-hare-short.mp3" }, ...clearVoices, ...clips];
 
 export const buildTrial = (save, characters = {}, portraits) =>
   addLeanTapActors(rewrite(six.buildTrial(save, characters, portraits), save, characters), characters);
 
-// ---- Pictures. The big moments keep their illustrations; talk happens in the room.
+// ---- Pictures. Restore the approved illustrated conversations, keeping the rewrite’s
+// own beat map and the shortened pie exchange. New world-only scenes stay in-world.
 const pictures = {
+  rw_bar: [[0, "tap-bar"]],
   supper: [[0, "supper-chair"], [3, null], [8, "supper-failed-pint"], [9, null], [10, "supper-saved-seat"]],
   brew: [[0, "brew-ladle"], [2, "brew-place-card"], [4, "brew-ready"], [5, "brew-homesick"]],
   rw_oak: [[0, "oak-box"], [1, "oak-reading"]], rw_minute: [[0, "oak-minute"]], gi_wait: [[0, "oak-wait"]], gi_letter: [[0, "oak-remembered"]],
@@ -25,7 +28,9 @@ const pictures = {
 };
 export function panel(scene, beat, page) {
   const own = pictures[scene];
-  return own ? own.findLast(([from]) => beat >= from)?.[1] ?? undefined : shot(scene, beat, page, true);
+  // All shared scene indices are original indices (nextBeat skips cut lines).
+  // Only the pie conversation needs the lean mapping: its table repair was cut.
+  return own ? own.findLast(([from]) => beat >= from)?.[1] ?? undefined : shot(scene, beat, page, scene === "pies");
 }
 
 const cues = { knock: "knock", answer: "answer", lid: "creak", tumble: "crash", drink: "clink" };
