@@ -470,3 +470,12 @@ test("long trio exchanges display matching new narrative panels without covering
   }
   for(const [scene,beat] of [["rw_jug",3],["rw_pipe",0],["supper",6],["assist",0]]) assert.equal(edition.panel(scene,beat),undefined,scene+" : "+beat);
 });
+
+
+test("the rewritten road conversation mounts the illustrated dialogue view", async () => {
+  const { introductionMode, shot } = await import("../src/render/introductions.js");
+  assert.equal(introductionMode("test6","dry_crossing"),"campaign");
+  assert.equal(introductionMode("test5","dry_crossing"),null);
+  assert.equal(shot("walk",0),undefined,"shared Test 6 retains the in-world delivery");
+  assert.equal(edition.panel("walk",0),"rw-walk-conversation-v1");
+});

@@ -25,7 +25,7 @@ export const ends={intro_melvin:"co_seal",intro_tap:"gi_brief",intro_farty:"co_f
 export function introductionMode(campaign,room,chapter){
   if(campaign!=="test6")return null;
   if(Object.hasOwn(ends,chapter))return "preview";
-  return room?.startsWith("trade_")?"campaign":["dry_arrival","dry_tap","dry_village","dry_fields","dry_forest","uw_1","rw_halls"].includes(room)?"campaign":null;
+  return room?.startsWith("trade_")?"campaign":["dry_arrival","dry_crossing","dry_tap","dry_village","dry_fields","dry_forest","uw_1","rw_halls"].includes(room)?"campaign":null;
 }
 const memoryFields=["nest","gi_hat","gi_coat","rw_nest"];
 const memoryWoods=["gi_tree","gi_wet","gi_oak","gi_minute","gi_wait","gi_letter","rw_oak","rw_minute"];
