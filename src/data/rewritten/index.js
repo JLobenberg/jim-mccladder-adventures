@@ -11,10 +11,11 @@ import { clips } from "../../audio/voices.js";
 import { clearVoices } from "./clearVoices.js";
 import { henhouseVoices } from "./henhouseVoices.js";
 import { odoVoices } from "./odoVoices.js";
+import { trioVoices } from "./trioVoices.js";
 import { rewrite, at } from "./world.js";
 import * as edition from "./script.js";
 
-export const voiceClips = [{ scene: "pies", speaker: "Mr. Farty Pants", text: edition.leanHareText, path: "assets/audio/voices/lean/farty-hare-short.mp3" }, ...clearVoices, ...henhouseVoices, ...odoVoices, ...clips];
+export const voiceClips = [{ scene: "pies", speaker: "Mr. Farty Pants", text: edition.leanHareText, path: "assets/audio/voices/lean/farty-hare-short.mp3" }, ...clearVoices, ...henhouseVoices, ...odoVoices, ...trioVoices, ...clips];
 
 export const buildTrial = (save, characters = {}, portraits) =>
   addLeanTapActors(rewrite(six.buildTrial(save, characters, portraits), save, characters), characters);
@@ -22,6 +23,10 @@ export const buildTrial = (save, characters = {}, portraits) =>
 // ---- Pictures. Restore the approved illustrated conversations, keeping the rewrite’s
 // own beat map and the shortened pie exchange. New world-only scenes stay in-world.
 const pictures = {
+  walk: [[0, "rw-walk-conversation-v1"]],
+  rw_mouth: [[0, "rw-mouth-conversation-v1"]],
+  rw_jug: [[0, "rw-jug-conversation-v1"], [3, null], [4, "rw-jug-conversation-v1"]],
+  mend: [[0, "rw-mend-conversation-v1"]],
   rw_bar: [[0, "tap-bar"]],
   friends: [[0, "farty-friends-bills"], [2, "farty-friends-worry"], [5, "farty-friends-hen"], [6, "farty-friends-decision-rw-v2"]],
   supper: [[0, "supper-chair"], [3, null], [8, "supper-failed-pint"], [9, null], [10, "supper-saved-seat"]],

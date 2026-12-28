@@ -411,3 +411,62 @@ test("Odo's first freight-gate conversation has four exact recordings in the rew
   for(const [speaker,text] of sceneFor("rw_odo",story).rows) speech.say("rw_odo",speaker,text);
   assert.equal(played.length,4,"later conversations remain unrecorded");
 });
+
+test("long trio conversations use every authored spoken line and reuse the exact oak voices", async () => {
+  const { clips } = await import("../src/audio/voices.js");
+  const { trioVoices } = await import("../src/data/rewritten/trioVoices.js");
+  const { voiceScene: sharedVoiceScene } = await import("../src/data/goneToIreland/scenes.js");
+  const { createSpeech } = await import("../src/audio/speech.js");
+  const story=createStory({...chapters.supper.save.story.flags,round_missing:true,round_linen:true});
+  const played=[];
+  const speech=createSpeech({muted:false}, edition.voiceClips, url=>({
+    volume:1, play(){played.push(url); return Promise.resolve();}, pause(){}, removeAttribute(){}, load(){}
+  }));
+  assert.equal(trioVoices.length,24);
+  const actors={"Jim":"wg01jRdtEcKaG8ROhVeN","Melvin":"ADdNBCZBXFGCRHv3v3UM","Mr. Farty Pants":"1cXc44EXBUpeoGH82sY3"};
+  for(const [id,count] of [["walk",5],["rw_mouth",5],["rw_jug",5],["mend",7],["rw_oak",2]]) {
+    const s=sceneFor(id,story);
+    assert.equal(words.voiceScene(id),id);
+    assert.equal(sharedVoiceScene(id),null);
+    let i=words.nextBeat(id,s,0);
+    const rows=[];
+    while(i<s.rows.length) {
+      const [speaker,text]=words.rowFor(id,s.rows[i]);
+      if(speaker && text) rows.push({speaker,text});
+      i=words.nextBeat(id,s,i+1);
+    }
+    assert.equal(rows.length,count,id);
+    assert.deepEqual(rows,trioVoices.filter(c=>c.scene===id).map(({speaker,text})=>({speaker,text})));
+    for(const {speaker,text} of rows) {
+      const clip=trioVoices.find(c=>c.scene===id && c.speaker===speaker && c.text===text);
+      assert.equal(clip.voiceId,actors[speaker]);
+      assert.equal(clip.modelId,"eleven_v4");
+      assert.ok(readFileSync(clip.path).length>1000);
+      const prior=clips.find(c=>c.speaker===speaker && c.text===text);
+      if(id==="rw_oak") assert.equal(clip.path,prior.path);
+      else assert.equal(prior,undefined,"new recordings should not duplicate existing takes");
+      speech.say(id,speaker,text);
+      assert.ok(played.at(-1).endsWith(clip.path),text);
+    }
+  }
+  assert.equal(played.length,24);
+  for(const key of ["assist","rw_rope","gi_book","north_road","laundry","rw_trudi","rw_peg"]) assert.equal(words.voiceScene(key),null,"Shorter and NPC exchanges unmodified: "+key);
+});
+
+test("long trio exchanges display matching new narrative panels without covering the timed blot", () => {
+  const story=createStory({...chapters.supper.save.story.flags,round_missing:true,round_linen:true});
+  for(const [scene,expected] of [["walk",5],["rw_mouth",5],["rw_jug",5],["mend",7]]) {
+    const s=sceneFor(scene,story);let count=0;
+    for(let i=words.nextBeat(scene,s,0); i<s.rows.length; i=words.nextBeat(scene,s,i+1)) {
+      const [speaker,text]=words.rowFor(scene,s.rows[i]);
+      if(!speaker||!text)continue;
+      assert.ok(["Jim","Melvin","Mr. Farty Pants"].includes(speaker));
+      const panel=edition.panel(scene,i,{speaker,text});
+      assert.ok(panel,scene+" : "+i);
+      assert.ok(existsSync("assets/plot/introductions/"+panel+".webp"));
+      count++;
+    }
+    assert.equal(count,expected,scene);
+  }
+  for(const [scene,beat] of [["rw_jug",3],["rw_pipe",0],["supper",6],["assist",0]]) assert.equal(edition.panel(scene,beat),undefined,scene+" : "+beat);
+});

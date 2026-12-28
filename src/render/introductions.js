@@ -27,8 +27,8 @@ export function introductionMode(campaign,room,chapter){
   if(Object.hasOwn(ends,chapter))return "preview";
   return room?.startsWith("trade_")?"campaign":["dry_arrival","dry_tap","dry_village","dry_fields","dry_forest","uw_1","rw_halls"].includes(room)?"campaign":null;
 }
-const memoryFields=["nest","gi_hat","gi_coat"];
-const memoryWoods=["gi_tree","gi_wet","gi_oak","gi_minute","gi_wait","gi_letter"];
+const memoryFields=["nest","gi_hat","gi_coat","rw_nest"];
+const memoryWoods=["gi_tree","gi_wet","gi_oak","gi_minute","gi_wait","gi_letter","rw_oak","rw_minute"];
 const shots={
   meeting:[[0,"hedge"],[2,"bow"],[17,"hand"],[23,"seal"]],
   publican:[[0,"shoes"],[7,"mark"],[8,"tap-county-reaction"],[13,"ledger"]],
@@ -122,7 +122,7 @@ export function introductionView(advance,exit,lean=false,choose=null) {
       last=id;
       image.src=new URL("../../assets/plot/introductions/"+id+".webp",import.meta.url).href;
       el.querySelector("header").textContent=director.scene==="meeting"?"Barstool Meadow":
-        ["entrance","pies","friends","brew"].includes(director.scene)?"Eastern Lane":director.scene==="gi_casks"?"Receiving Halls · Goods Inward":
+        director.scene==="walk"?"The North Road":["entrance","pies","friends","brew","mend"].includes(director.scene)?"Eastern Lane":["gi_casks","rw_mouth","rw_jug"].includes(director.scene)?"Receiving Halls · Goods Inward":
         director.scene==="roisin_seal"?"Trade Town · Róisín’s casks":memoryFields.includes(director.scene)?"Common Fields":memoryWoods.includes(director.scene)?"Rotten Woods · The Oak":"The Dry Tap";
     }
     const signature=JSON.stringify(page.choices);
