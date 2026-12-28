@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { titleLayout } from "../src/ui/titleArt.js";
 
 test("the title fills the viewport with the cover at its native aspect", () => {
-  const art = readFileSync("assets/ui/lost-roads-album.webp");
+  const art = readFileSync("assets/ui/lost-roads-expanse.webp");
   // VP8 WebP frame header: preserve the landscape aspect without stretch.
   assert.equal(art.toString("ascii", 0, 4), "RIFF");
   assert.equal(art.toString("ascii", 8, 16), "WEBPVP8 ");
@@ -12,9 +12,9 @@ test("the title fills the viewport with the cover at its native aspect", () => {
   // The previous title painting remains available as a backup.
   assert.ok(readFileSync("assets/ui/lost-roads-cover.png").length > 0);
   const html = readFileSync("game.html", "utf8");
-  assert.match(html, /lost-roads-album\.webp"\) center \/ cover/);
+  assert.match(html, /lost-roads-expanse\.webp"\) center \/ cover/);
   assert.doesNotMatch(html, /--painting-height|filter: blur\(/);
-  assert.match(html, /lost-roads-album\.webp"\) center top \/ 100% auto/);
+  assert.match(html, /lost-roads-expanse\.webp"\) center top \/ 100% auto/);
 });
 
 test("the six-row menu fits beside Melvin or in portrait", () => {
