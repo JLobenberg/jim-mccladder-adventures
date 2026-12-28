@@ -325,11 +325,11 @@ test("odds and ends are short, optional, and never crowd out the story", async (
   assert.equal(findInteractable(state).target.id, "rw_peg");
 });
 
-test("the rewritten campaign selects clearer recordings for the Dry Tap cast only", async () => {
+test("the rewritten campaign preserves Trudi’s clearer recordings and the separate opening Publican", async () => {
   const { clips } = await import("../src/audio/voices.js");
   const { clearVoices } = await import("../src/data/rewritten/clearVoices.js");
   assert.equal(clearVoices.length, 37);
-  for (const row of clearVoices) {
+  for (const row of clearVoices.filter(c=>c.speaker==="Trudi")) {
     const match = c => c.scene === row.scene && c.speaker === row.speaker && c.text === row.text;
     assert.ok(["Publican", "Trudi"].includes(row.speaker));
     assert.notEqual(row.scene, "c01");
@@ -478,4 +478,53 @@ test("the rewritten road conversation mounts the illustrated dialogue view", asy
   assert.equal(introductionMode("test5","dry_crossing"),null);
   assert.equal(shot("walk",0),undefined,"shared Test 6 retains the in-world delivery");
   assert.equal(edition.panel("walk",0),"rw-walk-conversation-v1");
+});
+
+test("every reachable Dry Tap Publican line exclusively uses the new v4 casting", async () => {
+  const { clips } = await import("../src/audio/voices.js");
+  const { clearVoices } = await import("../src/data/rewritten/clearVoices.js");
+  const { publicanVoices } = await import("../src/data/rewritten/publicanVoices.js");
+  const { createSpeech } = await import("../src/audio/speech.js");
+  const { voiceScene: sharedVoiceScene } = await import("../src/data/goneToIreland/scenes.js");
+  const expected=[];
+  for(const [id,variants] of [
+    ["publican",[chapters.village.save.story.flags]],
+    ["gi_handwriting",[chapters.village.save.story.flags]],
+    ["supper",[chapters.supper.save.story.flags]],
+    ["rw_bar",[{}, {co_friends:true}, {rw_trudi:true}, {gi_moved:true}, {co_brew:true}, {co_supper:true}]]
+  ]) {
+    assert.equal(words.voiceScene(id),id);
+    for(const flags of variants) {
+      const story=createStory(flags), s=sceneFor(id,story);
+      for(let i=words.nextBeat(id,s,0);i<s.rows.length;i=words.nextBeat(id,s,i+1)){
+        const [speaker,text]=words.rowFor(id,s.rows[i]);
+        if(speaker==="Publican") expected.push({scene:id,speaker,text});
+      }
+    }
+  }
+  assert.equal(sharedVoiceScene("rw_bar"),null);
+  assert.equal(expected.length,14);
+  assert.deepEqual(publicanVoices.map(({scene,speaker,text})=>({scene,speaker,text})),expected);
+  const active=edition.voiceClips.filter(c=>c.speaker==="Publican"&&c.scene!=="c01");
+  assert.deepEqual(active,publicanVoices,"no old muffled Publican clip may be selected in this edition");
+  assert.equal(clips.filter(c=>c.speaker==="Publican"&&c.scene!=="c01").length,35,"shared campaign voices unchanged");
+  assert.equal(clearVoices.filter(c=>c.speaker==="Publican").length,35,"older assets preserved but not selected");
+  const played=[];
+  const speech=createSpeech({muted:false},edition.voiceClips,url=>({
+    volume:1,play(){played.push(url);return Promise.resolve()},pause(){},removeAttribute(){},load(){}
+  }));
+  for(const clip of publicanVoices) {
+    assert.equal(clip.voiceId,"8HqWeGHxemL3oTtnmuF7");
+    assert.equal(clip.modelId,"eleven_v4");
+    assert.ok(readFileSync(clip.path).length>1000);
+    speech.say(clip.scene,clip.speaker,clip.text);
+    assert.ok(played.at(-1).endsWith(clip.path),clip.text);
+  }
+  assert.equal(played.length,14);
+  for(const c of clips.filter(c=>c.speaker==="Publican"&&c.scene==="c01")) {
+    speech.say(c.scene,c.speaker,c.text);
+    assert.ok(played.at(-1).endsWith(c.path));
+  }
+  assert.equal(played.length,24,"Ireland's original ten voices remain intact");
+  assert.equal(publicanVoices.find(c=>c.text.startsWith("(Snickers.)")).performanceCue,"[chuckles]");
 });

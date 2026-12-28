@@ -12,10 +12,14 @@ import { clearVoices } from "./clearVoices.js";
 import { henhouseVoices } from "./henhouseVoices.js";
 import { odoVoices } from "./odoVoices.js";
 import { trioVoices } from "./trioVoices.js";
+import { publicanVoices } from "./publicanVoices.js";
 import { rewrite, at } from "./world.js";
 import * as edition from "./script.js";
 
-export const voiceClips = [{ scene: "pies", speaker: "Mr. Farty Pants", text: edition.leanHareText, path: "assets/audio/voices/lean/farty-hare-short.mp3" }, ...clearVoices, ...henhouseVoices, ...odoVoices, ...trioVoices, ...clips];
+// The rewritten Dry Tap has a newly cast Publican. Do not fall back to the old
+// Test 6 takes, even for a stale save. The Ireland opening Publican is separate.
+const otherPublicanOrActor = c => c.speaker !== "Publican" || c.scene === "c01";
+export const voiceClips = [{ scene: "pies", speaker: "Mr. Farty Pants", text: edition.leanHareText, path: "assets/audio/voices/lean/farty-hare-short.mp3" }, ...publicanVoices, ...clearVoices.filter(otherPublicanOrActor), ...henhouseVoices, ...odoVoices, ...trioVoices, ...clips.filter(otherPublicanOrActor)];
 
 export const buildTrial = (save, characters = {}, portraits) =>
   addLeanTapActors(rewrite(six.buildTrial(save, characters, portraits), save, characters), characters);

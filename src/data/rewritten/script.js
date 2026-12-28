@@ -254,7 +254,7 @@ export function script(id, base, g) {
   if (own.has(id) || id.startsWith("ie_")) return six.script(id, base, g);
   return scenes(id, base, g) ?? six.script(id, base, g);
 }
-const uniqueVoicedScenes = new Set(["rw_flock", "rw_nest", "rw_odo", "walk", "rw_mouth", "rw_jug", "mend", "rw_oak"]);
+const uniqueVoicedScenes = new Set(["rw_flock", "rw_nest", "rw_odo", "walk", "rw_mouth", "rw_jug", "mend", "rw_oak", "rw_bar"]);
 export const voiceScene = id => uniqueVoicedScenes.has(id) ? id : six.voiceScene(id);
 
 // What starts by itself, and where. Everything else waits for Jim to be curious.
