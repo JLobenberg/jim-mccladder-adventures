@@ -17,7 +17,7 @@ const DEV_GROUPS = [
   { id: "boss-design", label: "Boss Design", tip: "Fight experimental bosses.", launches: ["claude-boss-1"] },
   { id: "town-design", label: "Town Design", tip: "Walk around experimental towns and hubs.", launches: ["claude-town-1"] },
   { id: "animation", label: "Animation", tip: "Preview illustrated cutscenes.", launches: ["drink","stranger","originalMotion"] },
-  { id: "plot-devices", label: "Plot Devices", tip: "Review draft story scenes.", launches: ["betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","first-cultist-aftermath","powerRevealOriginal","lost-crossing"] },
+  { id: "plot-devices", label: "Plot Devices", tip: "Review draft story scenes.", launches: ["betrayal","intro_farty","intro_melvin","intro_tap","powerReveal","farty-reveal-claude","farty-reveal-claude-short","first-cultist-aftermath","powerRevealOriginal","lost-crossing"] },
   { id: "expanse", label: "The Expanse", tip: "Walk the roads beyond the gate.", launches: ["expanse-region","realmStudy"] },
   { id: "isometric", label: "Isometric Testing", tip: "Play the Lost Roads crossing.", launches: ["isoReveal"] },
   { id: "systems", label: "Quest & Systems", tip: "Test various game systems.", launches: ["taste", "trade-town", "roads-remember"] }

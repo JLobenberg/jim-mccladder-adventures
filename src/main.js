@@ -66,7 +66,7 @@ import { createCultistBarks } from "./audio/cultistBarks.js";
 import { createCultistScore,CULTIST_SCORE } from "./audio/cultistScore.js";
 import { installTitleArt } from "./ui/titleArt.js";
 import { createRumble } from "./input/rumble.js";
-import { createSfx, createWritingCue, dialogueSound, COMBAT_SFX, FARTY_COMBAT_SFX, FART_SFX, ITEM_SFX, KNOCK_SFX, fx, combatCues, WARDEN_SFX, wardenCue } from "./audio/sfx.js";
+import { createSfx, createWritingCue, dialogueSound, COMBAT_SFX, FARTY_COMBAT_SFX, FART_SFX, ITEM_SFX, KNOCK_SFX, fx, combatCues, WARDEN_SFX, RESCUE_SFX, RESCUE_CUE, wardenCue } from "./audio/sfx.js";
 import { createTouch } from "./input/touch.js";
 import { caption, controllerTest } from "./input/controllers.js";
 import { createGamepad, mergeIntent } from "./input/gamepad.js";
@@ -162,10 +162,12 @@ const dungeonTemplate = !!campaign.template;
 const keepsItself = !!trials || !!campaign.autosave;
 const shootTest = campaign.id === RANGED_AIM_TEST;
 const stress = campaign.id === "stress" ? await import("./stress.js") : null;
-const duelStory = campaign.id==="first-cultist-story" || campaign.id==="first-cultist-aftermath";
+const claudeReveal = campaign.id.startsWith("farty-reveal-claude");
+const duelStory = claudeReveal || campaign.id==="first-cultist-story" || campaign.id==="first-cultist-aftermath";
 const duel = duelStory || campaign.id==="first-cultist";
 const expanse = campaign.id==="expanse-region";
-const crossing = expanse ? await import("./expanseRealm.js") : duelStory ? await import("./cultistStory.js") : duel ? await import("./firstCultist.js?v=route2") : campaign.id==="lost-crossing" ? await import("./nativeCrossing.js") : null;
+const crossing = expanse ? await import("./expanseRealm.js") : claudeReveal ? await import("./claudeReveal.js") : duelStory ? await import("./cultistStory.js") : duel ? await import("./firstCultist.js?v=route2") : campaign.id==="lost-crossing" ? await import("./nativeCrossing.js") : null;
+const rescueArt = claudeReveal ? await import("./render/rescue.js") : null;
 const midgame = !!crossing || !!stress || campaign.id === "midgame" || campaign.id === "midgame-levels";
 const combatPilot = campaign.id === BREWHAND_PILOT || forkPilot;
 const canShowCombatOutlines = shootTest || campaign.id === BREWHAND_PILOT;
@@ -295,7 +297,7 @@ const valleyArt = fifth && ["dry_fields", "dry_forest"].includes(room.id)
   : null;
 const renderer = createRenderer(canvas, room, {
   valleyArt, crossingArt:await crossing?.prepare(),
-  createWorldDetails:midgame ? createMidgameView : fifth ? opts=>rivals.createWorldDetails({...opts,oldRoad:sixth}) : null,
+  createWorldDetails:claudeReveal ? opts=>{const views=[createMidgameView(opts),rescueArt.createRescueView(opts)];return snap=>views.forEach(draw=>draw(snap));} : midgame ? createMidgameView : fifth ? opts=>rivals.createWorldDetails({...opts,oldRoad:sixth}) : null,
   createLetterProps: room.returnToSender ? (await import("./render/returnToSenderVisual.js")).createLetterProps : null,
   companyArt, view, propDefs, scenery, environment, terrainDef, atlasUrl, debug, sheet, characters,
   jackEightWay: room.eightWayTankard && (!fighter || fighter.id==="jack") ? "./assets/sprites/jack-eight-way.png" : null
@@ -379,6 +381,8 @@ window.addEventListener("keydown", unlockAudio);
 window.addEventListener("pointerdown", unlockAudio);
 // Dialogue: E / Space / Enter talks to the NPC you are facing, then skips / advances.
 const stageEl = document.getElementById("stage");
+const rescueUI = claudeReveal ? (await import("./ui/rescue.js")).createRescueUI(stageEl) : null;
+const rescueSfx = claudeReveal ? createSfx({sounds:RESCUE_SFX,volume:.55,isMuted:()=>music.muted,isHidden:()=>document.hidden}) : null;
 const arcSfx = duel || expanse ? createSfx({sounds:{arc:{file:"Electrical_arc_zap_a_%231-1798262035731.wav",gain:.7},panelArc:{file:"Electrical_arc_zap_a_%231-1798262035731.wav",gain:.28}},volume:combatSfx.volume,isMuted:()=>music.muted,isHidden:()=>document.hidden}) : null;
 if (fifth) stageEl.classList.add("t5");
 if (room.ireland) stageEl.classList.add("ireland");
@@ -780,6 +784,7 @@ function interact(choice, space = false) {
         if(state.midgame.phase==="road_clear")crossing.finishRoad(state);
         else if(state.midgame.phase==="meeting")crossing.beginFight(state);
         else if(state.midgame.phase==="escape"){arcSfx?.play("arc");crossing.finishEscape(state);}
+        else crossing.finishScene?.(state);
       }
       if (reading && notes.finish(reading) && !story.get("t5_notes_pending")) saveNotes();
       dialogueInput.closed(space);
@@ -972,6 +977,17 @@ function syncMug() {
     if (ev.type==="mgUnlock") { midgameHud.unlock(ev.id); sfx.play("menuselect"); continue; }
     if (ev.type==="mgTell") { combatSfx.play("splash"); continue; }
     if(ev.type==="arcStrike"){arcSfx?.play("arc");if(duelStory)renderer.shake(.14);continue;}
+    if(ev.type==="rescue"){
+      const [sound,jolt,buzz,stop]=RESCUE_CUE[ev.cue]??[];
+      if(["melvinDown","jimDown","bat","hit","strain","volley"].includes(ev.cue))arcSfx?.play("arc");
+      if(sound)for(const name of [sound].flat())rescueSfx?.play(name);
+      if(jolt)renderer.shake(jolt);
+      if(buzz)rumble.play(buzz);
+      if(stop)freeze=Math.max(freeze,stop);
+      continue;
+    }
+    if(ev.type==="rescueLine"){cultistBarks?.line(ev.text,ev.speaker);hud.say(ev.speaker+": "+ev.text,2400);continue;}
+    if(ev.type==="rescueOver"){exitToTitle();continue;}
     if(ev.type==="pour"){combatSfx.play("launch");continue;}
     if(ev.type==="strangerLine"){cultistBarks?.line(ev.text);hud.say("The Hooded Stranger: "+ev.text,2600);continue;}
     // The stage transition is reconciled from midgame.phase below, so
@@ -1284,7 +1300,7 @@ const introView=introMode ? introductionView(interact,introMode==="preview" ? ex
 const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js?v=audio-levels1") : null;
 const openLastStand=lastStandVideo?.openLastStand;
 lastStandVideo?.prepareLastStand().catch(()=>{});
-const cultistView=duelStory ? (await import("./render/cultistPanels.js?v=hooded-reactions1")).cultistPanels(stageEl,interact,speech,crossing.shots,room.conversations,(scene,i)=>{if(scene==="cultist_escape"&&i===2)arcSfx?.play("panelArc");}) : null;
+const cultistView=duelStory ? (await import("./render/cultistPanels.js?v=reveal1")).cultistPanels(stageEl,interact,speech,crossing.shots,room.conversations,(scene,i)=>{if(scene==="cultist_escape"&&i===2)arcSfx?.play("panelArc");}) : null;
 function titleAction(action) {
   if (leaving) return;
   if(action==="controller"){preview=controllerTest(gamepad,()=>{preview=null;});return;}
@@ -2313,9 +2329,11 @@ function frame(now) {
   if (midgame) snap.company = { actors: state.party };
   // Keep the major gate and the opponents jointly in frame on the native
   // approach. Follow the player again if they retreat toward the road.
-  if(duelStory&&state.midgame.phase!=="road"&&state.midgame.phase!=="handoff"&&state.player.y<24){
+  if(duelStory&&state.midgame.phase!=="road"&&state.midgame.phase!=="handoff"&&!state.rescue&&state.player.y<24){
     snap.company.focus={x:16,y:Math.max(10.8,state.player.y-7),amount:.90,zoom:.84};
   }
+  if(claudeReveal)crossing.pose(snap,state);
+  rescueUI?.(snap.rescue,device,pauseOpen||leaving);
   if(folklore.length)snap.company={...snap.company,actors:[...(snap.company?.actors||[]),...folklorePoses(folklore,folkloreTime)]};
   if (snap.inn?.leave && !leaving) goToRoom(snap.inn.leave);
   if (snap.nightCart?.leave && !leaving) goToRoom(snap.nightCart.leave);

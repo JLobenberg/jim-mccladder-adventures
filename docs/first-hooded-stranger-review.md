@@ -31,3 +31,16 @@ Verification: test/cultistStory.test.js exercises normal native inputs across th
 - `E` beside a pint offers a drink. Jim declines.
 
 Numbers and patterns are at the top of `src/sim/stranger.js` (`STRANGER`, `TIMING`, `PLAN`). `assets/sprites/combat/hooded-pint.png` is **placeholder art** (three 16 × 16 frames: two of glow, one charged). No new voice, music or lore.
+
+## Farty's Power Reveal · Claude
+
+Development → Plot Devices. The same road, fight and arrivals; the film at the end is replaced by a rescue inside the game. **(skip the fight)** starts just after the duel. The approved film and its entry are untouched.
+
+1. **The gate empties.** 44 hoods come down the bridge onto the road. Melvin goes down, then Jim. No cut: it starts where Jim is standing.
+2. **Farty walks in.** He puts his pie down first. The bolt meant to finish Jim goes back where it came from. Painted panel, recorded line.
+3. **The shield (played).** Hold Shift / LB / Block. Letting go strains it and takes longer; it can't be lost. Painted panel, recorded line.
+4. **The wind (played).** One press for the middle of the road, one for the flanks. Both go by themselves if nobody presses.
+5. **The gate.** The doors close as Farty holds them, the medallion flashes, the torches go out and the road beyond fades to cliff, per the closing rule in [lost-roads-lore.md](lost-roads-lore.md). One hood stands on the bridge and watches him until it shuts. Nobody mentions it.
+6. **After.** He sits down. "Did everyone get through?" "All three of us." comes from [the-last-watch-treatment.md](the-last-watch-treatment.md). Melvin's question and the pie are new, first draft, and unrecorded. No name, no rank.
+
+Rules and timings: `src/sim/rescue.js` (`TIMES`). Drawing: `src/render/rescue.js`. Prompts: `src/ui/rescue.js`. Story wrapper: `src/claudeReveal.js`. All sounds are existing recordings. `assets/sprites/combat/farty-pie.png` and the sitting pose (cut from the staff sheet in code) are **placeholder art**. Tests: `test/claudeReveal.test.js`.

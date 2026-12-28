@@ -346,6 +346,18 @@
     #say { position: absolute; left: 0; right: 0; top: calc(var(--s) * 38px); text-align: center; pointer-events: none; opacity: 0; transition: opacity .25s;
       white-space: pre-line; color: #fff3c8; font: var(--reading-weight) calc(var(--s) * 9px) / 1.15 var(--game-font); text-shadow: 0 calc(var(--s) * 1px) 0 #101810, 0 0 calc(var(--s) * 4px) #000; padding: 0 calc(var(--s) * 48px); }
     #say.show { opacity: 1; }
+    /* Farty's Power Reveal · Claude: the world and nothing else (src/ui/rescue.js) */
+    #stage.rescue > :not(canvas):not(#rescue):not(#cultist-panels):not(#dialogue):not(#pause):not(#say):not(.touch-controls) { visibility: hidden !important; }
+    body:has(#stage.rescue) #fs { opacity: 0; }
+    #rescue { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+    #rescue[hidden] { display: none; }
+    #rescue i { position: absolute; left: 0; right: 0; height: 6.5%; background: #0a0810; } #rescue i:first-child { top: 0; } #rescue i:nth-child(2) { bottom: 0; }
+    #rescue em { position: absolute; inset: 0; background: #0a0810; opacity: 0; }
+    #rescue p { position: absolute; left: 50%; bottom: 10%; transform: translateX(-50%); margin: 0; display: flex; align-items: center; gap: .6em; padding: .45em .9em .75em; background: #16211fe6; border: 2px solid #c79546; border-radius: 6px; color: #ffe9be; font-size: calc(var(--s) * 9px); white-space: nowrap; }
+    #rescue p[hidden] { display: none; }
+    #rescue kbd { font: inherit; font-weight: bold; padding: .1em .5em; background: #f4c779; color: #2a1d0b; border-radius: 4px; box-shadow: 0 .16em 0 #8c632b; }
+    #rescue p.down kbd { transform: translateY(.14em); box-shadow: none; background: #9ffff0; }
+    #rescue b { position: absolute; left: .9em; right: .9em; bottom: .3em; height: .2em; background: #0008; } #rescue u { display: block; height: 100%; width: 0; background: #9ffff0; }
     #thought { position: absolute; z-index: 4; width: max-content; max-width: calc(var(--s) * 132px); box-sizing: border-box; transform: translate(-50%, -100%); pointer-events: none; opacity: 0; transition: opacity .12s;
       background: #12382b; border: calc(var(--s) * 1px) solid #d9a441; box-shadow: 0 0 0 calc(var(--s) * 1px) #14100c; border-radius: calc(var(--s) * 2px); padding: calc(var(--s) * 2px) calc(var(--s) * 5px) calc(var(--s) * 3px);
       color: #fff3c8; text-align: center; text-wrap: balance; font: var(--reading-weight) calc(var(--s) * 7px) / 1.2 var(--game-font); }
@@ -724,11 +736,11 @@
         "./src/data/smashLessons.js": "./src/data/smashLessons.js?v=lost-roads-level1",
         "./src/ui/smashIntro.js": "./src/ui/smashIntro.js?v=lost-roads-level1",
         "./src/input/touch.js": "./src/input/touch.js?v=lost-roads-drink",
-        "./src/audio/sfx.js": "./src/audio/sfx.js?v=rewritten-publican-v4-7",
+        "./src/audio/sfx.js": "./src/audio/sfx.js?v=reveal1",
         "./src/audio/fartyPants.js": "./src/audio/fartyPants.js?v=lost-roads-level1",
         "./src/audio/speech.js": "./src/audio/speech.js?v=rewritten-publican-v4-7",
         "./src/audio/music.js": "./src/audio/music.js?v=rewritten-publican-v4-7",
-        "./src/audio/cultistScore.js": "./src/audio/cultistScore.js?v=farty-grounded1",
+        "./src/audio/cultistScore.js": "./src/audio/cultistScore.js?v=reveal1",
         "./src/audio/voices.js": "./src/audio/voices.js?v=farty-grounded1",
         "./src/render/c01Art.js": "./src/render/c01Art.js?v=rewritten-publican-v4-7",
         "./src/render/cutsceneTime.js": "./src/render/cutsceneTime.js?v=lost-roads-drink",
@@ -775,7 +787,7 @@
         "./src/sim/damage.js": "./src/sim/damage.js?v=lost-roads-drink",
         "./src/ui/titleArt.js": "./src/ui/titleArt.js?v=lost-roads-drink",
         "./src/ui/titleMenu.js": "./src/ui/titleMenu.js?v=rewritten-publican-v4-7",
-        "./src/data/campaigns.js": "./src/data/campaigns.js?v=rewritten-publican-v4-7",
+        "./src/data/campaigns.js": "./src/data/campaigns.js?v=reveal1",
         "./src/ui/market.js": "./src/ui/market.js?v=rewritten-publican-v4-7",
         "./src/ui/inventoryMenu.js": "./src/ui/inventoryMenu.js?v=rewritten-publican-v4-7",
         "./src/ui/inventoryView.js": "./src/ui/inventoryView.js?v=rewritten-publican-v4-7",

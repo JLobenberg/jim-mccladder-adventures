@@ -35,6 +35,8 @@ export const CAMPAIGNS = [
   { id: "first-cultist", development:true, dungeon:true, sessionOnly:true, label:"Hooded Stranger Duel · Original", start:"first_cultist" },
   cultistStoryCampaign,
   { ...cultistStoryCampaign, id: "first-cultist-aftermath", label: "Hooded Stranger · After the Fight", postDuel: true },
+  { ...cultistStoryCampaign, id: "farty-reveal-claude", label: "Farty’s Power Reveal · Claude", start: "farty_reveal_claude" },
+  { ...cultistStoryCampaign, id: "farty-reveal-claude-short", label: "Farty’s Power Reveal · Claude (skip the fight)", start: "farty_reveal_claude", postDuel: true },
   { id: "expanse-region", development:true, dungeon:true, sessionOnly:true, label:"Realm Study", start:"expanse_region" },
   { id: "lost-crossing", development:true, dungeon:true, sessionOnly:true, label:"Lost Roads · Playable Reveal (Original View)", start:"lost_crossing" },
   { id: "stress", development: true, dungeon: true, sessionOnly: true, label: "Engine Stress Test", start: "stress_arena" },

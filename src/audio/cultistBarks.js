@@ -34,8 +34,8 @@ export function createCultistBarks(speech,library,random=Math.random){
       elapsed=0;delay=8+random()*7;return line;
     },
     // A line the fight itself calls for, when a new round starts.
-    line(text){
-      const clip=library.find(v=>v.speaker==="The Hooded Stranger"&&v.text===text);
+    line(text,speaker="The Hooded Stranger"){
+      const clip=library.find(v=>v.speaker===speaker&&v.text===text);
       if(!clip)return null;
       stop();speech.say(clip.scene,clip.speaker,clip.text);playing=true;elapsed=0;
       return clip;

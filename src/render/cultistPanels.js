@@ -9,7 +9,7 @@ export function cultistPanels(stage,advance,speech,shots,conversations,onBeat=()
   for(const ids of Object.values(shots))for(const id of ids){const pre=new Image();pre.src="./assets/plot/cultist/"+id+".webp";}
   let last=null; const presented=new Set();
   return (phase,page,hidden)=>{
-    const scene=phase==="road_clear"?"cultist_road_clear":phase==="meeting"?"cultist_meet":phase==="escape"?"cultist_escape":null;
+    const scene=phase==="road_clear"?"cultist_road_clear":phase==="meeting"?"cultist_meet":phase==="escape"?"cultist_escape":shots[phase]?phase:null;
     el.hidden=hidden||!scene||!page.open;
     if(el.hidden){if(last!==null){speech.stop();last=null;}return;}
     const id=shots[scene][page.index],key=scene+":"+page.index;
@@ -19,7 +19,7 @@ export function cultistPanels(stage,advance,speech,shots,conversations,onBeat=()
       speech.say(scene,line.speaker,line.text);
       if(!presented.has(key)){presented.add(key);onBeat(scene,page.index);}
     }
-    el.querySelector("header").textContent=phase==="road_clear"?"Old Wayroad":"Old Wayroad · The Stranger";
+    el.querySelector("header").textContent=phase==="road_clear"?"Old Wayroad":phase.startsWith("rescue")?"Old Wayroad · The Rescue":"Old Wayroad · The Stranger";
     el.querySelector("strong").textContent=page.speaker;
     el.querySelector("span").textContent=page.text;
     btn.textContent=page.hasMore?"Next":page.complete?"Continue":"Next";

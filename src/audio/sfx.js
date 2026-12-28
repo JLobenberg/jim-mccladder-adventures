@@ -74,6 +74,20 @@ export function createKnockSequence(player, {setTimer=setTimeout,clearTimer=clea
 
 // One shared boss voice. Preserve the player's own contact feedback when
 // the same blow lands or is blocked. An avoided strike still has weight.
+// Farty's Power Reveal · Claude. Existing recordings only; [sounds, camera jolt, rumble, hitstop].
+export const RESCUE_SFX = {
+  bolt:{...fx("wind-blast-launch","launch",.9)}, pie:fx("pub-clink","small",.8), step:fx("dodge","small",.6),
+  bat:fx("wind-staff-thump","melee",1.8), whoosh:fx("wind-staff-swing","swing",1.3), dome:fx("memory-resonance","dome",1),
+  gather:fx("memory-vessel","dome",.9), blast:fx("wind-blast-impact","blast",1.7), launch:fx("wind-blast-launch","launch",1.5),
+  thud:fx("tankard-heavy-hit","thud",.7), warn:fx("warden-warning","warn",.7), stone:fx("stone-slide","stone",1),
+  granite:{file:"road-granite.wav",group:"granite",gain:1}, slam:fx("door-slam","slam",1.5), hush:fx("memory-flame","small",.8), sit:fx("object-crash","small",.35)
+};
+export const RESCUE_CUE = {
+  charge:["warn"], melvinDown:["thud",.22,"hit"], jimDown:["thud",.4,"kill",.12], pie:["pie"], bat:[["bat","whoosh"],.5,"kill",.16],
+  dome:[["dome","launch"],.15,"hit"], hit:["thud",.07], strain:["thud",.24,"hit"], volley:[["thud","launch"],.4,"kill"],
+  gather:["gather"], blast:[["blast","launch","whoosh"],.6,"kill",.13], sweep:[["blast","launch","whoosh"],.45,"kill",.06],
+  ribbon:["launch"], grind:["granite",.12], rumble:[null,.07], slam:["slam",.6,"kill",.08], medal:["dome",.1], dark:["hush"], sit:["sit",.08]
+};
 export const WARDEN_SFX = {
   wardenWarning: combat("warden-warning","warden",0.8),
   wardenImpact: combat("tankard-heavy-hit","warden",0.75),
