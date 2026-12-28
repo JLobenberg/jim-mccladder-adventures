@@ -378,3 +378,36 @@ test("the henhouse voices fill only the unrecorded spoken beats in the rewrite",
   }
   assert.equal(events.length, 6);
 });
+
+test("Odo's first freight-gate conversation has four exact recordings in the rewrite only", async () => {
+  const { clips } = await import("../src/audio/voices.js");
+  const { odoVoices } = await import("../src/data/rewritten/odoVoices.js");
+  const { voiceScene: sharedVoiceScene } = await import("../src/data/goneToIreland/scenes.js");
+  const { createSpeech } = await import("../src/audio/speech.js");
+  const story = createStory(chapters.woods.save.story.flags);
+  const scene = sceneFor("rw_odo", story);
+  assert.equal(words.voiceScene("rw_odo"), "rw_odo");
+  assert.equal(sharedVoiceScene("rw_odo"), null);
+  assert.equal(odoVoices.length, 4);
+  assert.deepEqual(scene.rows.map(([speaker,text])=>({speaker,text})), odoVoices.map(({speaker,text})=>({speaker,text})));
+  assert.equal(odoVoices.filter(c=>c.speaker==="Odo").length, 3);
+  assert.equal(new Set(odoVoices.filter(c=>c.speaker==="Odo").map(c=>c.voiceId)).size, 1);
+  assert.equal(odoVoices.find(c=>c.speaker==="Jim").voiceId, "wg01jRdtEcKaG8ROhVeN");
+  const played=[];
+  const speech=createSpeech({muted:false}, edition.voiceClips, url=>({
+    volume:1, play(){played.push(url); return Promise.resolve();}, pause(){}, removeAttribute(){}, load(){}
+  }));
+  for(const clip of odoVoices) {
+    assert.ok(readFileSync(clip.path).length>1000);
+    assert.ok(!clips.some(c=>c.speaker===clip.speaker && c.text===clip.text));
+    speech.say(clip.scene,clip.speaker,clip.text);
+    assert.ok(played.at(-1).endsWith(clip.path));
+  }
+  assert.equal(played.length,4);
+  story.apply({rw_odo_met:true});
+  const repeat=sceneFor("rw_odo",story);
+  assert.equal(repeat.rows.length,3);
+  story.apply({rw_trudi:true});
+  for(const [speaker,text] of sceneFor("rw_odo",story).rows) speech.say("rw_odo",speaker,text);
+  assert.equal(played.length,4,"later conversations remain unrecorded");
+});
