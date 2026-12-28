@@ -1,5 +1,6 @@
 // The midgame prototype's rules. Pure sim: no DOM, no Three.js. It only runs when the room has
 // `midgame`, and it builds on the ordinary engine (attacks, hurtEnemy, hazards, projectiles, party).
+import { snapStranger } from "./stranger.js";
 import { WAVES } from "../data/midgame.js";
 import { attackTotal } from "./attacks.js";
 import { buildEnemy, hurtEnemy } from "./enemies.js";
@@ -442,7 +443,7 @@ export function snapMidgame(state) {
   const m = state.midgame, cfg = state.room.midgame;
   return {
     wave: m.wave + 1, total: wavesOf(state).length, phase: m.phase, wait: m.wait,
-    ...(m.route && {route:{...m.route}}),
+    ...(m.route && {route:{...m.route}}), ...(m.pints && {stranger:snapStranger(m)}),
     unlocked: [...m.unlocked],
     cooldowns: Object.fromEntries(SKILLS.map(id => [id, (m.cooldowns[id] || 0) / abilityDef(state, id).cooldown])),
     shield: m.shield && { ...m.shield }, combo: m.combo,

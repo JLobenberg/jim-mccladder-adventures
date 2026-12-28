@@ -8,7 +8,7 @@ export function createBossBar(stage, name, notches) {
   root.append(label, track); stage.append(root);
   let last = "";
   return (b, visible) => {
-    const show = !!visible && !!b?.awake, share = show ? Math.max(0, b.hp / b.maxHp) : 0, key = [show, share.toFixed(3), !!b?.open, b?.phase].join();
+    const show = !!visible && !!b?.awake, share = show ? Math.max(0, b.hp / b.maxHp) : 0, key = [show, share.toFixed(3), !!b?.open, b?.phase, b?.call].join();
     if (key === last) return;
     last = key;
     root.hidden = !show;

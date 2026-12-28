@@ -13,6 +13,8 @@ import {addItem,countOf,useItem} from "../src/sim/inventory.js";
 import {topUp} from "../src/sim/loadout.js";
 import {createCultistBarks} from "../src/audio/cultistBarks.js";
 import {chapters} from "../src/data/goneToIreland/checkpoints.js";
+import {createPlayer} from "./helpers/strangerBot.js";
+import {STRANGER,PLAN,TIMING,chain,slidePint,strangerCall} from "../src/sim/stranger.js";
 const room=rooms.first_cultist_story;
 const tick=(s,i={})=>step(s,i,1/60);
 function enter(){const s=createState(roomForCombatProfile(room));initMidgame(s);start(s);return s;}
@@ -26,15 +28,10 @@ function walk(s){const p=s.player;for(let i=0;i<2400&&s.midgame.phase!=="meeting
  tick(s,e?{...aim(s,e),attack:i%9===0&&Math.hypot(e.x-p.x,e.y-p.y)<1.6,ranged:i%40===0&&Math.hypot(e.x-p.x,e.y-p.y)>1.6}:{moveX:Math.max(-1,Math.min(1,(16-p.x))),moveY:-1});
  }return s;
 }
-function fight(s,careful=false){
- const p=s.player;let last=0;
- for(let i=0;i<4800&&s.midgame.phase!=="escape"&&!p.defeated;i++){
-  const m=s.midgame,e=s.enemies[0],r=m.route,dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy)||1;
-  let input;
-  if(r&&r.age>=-19&&r.age<1)input={moveX:dy/d,moveY:-dx/d,dodge:r.age===-8};
-  else {input=aim(s,e,m.until>m.ticks||r?.age>=1);if(careful){input.attack=input.attack&&last!==m.turn&&m.until>m.ticks;if(input.attack)last=m.turn;}}
-  tick(s,input);
- }return s;
+function fight(s,style={}){
+ const play=createPlayer(style);
+ for(let i=0;i<60*240&&s.midgame.phase==="fight"&&!s.player.defeated;i++)tick(s,play(s));
+ return s;
 }
 test("normal lead-up is real, passive courier, no future skills; near-defeat escape without a kill",()=>{
  const c=campaignById("first-cultist-story");assert.ok(c.development&&c.sessionOnly);
@@ -44,7 +41,7 @@ test("normal lead-up is real, passive courier, no future skills; near-defeat esc
  walk(s);assert.equal(s.midgame.phase,"meeting");assert.ok(s.events.some(e=>e.type==="cultistMeet"));
  const hp=p.hp;beginFight(s);assert.equal(p.hp,hp);assert.equal(s.enemies.length,1);
  fight(s);assert.equal(s.midgame.phase,"escape");assert.equal(s.enemies[0].hp,1);assert.ok(!s.events.some(e=>e.id==="road-courier"&&e.kill));
- assert.ok(s.events.some(e=>e.type==="cultistEscape"));assert.ok(s.events.some(e=>e.message==="Cast broken!"||e.message==="Winded! Strike now!"));
+ assert.ok(s.events.some(e=>e.type==="cultistEscape"));assert.ok(s.events.some(e=>e.message==="Jim: Your round."),"he got his pint back");
  console.log("Playable lead-up + duel seconds, final health:",s.tick/60,p.hp);
 });
 test("idle loses and retries at boss with current standard kit",()=>{
@@ -52,9 +49,9 @@ test("idle loses and retries at boss with current standard kit",()=>{
  for(let i=0;i<2000&&!s.player.defeated;i++)tick(s);
  assert.ok(s.player.defeated);retry(s);
  assert.equal(s.midgame.phase,"fight");assert.equal(s.player.hp,s.player.maxHp);
- assert.equal(s.enemies[0].hp,12);assert.equal(s.midgame.slack,6);
+ assert.equal(s.enemies[0].hp,39);assert.equal(s.midgame.pints.length,0);assert.equal(s.midgame.slack,6);
  assert.deepEqual(s.midgame.unlocked,[]);
- fight(s,true);assert.equal(s.midgame.phase,"escape");
+ fight(s);assert.equal(s.midgame.phase,"escape");
 });
 test("three then two; low HP and skilled time fallback both hand off once",()=>{
  for(const health of [1,5]){
@@ -95,9 +92,9 @@ test("the prepared movie is exactly the approved granite closure file",()=>{
 test("durable presentation survives drained one-frame events for melee, ranged and companion hits",()=>{
  for(const hit of ["melee","ranged","companion"]){
    const s=enter();beginFight(s);const p=s.player,e=s.enemies[0];
-   e.hp=1.15;e.armor=.5;p.x=16;p.y=hit==="ranged"?14.3:13.35;p.prevX=p.x;p.prevY=p.y;p.facing={x:0,y:-1};
-   const m=s.midgame;m.next=1000;m.until=500;
-   if(hit==="companion"){s.party[0].x=e.x;s.party[0].y=e.y+.8;s.party[0].cooldown=0;m.turn=2;}
+   e.duelPhase=2;e.lessonFloor=1;e.hp=1.15;e.armor=.5;p.x=16;p.y=hit==="ranged"?14.3:13.35;p.prevX=p.x;p.prevY=p.y;p.facing={x:0,y:-1};
+   const m=s.midgame;m.until=500;
+   if(hit==="companion"){s.party[0].x=e.x;s.party[0].y=e.y+.8;s.party[0].cooldown=0;}
    for(let i=0;i<120&&m.phase==="fight";i++){
      tick(s,hit==="companion"?{}:{moveX:0,moveY:-1,[hit==="melee"?"attack":"ranged"]:i===0});
      s.events.length=0;
@@ -227,4 +224,62 @@ test("post-duel shortcut uses real escape panels and reaches the same three, two
  for(let i=0;i<125;i++)tick(s);assert.equal(s.enemies.length,3);
  s.midgame.arrival=s.midgame.ticks-270;tick(s);assert.equal(s.enemies.length,5);
  s.midgame.arrival=s.midgame.ticks-960;tick(s);assert.equal(pendingPresentation(s),"last_stand");
+});
+
+/* ---- the rebuilt fight: lightning goes to the pint ---- */
+const duel=()=>{const s=enter();beginFight(s);s.player.invulnerable=true;return s;};
+const place=(s,x,y)=>{slidePint(s,{x,y},{x,y:y+.001});Object.assign(s.midgame.pints.at(-1),{x,y,vx:0,vy:0});};
+test("a pint knocked back to him takes the lightning with it; one left alone hurts whoever is beside it",()=>{
+ const s=duel(),m=s.midgame,e=s.enemies[0],p=s.player;
+ while(!m.pints.length)tick(s);
+ while(m.pints[0].vx||m.pints[0].vy)tick(s);
+ const k=m.pints[0];Object.assign(p,{x:k.x,y:k.y+.9,facing:{x:0,y:-1}});
+ tick(s,{moveY:-1,attack:true});
+ for(let i=0;i<60;i++)tick(s);
+ assert.ok(Math.hypot(k.x-e.x,k.y-e.y)<=STRANGER.near,"it stops at his feet");
+ const hp=e.hp;while(m.pints.length)tick(s);
+ assert.equal(e.hp,hp-STRANGER.shock);assert.ok(m.until-m.ticks>120);assert.equal(e.armor,STRANGER.open);assert.match(strangerCall(m),/Shocked/);
+ const r=duel(),q=r.player;q.invulnerable=false;while(!r.midgame.pints.length)tick(r);
+ for(let i=0;i<200&&r.midgame.pints.length;i++){const g=r.midgame.pints[0];Object.assign(q,{x:g.x+1,y:g.y});tick(r);}
+ assert.equal(q.hp,q.maxHp-1);assert.equal(r.enemies[0].hp,r.enemies[0].maxHp);
+});
+test("a Beer Blast and a Foam Splash move a pint too",()=>{
+ for(const act of ["ranged","splash"]){
+  const s=duel(),m=s.midgame,p=s.player;Object.assign(p,{x:16,y:18,facing:{x:0,y:-1}});m.duel.wait=999;
+  place(s,16,act==="ranged"?15.5:17);const y=m.pints[0].y;
+  tick(s,{moveY:-.01,[act]:true});for(let i=0;i<70;i++)tick(s);
+  assert.ok(m.pints[0].y<y-1,act);
+ }
+});
+test("three rounds: no hit skips one, the second pours two, the third opens the gate and pulls",()=>{
+ const s=duel(),m=s.midgame,e=s.enemies[0],p=s.player,seen=[];
+ for(const round of [1,2]){
+  e.hp=e.lessonFloor;s.events.length=0;tick(s);assert.equal(e.duelPhase,round);assert.equal(e.armor,0);
+  const line=s.events.find(v=>v.type==="strangerLine");assert.ok(voices.some(v=>v.speaker==="The Hooded Stranger"&&v.text===line.text&&existsSync(v.path)),"already recorded");
+  for(let i=0;i<400&&!m.pints.length;i++){Object.assign(p,{x:16,y:18});tick(s);}
+  assert.equal(m.pints.length,2);seen.push(m.duel.move);
+ }
+ assert.deepEqual(seen,["round","drag"]);
+ Object.assign(p,{x:16,y:18});const y=p.y;for(let i=0;i<60;i++)tick(s);
+ assert.ok(p.y<y-1.5,"the gate pulls Jim north");
+ const at=p.y;for(let i=0;i<30;i++)tick(s,{moveY:1});assert.ok(p.y>at+1,"and he can walk out of it");
+ assert.deepEqual(PLAN.map(x=>x[0]),["round","round","drag"]);assert.ok(TIMING.arc.windup>=48&&TIMING.lock>=20);
+});
+test("lightning runs from him to the nearest pint and on to the next",()=>{
+ const lines=chain({x:0,y:0},[{x:6,y:0},{x:3,y:0}]);
+ assert.deepEqual(lines.map(l=>[l.x,l.len]),[[0,3],[3,3]]);
+});
+test("understanding the pint matters: a slow player who uses it beats a quicker one who only swings",()=>{
+ const time=style=>{const s=enter();beginFight(s);s.player.invulnerable=true;const t=s.tick;fight(s,style);assert.equal(s.midgame.phase,"escape");return (s.tick-t)/60;};
+ const smart=time({lag:22}),swinging=time({lag:12,pints:false});
+ assert.ok(smart>25&&smart<110,"a proper fight, not a slog: "+smart);assert.ok(swinging>smart*1.4,smart+" / "+swinging);
+});
+test("two of his pints are still on the road for the hoods who follow, under the same rule",()=>{
+ const s=enter();beginFight(s);s.enemies[0].duelPhase=2;s.enemies[0].hp=1;tick(s);assert.equal(s.midgame.phase,"escape");assert.equal(s.midgame.pints.length,0);
+ finishEscape(s);for(let i=0;i<125;i++)tick(s);
+ const m=s.midgame;assert.equal(m.pints.length,2);s.player.invulnerable=true;
+ while(!m.route)tick(s);assert.ok(m.route.pint);
+ const h=s.enemies.find(e=>e.id===m.route.caster),hp=h.hp;Object.assign(m.pints[0],{x:h.x,y:h.y+1});
+ while(m.pints.length)tick(s);assert.equal(h.hp,hp-STRANGER.shock);
+ assert.ok(!s.interactables.some(i=>i.id==="strangers_pint"));
 });

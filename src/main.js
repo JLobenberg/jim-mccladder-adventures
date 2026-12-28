@@ -328,7 +328,7 @@ const combatSounds = room.guild ? {...COMBAT_SFX,
 } : fighter?.id==="farty" ? FARTY_COMBAT_SFX : COMBAT_SFX;
 const itemSfx=createSfx({sounds:ITEM_SFX,volume:.46,isMuted:()=>music.muted,isHidden:()=>document.hidden,preload:"metadata"});
 const combatSfx = createSfx({ sounds: combatSounds, volume: 0.5, isMuted: () => music.muted, isHidden: () => document.hidden });
-const wardenSfx = room.blackthorn || room.plan?.trial || room.brawl || room.porter || (smash || fifth) && room.enemies.some(e=>e.boss==="warden")
+const wardenSfx = room.blackthorn || room.plan?.trial || room.brawl || room.porter || duelStory || (smash || fifth) && room.enemies.some(e=>e.boss==="warden")
   ? createSfx({sounds:WARDEN_SFX, volume:combatSfx.volume, isMuted:()=>music.muted, isHidden:()=>document.hidden})
   : null;
 const knockSfx = rewritten ? createSfx({sounds:KNOCK_SFX,volume:.6,isMuted:()=>music.muted,isHidden:()=>document.hidden}) : null;
@@ -694,7 +694,7 @@ const dialogueView = createDialogueView(stageEl, {
 const hud = createHud(stageEl);
 const thought = createThought(stageEl), thoughtsSeen = new Map();
 const trialHud = trials && createTrialHud(stageEl,state,story);
-const bossBar = duelStory ? createBossBar(stageEl,"The Hooded Stranger",[.5,1/12]) : room.porter ? createBossBar(stageEl,"Mr Tully, Night Porter",[1/3,2/3]) : room.blackthorn ? createBossBar(stageEl,"Malachy Blackthorn",[1/3,2/3]) : room.guild ? createBossBar(stageEl,"Ma Bríd",[1/3,2/3]) : room.brawl && createBossBar(stageEl, "Bartley McCask", [1 / 3, 2 / 3]);
+const bossBar = duelStory ? createBossBar(stageEl,"The Hooded Stranger",[1/3,2/3]) : room.porter ? createBossBar(stageEl,"Mr Tully, Night Porter",[1/3,2/3]) : room.blackthorn ? createBossBar(stageEl,"Malachy Blackthorn",[1/3,2/3]) : room.guild ? createBossBar(stageEl,"Ma Bríd",[1/3,2/3]) : room.brawl && createBossBar(stageEl, "Bartley McCask", [1 / 3, 2 / 3]);
 const tradePrompt = document.getElementById("prompt");
 tradePrompt.addEventListener("click", () => {
   if (started && !pausedForUI() && findInteractable(state)?.target.device?.market) interact();
@@ -971,7 +971,9 @@ function syncMug() {
     if (ev.type==="mgWave") { midgameHud.wave(ev, state.tick); continue; }
     if (ev.type==="mgUnlock") { midgameHud.unlock(ev.id); sfx.play("menuselect"); continue; }
     if (ev.type==="mgTell") { combatSfx.play("splash"); continue; }
-    if(ev.type==="arcStrike"){arcSfx?.play("arc");continue;}
+    if(ev.type==="arcStrike"){arcSfx?.play("arc");if(duelStory)renderer.shake(.14);continue;}
+    if(ev.type==="pour"){combatSfx.play("launch");continue;}
+    if(ev.type==="strangerLine"){cultistBarks?.line(ev.text);hud.say("The Hooded Stranger: "+ev.text,2600);continue;}
     // The stage transition is reconciled from midgame.phase below, so
     // draining this transient event queue can never strand the encounter.
     if(duelStory && ["cultistMeet","cultistEscape","cultistHandoff"].includes(ev.type))continue;
@@ -2319,7 +2321,7 @@ function frame(now) {
   if (snap.nightCart?.leave && !leaving) goToRoom(snap.nightCart.leave);
   const ma = room.guild && snap.enemies.find(e=>e.guildRole==="ma");
   const courier=duelStory && state.enemies[0];
-  bossBar?.(duelStory ? courier&&{hp:courier.hp,maxHp:courier.maxHp,awake:state.midgame.phase==="fight",phase:courier.hp<=6?2:1,open:state.midgame.until>state.midgame.ticks,call:state.midgame.until>state.midgame.ticks?"Winded · Strike now!":courier.hp<=6?"Forked arc":"Lightning arc"} : ma ? {...ma, awake:ma.awake && ma.hp>0, phase:ma.verse, open:ma.exposed,
+  bossBar?.(duelStory ? courier&&{hp:courier.hp,maxHp:courier.maxHp,awake:state.midgame.phase==="fight",phase:courier.duelPhase,open:state.midgame.until>state.midgame.ticks,call:crossing.strangerCall(state.midgame)} : ma ? {...ma, awake:ma.awake && ma.hp>0, phase:ma.verse, open:ma.exposed,
     call:ma.exposed ? "Winded! Strike!" : ["","West bell","East bell","Both bells"][ma.verse]} : room.blackthorn ? snap.enemies.find(e=>e.blackthorn) : snap.porter ?? snap.brawl, started && !pauseOpen && !journal.open && !invOpen);
   hud.render(snap.player, !updatedGameplay && !(room.retryOnDefeat && pauseOpen));
   const partyVisible = !(fifth && company.scene==="register") && started && !pauseOpen && !invOpen && !journal.open && !leaving;

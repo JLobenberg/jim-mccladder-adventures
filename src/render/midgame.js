@@ -44,12 +44,43 @@ export function createMidgameView({ THREE, scene, sortOrder }) {
   const gust = createEffectStrip("./assets/sprites/smash/wind-gust.png", 4, 3, spriteWorldHeight(24) * 2, { key: false });
   const gusts = Array.from({ length: 10 }, () => { const q = gust.make(); scene.add(q.mesh); return q; });
 
+  // The Hooded Stranger's pint: two frames of glow, then one lit from inside (placeholder art).
+  const glass = createEffectStrip("./assets/sprites/combat/hooded-pint.png", 3, 1, spriteWorldHeight(16), { key: false });
+  const pints = Array.from({ length: 4 }, () => { const q = glass.make(); scene.add(q.mesh); return q; });
+
   return function draw(snap) {
     const m = snap.midgame;
     used = 0;
     for (const q of gusts) q.mesh.visible = false;
+    for (const q of pints) q.mesh.visible = false;
     if (m) {
       const p = snap.player, t = snap.tick;
+      if (m.stranger) {
+        const { pints: set, bursts, mark, pull } = m.stranger, r = m.route?.pint ? m.route : null, left = r ? -r.age : Infinity;
+        set.forEach((k, i) => {
+          if (r && r.age < 0) { // the edge is where it hurts; the inner ring closes as the strike comes
+            const hot = left <= 24 && t % 6 < 3;
+            ring(INK, k.x, k.y, 1.75, { size: 0.24 });
+            ring(hot ? 0xffffff : 0xc78cff, k.x, k.y, 1.75, { size: 0.15 });
+            ring(GOLD, k.x, k.y, 0.3 + 1.45 * Math.min(1, left / r.of), { size: 0.13 });
+          }
+          const q = pints[i];
+          if (!q || !glass.loaded) return;
+          q.mesh.visible = true;
+          q.setFrame(left <= 24 ? 2 : Math.floor(t / 14) % 2);
+          q.mesh.position.set(k.x, spriteWorldHeight(16) / 2, k.y);
+          q.mesh.renderOrder = sortOrder(k.y, true) + 1;
+        });
+        for (const b of bursts) {
+          ring(0x9447ff, b.x, b.y, 0.5 + b.t * 0.12, { size: 0.3, order: 90000 });
+          ring(0xfffaff, b.x, b.y, 0.35 + b.t * 0.1, { size: 0.16, order: 90001 });
+        }
+        if (mark) ring(t % 8 < 4 ? 0xffffff : 0xb777ff, mark.x, mark.y, 0.55, { size: 0.17 });
+        if (pull) for (let i = 0; i < 26; i++) { // everything on the road runs toward the gate
+          const k = (t / 46 + i * 0.387) % 1, y = 20.5 - k * 9.5, x = 16 + (((i * 7) % 26) / 13 - 1) * (9 - k * 5);
+          line(i % 3 ? WIND : 0xb777ff, x, y, x + (16 - x) * 0.05, y - 0.8, 0.1);
+        }
+      }
       if (m.route) {
         const {age,lines} = m.route, caster=m.marks.find(e=>e.id===m.route.caster)??m.marks[0];
         if(caster) dot(t%6<3?0xffffff:0xb777ff,caster.x+.36,caster.y,.29,90000,1.05);

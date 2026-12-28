@@ -32,6 +32,13 @@ export function createCultistBarks(speech,library,random=Math.random){
       last=available[Math.min(available.length-1,Math.floor(random()*available.length))];
       const line=lines[last];speech.say(line.scene,line.speaker,line.text);playing=true;
       elapsed=0;delay=8+random()*7;return line;
+    },
+    // A line the fight itself calls for, when a new round starts.
+    line(text){
+      const clip=library.find(v=>v.speaker==="The Hooded Stranger"&&v.text===text);
+      if(!clip)return null;
+      stop();speech.say(clip.scene,clip.speaker,clip.text);playing=true;elapsed=0;
+      return clip;
     },stop,reset
   };
 }

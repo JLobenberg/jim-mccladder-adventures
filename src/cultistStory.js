@@ -1,8 +1,10 @@
 // Standalone, walkable storyboard. No story flags, save slots, drops or campaign links.
-import { rooms as old, start as oldStart, maintain as duelTick } from "./firstCultist.js";
+import { rooms as old } from "./firstCultist.js";
+import { startDuel, stepStranger, stepPints, clearPints, chain, burst, onLine, STRANGER } from "./sim/stranger.js";
 import { initMidgame, retryWave, spawn } from "./sim/midgame.js";
 import { hurtPlayer } from "./sim/damage.js";
 import { playlists } from "./data/music.js";
+export { strangerCall } from "./sim/stranger.js";
 export {cultistVoices as voices} from "./audio/cultistVoices.js";
 import { setGateOpen } from "./sim/gates.js";
 
@@ -104,10 +106,10 @@ export function start(s){
 export function beginFight(s,slack=0){
   const entering=s.midgame.phase==="meeting",hp=s.player.hp,fill=s.player.loadout.fill;
   s.enemies=[];s.projectiles=[];s.hazards=[];s.fx=[];
-  initMidgame(s);position(s,16,17);oldStart(s);
+  initMidgame(s);position(s,16,17);clearPints(s);
+  const e=spawn(s,"swarmer",16,12);Object.assign(e,{brain:"cultist",mg:{move:null},id:"road-courier"});startDuel(s,e,slack);
   if(entering){s.player.hp=hp;s.player.loadout.fill=fill;}
-  Object.assign(s.midgame,{slack,phase:"fight",next:145}); // full first telegraph
-  const e=s.enemies[0];e.lessonFloor=1;e.id="road-courier";
+  s.midgame.phase="fight";
   setGateOpen(s,"duel-exit",false);
 }
 // Disposable narrative review: seed the same actual escape state as a
@@ -115,7 +117,7 @@ export function beginFight(s,slack=0){
 function enterEscape(s){
   const m=s.midgame,e=s.enemies[0],p=s.player;
   if(e){e.hp=1;e.disabled=true;e.practiceTarget=true;e.mode="idle";if(e.mg)e.mg.move=null;}
-  m.route=null;m.phase="escape";s.projectiles=[];s.hazards=[];p.attack=null;
+  m.route=null;m.phase="escape";clearPints(s);m.until=0;if(m.duel)Object.assign(m.duel,{mark:null,pull:false});m.bursts=[];s.projectiles=[];s.hazards=[];p.attack=null;
   s.events.push({type:"cultistEscape"});
 }
 export function startAfterFight(s){
@@ -153,11 +155,11 @@ function maintain(s,firstHit){
   if(m.phase==="escalation"){escalation(s,firstHit);return;}
   if(m.phase==="won"||m.phase==="meeting")return;
   // Cap injury at a genuine survival threshold; damage system never records a kill.
-  if((!e || e.hp<=1+1e-6) && !p.defeated){
+  if((!e || (e.duelPhase===2 && e.hp<=1+1e-6)) && !p.defeated){
     enterEscape(s);return;
   }
   p.y=Math.min(20.65,p.y);
-  duelTick(s,firstHit);
+  stepStranger(s,e,firstHit);
 }
 // The presentation is a durable phase, not a one-frame event. The browser
 // can pause, drain cues, or finish multiple simulation ticks in a frame.
@@ -180,7 +182,9 @@ export function finishEscape(s){
 }
 function arrive(s){
   const m=s.midgame;
-  Object.assign(m,{phase:"escalation",arrival:m.ticks,waveIndex:0,nextCast:m.ticks+135,route:null,castCursor:0});
+  Object.assign(m,{phase:"escalation",arrival:m.ticks,waveIndex:0,nextCast:m.ticks+135,route:null,castCursor:0,until:0,duel:null,pints:[],bursts:[]});
+  // Two of his are still standing on the road. The same rule holds for this lot.
+  for(const x of [12.6,19.4])m.pints.push({id:"left-"+x,x,y:15.4,vx:0,vy:0});
   s.player.invuln=Math.max(s.player.invuln,125);
   for(const [x,y,hp] of [[11,10.7,8],[16,10.7,10],[21,10.7,8]]) addHood(s,x,y,hp);
   s.events.push({type:"mechanism",message:"Hooded stranger driven off · Three more approach!",ms:3200});
@@ -201,6 +205,8 @@ function addHood(s,x,y,hp){
 function escalation(s,firstHit){
   const m=s.midgame,p=s.player,t=m.ticks,age=t-m.arrival;
   const alive=s.enemies.filter(e=>e.hp>0);
+  m.bursts=m.bursts.filter(b=>++b.t<16);
+  stepPints(s,1/60,alive);
   // All casters move independently, but casts are staggered to preserve dodging lanes.
   if(!m.waveIndex&&(age>=270||(p.hp<=1&&age>=125))){
     addHood(s,8,11.4,7);addHood(s,24,11.4,7);
@@ -209,35 +215,45 @@ function escalation(s,firstHit){
   }
   if(m.waveIndex && ((p.hp<=1&&t-m.reinforcedAt>=45)||age>=960)){
     m.phase="handoff";m.route=null;
-    s.hazards=[];s.projectiles=[];
+    s.hazards=[];s.projectiles=[];clearPints(s);
     p.attack=null;p.invuln=Math.max(p.invuln,120);
     for(const e of alive){e.disabled=true;e.mg.move=null;e.mode="idle";}
     s.events.push({type:"cultistHandoff"});return;
   }
   if(age<125 || p.hp<=1)return;
   for(const e of alive){
-    if(m.route?.caster===e.id)continue;
+    if(m.route?.caster===e.id||e.dazed>t)continue;
     const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;
     if(d>3.6){e.x=Math.max(6.5,Math.min(25.5,e.x+.025*dx/d));e.y=Math.max(10.5,Math.min(20.2,e.y+.025*dy/d));}
   }
   const r=m.route;
   if(r){
     const e=alive.find(e=>e.id===r.caster);
-    if(!e||s.events.slice(firstHit).some(h=>h.type==="hit"&&h.id===e.id&&!h.ranged&&!h.splash)){
+    if(!e||!(e.hp>0)||s.events.slice(firstHit).some(h=>h.type==="hit"&&h.id===e.id&&!h.ranged&&!h.splash)){
       if(e){e.mg.move=null;e.mode="idle";}m.route=null;m.nextCast=t+44;return;
     }
     r.age=t-r.fire;e.mg.move="arc";e.mode="attack";e.t=r.age+54;
-    if(r.age<=-22)r.lines=[arcLine(e,p)];
-    if(r.age===0)s.events.push({type:"arcStrike"});
+    r.pint=r.pint&&m.pints.length>0;
+    if(r.pint&&r.age<=0)r.lines=chain(e,m.pints);
+    else if(r.age<=-22)r.lines=[arcLine(e,p)];
+    if(r.age===0){
+      s.events.push({type:"arcStrike"});
+      if(r.pint)for(const c of burst(s,alive)){
+        c.hp=Math.max(0,c.hp-STRANGER.shock);c.hitTick=s.tick;c.dazed=t+120;
+        s.events.push({type:"brawl",sound:"stumble"});
+      }
+    }
     if(r.age>=0&&r.age<6&&!r.hit){
-      const l=r.lines[0],dx=p.x-l.x,dy=p.y-l.y,k=Math.max(0,Math.min(l.len,dx*l.dx+dy*l.dy));
-      if(Math.hypot(dx-k*l.dx,dy-k*l.dy)<.53)r.hit=hurtPlayer(s,1,e.x,e.y,{blockable:true,sourceId:e.id});
+      if(r.lines.some(l=>onLine(p,l)))r.hit=hurtPlayer(s,1,e.x,e.y,{blockable:true,sourceId:e.id});
     }
     if(r.age>=6){e.mg.move=null;e.mode="idle";m.route=null;m.nextCast=t+Math.max(26,70-15*m.waveIndex);}
   }else if(t>=m.nextCast&&alive.length){
-    const elig=alive.filter(e=>Math.hypot(e.x-p.x,e.y-p.y)<10);
+    const elig=alive.filter(e=>Math.hypot(e.x-p.x,e.y-p.y)<10&&!(e.dazed>t));
     const e=elig[m.castCursor++%elig.length];
-    if(e)m.route={caster:e.id,fire:t+54,age:-54,lines:[arcLine(e,p)]};
+    if(e){
+      const pint=m.pints.length>0,wait=pint?84:54;
+      m.route={caster:e.id,fire:t+wait,age:-wait,pint,of:wait,lines:pint?chain(e,m.pints):[arcLine(e,p)]};
+    }
   }
 }
 function arcLine(e,p){
