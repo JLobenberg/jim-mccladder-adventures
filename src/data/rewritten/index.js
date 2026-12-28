@@ -9,10 +9,11 @@ import { shot } from "../../render/introductions.js";
 import { addLeanTapActors, leanTapPoses } from "../goneToIreland/leanWorld.js";
 import { clips } from "../../audio/voices.js";
 import { clearVoices } from "./clearVoices.js";
+import { henhouseVoices } from "./henhouseVoices.js";
 import { rewrite, at } from "./world.js";
 import * as edition from "./script.js";
 
-export const voiceClips = [{ scene: "pies", speaker: "Mr. Farty Pants", text: edition.leanHareText, path: "assets/audio/voices/lean/farty-hare-short.mp3" }, ...clearVoices, ...clips];
+export const voiceClips = [{ scene: "pies", speaker: "Mr. Farty Pants", text: edition.leanHareText, path: "assets/audio/voices/lean/farty-hare-short.mp3" }, ...clearVoices, ...henhouseVoices, ...clips];
 
 export const buildTrial = (save, characters = {}, portraits) =>
   addLeanTapActors(rewrite(six.buildTrial(save, characters, portraits), save, characters), characters);

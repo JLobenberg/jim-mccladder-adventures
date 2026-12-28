@@ -343,3 +343,38 @@ test("the rewritten campaign selects clearer recordings for the Dry Tap cast onl
     assert.equal(edition.voiceClips.find(match).path, row.path);
   }
 });
+
+test("the henhouse voices fill only the unrecorded spoken beats in the rewrite", async () => {
+  const { clips } = await import("../src/audio/voices.js");
+  const { henhouseVoices } = await import("../src/data/rewritten/henhouseVoices.js");
+  const { createSpeech } = await import("../src/audio/speech.js");
+  const { voiceScene: sharedVoiceScene } = await import("../src/data/goneToIreland/scenes.js");
+  const story = createStory({co_fields_clear:true, t5_flock:true});
+  const events = [];
+  const speech = createSpeech({muted:false}, edition.voiceClips, url => ({
+    volume:1, play(){events.push(url); return Promise.resolve();}, pause(){}, removeAttribute(){}, load(){}
+  }));
+  assert.equal(henhouseVoices.length, 3);
+  for (const id of ["rw_flock", "rw_nest", "gi_coat", "rw_nested"]) {
+    const script = sceneFor(id, story);
+    const spoken = script.rows.filter(([speaker,text]) => speaker && text);
+    if (id.startsWith("rw_")) assert.equal(sharedVoiceScene(id), null);
+    if (id === "rw_nested") assert.equal(words.voiceScene(id), null);
+    for (const [speaker,text] of spoken) {
+      const scene = words.voiceScene(id);
+      assert.equal(scene, id);
+      const exact = c => c.scene === scene && c.speaker === speaker && c.text === text;
+      const chosen = edition.voiceClips.find(exact);
+      assert.ok(chosen, text);
+      if (id === "gi_coat") assert.equal(chosen.path, clips.find(exact).path);
+      else {
+        assert.ok(henhouseVoices.find(exact), text);
+        assert.equal(clips.find(c => c.speaker === speaker && c.text === text), undefined);
+        assert.ok(readFileSync(chosen.path).length > 1000);
+      }
+      speech.say(scene, speaker, text);
+      assert.ok(events.at(-1).endsWith(chosen.path), text);
+    }
+  }
+  assert.equal(events.length, 6);
+});

@@ -1,6 +1,6 @@
 // The words. Scenes shared with Test 6 keep its exact text, so the recorded voices
 // and illustrations still play; `cuts` drops the lines this version doesn't need.
-// Everything else here is new and unvoiced.
+// The three new spoken henhouse beats are recorded for this edition only.
 import * as six from "../goneToIreland/scenes.js";
 import { omissions as lean, leanHareText, leanRow } from "../goneToIreland/leanCut.js";
 import { option as ask, leave, safe } from "../test5/scenes.js";
@@ -254,7 +254,7 @@ export function script(id, base, g) {
   if (own.has(id) || id.startsWith("ie_")) return six.script(id, base, g);
   return scenes(id, base, g) ?? six.script(id, base, g);
 }
-export const voiceScene = six.voiceScene;
+export const voiceScene = id => id === "rw_flock" || id === "rw_nest" ? id : six.voiceScene(id);
 
 // What starts by itself, and where. Everything else waits for Jim to be curious.
 export function next(state, story) {
