@@ -1299,7 +1299,7 @@ if (blockedContinue && params.has("skiptitle")) {
 let preview = null;
 const introMode=introductionMode(storyEdition,room.id,chapterRun?.id);
 const introView=introMode ? introductionView(interact,introMode==="preview" ? exitToTitle : null,campaign.id==="test7",rivals?.panel) : null;
-const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js?v=audio-levels1") : null;
+const lastStandVideo=duelStory ? await import("./render/lastStandVideo.js?v=horde-panels1") : null;
 const openLastStand=lastStandVideo?.openLastStand;
 lastStandVideo?.prepareLastStand().catch(()=>{});
 const cultistView=duelStory ? (await import("./render/cultistPanels.js?v=reveal2")).cultistPanels(stageEl,interact,speech,crossing.shots,room.conversations,(scene,i)=>{if(scene==="cultist_escape"&&i===2)arcSfx?.play("panelArc");}) : null;

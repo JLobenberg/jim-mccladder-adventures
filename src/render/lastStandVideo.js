@@ -20,6 +20,20 @@ export const RESCUE_CUES=[
 export function nextRescueCue(time,seen){
   return RESCUE_CUES.find(c=>time>=c.time&&!seen.has(c.id))??null;
 }
+// Original high-view film only. The same existing recorded exclamation is
+// spoken once over two consecutive stills. RESCUE_CUES stays unchanged for
+// Claude's interactive version, which imports those two rescue panels.
+export const HORDE_CUE={
+  id:"horde",time:HORDE_LINE.time,speaker:"Jim",text:HORDE_LINE.text,voice:HORDE_LINE.path,
+  frames:[
+    {art:"./assets/plot/cultist/horde-reaction.webp",alt:"An exhausted Jim and Melvin see the first cultists advance."},
+    {art:"./assets/plot/cultist/horde-advance.webp",alt:"A mass of hooded cultists advances out of the glowing road gate."}
+  ]
+};
+export const LAST_STAND_CUES=[HORDE_CUE,...RESCUE_CUES];
+export const nextLastStandCue=(time,seen)=>LAST_STAND_CUES.find(c=>time>=c.time&&!seen.has(c.id))??null;
+export const hordeFrameAt=seconds=>seconds>=1.3?1:0;
+
 export function openLastStand(close,music){
   const dialog=document.createElement("dialog");
   dialog.setAttribute("aria-label","Farty's power reveal");
@@ -33,9 +47,10 @@ export function openLastStand(close,music){
   caption.style.cssText="position:absolute;bottom:12%;left:6%;right:6%;text-align:center;color:#ffe9be;font:bold clamp(16px,2.6vh,30px) Georgia;text-shadow:0 2px 3px #000,1px 0 2px #000;pointer-events:none";caption.hidden=true;
   caption.textContent="Jim: "+HORDE_LINE.text;caption.setAttribute("data-horde-caption","");dialog.append(caption);
   const seen=new Set();
-  let activeCue=null,activeNarration=null,pendingNarration=false,frameHandle=null;
-  const narrationVoices=new Map(RESCUE_CUES.map(c=>{
-    const a=new Audio(c.voice);a.preload="auto";a.volume=effectsLevel.value;const img=new Image();img.src=c.art;
+  let activeCue=null,activeNarration=null,pendingNarration=false,frameHandle=null,hordeFrame=0,hordeTimer=null;
+  const narrationVoices=new Map(LAST_STAND_CUES.map(c=>{
+    const a=new Audio(c.voice);a.preload="auto";a.volume=effectsLevel.value;
+    for(const frame of c.frames??[{art:c.art}]){const img=new Image();img.src=frame.art;}
     return [c.id,a];
   }));
   const controls=v.nextElementSibling;
@@ -60,21 +75,45 @@ export function openLastStand(close,music){
     seen.add(c.id);activeCue=c;
     v.pause();v.currentTime=c.time;voice.pause();
     activeNarration=narrationVoices.get(c.id);activeNarration.currentTime=0;
-    panelImage.src=c.art;panelImage.alt="Farty protects his companions";
+    hordeFrame=0;
+    if(c.id==="horde"){
+      panel.querySelector("header").textContent="Old Wayroad · The Horde";
+      showHordeFrame(0);
+      // Muted playback or a failed/blocked voice can still advance the art.
+      hordeTimer=setTimeout(()=>{if(activeCue===c&&(music.muted||activeNarration?.paused))showHordeFrame(1);},1500);
+    }else{
+      panel.querySelector("header").textContent="Old Wayroad · The Rescue";
+      panelImage.src=c.art;panelImage.alt="Farty protects his companions";advance.textContent="Continue";
+    }
     panel.querySelector("strong").textContent=c.speaker;panel.querySelector("span").textContent=c.text;
     panel.dataset.cue=c.id;panel.style.display="grid";controls.style.visibility="hidden";caption.hidden=true;
     advance.focus();syncNarration();
   }
+  function showHordeFrame(index){
+    if(activeCue?.id!=="horde")return;
+    hordeFrame=index;
+    const frame=HORDE_CUE.frames[index];
+    panelImage.src=frame.art;panelImage.alt=frame.alt;
+    advance.textContent=index===0?"Next":"Continue";
+  }
+  narrationVoices.get("horde").addEventListener("timeupdate",()=>{
+    if(activeCue?.id==="horde"&&hordeFrame===0&&hordeFrameAt(activeNarration.currentTime)===1)showHordeFrame(1);
+  });
+  function advanceCue(){
+    if(activeCue?.id==="horde"&&hordeFrame===0){showHordeFrame(1);return;}
+    dismissCue();
+  }
   function dismissCue(resume=true){
     if(!activeCue)return;
+    clearTimeout(hordeTimer);hordeTimer=null;
     activeNarration?.pause();activeNarration=null;activeCue=null;
     panel.style.display="none";delete panel.dataset.cue;controls.style.visibility="visible";
     if(resume){play.focus();start();}
   }
-  advance.onclick=panelImage.onclick=()=>dismissCue();
+  advance.onclick=panelImage.onclick=advanceCue;
   function checkCue(){
     if(closed||activeCue||v.paused||v.seeking)return;
-    const c=nextRescueCue(v.currentTime,seen);if(c)showCue(c);
+    const c=nextLastStandCue(v.currentTime,seen);if(c)showCue(c);
   }
   function frameCue(){checkCue();if(!closed)frameHandle=v.requestVideoFrameCallback(frameCue);}
   v.addEventListener("timeupdate",checkCue);
@@ -82,6 +121,9 @@ export function openLastStand(close,music){
   document.addEventListener("visibilitychange",syncNarration);
   let pendingVoice=false;
   function syncVoice(){
+    // The cinematic interlude owns the exact voiced line now; don't replay
+    // that line over the resumed film or repeat the old subtitle.
+    if(seen.has("horde")){caption.hidden=true;voice.pause();return;}
     const offset=hordeOffset(v.currentTime,Number.isFinite(voice.duration)?voice.duration:HORDE_LINE.duration);
     caption.hidden=offset===null||v.seeking;
     if(activeCue||offset===null||v.paused||v.seeking||v.muted||music.muted||document.hidden||closed){
@@ -117,7 +159,7 @@ export function openLastStand(close,music){
   return {mix:0,get narrating(){return !!activeCue;},stopSounds(){v.muted=true;voice.pause();activeNarration?.pause();},input(code){
     if(code==="KeyO"){music.toggleMute();v.muted=music.muted;syncVoice();syncNarration();return;}
     if(["Escape","b","back"].includes(code)){exit();return;}
-    if(activeCue){if(["Enter","Space","KeyE","a"].includes(code))dismissCue();return;}
+    if(activeCue){if(["Enter","Space","KeyE","a"].includes(code))advanceCue();return;}
     if(["left","right","up","down","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Tab"].includes(code)){
       const step=["left","up","ArrowLeft","ArrowUp"].includes(code)?-1:1,pos=buttons.indexOf(document.activeElement);
       buttons[pos<0?0:(pos+step+buttons.length)%buttons.length].focus();

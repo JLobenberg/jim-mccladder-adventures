@@ -714,7 +714,7 @@
         "./src/cultistStory.js": "./src/cultistStory.js?v=farty-storm1",
         "./src/audio/cultistBarks.js": "./src/audio/cultistBarks.js?v=expansetitle1",
         "./src/audio/cultistVoices.js": "./src/audio/cultistVoices.js?v=farty-grounded1",
-        "./src/main.js": "./src/main.js?v=farty-storm1",
+        "./src/main.js": "./src/main.js?v=horde-panels1",
         "./src/data/world/wildHalls.js": "./src/data/world/wildHalls.js?v=lost-roads-drink",
         "./src/data/music.js": "./src/data/music.js?v=lost-roads-drink",
         "./src/data/world/awakening.js": "./src/data/world/awakening.js?v=lost-roads-drink",
@@ -889,7 +889,7 @@
           loading=setTimeout(()=>{panel.hidden=false;},550);
           slow=setTimeout(()=>offerRetry("Loading is taking longer than usual."),18000);
         }
-        await import("./src/main.js?v=farty-storm1");
+        await import("./src/main.js?v=horde-panels1");
         panel.remove();
       } catch (error) {
         console.error("Room startup failed", error);

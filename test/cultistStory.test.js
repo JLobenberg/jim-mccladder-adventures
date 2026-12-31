@@ -336,3 +336,24 @@ test("the original HUD uses one named stranger bar, then three and five individu
  assert.equal(bars[1].attrs["aria-valuenow"],"50");assert.equal(bars[0].attrs["aria-valuenow"],"100");
  stack(s,false);assert.ok(bars.every(b=>b.hidden));
 });
+
+import {HORDE_CUE,LAST_STAND_CUES,nextLastStandCue,hordeFrameAt} from "../src/render/lastStandVideo.js";
+test("original Last Stand uses two horde illustrations over the preexisting Jim voice, once before the rescue",()=>{
+ assert.equal(HORDE_CUE.time,HORDE_LINE.time);
+ assert.equal(HORDE_CUE.text,HORDE_LINE.text);
+ assert.equal(HORDE_CUE.voice,HORDE_LINE.path);
+ assert.equal(HORDE_CUE.frames.length,2);
+ assert.equal(new Set(HORDE_CUE.frames.map(f=>f.art)).size,2);
+ for(const f of HORDE_CUE.frames)assert.ok(existsSync(f.art.slice(2)),f.art);
+ assert.ok(existsSync(HORDE_CUE.voice.slice(2)));
+ assert.deepEqual(LAST_STAND_CUES.map(c=>c.id),["horde","arrival","shield"]);
+ assert.deepEqual(RESCUE_CUES.map(c=>c.id),["arrival","shield"]); // Claude unaffected
+ const seen=new Set();
+ assert.equal(nextLastStandCue(3.09,seen),null);
+ assert.equal(nextLastStandCue(3.1,seen).id,"horde");
+ seen.add("horde");
+ assert.equal(nextLastStandCue(5.7,seen),null);
+ assert.equal(nextLastStandCue(9.667,seen).id,"arrival");
+ seen.clear();assert.equal(nextLastStandCue(3.1,seen).id,"horde");
+ assert.equal(hordeFrameAt(1.29),0);assert.equal(hordeFrameAt(1.3),1);
+});
