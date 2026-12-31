@@ -60,3 +60,15 @@ test("both painted panels keep their recorded lines", () => {
     assert.ok(existsSync(clip.path)); assert.ok(existsSync("assets/plot/cultist/" + R.shots[scene][0] + ".webp"));
   }
 });
+
+test("Claude preserves the pre-storm original shared encounter balance and timing",()=>{
+ const s=begin();R.beginFight(s);
+ assert.equal(s.enemies[0].maxHp,42);
+ R.startAfterFight(s);R.finishEscape(s);
+ for(let i=0;i<125;i++)step(s,{},1/60);
+ assert.deepEqual(s.enemies.map(e=>e.maxHp),[8,10,8]);
+ assert.equal(s.midgame.cultistDuels,undefined);
+ s.player.invulnerable=true;
+ for(let i=0;i<1050&&!s.rescue;i++)step(s,{},1/60);
+ assert.ok(s.rescue);assert.ok(s.player.hp>=1);
+});

@@ -1,6 +1,6 @@
 // Standalone, walkable storyboard. No story flags, save slots, drops or campaign links.
 import { rooms as old } from "./firstCultist.js";
-import { startDuel, stepStranger, stepPints, clearPints, chain, burst, onLine, STRANGER } from "./sim/stranger.js";
+import { startDuel, stepStranger, stepPints, clearPints, chain, burst, onLine, offer, STRANGER } from "./sim/stranger.js";
 import { initMidgame, retryWave, spawn } from "./sim/midgame.js";
 import { hurtPlayer } from "./sim/damage.js";
 import { playlists } from "./data/music.js";
@@ -37,7 +37,7 @@ export const rooms={first_cultist_story:{
   terrain:{legend:{g:"grass",p:"path",s:"stone"},rows},standing,barriers,
   bounds:{minX:0,minY:0,maxX:w,maxY:h},playerStart:{x:16,y:30},
   cast:[{...base.cast[0],x:14.5,y:31}],gates:[{id:"duel-exit",x:16,y:21.3,w:20,h:1,customSurface:true}],
-  midgame:{...base.midgame,hearts:5,mugTier:2,maintain,unlocks:{}},
+  midgame:{...base.midgame,hearts:5,mugTier:2,maintain,unlocks:{},originalStorm:true,rescueOnDepletion},
   conversations:{
     cultist_road_clear:{lines:[{speaker:"Jim",text:"Well that's the last of those miserable bastards. What a pain in the ass that was."}]},
     cultist_meet:{lines:[
@@ -148,11 +148,11 @@ function maintain(s,firstHit){
     return;
   }
   if(m.phase==="quiet"){
-    if(m.ticks>=m.quietUntil)arrive(s);
+    if(m.ticks>=m.quietUntil)(s.room.midgame.originalStorm&&!s.room.rescue?arrive:arriveLegacy)(s);
     return;
   }
   if(m.phase==="escape"||m.phase==="handoff")return;
-  if(m.phase==="escalation"){escalation(s,firstHit);return;}
+  if(m.phase==="escalation"){(s.room.midgame.originalStorm&&!s.room.rescue?escalation:legacyEscalation)(s,firstHit);return;}
   if(m.phase==="won"||m.phase==="meeting")return;
   // Cap injury at a genuine survival threshold; damage system never records a kill.
   if((!e || (e.duelPhase===2 && e.hp<=1+1e-6)) && !p.defeated){
@@ -182,13 +182,16 @@ export function finishEscape(s){
 }
 function arrive(s){
   const m=s.midgame;
-  Object.assign(m,{phase:"escalation",arrival:m.ticks,waveIndex:0,nextCast:m.ticks+135,route:null,castCursor:0,until:0,duel:null,pints:[],bursts:[]});
-  // Two of his are still standing on the road. The same rule holds for this lot.
-  for(const x of [12.6,19.4])m.pints.push({id:"left-"+x,x,y:15.4,vx:0,vy:0});
+  Object.assign(m,{phase:"escalation",arrival:m.ticks,waveIndex:0,route:null,until:0,duel:null,pints:[],bursts:[],cultistDuels:[]});
   s.player.invuln=Math.max(s.player.invuln,125);
-  for(const [x,y,hp] of [[11,10.7,8],[16,10.7,10],[21,10.7,8]]) addHood(s,x,y,hp);
+  for(const [i,x,y] of [[0,11,10.7],[1,16,10.7],[2,21,10.7]])addHood(s,x,y,i);
+  // Two of the original pints remain. The first clone can call them down.
+  const first=m.cultistDuels[0].context;
+  for(const x of [12.6,19.4])first.pints.push({id:"left-"+x,x,y:15.4,vx:0,vy:0});
+  collectCastEffects(s);
   s.events.push({type:"mechanism",message:"Hooded stranger driven off · Three more approach!",ms:3200});
 }
+
 export function guide(s){
   const m=s.midgame;
   if(m.phase==="road")return {stage:"road",key:"road",room:s.room.id,x:16,y:24,label:"Clear the road"};
@@ -197,19 +200,95 @@ export function guide(s){
 }
 export const shots={cultist_road_clear:["road-clear"],cultist_meet:["recognition","warning","questions","melvin-wary","sparks"],cultist_escape:["battered","initiate","vanish","aftermath"]};
 
-function addHood(s,x,y,hp){
+// Every hood starts with the same HP, ward, three rounds, pint, blink,
+// fork and gate-pull rules as the original stranger. Each owns a clock,
+// route and pints; only the common player, arena and feedback are shared.
+function addHood(s,x,y,i){
+  const root=s.midgame,e=spawn(s,"swarmer",x,y);
+  const context={ticks:root.ticks,phase:"escalation",independent:true};
+  Object.assign(e,{brain:"cultist",mg:{move:null},cultistBoss:true});
+  s.midgame=context;
+  try {startDuel(s,e,0);} finally{s.midgame=root;}
+  context.duel.wait=50+i*23;
+  e.cultistContext=context;
+  root.cultistDuels.push({enemyId:e.id,context});
+  return e;
+}
+function collectCastEffects(s){
+  const m=s.midgame,contexts=m.cultistDuels.map(d=>d.context);
+  m.routes=contexts.map(c=>c.route).filter(Boolean);
+  m.pints=contexts.flatMap(c=>c.pints);
+  m.bursts=contexts.flatMap(c=>c.bursts);
+  offer(s);
+  m.route=null;
+}
+function reinforce(s){
+  const m=s.midgame;
+  if(m.waveIndex)return;
+  addHood(s,8,11.4,3);addHood(s,24,11.4,4);
+  m.waveIndex=1;m.reinforcedAt=m.ticks;
+  s.events.push({type:"mechanism",message:"Two more hooded strangers!",ms:2700});
+}
+function handoff(s){
+  const m=s.midgame,p=s.player;
+  if(m.phase!=="escalation"||p.hp!==0)return;
+  m.phase="handoff";m.route=null;m.routes=[];m.cultistDuels=[];
+  s.hazards=[];s.projectiles=[];clearPints(s);m.bursts=[];
+  Object.assign(p,{attack:null,dodge:null,blocking:false,queuedAction:null,defeated:false,invuln:120});
+  s.respawnIn=0;
+  for(const e of s.enemies){e.disabled=true;e.mg.move=null;e.mode="idle";delete e.cultistContext;}
+  s.events.push({type:"cultistHandoff"});
+}
+// Called at the exact HP-depleting hit. Do not enter the normal death,
+// respawn or retry state here. No timeout or one-heart shortcut.
+function rescueOnDepletion(s){
+  const current=s.midgame,root=current?.root||current;
+  if(root?.phase!=="escalation"||s.room.rescue)return false;
+  return true;
+}
+function escalation(s,firstHit){
+  const m=s.midgame,p=s.player,age=m.ticks-m.arrival;
+  // At one heart bring in the last two before the next vulnerable hit.
+  // Otherwise preserve the existing delayed reinforcement beat.
+  if(!m.waveIndex&&(age>=270||(p.hp<=1&&age>=125)))reinforce(s);
+  if(p.hp===0){reinforce(s);handoff(s);return;}
+  m.pullApplied=false;
+  if(age<125)return;
+  for(const entry of m.cultistDuels){
+    if(p.hp===0)break;
+    const e=s.enemies.find(a=>a.id===entry.enemyId);
+    if(!e||e.hp<=0)continue;
+    const c=entry.context;c.ticks=m.ticks;c.root=m;
+    s.midgame=c;
+    try {stepStranger(s,e,firstHit);} finally{s.midgame=m;delete c.root;}
+  }
+  if(p.hp===0){reinforce(s);handoff(s);return;}
+  collectCastEffects(s);
+}
+
+// Claude shares the approach, but deliberately retains the prior encounter balance and timing.
+function arriveLegacy(s){
+  const m=s.midgame;
+  Object.assign(m,{phase:"escalation",arrival:m.ticks,waveIndex:0,nextCast:m.ticks+135,route:null,castCursor:0,until:0,duel:null,pints:[],bursts:[]});
+  // Two of his are still standing on the road. The same rule holds for this lot.
+  for(const x of [12.6,19.4])m.pints.push({id:"left-"+x,x,y:15.4,vx:0,vy:0});
+  s.player.invuln=Math.max(s.player.invuln,125);
+  for(const [x,y,hp] of [[11,10.7,8],[16,10.7,10],[21,10.7,8]]) addLegacyHood(s,x,y,hp);
+  s.events.push({type:"mechanism",message:"Hooded stranger driven off · Three more approach!",ms:3200});
+}
+function addLegacyHood(s,x,y,hp){
   const e=spawn(s,"swarmer",x,y);
   Object.assign(e,{hp,maxHp:hp,brain:"cultist",mg:{move:null},armor:.85,poise:true});
   return e;
 }
-function escalation(s,firstHit){
+function legacyEscalation(s,firstHit){
   const m=s.midgame,p=s.player,t=m.ticks,age=t-m.arrival;
   const alive=s.enemies.filter(e=>e.hp>0);
   m.bursts=m.bursts.filter(b=>++b.t<16);
   stepPints(s,1/60,alive);
   // All casters move independently, but casts are staggered to preserve dodging lanes.
   if(!m.waveIndex&&(age>=270||(p.hp<=1&&age>=125))){
-    addHood(s,8,11.4,7);addHood(s,24,11.4,7);
+    addLegacyHood(s,8,11.4,7);addLegacyHood(s,24,11.4,7);
     m.waveIndex=1;m.reinforcedAt=t;
     s.events.push({type:"mechanism",message:"Two more hooded strangers!",ms:2700});
   }

@@ -46,7 +46,7 @@ export function createMidgameView({ THREE, scene, sortOrder }) {
 
   // The Hooded Stranger's pint: two frames of glow, then one lit from inside (placeholder art).
   const glass = createEffectStrip("./assets/sprites/combat/hooded-pint.png", 3, 1, spriteWorldHeight(16), { key: false });
-  const pints = Array.from({ length: 4 }, () => { const q = glass.make(); scene.add(q.mesh); return q; });
+  const pints = Array.from({ length: 14 }, () => { const q = glass.make(); scene.add(q.mesh); return q; });
 
   return function draw(snap) {
     const m = snap.midgame;
@@ -55,8 +55,9 @@ export function createMidgameView({ THREE, scene, sortOrder }) {
     for (const q of pints) q.mesh.visible = false;
     if (m) {
       const p = snap.player, t = snap.tick;
-      if (m.stranger) {
-        const { pints: set, bursts, mark, pull } = m.stranger, r = m.route?.pint ? m.route : null, left = r ? -r.age : Infinity;
+      let pintIndex=0, drewPull=false;
+      for(const cast of m.cultistCasts??(m.stranger?[{...m.stranger,route:m.route}]:[])){
+        const { pints: set, bursts, mark, pull } = cast, r = cast.route?.pint ? cast.route : null, left = r ? -r.age : Infinity;
         set.forEach((k, i) => {
           if (r && r.age < 0) { // the edge is where it hurts; the inner ring closes as the strike comes
             const hot = left <= 24 && t % 6 < 3;
@@ -64,7 +65,7 @@ export function createMidgameView({ THREE, scene, sortOrder }) {
             ring(hot ? 0xffffff : 0xc78cff, k.x, k.y, 1.75, { size: 0.15 });
             ring(GOLD, k.x, k.y, 0.3 + 1.45 * Math.min(1, left / r.of), { size: 0.13 });
           }
-          const q = pints[i];
+          const q = pints[pintIndex++];
           if (!q || !glass.loaded) return;
           q.mesh.visible = true;
           q.setFrame(left <= 24 ? 2 : Math.floor(t / 14) % 2);
@@ -76,13 +77,14 @@ export function createMidgameView({ THREE, scene, sortOrder }) {
           ring(0xfffaff, b.x, b.y, 0.35 + b.t * 0.1, { size: 0.16, order: 90001 });
         }
         if (mark) ring(t % 8 < 4 ? 0xffffff : 0xb777ff, mark.x, mark.y, 0.55, { size: 0.17 });
-        if (pull) for (let i = 0; i < 26; i++) { // everything on the road runs toward the gate
+        if (pull && !drewPull) for (let i = 0; i < 26; i++) { // everything on the road runs toward the gate
           const k = (t / 46 + i * 0.387) % 1, y = 20.5 - k * 9.5, x = 16 + (((i * 7) % 26) / 13 - 1) * (9 - k * 5);
           line(i % 3 ? WIND : 0xb777ff, x, y, x + (16 - x) * 0.05, y - 0.8, 0.1);
         }
+        drewPull ||= pull;
       }
-      if (m.route) {
-        const {age,lines} = m.route, caster=m.marks.find(e=>e.id===m.route.caster)??m.marks[0];
+      for(const route of m.cultistCasts ? m.cultistCasts.map(c=>c.route).filter(Boolean) : m.route?[m.route]:[]){
+        const {age,lines} = route, caster=m.marks.find(e=>e.id===route.caster)??m.marks[0];
         if(caster) dot(t%6<3?0xffffff:0xb777ff,caster.x+.36,caster.y,.29,90000,1.05);
         for(const l of lines){
           const a=age-l.delay;
@@ -90,11 +92,27 @@ export function createMidgameView({ THREE, scene, sortOrder }) {
             const color=l.delay?GOLD:age<=-20?0xc78cff:0xffffff;
             for(let d=0;d<=l.len;d+=.32)dot(color,l.x+d*l.dx,l.y+d*l.dy,.15,90000);
           }else if(a<6){
+            // Violet/blue side branches are spectacle, not extra hitboxes;
+            // the bright core follows exactly the marked damaging lane.
+            if(route.storm){
+              for(let branch=0;branch<5;branch++){
+                const side=branch%2?-1:1, f=.13+branch*.13, length=Math.min(3.1,l.len*(.40+branch*.045));
+                const a=Math.atan2(l.dy,l.dx)+side*(.52+branch*.18);
+                let bx=l.x+l.dx*l.len*f,by=l.y+l.dy*l.len*f;
+                for(let j=1;j<=5;j++){
+                  const off=.18*Math.sin(t*2.7+branch*19+j*4);
+                  const nx=bx+Math.cos(a+off)*length/5,ny=by+Math.sin(a+off)*length/5;
+                  line(0x7128df,bx,by,nx,ny,.17,89999);
+                  line(0x9deaff,bx,by,nx,ny,.065,90001);
+                  bx=nx;by=ny;
+                }
+              }
+            }
             let x=l.x,y=l.y;
             for(let i=1;i<=14;i++){
               const d=l.len*i/14, wobble=i===14?0:.18*Math.sin(t*7+i*3);
               const nx=l.x+d*l.dx-wobble*l.dy, ny=l.y+d*l.dy+wobble*l.dx;
-              line(0x9447ff,x,y,nx,ny,.25,90000);line(0xfffaff,x,y,nx,ny,.09,90001);
+              line(0x9447ff,x,y,nx,ny,route.storm ? .38 : .25,90000);line(0xfffaff,x,y,nx,ny,route.storm ? .13 : .09,90001);
               x=nx;y=ny;
             }
           }

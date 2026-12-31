@@ -13,7 +13,7 @@ import { resolveWorld } from "./collision.js";
 import { activeColliders } from "./gates.js";
 import { addFx, splashAt } from "./fx.js";
 
-export const STRANGER = { hp: 42, ward: .1, winded: .55, open: 1.3, shock: 4, stun: 150, burst: 1.75, near: 1.5, pull: 2.4, drift: 1.7 };
+export const STRANGER = { hp: 50, ward: .1, winded: .55, open: 1.3, shock: 4, stun: 150, burst: 1.75, near: 1.5, pull: 2.4, drift: 1.7 };
 export const TIMING = {
   arc:   { windup: 54 },
   fork:  { windup: 56, second: 22 },
@@ -22,7 +22,8 @@ export const TIMING = {
   blink: { away: 24 },
   lock: 20, strike: 6, turn: 80, wait: [34, 28, 24]
 };
-export const PLAN = [["round", "arc"], ["round", "fork", "blink", "arc"], ["drag", "fork", "round", "arc"]];
+export const PLAN = [["round", "arc", "fork"], ["round", "fork", "blink", "arc", "fork"], ["drag", "fork", "round", "arc", "fork"]];
+const LEGACY_PLAN = [["round","arc"],["round","fork","blink","arc"],["drag","fork","round","arc"]];
 export const ARENA = [7, 11.2, 25, 20.2];
 const SPOTS = [[16, 12], [10, 12.6], [22, 12.6], [12.5, 15], [19.5, 15]];
 const GATE = [16, 11.9];
@@ -74,14 +75,15 @@ export function stepPints(s, dt, foes) {
 
 // Nobody in his right mind would drink it. You can still ask.
 const REPLIES = ["Fool me once.", "No. Look where the last one got me.", "It does smell lovely, mind."];
-function offer(s) {
+export function offer(s) {
   const p = s.player, k = s.midgame.pints.filter(k => !k.vx && !k.vy).sort((a, b) => gap(a, p) - gap(b, p))[0];
   let item = s.interactables.find(i => i.id === "strangers_pint");
+  if (s.midgame.independent) return; // shared prompt is updated from all clone pints once per tick
   if (!k) { if (item) s.interactables = s.interactables.filter(i => i !== item); return; }
   if (!item) s.interactables.push(item = { id: "strangers_pint", w: .6, d: .6, prompt: "drink it", device: { thought: REPLIES } });
   item.x = k.x; item.y = k.y;
 }
-export function clearPints(s) { if (s.midgame) s.midgame.pints = []; s.interactables = s.interactables.filter(i => i.id !== "strangers_pint"); }
+export function clearPints(s) { if (s.midgame) s.midgame.pints = []; if (s.midgame?.independent) return; s.interactables = s.interactables.filter(i => i.id !== "strangers_pint"); }
 
 // From the caster to the nearest pint, and on from pint to pint.
 export function chain(e, pints) {
@@ -113,11 +115,12 @@ export function burst(s, foes) {
 
 /* ---- the fight ---- */
 export function startDuel(s, e, slack = 0) {
-  const tries = Math.min(4, slack / 6), hp = Math.round(STRANGER.hp * (1 - .08 * tries)); // he's tired as well
+  const storm=!!s.room.midgame.originalStorm&&!s.room.rescue;
+  const tries=Math.min(4,slack/6), hp=storm?STRANGER.hp:Math.round(42*(1-.08*tries)); // original storm encounter keeps full HP on retries
   Object.assign(e, { hp, maxHp: hp, armor: STRANGER.ward, poise: true, duelPhase: 0 });
   e.lessonFloor = floorOf(e);
   clearPints(s);
-  Object.assign(s.midgame, { slack, pints: [], bursts: [], route: null, until: 0, duel: { move: null, t: 0, wait: 50, next: 0, last: null, mark: null, pull: false, rounds: 0, shocked: false } });
+  Object.assign(s.midgame, { storm, slack, pints: [], bursts: [], route: null, until: 0, duel: { move: null, t: 0, wait: 50, next: 0, last: null, mark: null, pull: false, rounds: 0, shocked: false } });
 }
 
 function begin(s, e, move) { Object.assign(s.midgame.duel, { move, t: 0, mark: null, pull: false }); e.mg.move = move; e.mode = "attack"; e.t = 0; }
@@ -139,7 +142,11 @@ function elsewhere(s, e) {
   return { x, y };
 }
 function vanish(s, e) {
-  const to = s.midgame.duel.mark;
+  let to = s.midgame.duel.mark;
+  if(to && s.midgame.independent){
+    const positions=[to,...SPOTS.map(([x,y])=>({x,y}))];
+    to=positions.find(q=>s.enemies.every(other=>other===e||other.hp<=0||gap(q,other)>1.25))||to;
+  }
   if (!to) return;
   addFx(s, "impact", e.x, e.y); addFx(s, "splash", e.x, e.y);
   Object.assign(e, { x: to.x, y: to.y, prevX: to.x, prevY: to.y });
@@ -176,13 +183,13 @@ function roundOf(s, e) { // "round" and "drag": pour, wait, call it down
   if (drag && d.t === spec.away) vanish(s, e);
   if (d.t === spec.pour) {
     pour(s, e);
-    if (!d.rounds && !m.slack) say(s, "Jim: That’s the pint. That’s the very same pint!", 2600);
+    if (!m.independent && !d.rounds && !m.slack) say(s, "Jim: That’s the pint. That’s the very same pint!", 2600);
     if (!drag && e.duelPhase) d.mark = elsewhere(s, e);
-    if (drag) { d.pull = true; say(s, "The gate is pulling! Keep off the threshold.", 2000); }
+    if (drag) { d.pull = true; if (!m.independent) say(s, "The gate is pulling! Keep off the threshold.", 2000); }
   }
   if (!drag && e.duelPhase && d.t === spec.pour + spec.away) vanish(s, e);
   if (d.pull && d.t < strike) {
-    if (!p.dodge) p.y -= STRANGER.pull / 60;
+    if (!p.dodge && (!m.independent || !m.root.pullApplied)) { p.y -= STRANGER.pull / 60; if(m.independent)m.root.pullApplied=true; }
     for (const k of m.pints) { if (gap(k, e) > .95) k.y -= STRANGER.drift / 60; }
     m.pints = m.pints.filter(k => k.y > ARENA[1] - .3);
     if (p.y < 10.95 && !p.invuln) hurtPlayer(s, 1, p.x, p.y - 1, { blockable: false }); // it spits him back out
@@ -191,7 +198,7 @@ function roundOf(s, e) { // "round" and "drag": pour, wait, call it down
   if (d.t > spec.pour && !d.mark) {
     const age = d.t - strike;
     m.route ??= { caster: e.id, lines: [] };
-    m.route.age = age; m.route.fire = m.ticks - age; m.route.pint = true; m.route.of = strike - spec.pour;
+    m.route.age = age; m.route.fire = m.ticks - age; m.route.pint = true; m.route.storm = m.storm; m.route.of = strike - spec.pour;
     if (age <= 0) m.route.lines = chain(e, m.pints);
     if (age === 0) {
       d.rounds += 1; d.pull = false;
@@ -200,11 +207,11 @@ function roundOf(s, e) { // "round" and "drag": pour, wait, call it down
       if (burst(s, [e]).length) {
         e.hp = Math.max(e.lessonFloor, e.hp - STRANGER.shock); e.hitTick = s.tick;
         cue(s, "stumble"); addFx(s, "impact", e.x, e.y); addFx(s, "impact", e.x, e.y - .6);
-        say(s, d.shocks ? "Shocked! Hit him!" : "Jim: Your round.", 1700);
+        if (!m.independent) say(s, d.shocks ? "Shocked! Hit him!" : "Jim: Your round.", 1700);
         d.shocks = (d.shocks || 0) + 1;
         openUp(s, e, STRANGER.stun, true); return;
       }
-      if (had && !d.shocks) say(s, "The lightning goes to the pint. Knock it back to him!", 2800);
+      if (had && !d.shocks && !m.independent) say(s, "The lightning goes to the pint. Knock it back to him!", 2800);
     }
     if (age >= 0) zap(s, e, m.route.lines, age);
     if (age >= TIMING.strike) return finish(s, e);
@@ -215,7 +222,7 @@ function roundOf(s, e) { // "round" and "drag": pour, wait, call it down
 export function stepStranger(s, e, firstHit, dt = 1 / 60) {
   const m = s.midgame, d = m.duel, p = s.player, open = m.until > m.ticks;
   m.bursts = m.bursts.filter(b => ++b.t < 16);
-  if (!open || p.defeated) s.party[0].cooldown = Math.max(2, s.party[0].cooldown); // Melvin only steps in on an opening
+  if (!m.independent && (!open || p.defeated) && s.party[0]) s.party[0].cooldown = Math.max(2, s.party[0].cooldown); // Melvin only steps in on an opening
   if (p.defeated) { m.route = null; e.mg.move = null; e.mode = "idle"; d.pull = false; return; }
   p.y = Math.max(10.6, p.y);
   stepPints(s, dt, [e]);
@@ -226,7 +233,7 @@ export function stepStranger(s, e, firstHit, dt = 1 / 60) {
     clearPints(s); m.route = null;
     begin(s, e, "turn"); d.next = 0; e.armor = 0;
     d.mark = { x: SPOTS[0][0], y: SPOTS[0][1] };
-    cue(s, "roar"); s.events.push({ type: "strangerLine", text: LINES[e.duelPhase] });
+    cue(s, "roar"); if (!m.independent) s.events.push({ type: "strangerLine", text: LINES[e.duelPhase] });
     return;
   }
   if (open) return;
@@ -235,7 +242,7 @@ export function stepStranger(s, e, firstHit, dt = 1 / 60) {
     if (--d.wait > 0) return;
     // Crowd him and he's gone. He needs room to slide a pint.
     if (gap(e, p) < 2.8 && d.last !== "blink") return begin(s, e, "blink");
-    return begin(s, e, PLAN[e.duelPhase][d.next++ % PLAN[e.duelPhase].length]);
+    return begin(s, e, (m.storm?PLAN:LEGACY_PLAN)[e.duelPhase][d.next++ % (m.storm?PLAN:LEGACY_PLAN)[e.duelPhase].length]);
   }
   e.t = Math.min(48, d.t);
   if (d.move === "turn") { if (d.t === 40) vanish(s, e); if (++d.t >= TIMING.turn) finish(s, e); return; }
@@ -248,11 +255,11 @@ export function stepStranger(s, e, firstHit, dt = 1 / 60) {
 
   const fork = d.move === "fork", age = d.t - TIMING[d.move].windup - m.slack;
   m.route ??= { caster: e.id, lines: [] };
-  m.route.age = age; m.route.fire = m.ticks - age; m.route.fork = fork;
+  m.route.age = age; m.route.fire = m.ticks - age; m.route.fork = fork; m.route.storm = m.storm;
   if (age <= -TIMING.lock) m.route.lines = aim(e, p, fork);
   // Between the first bolt and the fork he's wide open to a smack.
   if (fork && age > 0 && age < TIMING.fork.second && s.events.slice(firstHit).some(h => h.type === "hit" && h.id === e.id && h.dummy === false && !h.splash && !h.ranged)) {
-    say(s, "Cast broken!", 900); cue(s, "stumble");
+    if (!m.independent) say(s, "Cast broken!", 900); cue(s, "stumble");
     return openUp(s, e, 95, false);
   }
   if (age === 0 || (fork && age === TIMING.fork.second)) s.events.push({ type: "arcStrike" });

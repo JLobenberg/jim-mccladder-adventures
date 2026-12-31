@@ -336,13 +336,15 @@
     #abilities span.ready i { background: #7ed06a; }
     #abilities span.cool { opacity: .6; }
     #abilities em { color: #ffb0a0; font-style: normal; }
-    #boss-bar { position: absolute; left: 50%; top: calc(var(--s) * 5px); width: calc(var(--s) * 150px); transform: translateX(-50%); text-align: center; pointer-events: none; font-size: calc(var(--s) * 7px); color: #ffe7b0; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
-    #boss-bar[hidden] { display: none; }
-    #boss-bar span { display: block; line-height: 1.25; }
-    #boss-bar i { position: relative; display: block; height: calc(var(--s) * 5px); background: #2a1512; border: calc(var(--s) * 1px) solid #d78a38; }
-    #boss-bar b { display: block; height: 100%; background: #c8382c; transition: width .12s; }
-    #boss-bar.open b { background: #4fd9bd; } #boss-bar.open span { color: #a5fff0; }
-    #boss-bar u { position: absolute; top: 0; bottom: 0; width: calc(var(--s) * 1px); background: #ffe7b0; }
+    .boss-health-bar { position: absolute; left: 50%; top: calc(var(--s) * 5px); width: calc(var(--s) * 150px); transform: translateX(-50%); text-align: center; pointer-events: none; font-size: calc(var(--s) * 7px); color: #ffe7b0; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+    .boss-health-bar.boss-health-stacked { font-size: calc(var(--s) * 5.5px); }
+    .boss-health-bar.boss-health-stacked i { height: calc(var(--s) * 3px); }
+    .boss-health-bar[hidden] { display: none; }
+    .boss-health-bar span { display: block; line-height: 1.25; }
+    .boss-health-bar i { position: relative; display: block; height: calc(var(--s) * 5px); background: #2a1512; border: calc(var(--s) * 1px) solid #d78a38; }
+    .boss-health-bar b { display: block; height: 100%; background: #c8382c; transition: width .12s; }
+    .boss-health-bar.open b { background: #4fd9bd; } .boss-health-bar.open span { color: #a5fff0; }
+    .boss-health-bar u { position: absolute; top: 0; bottom: 0; width: calc(var(--s) * 1px); background: #ffe7b0; }
     #say { position: absolute; left: 0; right: 0; top: calc(var(--s) * 38px); text-align: center; pointer-events: none; opacity: 0; transition: opacity .25s;
       white-space: pre-line; color: #fff3c8; font: var(--reading-weight) calc(var(--s) * 9px) / 1.15 var(--game-font); text-shadow: 0 calc(var(--s) * 1px) 0 #101810, 0 0 calc(var(--s) * 4px) #000; padding: 0 calc(var(--s) * 48px); }
     #say.show { opacity: 1; }
@@ -705,19 +707,21 @@
         "./src/render/underworksArt.js": "./src/render/underworksArt.js?v=farty-grounded1",
         "./src/sim/wild.js": "./src/sim/wild.js?v=lost-roads-level1",
         "./src/render/introductions.js": "./src/render/introductions.js?v=expansetitle1",
-        "./src/sim/midgame.js": "./src/sim/midgame.js?v=expansetitle1",
-        "./src/render/midgame.js": "./src/render/midgame.js?v=expansetitle1",
-        "./src/cultistStory.js": "./src/cultistStory.js?v=expansetitle1",
+        "./src/sim/midgame.js": "./src/sim/midgame.js?v=farty-storm1",
+        "./src/render/midgame.js": "./src/render/midgame.js?v=farty-storm1",
+        "./src/sim/stranger.js": "./src/sim/stranger.js?v=farty-storm1",
+        "./src/claudeReveal.js": "./src/claudeReveal.js?v=farty-storm1",
+        "./src/cultistStory.js": "./src/cultistStory.js?v=farty-storm1",
         "./src/audio/cultistBarks.js": "./src/audio/cultistBarks.js?v=expansetitle1",
         "./src/audio/cultistVoices.js": "./src/audio/cultistVoices.js?v=farty-grounded1",
-        "./src/main.js": "./src/main.js?v=expansetitle1",
+        "./src/main.js": "./src/main.js?v=farty-storm1",
         "./src/data/world/wildHalls.js": "./src/data/world/wildHalls.js?v=lost-roads-drink",
         "./src/data/music.js": "./src/data/music.js?v=lost-roads-drink",
         "./src/data/world/awakening.js": "./src/data/world/awakening.js?v=lost-roads-drink",
         "./src/data/test5/wickHalls.js": "./src/data/test5/wickHalls.js?v=lost-roads-drink",
         "./src/story/journalGuidance.js": "./src/story/journalGuidance.js?v=lost-roads-drink",
         "./src/render/blackthorn.js": "./src/render/blackthorn.js?v=lost-roads-drink",
-        "./src/ui/bossBar.js": "./src/ui/bossBar.js?v=expansetitle1",
+        "./src/ui/bossBar.js": "./src/ui/bossBar.js?v=farty-storm1",
         "./src/data/world/keepStory.js": "./src/data/world/keepStory.js?v=lost-roads-drink",
         "./src/data/world/blackthorn.js": "./src/data/world/blackthorn.js?v=lost-roads-drink",
         "./src/sim/blackthorn.js": "./src/sim/blackthorn.js?v=lost-roads-drink",
@@ -784,7 +788,7 @@
         "./src/story/questSelection.js": "./src/story/questSelection.js?v=expansetitle1",
         "./src/sim/market.js": "./src/sim/market.js?v=expansetitle1",
         "./src/sim/enemies.js": "./src/sim/enemies.js?v=expansetitle1",
-        "./src/sim/damage.js": "./src/sim/damage.js?v=lost-roads-drink",
+        "./src/sim/damage.js": "./src/sim/damage.js?v=farty-storm1",
         "./src/ui/titleArt.js": "./src/ui/titleArt.js?v=lost-roads-drink",
         "./src/ui/titleMenu.js": "./src/ui/titleMenu.js?v=expansetitle1",
         "./src/data/campaigns.js": "./src/data/campaigns.js?v=expansetitle1",
@@ -885,7 +889,7 @@
           loading=setTimeout(()=>{panel.hidden=false;},550);
           slow=setTimeout(()=>offerRetry("Loading is taking longer than usual."),18000);
         }
-        await import("./src/main.js?v=expansetitle1");
+        await import("./src/main.js?v=farty-storm1");
         panel.remove();
       } catch (error) {
         console.error("Room startup failed", error);

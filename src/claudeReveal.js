@@ -8,7 +8,7 @@ export { prepare, start, startAfterFight, beginFight, retry, finishRoad, finishE
 const room = base.rooms.first_cultist_story, [arrival, shield] = RESCUE_CUES;
 export const rooms = { farty_reveal_claude: {
   ...room, id: "farty_reveal_claude", rescue: true,
-  midgame: { ...room.midgame, maintain },
+  midgame: { ...room.midgame, maintain, originalStorm:false, rescueOnDepletion:null },
   conversations: { ...room.conversations,
     rescue_arrival: { lines: [{ speaker: arrival.speaker, text: arrival.text }] },
     rescue_shield: { lines: [{ speaker: shield.speaker, text: shield.text }] },

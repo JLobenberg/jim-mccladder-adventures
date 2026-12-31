@@ -74,7 +74,7 @@ import { setControlsMode, talkKey } from "./ui/controls.js";
 import { createZoneTracker } from "./audio/zones.js";
 import { createDialogue } from "./dialogue/dialogue.js";
 import { createHud, createPartyHud } from "./ui/hud.js";
-import { createBossBar } from "./ui/bossBar.js";
+import { createBossBar, createCultistBossStack } from "./ui/bossBar.js";
 import { loadDialoguePortraits } from "./ui/portraits.js";
 import { createDialogueView } from "./ui/dialogueView.js";
 import { createSpeech } from "./audio/speech.js";
@@ -698,7 +698,9 @@ const dialogueView = createDialogueView(stageEl, {
 const hud = createHud(stageEl);
 const thought = createThought(stageEl), thoughtsSeen = new Map();
 const trialHud = trials && createTrialHud(stageEl,state,story);
-const bossBar = duelStory ? createBossBar(stageEl,"The Hooded Stranger",[1/3,2/3]) : room.porter ? createBossBar(stageEl,"Mr Tully, Night Porter",[1/3,2/3]) : room.blackthorn ? createBossBar(stageEl,"Malachy Blackthorn",[1/3,2/3]) : room.guild ? createBossBar(stageEl,"Ma Bríd",[1/3,2/3]) : room.brawl && createBossBar(stageEl, "Bartley McCask", [1 / 3, 2 / 3]);
+const originalReveal = duelStory && !claudeReveal;
+const cultistBars = originalReveal ? createCultistBossStack(stageEl) : null;
+const bossBar = duelStory ? createBossBar(stageEl,originalReveal?"Hooded stranger":"The Hooded Stranger",[1/3,2/3],{exactLabel:originalReveal}) : room.porter ? createBossBar(stageEl,"Mr Tully, Night Porter",[1/3,2/3]) : room.blackthorn ? createBossBar(stageEl,"Malachy Blackthorn",[1/3,2/3]) : room.guild ? createBossBar(stageEl,"Ma Bríd",[1/3,2/3]) : room.brawl && createBossBar(stageEl, "Bartley McCask", [1 / 3, 2 / 3]);
 const tradePrompt = document.getElementById("prompt");
 tradePrompt.addEventListener("click", () => {
   if (started && !pausedForUI() && findInteractable(state)?.target.device?.market) interact();
@@ -2341,6 +2343,7 @@ function frame(now) {
   const courier=duelStory && state.enemies[0];
   bossBar?.(duelStory ? courier&&{hp:courier.hp,maxHp:courier.maxHp,awake:state.midgame.phase==="fight",phase:courier.duelPhase,open:state.midgame.until>state.midgame.ticks,call:crossing.strangerCall(state.midgame)} : ma ? {...ma, awake:ma.awake && ma.hp>0, phase:ma.verse, open:ma.exposed,
     call:ma.exposed ? "Winded! Strike!" : ["","West bell","East bell","Both bells"][ma.verse]} : room.blackthorn ? snap.enemies.find(e=>e.blackthorn) : snap.porter ?? snap.brawl, started && !pauseOpen && !journal.open && !invOpen);
+  cultistBars?.(state,started&&!pauseOpen&&!journal.open&&!invOpen);
   hud.render(snap.player, !updatedGameplay && !(room.retryOnDefeat && pauseOpen));
   const partyVisible = !(fifth && company.scene==="register") && started && !pauseOpen && !invOpen && !journal.open && !leaving;
   renderParty(state.party, partyVisible, state.player);

@@ -7,6 +7,9 @@ import {campaignById} from "../src/data/campaigns.js";
 import {roomForCombatProfile} from "../src/sim/combatProfile.js";
 import {createState} from "../src/sim/state.js";
 import {step} from "../src/sim/step.js";
+import {hurtPlayer} from "../src/sim/damage.js";
+import {snapshot} from "../src/sim/snapshot.js";
+import {createBossBar,createCultistBossStack} from "../src/ui/bossBar.js";
 import {initMidgame} from "../src/sim/midgame.js";
 import {createDialogue} from "../src/dialogue/dialogue.js";
 import {addItem,countOf,useItem} from "../src/sim/inventory.js";
@@ -49,22 +52,42 @@ test("idle loses and retries at boss with current standard kit",()=>{
  for(let i=0;i<2000&&!s.player.defeated;i++)tick(s);
  assert.ok(s.player.defeated);retry(s);
  assert.equal(s.midgame.phase,"fight");assert.equal(s.player.hp,s.player.maxHp);
- assert.equal(s.enemies[0].hp,39);assert.equal(s.midgame.pints.length,0);assert.equal(s.midgame.slack,6);
+ assert.equal(s.enemies[0].hp,STRANGER.hp);assert.equal(s.midgame.pints.length,0);assert.equal(s.midgame.slack,6);
  assert.deepEqual(s.midgame.unlocked,[]);
  fight(s);assert.equal(s.midgame.phase,"escape");
 });
-test("three then two; low HP and skilled time fallback both hand off once",()=>{
- for(const health of [1,5]){
- const s=enter();beginFight(s);fight(s);assert.equal(s.midgame.phase,"escape");
- s.player.hp=health;assert.ok(finishEscape(s));assert.equal(s.midgame.phase,"quiet");assert.equal(s.enemies.length,0);for(let i=0;i<125;i++)tick(s);assert.equal(s.enemies.length,3);
- const end=s.midgame.ticks+1020;
- while(s.midgame.phase!=="handoff"&&s.midgame.ticks<end&&!s.player.defeated){
-  tick(s,health===5?{moveX:Math.sin(s.tick/40),moveY:Math.cos(s.tick/40),block:true}:{});
- }
- assert.equal(s.enemies.length,5);assert.equal(s.midgame.phase,"handoff");
- assert.equal(s.player.defeated,false);assert.equal(s.events.filter(e=>e.type==="cultistHandoff").length,1);
- assert.ok(!finishEscape(s));tick(s);assert.equal(s.events.filter(e=>e.type==="cultistHandoff").length,1);
- }
+test("three then two full boss copies; only zero hearts triggers Last Stand",()=>{
+ const s=enter();startAfterFight(s);
+ const p=s.player,m=s.midgame;
+ p.hp=1;p.invulnerable=true;
+ assert.ok(finishEscape(s));
+ for(let i=0;i<125;i++)tick(s);
+ assert.equal(s.enemies.length,3);
+ for(const e of s.enemies){assert.equal(e.hp,STRANGER.hp);assert.equal(e.maxHp,STRANGER.hp);assert.equal(e.duelPhase,0);assert.equal(e.armor,STRANGER.ward);}
+ assert.equal(new Set(s.enemies.map(e=>e.cultistContext.duel)).size,3);
+ for(let i=0;i<125;i++)tick(s);
+ assert.equal(s.enemies.length,5);
+ assert.equal(new Set(s.enemies.map(e=>e.id)).size,5);
+ assert.equal(new Set(s.enemies.map(e=>e.cultistContext.duel)).size,5);
+ assert.ok(s.enemies.every(e=>e.maxHp===STRANGER.hp));
+ assert.equal(snapshot(s).midgame.cultistCasts.length,5);
+ // One heart and even far beyond the old time fallback is not sufficient.
+ for(let i=0;i<1200;i++)tick(s);
+ assert.equal(m.phase,"escalation");assert.equal(p.hp,1);
+ assert.ok(!s.events.some(e=>e.type==="cultistHandoff"));
+ p.invulnerable=false;p.invuln=0;p.dodgeI=0;
+ assert.ok(hurtPlayer(s,1,p.x,p.y,{blockable:false}));
+ assert.equal(p.hp,0);assert.equal(p.defeated,false);
+ tick(s);assert.equal(m.phase,"handoff");assert.equal(pendingPresentation(s),"last_stand");
+ assert.equal(s.respawnIn,0);assert.equal(s.events.filter(e=>e.type==="cultistHandoff").length,1);
+ tick(s);assert.equal(s.events.filter(e=>e.type==="cultistHandoff").length,1);
+});
+test("standing still against real copied duels naturally depletes hearts",()=>{
+ const s=enter();startAfterFight(s);finishEscape(s);
+ for(let i=0;i<60*90&&s.midgame.phase!=="handoff";i++)tick(s);
+ assert.equal(s.midgame.phase,"handoff");
+ assert.equal(s.player.hp,0);assert.equal(s.player.defeated,false);
+ assert.equal(s.enemies.length,5);
 });
 test("every real dialogue beat has one uniquely rendered panel and exact established voice file",()=>{
  const d=createDialogue({conversations:room.conversations});
@@ -105,7 +128,7 @@ test("durable presentation survives drained one-frame events for melee, ranged a
    for(let i=0;i<125;i++)tick(s);
    assert.equal(m.phase,"escalation");assert.equal(s.enemies.length,3);
    m.arrival=m.ticks-270;tick(s);assert.equal(s.enemies.length,5);
-   m.arrival=m.ticks-960;tick(s);s.events.length=0;assert.equal(pendingPresentation(s),"last_stand");
+   s.player.invuln=0;s.player.dodgeI=0;s.player.hp=1;hurtPlayer(s,1,s.player.x,s.player.y,{blockable:false});tick(s);s.events.length=0;assert.equal(pendingPresentation(s),"last_stand");
  }
 });
 test("only the six requested Jim and Melvin clips now use their verified v4 cast",()=>{
@@ -223,7 +246,7 @@ test("post-duel shortcut uses real escape panels and reaches the same three, two
  assert.ok(finishEscape(s));assert.equal(s.midgame.phase,"quiet");
  for(let i=0;i<125;i++)tick(s);assert.equal(s.enemies.length,3);
  s.midgame.arrival=s.midgame.ticks-270;tick(s);assert.equal(s.enemies.length,5);
- s.midgame.arrival=s.midgame.ticks-960;tick(s);assert.equal(pendingPresentation(s),"last_stand");
+ s.player.invuln=0;s.player.dodgeI=0;s.player.hp=1;hurtPlayer(s,1,s.player.x,s.player.y,{blockable:false});tick(s);assert.equal(pendingPresentation(s),"last_stand");
 });
 
 /* ---- the rebuilt fight: lightning goes to the pint ---- */
@@ -274,12 +297,42 @@ test("understanding the pint matters: a slow player who uses it beats a quicker 
  const smart=time({lag:22}),swinging=time({lag:12,pints:false});
  assert.ok(smart>25&&smart<110,"a proper fight, not a slog: "+smart);assert.ok(swinging>smart*1.4,smart+" / "+swinging);
 });
-test("two of his pints are still on the road for the hoods who follow, under the same rule",()=>{
- const s=enter();beginFight(s);s.enemies[0].duelPhase=2;s.enemies[0].hp=1;tick(s);assert.equal(s.midgame.phase,"escape");assert.equal(s.midgame.pints.length,0);
- finishEscape(s);for(let i=0;i<125;i++)tick(s);
- const m=s.midgame;assert.equal(m.pints.length,2);s.player.invulnerable=true;
- while(!m.route)tick(s);assert.ok(m.route.pint);
- const h=s.enemies.find(e=>e.id===m.route.caster),hp=h.hp;Object.assign(m.pints[0],{x:h.x,y:h.y+1});
- while(m.pints.length)tick(s);assert.equal(h.hp,hp-STRANGER.shock);
- assert.ok(!s.interactables.some(i=>i.id==="strangers_pint"));
+test("original leftover pints and five copied bosses retain independent attacks and routes",()=>{
+ const s=enter();startAfterFight(s);finishEscape(s);
+ for(let i=0;i<125;i++)tick(s);
+ const m=s.midgame;assert.equal(m.pints.length,2);
+ s.player.invulnerable=true;
+ for(let i=0;i<350&&!m.routes?.some(r=>r.pint);i++)tick(s);
+ const route=m.routes.find(r=>r.pint);assert.ok(route?.storm);
+ const h=s.enemies.find(e=>e.id===route.caster),hp=h.hp,ctx=h.cultistContext;
+ assert.ok(ctx.pints.length);
+ for(const k of ctx.pints)Object.assign(k,{x:h.x,y:h.y+.8,vx:0,vy:0});
+ for(let i=0;i<400&&ctx.pints.length;i++)tick(s);
+ assert.ok(h.hp<hp);
+ for(let i=0;i<300;i++)tick(s);
+ assert.equal(m.cultistDuels.length,5);
+ assert.ok(m.cultistDuels.every(d=>d.context.duel.rounds>0||d.context.duel.move!==null));
+ assert.equal(new Set(m.cultistDuels.map(d=>d.context.pints)).size,5);
+});
+
+test("the original HUD uses one named stranger bar, then three and five individually labeled stacked bars",()=>{
+ const element=()=>({children:[],hidden:false,attrs:{},style:{},classList:{add(){},toggle(){}},append(...els){this.children.push(...els)},setAttribute(k,v){this.attrs[k]=v}});
+ const stage=element(),doc={createElement:element};stage.ownerDocument=doc;
+ const duelBar=createBossBar(stage,"Hooded stranger",[1/3,2/3],{exactLabel:true});
+ const stack=createCultistBossStack(stage);
+ const s=enter();beginFight(s);
+ duelBar({...s.enemies[0],awake:true,call:"The first round"},true);stack(s,true);
+ assert.equal(stage.children[0].children[0].textContent,"Hooded stranger");
+ assert.equal(stage.children.filter(e=>!e.hidden).length,1);
+ startAfterFight(s);finishEscape(s);for(let i=0;i<125;i++)tick(s);
+ duelBar(null,true);stack(s,true);
+ assert.equal(stage.children.filter(e=>!e.hidden).length,3);
+ for(let i=0;i<270;i++)tick(s);
+ stack(s,true);assert.equal(stage.children.filter(e=>!e.hidden).length,5);
+ const bars=stage.children.slice(1);
+ for(const b of bars){assert.equal(b.children[0].textContent,"Cultist");assert.equal(b.attrs["aria-label"],"Cultist health");}
+ assert.equal(new Set(bars.map(b=>b.style.top)).size,5);
+ s.enemies[1].hp=STRANGER.hp/2;stack(s,true);
+ assert.equal(bars[1].attrs["aria-valuenow"],"50");assert.equal(bars[0].attrs["aria-valuenow"],"100");
+ stack(s,false);assert.ok(bars.every(b=>b.hidden));
 });

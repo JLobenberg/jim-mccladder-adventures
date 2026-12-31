@@ -411,7 +411,8 @@ function stepBoss(state, e, dt) {
 export function stepBrain(state, e, dt) {
   if (e.brain === "cultist") {
     const p=state.player, d= Math.hypot(p.x-e.x,p.y-e.y);
-    if (!state.midgame.route || state.midgame.route.age<=-20) e.facing=unit(p.x-e.x,p.y-e.y);
+    const route=e.cultistContext?.route??state.midgame.route;
+    if (!route || route.age<=-20) e.facing=unit(p.x-e.x,p.y-e.y);
     if (d < p.radius+e.radius) {
       const dir=d ? unit(p.x-e.x,p.y-e.y) : {x:0,y:1};
       p.x=e.x+dir.x*(p.radius+e.radius);p.y=e.y+dir.y*(p.radius+e.radius);
@@ -444,6 +445,7 @@ export function snapMidgame(state) {
   return {
     wave: m.wave + 1, total: wavesOf(state).length, phase: m.phase, wait: m.wait,
     ...(m.route && {route:{...m.route}}), ...(m.pints && {stranger:snapStranger(m)}),
+    ...(m.cultistDuels?.length && {cultistCasts:m.cultistDuels.map(({context:c})=>({...snapStranger(c),route:c.route?{...c.route}:null}))}),
     unlocked: [...m.unlocked],
     cooldowns: Object.fromEntries(SKILLS.map(id => [id, (m.cooldowns[id] || 0) / abilityDef(state, id).cooldown])),
     shield: m.shield && { ...m.shield }, combo: m.combo,
